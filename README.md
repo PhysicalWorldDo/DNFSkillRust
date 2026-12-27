@@ -1,7 +1,7 @@
 <a name="readme-top"></a>
 <h1 align="center">DNFSkillRust</h1>
 
-<p align="center"><strong>《地下城与勇士》本地技能试验场</strong></p>
+<p align="center"><strong>用 Rust 复刻《地下城与勇士》的技能逻辑与战斗表现</strong></p>
 
 <p align="center">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square">
@@ -20,9 +20,11 @@
   <a href="#技能实现">技能实现</a>
 </p>
 
-**DNFSkillRust** 是用 Rust 编写的非官方 Windows 原生应用。你可以在训练房里练习技能指令、编排连招，也可以暂停演示，观察招式如何衔接。程序内嵌技能脚本，只读加载本地图片和音效 NPK，无需启动游戏客户端。
+**DNFSkillRust** 是一个非官方的 DNF 技能复刻项目。从输入指令到收招，**Rust** 负责技能施放、动作衔接、命中判定和伤害结算。**DNFScript** 是项目自定义的技能脚本语言，用来描述逐帧动作、判定框、特效和音效。
 
-想知道血气之刃刺中沙袋和空挥时，爆炸时机有什么不同？从[第一招](#练习血气之刃)开始，换靶、调距离，再对比普通、VP1 和 VP2 三种形态。
+在 Windows 本地训练房里，你可以练习技能指令、对比 VP 形态、编排连招，也可以[无窗口回放](#无窗口验证)。程序内嵌技能脚本，只读加载本地图片和音效 NPK，无需启动游戏客户端。
+
+**试一招**　普通形态的[血气之刃](#练习血气之刃)刺中沙袋时会提前爆炸，空挥时却要等到突刺末端。换成 VP2，还能在爆炸前把附近的活动靶吸过来。想知道这几种结果是怎么实现的？可以直接看[对应的脚本和 Rust 代码](#技能实现)。
 
 | 职业范围 | 可试炼或观察联动 | 仅供查阅 |
 | :--- | ---: | ---: |
@@ -73,7 +75,7 @@ resources/
 | --- | --- | --- |
 | 普通 | 对着沙袋施放，再点右上角「切换空场」试一次 | 命中时提前爆炸，空挥时到突刺末端才爆炸 |
 | VP1 | 留在空场，观察出刺和爆炸的先后 | 出刺即爆炸，范围扩大 50%，空爆后剩余冷却为 3 秒 |
-| VP2 | 按 <kbd>F1</kbd> 选「双靶」，调整目标距离 | 范围内的目标先被吸附，随后爆炸 |
+| VP2 | 按 <kbd>F1</kbd> 选「活动靶」，调整目标距离 | 范围内的活动靶先被吸附，随后爆炸。换成固定沙袋对比，沙袋不会移动 |
 
 > [!TIP]
 > 想看原地刺击？先按 <kbd>A</kbd>，在凝剑时按住角色朝向的反方向，保持到出刺。下一次不按方向键，对比两次停下的位置。
@@ -221,7 +223,12 @@ cargo test --locked --offline --target $target --release -p dnf-lab --lib -- --t
 
 ## 技能实现
 
-从刚才练习的血气之刃开始。它的完整技能键是 `0:3:103`。三个数字依次是大职业（男鬼剑士）、转职（狂战士）和技能编号（103）。这个键同时用于技能页搜索、命令行查询、脚本绑定和 Rust 规则分派。
+**血气之刃为什么空挥也会爆炸？** 看普通形态的突刺，脚本和 Rust 各负责一部分。
+
+1. [DNFScript 动作脚本](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/motions/actor.dnfscript)在突刺的 `frame 13` 写入 `create no hit explosion` 事件，标出空挥时的引爆时机。
+2. [Rust 技能逻辑](crates/dnf-skills/src/swordman/berserker/s103_blood_sword.rs)处理命中事件 `Signal::Contact` 和动画帧事件 `Signal::Frame`。刺中目标时走提前引爆的分支，一直没刺中就等到脚本标记的那一帧。
+
+查找其他技能时，先记下它的完整技能键。以血气之刃的 `0:3:103` 为例，三个数字依次是大职业（男鬼剑士）、转职（狂战士）和技能编号（103）。这个键同时用于技能页搜索、命令行查询、脚本绑定和 Rust 规则分派。
 
 在[狂战士的职业绑定](scripts/jobs/00_swordman/03_berserker/profession.dnfscript)里，可以看到两种写法。
 
@@ -234,12 +241,12 @@ bind "0:3:17"  "0:1:17"  2
 
 | 想了解什么 | 从这里读起 |
 | --- | --- |
-| 这招用了哪些动作？ | [技能定义](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/skill.dnfscript)把动作槽 `103`、`104`、`180` 分别映射到凝剑、突刺和爆炸。 |
+| 这招用了哪些动作？ | [技能定义](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/skill.dnfscript)把 `motion` 编号 `103`、`104`、`180` 分别映射到凝剑、突刺和爆炸。 |
 | 爆炸为何可以单独命中？ | [对象 20066](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/objects.dnfscript)有自己的动作和攻击定义。[VP2 专属特效](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/vp2/)单独存放。 |
 | 何时爆炸，哪些目标会被吸附？ | [Rust 技能规则](crates/dnf-skills/src/swordman/berserker/s103_blood_sword.rs)中的 `plan` 组织动作阶段，`explosion` 处理目标位置和对象创建。 |
 | 怎样确认改动没有影响其他形态？ | 在[会话测试](crates/dnf-runtime/tests/session.rs)中搜索 `blood_sword_`，对照三种形态的命中、空挥和原地刺击。 |
 
-例如，VP2 的吸附范围可以在 `explosion` 里直接读出来。当前模拟以爆炸点为中心，检查目标在 X 轴上的距离是否不超过 300、Y 轴上的距离是否不超过 150。两个条件都满足时，目标会被拉到中心，原有高度保持不变。
+VP2 会把距吸附点横向不超过 300、纵向不超过 150 的[可抓取目标](crates/dnf-sim/src/world/target.rs)拉到吸附点，保留目标原有的高度。训练房的「双靶」使用两个固定沙袋，所以即使都在范围内，也看不到吸附位移。
 
 <details>
 <summary><strong>DNFScript 目录与构建规则</strong></summary>
