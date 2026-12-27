@@ -1,0 +1,635 @@
+namespace extension
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack.ani"
+    source-sha256 "84564bc79d1efb144d42ccafd46263eb5275eacc3704d031aa9f07e89abf7532"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 212
+        offset -248px -375px
+        hitbox -40 -30 0 260 60 150
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 213
+        offset -248px -375px
+        hitbox -40 -30 0 260 60 150
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 2 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 214
+        offset -248px -375px
+        hitbox -40 -30 0 260 60 150
+        damagebox -34 -5 -2 49 10 133
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_00.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_00.ani"
+    source-sha256 "61cf1596ad58d391cc72c31fa2e39222b416999bdd28439823ce9ee5dfaf2df0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_01.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_01.ani"
+    source-sha256 "603bc4bdac2ba553815b3f8526e336c7d567c3f07e7910828767c30e431d2e71"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_02.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_02.ani"
+    source-sha256 "ef9205a8c3825d38893f4a9185208ba57b82045cec0a4749b9fa42fa4763936c"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox -40 -30 0 260 60 150
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox -40 -30 0 260 60 150
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_04.ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_03.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_03.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_03.ani"
+    source-sha256 "53eccc1c93a628f5a245b9495b1bc012e9857fdbf2df8a01462857989afa90d0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_04.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_attack_walker_04.ani"
+    source-sha256 "5fcc8e6da6b6b7328f0deae0be777dd9e3046c53c4b9da54592c3af1537a450a"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready.ani"
+    source-sha256 "9deb8a330a38568ca73da984a6b13edd628eb01a4487424c4c2a2f63fcb0fd1f"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 212
+        offset -248px -375px
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 1 {
+        time 450ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 155
+        offset -248px -375px
+        damagebox -34 -5 -2 49 10 133
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_00.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_00.ani"
+    source-sha256 "85df7d14b695e88809c89f81299b5d53f4a7ac47eac8a9ad6922e9c2a9dedac8"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 12
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_01.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_01.ani"
+    source-sha256 "6d26c6ef00e50e3019891a1923cab4f19e9bd6d66e73c4ac49e4db59685b3ce0"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 12
+        offset -359px -492px
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_02.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_02.ani"
+    source-sha256 "f805eb15364f8a70893d7db91ad52b95983aa6d823696d52e72fe3bfd217a1bb"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 65
+        offset -198px -402px
+        hitbox -150 -25 0 350 50 150
+        damagebox 8 18 -23 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_04.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_03.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_03.ani"
+    source-sha256 "79dac369a5e8b55f5800da34cd47cda7388c4737646e904bcb860448abd50236"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 12
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_04.ani" schema 1 {
+    source "character/common/castleoftheapostate_skill/animation/gunner/offsetattack_ready_walker_04.ani"
+    source-sha256 "65c58c77b83571c152549d7cbe1b99efa8f7a5aa6ed46fffb2d4a871b2bf2d3e"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 12
+        offset -359px -492px
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack.ani"
+    source-sha256 "6a60b18d51d778e6ad40a8e3fc1e1bc54296eef39d6c0f5cb64ddb872565e047"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 179
+        offset -248px -375px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 180
+        offset -248px -375px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -34 -5 -2 49 10 133
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_00.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_00.ani"
+    source-sha256 "61cf1596ad58d391cc72c31fa2e39222b416999bdd28439823ce9ee5dfaf2df0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_01.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_01.ani"
+    source-sha256 "603bc4bdac2ba553815b3f8526e336c7d567c3f07e7910828767c30e431d2e71"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_02.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_02.ani"
+    source-sha256 "472bdc8c50389acb2590d4f459268b22ce98f3cce01dd9bdc202a944fec87173"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_04.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_03.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_03.ani"
+    source-sha256 "53eccc1c93a628f5a245b9495b1bc012e9857fdbf2df8a01462857989afa90d0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_04.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_attack_walker_04.ani"
+    source-sha256 "5fcc8e6da6b6b7328f0deae0be777dd9e3046c53c4b9da54592c3af1537a450a"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready.ani"
+    source-sha256 "d610a6db8cb581043a931d45055d40f53aa7cb996ade3c4fca5f7ce89e06330e"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 178
+        offset -248px -375px
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 1 {
+        time 450ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 179
+        offset -248px -375px
+        damagebox -34 -5 -2 49 10 133
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_00.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_00.ani"
+    source-sha256 "165e99e0da060c53014df282d197950e1ab831c94b9ea4cf6e647a3ed437decc"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_01.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_01.ani"
+    source-sha256 "55b6db855529dfdea7ed9e9ef6c0668de48220f52c6c3043828b85bd67932736"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_02.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_02.ani"
+    source-sha256 "61eb6c441aa52ab52e491902f309521f868f081035b4191221337b1591577e3a"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_04.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_03.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_03.ani"
+    source-sha256 "58d7e9a7193a4053a35f2c43d6a9430e49b0b24136fd0dd52850795d47507c38"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_04.ani" schema 1 {
+    source "character/common/offsetattack/animation/gunner/offsetattack_ready_walker_04.ani"
+    source-sha256 "f1447f056ba99f809449b07aa7a81b5d1efb952c3383df52612b88eef1679e7c"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack.ani"
+    source-sha256 "6a60b18d51d778e6ad40a8e3fc1e1bc54296eef39d6c0f5cb64ddb872565e047"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 179
+        offset -248px -375px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -34 -5 -2 49 10 133
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 180
+        offset -248px -375px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -34 -5 -2 49 10 133
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_00.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_00.ani"
+    source-sha256 "61cf1596ad58d391cc72c31fa2e39222b416999bdd28439823ce9ee5dfaf2df0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Front.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_01.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_01.ani"
+    source-sha256 "603bc4bdac2ba553815b3f8526e336c7d567c3f07e7910828767c30e431d2e71"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/WalkerFront.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_02.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_02.ani"
+    source-sha256 "472bdc8c50389acb2590d4f459268b22ce98f3cce01dd9bdc202a944fec87173"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 21
+        offset -242px -425px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -36 -5 0 80 10 176
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_04.ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_03.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_03.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_03.ani"
+    source-sha256 "53eccc1c93a628f5a245b9495b1bc012e9857fdbf2df8a01462857989afa90d0"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/BlueLight_Back.img" 0
+        offset -359px -492px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_04.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_attack_walker_04.ani"
+    source-sha256 "5fcc8e6da6b6b7328f0deae0be777dd9e3046c53c4b9da54592c3af1537a450a"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Gunner/Effect/AT_SOWalker/Walker.img" 0
+        offset -359px -492px
+    }
+}
+
+motion "character/common/skirmisherattack/animation/gunner/skirmisher_jumpattack.ani" schema 1 {
+    source "character/common/skirmisherattack/animation/gunner/skirmisher_jumpattack.ani"
+    source-sha256 "65933c571b93cbda7e7ba7b8f4aad00d20675f6f200897e80759357e174e4058"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 70
+        offset -248px -375px
+        hitbox 0 -15 -1 243 30 219
+        damagebox -9 -5 57 46 10 60
+    }
+}

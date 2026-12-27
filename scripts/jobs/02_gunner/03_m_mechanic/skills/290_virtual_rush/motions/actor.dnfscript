@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/gunner/animation/virtualrush_body.ani" schema 1 {
+    source "character/gunner/animation/virtualrush_body.ani"
+    source-sha256 "416d9bd17239b91ac6bd2e8693f1345e9acc0b8314b77bc592db31ad68032a10"
+    frame 0 {
+        time 72ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 39 10 133
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 72ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 4 -5 -5 29 10 133
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 56ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 19 -5 -5 27 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 -5 27 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 56ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 34
+        offset -248px -375px
+        damagebox 13 -5 -5 37 10 129
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+        event "offset" "teleport" -30 0 -22
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+        damagebox 13 -5 -5 39 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/virtualrush/virtualrush_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/gunner/animation/virtualrush_explosion1.ani" schema 1 {
+    source "character/gunner/animation/virtualrush_explosion1.ani"
+    source-sha256 "691bc1c339f3c8a3df95281c3dcbc567d365482d157e780d21852a6a9a0eee01"
+    frame 0 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 3 38 10 123
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 2 -5 2 30 10 128
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 118 20 10 20
+        event "offset" "cast" 90 0 94
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 120 20 10 20
+    }
+}
+
+motion "character/gunner/animation/virtualrush_explosion2.ani" schema 1 {
+    source "character/gunner/animation/virtualrush_explosion2.ani"
+    source-sha256 "ce6aa25ba3949efc138a188e84b54cfdef5e6f287d7a0985c098a51e2c1087d2"
+    frame 0 {
+        time 250ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 14 -5 0 38 10 119
+        damagebox 52 -5 120 20 10 20
+    }
+}

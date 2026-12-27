@@ -1,0 +1,114 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/blockbusterdust.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/blockbusterdust.ani"
+    source-sha256 "852d9c0d4a956623e3534b542a3b735c748d8b01a75e81bdd20089e73c07bfad"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterDust.img" 0
+        offset -66px -79px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterDust.img" 1
+        offset -66px -79px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterDust.img" 2
+        offset -66px -79px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterDust.img" 3
+        offset -66px -79px
+    }
+}
+
+motion "passiveobject/character/fighter/animation/blockbusterpiece.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/blockbusterpiece.ani"
+    source-sha256 "eb81db0a16916dd42a393f20ffa94d30cc8545aec043d55b58639157dc432d6a"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPiece.img" 0
+        offset -4px -3px
+        event "loop"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPiece.img" 1
+        offset -4px -3px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPiece.img" 2
+        offset -4px -3px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPiece.img" 3
+        offset -4px -3px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPiece.img" 4
+        offset -4px -3px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/blockbusterpieceglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/blockbusterpieceglow.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/blockbusterpieceglow.ani"
+    source-sha256 "586cc9fb2c33c77b8f034234f7c3a80cf84161ae31b15e33b51c4dcae4bef7d3"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPieceGlow.img" 0
+        offset -14px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPieceGlow.img" 1
+        offset -14px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPieceGlow.img" 2
+        offset -14px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPieceGlow.img" 3
+        offset -14px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/BlockBusterPieceGlow.img" 4
+        offset -14px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/blockbustersub.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/blockbustersub.ani"
+    source-sha256 "e68086e3cdf6138eec2264f3a542782d2f6858125b90eaca682bfd8aed416458"
+    frame 0 {
+        time 200ms
+    }
+    frame 1 {
+        time 235ms
+        hitbox -100 -50 -100 200 100 200
+        event "offset" "Create Particle" -1 0 1
+    }
+}

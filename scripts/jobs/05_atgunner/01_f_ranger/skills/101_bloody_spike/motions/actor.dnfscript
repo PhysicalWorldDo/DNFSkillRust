@@ -1,0 +1,52 @@
+namespace extension
+
+motion "character/gunner/atanimation/airraidex.ani" schema 1 {
+    source "character/gunner/atanimation/airraidex.ani"
+    source-sha256 "af6536457a7c7e2a492d15475fb9ecd3687efcb9718c87bede947bb16a61b49b"
+    frame 0 {
+        time 320ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation 0.261799rad
+        hitbox -79 -30 6 132 60 91
+        damagebox -47 -5 25 64 10 69
+        damagebox -60 -5 1 37 10 46
+        event "damage type" "SUPERARMOR"
+        event "play sound" "P_SSPIKE"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation 0.261799rad
+        hitbox -79 -30 6 132 60 91
+        damagebox -47 -5 25 64 10 69
+        damagebox -60 -5 1 37 10 46
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/airraidex/burn.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/airraidex/atdust.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/airraidex/burnend.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}

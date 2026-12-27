@@ -1,0 +1,110 @@
+namespace extension
+
+motion "character/gunner/animation/burstbombcast_body.ani" schema 1 {
+    source "character/gunner/animation/burstbombcast_body.ani"
+    source-sha256 "ddc1c40e0475400b29bda60ca81d1d8e7b660bbf62765b1cef76d0442596607d"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 203
+        offset -248px -375px
+        damagebox -14 -5 -3 34 10 127
+        event "play sound" "R_GN_BURST_BOMB"
+        event "play sound" "BUSTBOMB_SHOT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 204
+        offset -248px -375px
+        hitbox -10 -15 4 96 30 98
+        damagebox -6 -5 -4 39 10 130
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        hitbox -3 -15 25 108 30 94
+        damagebox -6 -5 -4 39 10 128
+        event "offset" "Dust Effect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/burstbomb/burstbombcast_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/burstbomb/burstbombcast_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/animation/burstbombstart_body.ani" schema 1 {
+    source "character/gunner/animation/burstbombstart_body.ani"
+    source-sha256 "ec195d48c0d8c0ad98c0988162983914dfea188bf56e0a45341608e4a843e7ea"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+        event "shake" {
+            field "time" 40
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Create Bomb" 117 0 104
+        event "offset" "enableCancel" 0 0 0
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 207
+        offset -248px -375px
+        damagebox -10 -5 -4 39 10 130
+    }
+    frame 3 {
+        time 280ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 207
+        offset -248px -375px
+        damagebox -10 -5 -4 39 10 130
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 204
+        offset -248px -375px
+        damagebox -6 -5 -4 39 10 130
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/burstbomb/burstbombstart_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/burstbomb/burstbombcast_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,665 @@
+namespace extension
+
+motion "character/demoniclancer/animation/impactsmash_att2_body.ani" schema 1 {
+    source "character/demoniclancer/animation/impactsmash_att2_body.ani"
+    source-sha256 "65ef6a8e0ca7ba37c4a071c9d1867ac5b216d3e60d1304a9380c47320370d2d3"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -24 -5 -2 37 10 123
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 79
+        offset -242px -331px
+        damagebox -4 -5 -7 48 10 119
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 79
+        offset -238px -331px
+        damagebox -1 -5 -4 49 10 117
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 81
+        offset -236px -331px
+        hitbox -15 -35 2 320 70 284
+        damagebox -15 -5 -7 72 10 100
+        event "shake" {
+            field "time" 120
+            field "power" 15
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 82
+        offset -236px -331px
+        damagebox -8 -5 -5 67 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att2_slash2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att2_slash2_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att2_boom.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/impactsmash_att_body.ani" schema 1 {
+    source "character/demoniclancer/animation/impactsmash_att_body.ani"
+    source-sha256 "379d4df93ae66cb9a560ce507a29a83f1519d25326ff2f58c7b71229793c3856"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 145
+        offset -248px -331px
+        damagebox -22 -5 18 40 10 60
+        damagebox -62 -5 -2 40 10 20
+        damagebox 18 -5 -7 13 10 65
+        damagebox -62 -5 -7 20 10 5
+        damagebox -42 -5 18 20 10 20
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 147
+        offset -248px -331px
+        damagebox -17 -5 0 53 10 90
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 148
+        offset -248px -331px
+        hitbox -17 -35 -1 270 70 240
+        damagebox -17 -5 0 53 10 90
+    }
+    frame 3 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 149
+        offset -248px -331px
+        damagebox -17 -5 0 53 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att_slash.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/impactsmash_att_slash_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/impactsmash_casting_body.ani" schema 1 {
+    source "character/demoniclancer/animation/impactsmash_casting_body.ani"
+    source-sha256 "9523c65d396f05efd6feb495b37e65cf5235c520b40891164a5bb321cce90520"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 143
+        offset -248px -331px
+        damagebox -55 -5 28 60 10 57
+        damagebox -45 -5 -4 18 10 32
+        damagebox 0 -5 8 25 10 20
+        damagebox 25 -5 -4 12 10 16
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 143
+        offset -249px -331px
+        damagebox -55 -5 28 60 10 57
+        damagebox -45 -5 -4 18 10 32
+        damagebox 0 -5 8 25 10 20
+        damagebox 25 -5 -4 12 10 16
+    }
+    frame 2 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 143
+        offset -248px -331px
+        damagebox -55 -5 28 60 10 57
+        damagebox -45 -5 -4 18 10 32
+        damagebox 0 -5 8 25 10 20
+        damagebox 25 -5 -4 12 10 16
+    }
+    frame 3 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 143
+        offset -247px -331px
+        damagebox -55 -5 28 60 10 57
+        damagebox -45 -5 -4 18 10 32
+        damagebox 0 -5 8 25 10 20
+        damagebox 25 -5 -4 12 10 16
+    }
+}
+
+motion "character/demoniclancer/animation/impactsmash_doomglaive.ani" schema 1 {
+    source "character/demoniclancer/animation/impactsmash_doomglaive.ani"
+    source-sha256 "ccf541fd303ca36e4a8557d9ce88aecc4997431038a7bce7331605147cf2e476"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -9 -5 62 24 10 40
+        damagebox -29 -5 102 36 10 20
+        damagebox -25 -5 42 26 10 20
+        damagebox -25 -5 -1 12 10 43
+        event "play sound" "CRESCENT_SLASH_JUMP"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -236px -321px
+        rotation 0.2617993rad
+        damagebox -27 -5 83 32 10 38
+        damagebox -44 -5 65 28 10 18
+        damagebox -16 -5 28 40 10 55
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -234px -351px
+        rotation 0.1745329rad
+        damagebox -22 -5 113 32 10 38
+        damagebox -44 -5 95 28 10 18
+        damagebox -16 -5 58 40 10 55
+    }
+    frame 3 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -237px -363px
+        rotation 0.08726645rad
+        damagebox -14 -5 125 32 10 38
+        damagebox -42 -5 107 28 10 18
+        damagebox -14 -5 70 40 10 55
+    }
+    frame 4 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -242px -334px
+        rotation 0.08726645rad
+        damagebox -16 -5 96 32 10 38
+        damagebox -44 -5 78 28 10 18
+        damagebox -16 -5 41 40 10 55
+    }
+    frame 5 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 54
+        offset -248px -336px
+        damagebox -2 -5 80 34 10 60
+        damagebox -15 -5 35 40 10 45
+        damagebox -34 -5 36 19 10 20
+        event "play sound" "DL_CRESCENT_SLASH"
+        event "offset" "startFall" 0 0 28
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 84
+        offset -248px -331px
+        hitbox -15 -39 -12 260 78 320
+        damagebox 11 -5 -6 32 10 60
+        damagebox -9 -5 -6 20 10 32
+        damagebox 43 -5 -6 13 10 27
+        damagebox -49 -5 -6 40 10 20
+        event "play sound" "CRESCENT_SLASH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 160
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "impactSmashOn" -82 0 164
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 85
+        offset -248px -331px
+        hitbox -15 -39 -12 260 78 320
+        damagebox 11 -5 -6 32 10 64
+        damagebox -9 -5 -6 20 10 32
+        damagebox 43 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 8 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 9 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 11 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 12 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    frame 13 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 86
+        offset -248px -331px
+        damagebox 9 -5 -6 32 10 67
+        damagebox -9 -5 -6 18 10 32
+        damagebox 41 -5 -6 11 10 27
+        damagebox -49 -5 -6 40 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 8
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/crescentslash_smoke_b.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/crescentslash_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 13
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/crescentslash_eff_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/impactsmash/crescentslash_smoke_a.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/smasha_body.ani" schema 1 {
+    source "character/demoniclancer/animation/smasha_body.ani"
+    source-sha256 "075f9b5385bcbde13edc6dfb6a65b9f4eaee29de984244334550f4276bb5b46d"
+    frame 0 {
+        time 140ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 78
+        offset -248px -331px
+        damagebox -13 -5 4 37 10 55
+        damagebox -40 -5 59 73 10 25
+        damagebox -35 -5 4 22 10 16
+        event "play sound" "R_DL_SMASH"
+        event "play sound" "SMASH_A"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 79
+        offset -248px -331px
+        damagebox -8 -5 12 45 10 60
+        damagebox -8 -5 72 45 10 20
+        damagebox -48 -5 -6 20 10 18
+        damagebox 12 -5 -6 20 10 18
+        damagebox -48 -5 12 40 10 20
+        damagebox -8 -5 92 20 10 20
+    }
+    frame 2 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 80
+        offset -248px -331px
+        hitbox -1 -27 -8 205 54 250
+        damagebox -6 -5 16 50 10 60
+        damagebox -46 -5 -7 20 10 23
+        damagebox 14 -5 -4 30 10 20
+        damagebox 34 -5 -7 10 10 3
+        damagebox -6 -5 76 20 10 20
+        damagebox -26 -5 16 20 10 20
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 81
+        offset -248px -331px
+        hitbox -1 -27 -8 205 54 250
+        damagebox -6 -5 13 46 10 64
+        damagebox -26 -5 77 43 10 16
+        damagebox -46 -5 -7 20 10 20
+        damagebox 14 -5 -7 31 10 20
+        damagebox -46 -5 13 40 10 20
+    }
+    frame 4 {
+        time 220ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 82
+        offset -248px -331px
+        damagebox 0 -5 13 46 10 64
+        damagebox -22 -5 77 43 10 11
+        damagebox -46 -5 -7 20 10 20
+        damagebox 14 -5 -7 31 10 20
+        damagebox -40 -5 13 40 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smasha_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smasha_01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smasha_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/demoniclancer/animation/smashb_body.ani" schema 1 {
+    source "character/demoniclancer/animation/smashb_body.ani"
+    source-sha256 "e017b87f54b17a3121fb71285bec64d3a63238238d8d5a662c1fc1fefbb11cfc"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 129
+        offset -277px -331px
+        damagebox -65 -5 28 55 10 58
+        damagebox -62 -5 3 12 10 25
+        damagebox -18 -5 3 30 10 25
+        event "play sound" "R_DL_SMASH"
+        event "play sound" "DARK_CRASHER"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 130
+        offset -277px -331px
+        damagebox -75 -5 27 60 10 52
+        damagebox -65 -5 3 13 10 25
+        damagebox -23 -5 3 32 10 25
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -277px -331px
+        damagebox -53 -5 22 43 10 60
+        damagebox -62 -5 5 12 10 17
+        damagebox -15 -5 3 27 10 19
+        damagebox -62 -5 22 9 10 19
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 132
+        offset -267px -331px
+        damagebox -25 -5 29 48 10 53
+        damagebox 3 -5 5 23 10 24
+        damagebox -53 -5 5 28 10 39
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 152
+        offset -205px -331px
+        hitbox 0 -50 8 285 100 120
+        damagebox 30 -5 28 47 10 53
+        damagebox 11 -5 5 19 10 30
+        damagebox 67 -5 5 12 10 23
+        damagebox 77 -5 62 13 10 13
+        event "shake" {
+            field "time" 50
+            field "power" 6
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 136
+        offset -205px -331px
+        hitbox -113 -50 8 398 100 120
+        damagebox 1 -5 20 50 10 60
+        damagebox 2 -5 5 14 10 15
+        damagebox 51 -5 5 24 10 35
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -205px -331px
+        damagebox 1 -5 20 50 10 60
+        damagebox 2 -5 5 14 10 15
+        damagebox 51 -5 5 24 10 35
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -205px -331px
+        damagebox 1 -5 20 50 10 60
+        damagebox 2 -5 5 14 10 15
+        damagebox 51 -5 5 24 10 35
+    }
+    frame 8 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -205px -331px
+        damagebox 1 -5 20 50 10 60
+        damagebox 2 -5 5 14 10 15
+        damagebox 51 -5 5 24 10 35
+    }
+    frame 9 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -205px -331px
+        damagebox 1 -5 20 50 10 60
+        damagebox 2 -5 5 14 10 15
+        damagebox 51 -5 5 24 10 35
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashb_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashb_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashb_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/demoniclancer/animation/smashc_body.ani" schema 1 {
+    source "character/demoniclancer/animation/smashc_body.ani"
+    source-sha256 "34fd729ab6ee502c54ba8b78eee355fdef2d9345a301eb8396cde5daddeb2cb6"
+    frame 0 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -248px -331px
+        damagebox -7 -5 31 40 10 40
+        damagebox -7 -5 71 71 10 20
+        damagebox -47 -5 11 40 10 20
+        damagebox 33 -5 -5 13 10 56
+        damagebox -47 -5 -5 20 10 16
+        damagebox -27 -5 31 20 10 20
+        damagebox 13 -5 -5 20 10 16
+        event "play sound" "SMASH_C"
+        event "play sound" "R_DL_SMASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 119
+        offset -259px -331px
+        hitbox -206 -60 8 457 120 120
+        damagebox -75 -5 -5 40 10 27
+        damagebox -75 -5 62 80 10 20
+        damagebox -35 -5 42 48 10 20
+        damagebox -75 -5 22 80 10 20
+        damagebox 5 -5 2 26 10 20
+        damagebox 25 -5 -5 18 10 7
+        event "shake" {
+            field "time" 50
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 120
+        offset -273px -331px
+        hitbox -256 -60 8 507 120 120
+        damagebox -28 -5 13 36 10 60
+        damagebox -48 -5 93 32 10 20
+        damagebox -68 -5 -6 20 10 39
+        damagebox -8 -5 -6 22 10 19
+        damagebox -28 -5 73 15 10 20
+        damagebox -68 -5 33 40 10 20
+    }
+    frame 3 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 121
+        offset -277px -331px
+        hitbox -269 -60 8 520 120 120
+        damagebox -33 -5 13 36 10 60
+        damagebox -51 -5 93 25 10 18
+        damagebox -68 -5 -6 20 10 39
+        damagebox -14 -5 -6 22 10 19
+        damagebox -34 -5 73 15 10 20
+        damagebox -68 -5 33 35 10 20
+    }
+    frame 4 {
+        time 200ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -277px -331px
+        damagebox -36 -5 13 32 10 60
+        damagebox -60 -5 93 27 10 12
+        damagebox -71 -5 -6 20 10 39
+        damagebox -12 -5 -6 22 10 19
+        damagebox -39 -5 73 18 10 20
+        damagebox -68 -5 33 32 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashc_01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashc_04.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashc_03.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 -1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/smash/smashc_02.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 1 0
+    }
+}

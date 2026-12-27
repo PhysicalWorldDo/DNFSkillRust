@@ -1,0 +1,23 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/thunderstrike/vp/thundercallingvpattackbox_00.ani" schema 1 {
+    source "passiveobject/character/mage/animation/thunderstrike/vp/thundercallingvpattackbox_00.ani"
+    source-sha256 "5a4c6b27c618f1c7f60d584f7891b60bb00dfe7f9b4c1d452112c0d4344d88e9"
+    frame 0 {
+        time 100ms
+        event "offset" "create effect" 0 0 0
+    }
+    frame 1 {
+        time 1800ms
+        hitbox -400 -80 0 800 160 400
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+            field "shake type" "RANDOM"
+            field "shake cooltime" 80
+            field "shake count" 8
+        }
+        event "offset" "start multihit" 0 0 0
+    }
+}

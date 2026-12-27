@@ -1,0 +1,82 @@
+namespace extension
+
+motion "character/gunblader/animation/theveteran_body.ani" schema 1 {
+    source "character/gunblader/animation/theveteran_body.ani"
+    source-sha256 "b99f0bc909383f726cd27e86be0ccdc59beb8ed7f1cf5beb57424b1563cf2f5f"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -222px -310px
+        damagebox -25 -5 -7 57 10 131
+        event "play sound" "THEVETERAN"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -23 -5 -7 55 10 131
+    }
+    frame 2 {
+        time 240ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 166
+        offset -221px -310px
+        damagebox -23 -5 -7 55 10 127
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -26 -5 -7 58 10 132
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -25 -5 -7 57 10 132
+        event "play sound" "R_GB_VETERAN"
+    }
+    frame 5 {
+        time 160ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 141
+        offset -221px -310px
+        damagebox -41 -5 -7 67 10 131
+    }
+    frame 6 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -25 -5 -7 57 10 131
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/theveteran/theveteran_black.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/theveteran/theveteran_firstaura.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/theveteran/theveteran_bottle.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/theveteran/theveteran_drink.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

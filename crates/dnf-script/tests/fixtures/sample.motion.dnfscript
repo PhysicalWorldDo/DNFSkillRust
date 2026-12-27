@@ -1,0 +1,28 @@
+# Tokens are illustrative; the converter writes real values.
+motion "demo_slash" schema 1 {
+    source "character/.../demo_slash.ani"
+    source-sha256 "0123456789abcdef"
+
+    frame 0 {
+        image "sprite/.../demo_slash.img" 3
+        time 100ms
+        offset -30px 12px
+        scale 1.2 0.8
+        rotation -0.2617994rad
+        alpha 0.5
+        blend additive
+        flip horizontal
+        hitbox -10px 0px 0px 20px 10px 30px
+        damagebox -2px 0px 0px 4px 2px 8px
+        event "play sound" "BLOODSWORD"
+    }
+
+    layer "upper" {
+        order 10
+        layer-id 10001
+        start-frame 0
+        follow actor
+        clip "character/.../demo_upper.ani"
+        kind add
+    }
+}

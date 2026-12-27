@@ -1,0 +1,51 @@
+namespace extension
+
+sound "FG_HYPERFLARE_A_1" schema 1 {
+  voice "sounds/char/gunner_f/fg_hyperflare_a_1.ogg"
+}
+
+sound "FG_HYPERFLARE_A_2" schema 1 {
+  voice "sounds/char/gunner_f/fg_hyperflare_a_2.ogg"
+}
+
+sound "FG_HYPERFLARE_B_1" schema 1 {
+  voice "sounds/char/gunner_f/fg_hyperflare_b_1.ogg"
+}
+
+sound "FG_HYPERFLARE_B_2_01" schema 1 {
+  voice "sounds/char/gunner_f/fg_hyperflare_b_2_01.ogg"
+}
+
+sound "HYPERFLARE_CAST" schema 1 {
+  file "sounds/char/gunner_f/effect/hyperflare_cast.ogg"
+}
+
+sound "HYPERFLARE_ENERGY" schema 1 {
+  file "sounds/char/gunner_f/effect/hyperflare_energy.ogg"
+}
+
+sound "HYPERFLARE_SHOT" schema 1 {
+  file "sounds/char/gunner_f/effect/hyperflare_shot.ogg"
+}
+
+sound "HYPERFLARE_SUMMON" schema 1 {
+  file "sounds/char/gunner_f/effect/hyperflare_summon.ogg"
+}
+
+sound "RG_FG_HYPERFLARE_01" schema 1 {
+  program "RG_FG_HYPERFLARE_01"
+  choice "FG_HYPERFLARE_A_1" 50
+  choice "FG_HYPERFLARE_B_1" 50
+}
+
+sound "RG_FG_HYPERFLARE_02_A" schema 1 {
+  program "RG_FG_HYPERFLARE_01"
+  choice "FG_HYPERFLARE_A_2" 50
+  choice null 50
+}
+
+sound "RG_FG_HYPERFLARE_02_B" schema 1 {
+  program "RG_FG_HYPERFLARE_01"
+  choice null 50
+  choice "FG_HYPERFLARE_B_2_01" 50
+}

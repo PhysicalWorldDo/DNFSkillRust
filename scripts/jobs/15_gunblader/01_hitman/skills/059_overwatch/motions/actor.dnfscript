@@ -1,0 +1,286 @@
+namespace extension
+
+motion "character/gunblader/animation/cuveringfirea_body.ani" schema 1 {
+    source "character/gunblader/animation/cuveringfirea_body.ani"
+    source-sha256 "81f9899fac9e9aab4ac7b9cb5e664e0420d31082697ad4fee0602770ac68ed92"
+    frame 0 {
+        time 77ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        damagebox 21 -5 -7 40 10 97
+        event "play sound" "R_CUVERINGFIRE_STANDING_SMG"
+        event "shake" {
+            field "time" 153
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "Start Shot" 38 44 60
+    }
+    frame 1 {
+        time 38ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 138
+        offset -221px -310px
+        damagebox 29 -5 -7 40 10 96
+        event "offset" "Create Cartridge" 14 0 123
+        event "offset" "Change Bullet Offset" 75 20 60
+    }
+    frame 2 {
+        time 38ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 139
+        offset -221px -310px
+        damagebox 31 -5 -7 40 10 95
+        event "offset" "Change Bullet Offset" 100 0 60
+    }
+    frame 3 {
+        time 77ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -225px -310px
+        damagebox 34 -5 -7 40 10 123
+        event "offset" "Start Shot" 75 -20 60
+        event "offset" "Change Bullet Offset" 75 -20 60
+    }
+    frame 4 {
+        time 77ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 130
+        offset -221px -310px
+        damagebox 8 -5 -7 40 10 97
+        event "shake" {
+            field "time" 200
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "Change Bullet Offset" 80 10 60
+    }
+    frame 5 {
+        time 94ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -221px -310px
+        damagebox 1 -5 -7 40 10 94
+        event "offset" "Change Bullet Offset" 75 20 60
+    }
+    frame 6 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -221px -310px
+        damagebox 5 -5 -7 40 10 95
+        event "offset" "Change Bullet Offset" 40 30 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_07.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer8" {
+        order 8
+        start-frame 5
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfirea_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/cuveringfirea_end_body.ani" schema 1 {
+    source "character/gunblader/animation/cuveringfirea_end_body.ani"
+    source-sha256 "ab30504f54fce58f75dd1273dd67a460dd7425a3ebc4f230a3762c9e36add629"
+    frame 0 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox 4 -5 -7 40 10 96
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+        event "offset" "EnableCancelAfterDelayAlphaStrike" 0 0 0
+    }
+    frame 1 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox 4 -5 -7 40 10 96
+    }
+    frame 2 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox 3 -5 -7 40 10 96
+    }
+    frame 3 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox 4 -5 -7 40 10 96
+    }
+}
+
+motion "character/gunblader/animation/cuveringfirea_start_body.ani" schema 1 {
+    source "character/gunblader/animation/cuveringfirea_start_body.ani"
+    source-sha256 "c466568444d96ccf43abbb146d5419865230831beb03d1b963dc212a4a5d05f9"
+    frame 0 {
+        time 73ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 134
+        offset -221px -310px
+        damagebox -21 -5 -8 40 10 95
+    }
+    frame 1 {
+        time 73ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 135
+        offset -221px -310px
+        damagebox -20 -5 -8 40 10 94
+    }
+    frame 2 {
+        time 73ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -221px -310px
+        damagebox -16 -5 -7 40 10 87
+    }
+}
+
+motion "character/gunblader/animation/cuveringfireb_body.ani" schema 1 {
+    source "character/gunblader/animation/cuveringfireb_body.ani"
+    source-sha256 "69b0516ce39a955e2e48dd0d1afa3c6850e0acf82377e4a115dcff9e5284fd7a"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 183
+        offset -201px -305px
+        damagebox -14 -5 3 50 10 124
+        event "play sound" "R_GB_CUVERING_FIRE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 183
+        offset -204px -306px
+        rotation 0.08726645rad
+        damagebox -25 -5 4 50 10 124
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 182
+        offset -217px -312px
+        rotation 0.1745329rad
+        damagebox -33 -5 6 40 10 121
+        damagebox -15 -5 6 50 10 121
+        event "offset" "Create Cartridge" 14 0 123
+        event "offset" "Start Shot" 0 30 105
+        event "offset" "Start Shot" 0 -20 105
+        event "play sound" "R_CUVERINGFIRE_JUMPBACK_SMG"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 181
+        offset -221px -310px
+        rotation 0.1745329rad
+        damagebox -41 -5 11 50 10 113
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 181
+        offset -221px -310px
+        rotation 0.1745329rad
+        damagebox -39 -5 11 50 10 113
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 181
+        offset -221px -310px
+        rotation 0.1745329rad
+        damagebox -39 -5 11 50 10 113
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 181
+        offset -221px -310px
+        rotation 0.1745329rad
+        damagebox -41 -5 11 50 10 113
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfireb_04.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfireb_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfireb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/cuveringfire/cuveringfireb_00.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+}

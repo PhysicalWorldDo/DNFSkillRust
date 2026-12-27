@@ -1,0 +1,117 @@
+namespace extension
+
+motion "character/archer/animation/insectfire_body.ani" schema 1 {
+    source "character/archer/animation/insectfire_body.ani"
+    source-sha256 "b13b96e67806c8c9cf288343baa44b4801571df5c4e7cab77586e18f6d09d40d"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 122
+        offset -248px -320px
+        damagebox -30 -5 -3 70 10 81
+        event "damage type" "NORMAL"
+        event "play sound" "INSECT_FIRE_SWISH"
+        event "play sound" "R_AR_INSECT_FIRE"
+        event "offset" "FrontEffectB" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 123
+        offset -248px -320px
+        damagebox -30 -5 -3 70 10 81
+        event "damage type" "NORMAL"
+        event "offset" "FrontEffectA" 0 0 50
+        event "offset" "AttackBoxDummy" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 124
+        offset -248px -320px
+        damagebox -1 -5 -2 57 10 96
+        event "damage type" "NORMAL"
+        event "play sound" "INSECT_FIRE_01"
+        event "offset" "BackEffectA" 0 0 50
+        event "offset" "BackEffectB" 0 0 0
+        event "offset" "NotEraseEffect" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 126
+        offset -248px -320px
+        damagebox -46 -5 -3 79 10 88
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 250
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 128
+        offset -248px -320px
+        damagebox -37 -5 -3 76 10 87
+        event "damage type" "NORMAL"
+        event "offset" "BottomEffect" 0 0 50
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -35 -5 -3 81 10 88
+        event "damage type" "NORMAL"
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -32 -5 -3 70 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 70 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 70 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 70 10 87
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/insectfire/insectfire_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/insectfire/insectfire_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/insectfire/insectfire_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

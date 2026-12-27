@@ -1,0 +1,160 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/gotohell/gotohell_finish2_smoke_a.[pvp].ani" schema 1 {
+    source "passiveobject/character/thief/animation/gotohell/gotohell_finish2_smoke_a.[pvp].ani"
+    source-sha256 "e98071cd2a564fa8836552c31177b3a6865e2e841bf04d7e0c94f4a3e9e8d613"
+    frame 0 {
+        time 80ms
+        hitbox -152 -62 -13 303 124 154
+        event "play sound" "GOTOHELL_BACK"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 9
+        offset -12px 2px
+        hitbox -152 -62 -13 303 124 154
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 10
+        offset -12px 2px
+        hitbox -152 -62 -13 303 124 154
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 11
+        offset -12px 2px
+        hitbox -152 -62 -13 303 124 154
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 12
+        offset -472px -439px
+        scale 1.2 1.2
+        event "flip type" "HORIZON"
+        event "offset" "check shadow dancing" 0 0 4
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 13
+        offset -472px -439px
+        scale 1.2 1.2
+        event "flip type" "HORIZON"
+    }
+    frame 6 {
+        time 320ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -472px -439px
+        scale 1.2 1.2
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -472px -439px
+        scale 1.2 1.2
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "flip type" "HORIZON"
+    }
+    frame 8 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_smoke_d.ani"
+        kind add
+        layer-id -10008
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_eff2_normal1.ani"
+        kind add
+        layer-id -10007
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_eff2_normal2.ani"
+        kind add
+        layer-id -10006
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_stone.ani"
+        kind add
+        layer-id -10005
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_eff2_dodge.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_eff1_dodge.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_smoke_c.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_smoke_b.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_light.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_shock2.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_crash.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/gotohell/gotohell_finish2_shock1.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}

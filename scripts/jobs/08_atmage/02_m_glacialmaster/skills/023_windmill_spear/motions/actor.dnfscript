@@ -1,0 +1,346 @@
+namespace extension
+
+motion "character/mage/atanimation/atturnwindmill_body.ani" schema 1 {
+    source "character/mage/atanimation/atturnwindmill_body.ani"
+    source-sha256 "5fcde19b0615adc68f6763d1cffaa7f74a8909e381b99b02c8d008b55f285b3a"
+    frame 0 {
+        time 110ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -245px -381px
+        damagebox -15 -5 -4 66 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPINSPEAR_CAST"
+    }
+    frame 1 {
+        time 500ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -247px -380px
+        hitbox -110 -40 0 240 80 150
+        damagebox -15 -5 -4 66 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MW_SPINSPEAR_NEO"
+        event "shake" {
+            field "time" 30
+            field "power" 3
+            field "only me" 1
+            field "shake type" "RANDOM"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "EffectCorrection" 1 0 89
+    }
+    frame 2 {
+        time 110ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -247px -380px
+        damagebox -15 -5 -4 100 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPINSPEAR_THROW_NEO"
+        event "offset" "ShootWindMill" 72 0 45
+        event "offset" "EnableFallenBlossoms" 0 0 0
+        event "offset" "EnableOverFreezeExtension" 100 0 57
+        event "offset" "EnableIceBigHammer" 0 0 0
+        event "offset" "EnableShardManum" 0 0 0
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -238px -380px
+        damagebox -10 -5 -4 71 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -237px -380px
+        damagebox -6 -5 -4 67 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -237px -380px
+        damagebox -15 -5 -4 68 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/lv95frosthunt/atturnwindmill_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/mage/atanimation/turnwindmill1.ani" schema 1 {
+    source "character/mage/atanimation/turnwindmill1.ani"
+    source-sha256 "afb1413deadbdba3fbd74c18a6105107d6243ea31b7fd642617dec3ac82a0efe"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 66
+        offset -247px -380px
+        hitbox -82 -20 -17 132 40 160
+        damagebox -11 -5 0 24 10 85
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -25 0 58
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 61
+        offset -247px -380px
+        hitbox -82 -20 -38 148 40 160
+        damagebox -11 -5 0 24 10 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPINSPEAR_CAST"
+        event "offset" "EffectCorrection" -7 0 44
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 62
+        offset -247px -380px
+        hitbox -21 -20 -19 148 40 160
+        damagebox -11 -5 0 24 10 85
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 40 0 48
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -247px -380px
+        hitbox -58 -20 32 148 40 160
+        damagebox -11 -5 0 24 10 85
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 12 0 108
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -247px -380px
+        hitbox -59 -20 25 148 40 160
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 14 0 112
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 65
+        offset -247px -380px
+        hitbox -23 -20 -2 148 40 160
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 32 0 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/01/00_spin_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/01/01_spin_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/01/02_start_dodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/atanimation/turnwindmill2.ani" schema 1 {
+    source "character/mage/atanimation/turnwindmill2.ani"
+    source-sha256 "322db492cf30979a5d1e0d555028bd0b1694933efb700ec734dffa16ca65b8df"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 66
+        offset -243px -380px
+        hitbox -34 -20 -16 153 40 166
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "SPINSPEAR_THROW"
+        event "offset" "EffectCorrection" 43 0 63
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 67
+        offset -244px -380px
+        hitbox -40 -20 -32 153 40 166
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 36 0 57
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 67
+        offset -244px -380px
+        hitbox -40 -20 -32 153 40 166
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -247px -380px
+        hitbox -38 -20 -28 153 40 166
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -247px -380px
+        hitbox -49 -20 37 153 40 166
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 2 0 115
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -247px -380px
+        hitbox -66 -20 27 153 40 166
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 6 0 106
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -247px -380px
+        hitbox -75 -20 13 153 40 166
+        damagebox -11 -5 0 24 10 85
+        event "offset" "EffectCorrection" 0 0 101
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -247px -380px
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "SPINSPEAR_THROW"
+        event "set flag" 0
+        event "offset" "EnableFallenBlossoms" 0 0 0
+        event "offset" "EnableOverFreezeExtension" 0 0 0
+        event "offset" "EnableIceBigHammer" 0 0 0
+        event "offset" "EnableShardManum" 0 0 0
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -238px -380px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 9 {
+        time 32ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -237px -380px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 10 {
+        time 32ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -237px -380px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 11 {
+        time 32ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -237px -380px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 12 {
+        time 32ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -237px -380px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/02/00_spin_normal_0.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/02/01_spin_dodge_0.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/02/02_start_dodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/02/00_spin_normal_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atturnwindmill/02/01_spin_dodge_1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,213 @@
+namespace extension
+
+motion "character/swordman/atanimation/hangover_end_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangover_end_body.ani"
+    source-sha256 "e2c442b117cc86cdaa0d76b03c7543977d91dbd1c6390febb85a8aae52d9200d"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 87
+        offset -249px -382px
+        damagebox -12 -5 -3 76 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athangover/end/hangoverend_01.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+}
+
+motion "character/swordman/atanimation/hangoverattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangoverattack_body.ani"
+    source-sha256 "33199076a1e803d8e1c9b2ece91c828a9e1b29d34013c488410eb553401d1cbf"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 88
+        offset -249px -382px
+        damagebox -9 -5 -1 101 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HANGOVER_SHOT"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 100
+            field "out time" 50
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "play taking down sound" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 89
+        offset -249px -382px
+        damagebox -9 -5 -1 101 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 90
+        offset -249px -382px
+        damagebox -9 -5 -1 101 10 51
+        event "damage type" "SUPERARMOR"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 90
+        offset -249px -382px
+        damagebox -9 -5 -1 101 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athangover/hang/hangoverattack_01.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+}
+
+motion "character/swordman/atanimation/hangoverfall_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangoverfall_body.ani"
+    source-sha256 "5862da3873f25f5f9f81403351b21b6a52fbbd8db5e380cb600babd1d73174f9"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 212
+        offset -249px -382px
+        damagebox -2 -5 10 72 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athangover/fall/hangoverfall_01.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+}
+
+motion "character/swordman/atanimation/hangoverhang_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangoverhang_body.ani"
+    source-sha256 "7d2a47e2c4bcab2f8d02702241cacd8489b90e4344bebd3f43daeac675944e06"
+    frame 0 {
+        time 200ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 245
+        offset -249px -382px
+        event "damage type" "UNBREAKABLE"
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "end opsidian cancle" 2 0 -9
+        event "offset" "start opsidian cancle in air" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/hangoverretrieve_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangoverretrieve_body.ani"
+    source-sha256 "0b65964de67ab5e7b6f23801e80872b18c5dfc35d36e4ff9b3480f3a13c5eb2b"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 226
+        offset -236px -383px
+        event "offset" "end opsidian cancle" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -235px -414px
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 210
+        offset -280px -390px
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -268px -374px
+        event "offset" "create pull out effect" 13 0 -35
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/athangover/retrieve/hangoverretrieve_00.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athangover/retrieve/hangoverretrieve_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/hangoverstart_body.ani" schema 1 {
+    source "character/swordman/atanimation/hangoverstart_body.ani"
+    source-sha256 "50bb05cc47f80c1759c7cc1340a0cedaaebf10d665925734d1f520047da8a641"
+    frame 0 {
+        time 44ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 128
+        offset -250px -382px
+        damagebox -30 -5 -2 48 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 44ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 133
+        offset -250px -382px
+        damagebox -30 -5 -2 48 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 44ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 134
+        offset -250px -382px
+        damagebox -30 -5 -2 48 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 44ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -250px -382px
+        damagebox -30 -5 -2 48 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/athangover/start/hangoverstart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athangover/start/hangoverstart_02.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+}

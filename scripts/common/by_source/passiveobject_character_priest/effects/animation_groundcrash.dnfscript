@@ -1,0 +1,194 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/groundcrash/oxcrash.ani" schema 1 {
+    source "passiveobject/character/priest/animation/groundcrash/oxcrash.ani"
+    source-sha256 "3726d05735d7d8759a9acebd320b94139d88b8fc40bccb4021fab6ed4ecfdf3a"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -292px -350px
+        event "play sound" "AUPPER_CRASH"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -292px -350px
+        hitbox -101 -30 -12 200 66 33
+        hitbox -46 -37 -19 88 74 40
+        hitbox -115 -17 -20 219 38 40
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -292px -350px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -292px -350px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -292px -350px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 5 {
+        time 3000ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/groundcrash/oxcrashwave.ani"
+        kind add
+        layer-id 10
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/groundcrash/oxcrashwavefront.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/groundcrash/oxcrashwaveback.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "passiveobject/character/priest/animation/groundcrash/oxcrashwave.ani" schema 1 {
+    source "passiveobject/character/priest/animation/groundcrash/oxcrashwave.ani"
+    source-sha256 "57963b147e6890132cefe1b7bf82b1434e7cbf858397a73a49d91d708cf150dd"
+    frame 0 {
+        time 70ms
+        image "Character/Priest/Effect/OxCrash/wave.img" 0
+        offset -178px -53px
+        scale 0.75 0.75
+        alpha 1
+        event "rgba" 198 26 2 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Priest/Effect/OxCrash/wave.img" 0
+        offset -178px -53px
+        scale 0.95 0.95
+        alpha 1
+        event "rgba" 198 26 2 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Priest/Effect/OxCrash/wave.img" 0
+        offset -178px -53px
+        alpha 0.5019607843137255
+        event "rgba" 198 26 2 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Effect/OxCrash/wave.img" 0
+        offset -178px -53px
+        alpha 0.5019607843137255
+        event "rgba" 198 26 2 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "ALL"
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Priest/Effect/OxCrash/wave.img" 0
+        offset -178px -53px
+        alpha 0
+        event "rgba" 198 26 2 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+}
+
+motion "passiveobject/character/priest/animation/groundcrash/oxcrashwaveback.ani" schema 1 {
+    source "passiveobject/character/priest/animation/groundcrash/oxcrashwaveback.ani"
+    source-sha256 "c83e41473911963690070b582d9effabbd1bf3d03b2bea1290869205897d8c84"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_back_dodge.img" 0
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_back_dodge.img" 1
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_back_dodge.img" 2
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_back_dodge.img" 3
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_back_dodge.img" 4
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/groundcrash/oxcrashwavefront.ani" schema 1 {
+    source "passiveobject/character/priest/animation/groundcrash/oxcrashwavefront.ani"
+    source-sha256 "3d5ab44804b334fa0230482e352ae2a428722693483a493900244b9587ab1b48"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 0
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 1
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 2
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 3
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 4
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/OxCrash/ground_front_dodge.img" 5
+        offset -371px -357px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

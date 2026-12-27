@@ -1,0 +1,65 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/throwknife/throwknife.ani" schema 1 {
+    source "passiveobject/character/thief/animation/throwknife/throwknife.ani"
+    source-sha256 "b6ac043456377702b44914a1572de2024eb87b40aa9386614fbecf79df11931b"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/ThrowKnife/kunai_floor_none_upper.img" 1
+        offset -236px -154px
+        hitbox -60 -15 -30 100 30 60
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/throwknife/throwknifedodge.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "passiveobject/character/thief/animation/throwknife/throwknifedodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/throwknife/throwknifedodge.ani"
+    source-sha256 "ee0e9a13fe892abf65be1a546a0489091cfd3a7f8142148fef66d31c9620ec49"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/ThrowKnife/kunai_floor_ldodge.img" 0
+        offset -236px -154px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/throwknife/throwknifejump.ani" schema 1 {
+    source "passiveobject/character/thief/animation/throwknife/throwknifejump.ani"
+    source-sha256 "0c6cc83955036a847616ba209b166352393e3866bf1cd7d8187149b02a51e33a"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/ThrowKnife/kunai_air_none.img" 1
+        offset -231px -173px
+        hitbox -60 -15 -30 100 30 80
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/throwknife/throwknifejumpdodge.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "passiveobject/character/thief/animation/throwknife/throwknifejumpdodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/throwknife/throwknifejumpdodge.ani"
+    source-sha256 "b75eb86531da86a2b3c939274ebc484d2a4d489a950f1de98c98a01e3eabd4ba"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/ThrowKnife/kunai_air_ldodge.img" 0
+        offset -231px -173px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -41 -10 -20 40 20 40
+        event "loop"
+    }
+}

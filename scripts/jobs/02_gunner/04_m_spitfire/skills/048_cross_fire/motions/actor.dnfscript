@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/gunner/animation/allegiant_crossshoot_body.ani" schema 1 {
+    source "character/gunner/animation/allegiant_crossshoot_body.ani"
+    source-sha256 "c631aaa930a9179bb47240cfff50f0a36374f06b4346567600d2430301ff3659"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 13
+        offset -251px -374px
+        damagebox -25 -5 -10 40 10 136
+        damagebox 15 -5 -10 5 10 16
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 13
+        offset -251px -374px
+        damagebox -25 -5 -10 40 10 136
+        damagebox 15 -5 -10 5 10 16
+        event "offset" "createAllegiantFriendM" 68 0 142
+        event "offset" "createAllegiantFriendW" 97 0 68
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 178
+        offset -248px -375px
+        damagebox -24 -5 93 37 10 31
+        damagebox -20 -5 28 20 10 64
+        damagebox -36 -5 -6 20 10 36
+        damagebox 0 -5 42 26 10 24
+        damagebox 12 -5 6 20 10 36
+        event "play sound" "R_GN_CROSS_SHOT"
+        event "play sound" "COMMANDER_NEO_CROSS_SHOT"
+        event "offset" "createBodyFlashEffect" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 179
+        offset -248px -375px
+        hitbox -21 -15 26 100 30 100
+        damagebox -31 -5 3 37 10 122
+        damagebox 6 -5 98 40 10 20
+        event "set flag" 0
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 180
+        offset -251px -375px
+        damagebox -29 -5 -1 37 10 128
+        damagebox 10 -5 98 38 10 20
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 200
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "c4 cancel" 140 0 -26
+    }
+}
+
+motion "character/gunner/animation/crossshoot.ani" schema 1 {
+    source "character/gunner/animation/crossshoot.ani"
+    source-sha256 "0bdc3c498bd1d2b95a9bbeec4c099beb2b3a335fc9650b5a1dac937dc4b0ced0"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 178
+        offset -248px -375px
+        damagebox -24 -5 93 37 10 31
+        damagebox -20 -5 28 20 10 64
+        damagebox -36 -5 -6 20 10 36
+        damagebox 0 -5 42 26 10 24
+        damagebox 12 -5 6 20 10 36
+        event "play sound" "R_GN_CROSS_SHOT"
+        event "offset" "createBodyFlashEffect" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 179
+        offset -248px -375px
+        hitbox -21 -15 26 100 30 100
+        damagebox -31 -5 3 37 10 122
+        damagebox 6 -5 98 40 10 20
+        event "set flag" 0
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 180
+        offset -248px -375px
+        damagebox -27 -5 -1 37 10 128
+        damagebox 10 -5 98 38 10 20
+        event "offset" "c4 cancel" 140 0 -26
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 180
+        offset -251px -375px
+        damagebox -29 -5 -1 37 10 128
+        damagebox 10 -5 98 38 10 20
+    }
+}

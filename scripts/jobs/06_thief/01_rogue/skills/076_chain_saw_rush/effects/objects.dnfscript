@@ -1,0 +1,1558 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/chainsawex/knife_knife.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/knife_knife.ani"
+    source-sha256 "88ecf6ac95d92645f3516f3f6f2d0eb8f4535a4bf04515ee3d0620fbfb10c1ee"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 2
+        offset -152px -69px
+        hitbox -40 -50 -30 120 100 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/knife_knifedodg1.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/knife_knifedodge2.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/knife_knifedodg1.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/knife_knifedodg1.ani"
+    source-sha256 "b6feec12412f38eadab76bb07658cf03bcbbf006b4107e1931bc53dd4e809d96"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 0
+        offset -152px -69px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/knife_knifedodge2.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/knife_knifedodge2.ani"
+    source-sha256 "5fe89d5ad1d77572d513da37bfbe4b1858671a70223466f6a8edde64e901932f"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 1
+        offset -152px -69px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/rollingweaponaddeffect.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/rollingweaponaddeffect.ani"
+    source-sha256 "88e9eff1725956c296eda3ba978a87783c9fbd04a5681b7fd255f48affc6d393"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ChainSawEx/bladeEffectDodge.img" 0
+        offset -44px -58px
+        scale 1.25 1.25
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/ChainSawEx/bladeEffectDodge.img" 1
+        offset -44px -58px
+        scale 1.25 1.25
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/ChainSawEx/bladeEffectDodge.img" 2
+        offset -44px -58px
+        scale 1.25 1.25
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/rollingweaponeffect0.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/rollingweaponeffect0.ani"
+    source-sha256 "c3b5d4387dc1b9fe63faa7389b6989d3de2cd0935b21f03d98c5b70c244e1120"
+    frame 0 {
+        time 0ms
+        image "Character/Thief/Effect/RollingWeaponEffect0_23.img" 0
+        offset -36px -37px
+        scale 1.25 0.625
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -44 -18 -45 88 36 70
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Thief/Effect/RollingWeaponEffect0_23.img" 0
+        offset -36px -37px
+        scale 1.25 0.625
+        rotation -6.265732rad
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -44 -18 -45 88 36 70
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweaponeffect3.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon1.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon2.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon3.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/rollingweaponaddeffect.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_00.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_00.ani"
+    source-sha256 "1163a18a0a8243342f8e8d15895dee3c86a51410c4800fa1de6ca71e18fa0717"
+    frame 0 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 0
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 1
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 2
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 3
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 0
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 1
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 2
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 3
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 0
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 1
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 2
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 3
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 0
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 1
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 2
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 30ms
+        image "Common/CommonEffect2/Spin/Spin006.img" 3
+        offset -250px -250px
+        scale -0.6 0.24
+        alpha 0.6980392156862745
+        event "rgba" 0 31 242 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_01.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_01.ani"
+    source-sha256 "2226117edc4cc2876c9d00fa0510b36e0a65ce89b5932f40a9403f93b035d447"
+    frame 0 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_02.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_02.ani"
+    source-sha256 "030ed0d6b79be0cdd2b617ece49a43d8855206b570f0835f5a9d3f4264fb08a5"
+    frame 0 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale -0.2158 -0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_03.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_03.ani"
+    source-sha256 "3a92ed69fe3400371a42b80786372eb1cf78eba6b8f8a9f52ec5d21d6522c053"
+    frame 0 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 63 100 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_04.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_04.ani"
+    source-sha256 "9e6a6572fbf5538b15ce961236826e1537ae589ec36c1ec46e6589b780ecd65a"
+    frame 0 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 0
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 1
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 2
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 3
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 4
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind002.img" 5
+        offset -250px -249px
+        scale 0.2158 0.2158
+        alpha 1
+        event "rgba" 137 160 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_05.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_05.ani"
+    source-sha256 "254d1c79d4631c46924cc66bb8da3dead19a779d6bd5bd7762784bab1ccf1fd6"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 41 109 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_06.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_06.ani"
+    source-sha256 "926d7ac7960e1fb735324c103059017f245d4896e6a2d23b7123c6ae0a1ccf44"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 0
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 1
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 2
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/dodgeplus.img" 3
+        offset -221px -159px
+        scale -0.3 0.3
+        alpha 0.6
+        event "rgba" 151 184 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_07.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_07.ani"
+    source-sha256 "0ba4326cba605208ab93623b84570166286128618716ea4d045ae8454ddca2c8"
+    frame 0 {
+        time 480ms
+        image "Common/CommonEffect2/Spin/Spin001.img" 0
+        offset -250px -250px
+        scale -0.252 0.1132
+        alpha 0.48627450980392156
+        event "rgba" 94 128 255 124
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Common/CommonEffect2/Spin/Spin001.img" 0
+        offset -250px -250px
+        scale -0.504 0.2266
+        rotation -12.56637rad
+        alpha 0.48627450980392156
+        event "rgba" 94 128 255 124
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_08.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_08.ani"
+    source-sha256 "7006754cd87e7d3313d6f99215719c93f2e1dd7496283035ae7c15b1f7e34ac3"
+    frame 0 {
+        time 480ms
+        image "Common/CommonEffect2/Spin/Spin001.img" 1
+        offset -250px -250px
+        scale -0.252 0.1132
+        alpha 1
+        event "rgba" 94 128 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -44 -18 -45 88 36 70
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Common/CommonEffect2/Spin/Spin001.img" 1
+        offset -250px -250px
+        scale -0.504 0.2266
+        rotation -12.56637rad
+        alpha 1
+        event "rgba" 94 128 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon1.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon2.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/rollingweapon3.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_00.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_01.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_02.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_03.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_04.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_05.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_06.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_07.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_09.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_09.ani" schema 1 {
+    source "passiveobject/character/thief/animation/chainsawex/vp/chainsawvpspinloop_09.ani"
+    source-sha256 "8f3d2a70708fec1babf39e9e44c576e639404b86fe827cff95149ce62172b6a7"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 0
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 1
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 2
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 3
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 0
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 1
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 2
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 3
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 0
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 1
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 2
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 3
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 0
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 1
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 2
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Thief/Effect/Hurricane/link_dodge.img" 3
+        offset -142px -67px
+        scale -0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 228.59 72.16 100
+    }
+}

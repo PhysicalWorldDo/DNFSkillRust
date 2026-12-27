@@ -1,0 +1,276 @@
+namespace extension
+
+motion "character/mage/animation/hex_1234hit_body.ani" schema 1 {
+    source "character/mage/animation/hex_1234hit_body.ani"
+    source-sha256 "2c78845bdffad6cff7a722c640e0fe8f91233c2e91c865c95b0cef1368868deb"
+    frame 0 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -248px -378px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 98
+        offset -248px -378px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 99
+        offset -248px -378px
+        event "play sound" "R_HEX_HIT"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -248px -378px
+        event "play sound" "R_WZ_HEX_HIT"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 110
+        offset -248px -378px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 101
+        offset -248px -378px
+        event "offset" "CreateHitEffect" 98 0 35
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 103
+        offset -248px -378px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 103
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_1234hit_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_1234hit_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_1234hit_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/hex_end_body.ani" schema 1 {
+    source "character/mage/animation/hex_end_body.ani"
+    source-sha256 "286b81e63310abc76fa95701dbdf24eaf4519a227e1c976ff78d6454064e7067"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 77
+        offset -248px -378px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -248px -378px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -248px -378px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -248px -378px
+        event "play sound" "HEX_END"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -248px -378px
+        event "play sound" "R_WZ_HEX_END"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -248px -378px
+        event "shake" {
+            field "time" 240
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -248px -378px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 95
+        offset -248px -378px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 96
+        offset -248px -378px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 15
+        offset -248px -378px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 16
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_end_04.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_end_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_end_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_end_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/hex_start_body.ani" schema 1 {
+    source "character/mage/animation/hex_start_body.ani"
+    source-sha256 "d38ce8d4681e7e25815a44cf723d79d6cdb07a133c18c2e66cba3efe9b90becf"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_HEX_START"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateCurseDoll" 150 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 147
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        damagebox -7 -5 0 25 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/hex/hex_start_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

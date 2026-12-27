@@ -1,0 +1,73 @@
+namespace extension
+
+motion "character/archer/animation/backstepturnattack.ani" schema 1 {
+    source "character/archer/animation/backstepturnattack.ani"
+    source-sha256 "9670e21b49d5522894c17f01dc77114192154710123f6ecc419d2ae1f7f53a09"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 88
+        offset -248px -320px
+        damagebox -12 -5 6 51 10 91
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 110
+        offset -312px -279px
+        rotation -1.22173rad
+        damagebox -37 -5 36 46 10 73
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 89
+        offset -248px -320px
+        damagebox -13 -5 6 52 10 94
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 90
+        offset -248px -320px
+        damagebox -30 -5 8 67 10 94
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 91
+        offset -248px -320px
+        damagebox -32 -5 19 68 10 77
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 92
+        offset -248px -320px
+        damagebox -27 -5 32 58 10 62
+        event "play sound" "R_LBOW_01"
+        event "offset" "CreateArrow" 39 1 53
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 93
+        offset -248px -320px
+        damagebox -27 -5 32 58 10 62
+    }
+    frame 7 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 93
+        offset -248px -320px
+        damagebox -27 -5 32 58 10 62
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/basicattack/backstepturnattack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/basicattack/backstepturnattack_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

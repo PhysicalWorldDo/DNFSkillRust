@@ -1,0 +1,170 @@
+namespace extension
+
+motion "character/gunblader/animation/fullmoonlightslashattack1_body.ani" schema 1 {
+    source "character/gunblader/animation/fullmoonlightslashattack1_body.ani"
+    source-sha256 "aa9193c79c1546895c94d7976af8826b8a42003a8a023b5399b48cfc7b5c6561"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -200px -310px
+        damagebox -14 -5 -6 41 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -221px -310px
+        damagebox -14 -5 -6 60 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FULLMOON_LIGHTSLASH_READY"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -154px -276px
+        rotation 0.785398rad
+        hitbox -255 -50 0 523 100 185
+        damagebox -20 -5 -6 56 10 135
+        event "damage type" "SUPERARMOR"
+        event "offset" "Add Slash1 Effect" 1 0 218
+        event "offset" "Start Attraction" 32 0 264
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 112
+        offset -161px -276px
+        rotation 0.785398rad
+        hitbox -255 -50 0 523 100 185
+        damagebox -20 -5 -7 44 10 135
+        event "damage type" "SUPERARMOR"
+        event "offset" "Add Slash1 Dust" 2 0 182
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 113
+        offset -161px -278px
+        rotation 0.785398rad
+        hitbox -255 -50 0 523 100 185
+        damagebox -23 -5 -6 56 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -161px -278px
+        rotation 0.785398rad
+        hitbox -255 -50 0 523 100 185
+        damagebox -27 -5 -6 56 10 135
+        event "damage type" "SUPERARMOR"
+        event "offset" "Add Glow" 0 0 210
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fullmoonlightslash/fullmoonlightslashattack1_02.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fullmoonlightslash/fullmoonlightslashattack1_00.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/fullmoonlightslashattack2_body.ani" schema 1 {
+    source "character/gunblader/animation/fullmoonlightslashattack2_body.ani"
+    source-sha256 "312ca9e62793f96b3ecdfa272a4ed444b1a35e48f5db19b6aefbb4e25946762d"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 102
+        offset -272px -311px
+        damagebox -3 -5 -6 63 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FULLMOON_LIGHTSLASH_ATTACK"
+        event "play sound" "R_GB_FULLMOON_LIGHTSLASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 103
+        offset -263px -310px
+        hitbox -145 -50 -120 312 100 494
+        hitbox -232 -50 -73 490 100 391
+        damagebox 4 -5 -11 78 10 83
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 180
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "Add Slash2 Effect" 1 0 129
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -263px -310px
+        hitbox -145 -50 -120 312 100 494
+        hitbox -232 -50 -73 490 100 391
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -263px -310px
+        hitbox -145 -50 -120 312 100 494
+        hitbox -232 -50 -73 490 100 391
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 105
+        offset -263px -310px
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -263px -310px
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -263px -310px
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 240ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -263px -310px
+        damagebox -3 -5 -11 80 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fullmoonlightslash/fullmoonlightslashattack2_05.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fullmoonlightslash/fullmoonlightslashattack2_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}

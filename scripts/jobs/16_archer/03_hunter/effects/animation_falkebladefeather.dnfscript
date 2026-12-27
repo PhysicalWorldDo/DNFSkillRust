@@ -1,0 +1,98 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/falkebladefeather/falkebladefeatherbody_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkebladefeather/falkebladefeatherbody_00.ani"
+    source-sha256 "305fb386e2da500e46545cbc850286544200179adad96d55734a8b819218adfd"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeBladeFeather/SpeedLine.img" 0
+        offset -106px -117px
+        scale 0.8 0.8
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeBladeFeather/SpeedLine.img" 1
+        offset -106px -117px
+        scale 0.8 0.8
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeBladeFeather/SpeedLine.img" 2
+        offset -106px -117px
+        scale 0.8 0.8
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeBladeFeather/SpeedLine.img" 3
+        offset -106px -117px
+        scale 0.8 0.8
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkebladefeather/falkebladefeatherbody_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkebladefeather/falkebladefeatherbody_01.ani"
+    source-sha256 "6a47b56deb2e6ddabde5c1538163ba371f0d42e41cdcaf1b25fe329f3376a057"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 5
+        offset -160px -160px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 19
+        offset -160px -160px
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Archer/Effect/Falke/Falke.img" 20
+        offset -160px -160px
+        event "play sound" "R_HUNTER_F_VO_FALKE_BLADE_FEATHER"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Archer/Effect/Falke/Falke.img" 21
+        offset -160px -160px
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Archer/Effect/Falke/Falke.img" 22
+        offset -160px -160px
+        event "play sound" "FALKE_BLADE_FEATHER_SHOT"
+        event "shake" {
+            field "time" 300
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "createBladeFeather" 0 0 0
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Archer/Effect/Falke/Falke.img" 23
+        offset -160px -160px
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Archer/Effect/Falke/Falke.img" 24
+        offset -160px -160px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/archer/animation/falkebladefeather/falkebladefeatherbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

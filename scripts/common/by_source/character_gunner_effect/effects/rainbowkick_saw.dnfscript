@@ -1,0 +1,71 @@
+namespace extension
+
+motion "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_abody.ani" schema 1 {
+    source "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_abody.ani"
+    source-sha256 "bd9875899ea43ca76cb7ce3976433cd99b5d595cdb2730c00b064bf1de378b4c"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -267px -250px
+        rotation -2.530727rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 78
+        offset -277px -295px
+        rotation -1.134464rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_abehind.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_afront.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_effect.ani" schema 1 {
+    source "character/gunner/effect/animation/atgunblade/rainbowkick/saw/rainbowkick_saw_effect.ani"
+    source-sha256 "4dc853eb1c3b1ed9cf6c6212d352d069dfd11e6818992fc30fda1a3802dc64e1"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATGunblade/RainbowKick/Effect.img" 0
+        offset -118px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATGunblade/RainbowKick/Effect.img" 1
+        offset -93px -129px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATGunblade/RainbowKick/Effect.img" 2
+        offset -107px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATGunblade/RainbowKick/Effect.img" 3
+        offset -107px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+    }
+}

@@ -1,0 +1,622 @@
+namespace extension
+
+motion "character/gunblader/animation/lightingslashattack_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashattack_body.ani"
+    source-sha256 "91f2a2f2c16b417aa5ee63ee66ac7ebf880274e05fb12a4eda703f2f78441f66"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -221px -310px
+        damagebox 1 -5 -7 47 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -221px -310px
+        damagebox 16 -5 -4 61 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        hitbox -81 -75 -94 645 150 256
+        damagebox 18 -5 -7 76 10 66
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_LIGHTNING_SLASH_02"
+        event "play sound" "LIGHTNINGSLASH_ATK"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -221px -310px
+        hitbox -81 -75 -94 645 150 256
+        damagebox 21 -5 -7 73 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 19 -5 -7 75 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_normal.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_front.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_slash.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_flash.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashattack_spark.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunblader/animation/lightingslashloop_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashloop_body.ani"
+    source-sha256 "c4e9aa0321d4cb63f9742219d56d9632c5202b719149471f32e4268c8a8cd062"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -221px -310px
+        damagebox 2 -5 -7 49 10 118
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -222px -310px
+        damagebox 1 -5 -7 47 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashloop_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashloop_front.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/lightingslashstart_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashstart_body.ani"
+    source-sha256 "1101f6e4995157018e7be462f5faa6dcdb611d314cd449d275a155de9f93e9f6"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -221px -310px
+        damagebox -27 -5 -7 33 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGSLASH_READY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -221px -310px
+        damagebox -5 -5 -7 41 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -221px -310px
+        damagebox 0 -5 -7 51 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -222px -310px
+        damagebox 0 -5 -7 51 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -221px -310px
+        damagebox 0 -5 -7 51 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -222px -310px
+        damagebox 0 -5 -7 51 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashstart_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/lightingslashstart_front.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/lightingslashvpattackbody_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashvpattackbody_body.ani"
+    source-sha256 "cfac8c82cb86f8fd528ea254ce727828dc12cfeac3d44cbb0c200d9092808785"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 40
+            field "out time" 20
+            field "max alpha" 25
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -221px -310px
+        damagebox 17 -5 -7 59 10 90
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 60
+            field "out time" 80
+            field "max alpha" 17
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        damagebox 25 -5 -8 69 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_LIGHTNING_SLASH_02"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "CreateThrowEnergySlash" 60 1 50
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -221px -310px
+        damagebox 27 -5 -8 67 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGSLASH_SHOT"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpattackbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunblader/animation/lightingslashvpintensionattackbody_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashvpintensionattackbody_body.ani"
+    source-sha256 "5c5a0b5484c1a1510a689381f8888b7e1b97147206325a8297669ba4c0ab1c4f"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 60
+            field "out time" 40
+            field "max alpha" 38
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -221px -310px
+        damagebox 17 -5 -7 59 10 90
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 100
+            field "out time" 80
+            field "max alpha" 28
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        damagebox 25 -5 -8 69 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_LIGHTNING_SLASH_02"
+        event "shake" {
+            field "time" 140
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "CreateThrowEnergySlash" 60 1 50
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -221px -310px
+        damagebox 27 -5 -8 67 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGSLASH_SHOT"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 26 -5 -9 68 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionattackbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunblader/animation/lightingslashvpintensionloopbody_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashvpintensionloopbody_body.ani"
+    source-sha256 "2439ffa7f3ba0f44ee7d5cce58bbbde5e11205eb4705d9d06f0b3547b4292038"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -237px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionloopbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpintensionloopbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/lightingslashvploopbody_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashvploopbody_body.ani"
+    source-sha256 "2439ffa7f3ba0f44ee7d5cce58bbbde5e11205eb4705d9d06f0b3547b4292038"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -237px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvploopbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvploopbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/lightingslashvpreadybody_body.ani" schema 1 {
+    source "character/gunblader/animation/lightingslashvpreadybody_body.ani"
+    source-sha256 "993c7e6b70c358ff48bbc6236ada9208849c6d978e294252c5a8809db459b964"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -208px -310px
+        damagebox -16 -5 -8 34 10 119
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGSLASH_READY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -238px -310px
+        damagebox -24 -5 -7 42 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -238px -310px
+        damagebox -15 -5 -8 47 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpreadybody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/lightingslash/throwenergy/lightingslashvpreadybody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

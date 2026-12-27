@@ -1,0 +1,180 @@
+namespace extension
+
+motion "character/thief/effect/animation/gotohell/gotohell_attack_eye.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_attack_eye.ani"
+    source-sha256 "40d15e8ecf54434bf22962a78d594c43874998eb4c5acd833dfabc2618d62300"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_end_eye.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_end_eye.ani"
+    source-sha256 "f3e1531a7f8289f2b1045059db17b4e3a3413ae2964a8821b26ebd5acfc51bc3"
+    frame 0 {
+        time 60ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_end_swing1_dodge.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_end_swing1_dodge.ani"
+    source-sha256 "7ce06f7dbe7b8923ed7010d0f320b6b59b9180b094e22bd5b9b9f743bca0b777"
+    frame 0 {
+        time 80ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_end_swing1_normal.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_end_swing1_normal.ani"
+    source-sha256 "7ce06f7dbe7b8923ed7010d0f320b6b59b9180b094e22bd5b9b9f743bca0b777"
+    frame 0 {
+        time 80ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_swing1_dodge.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_swing1_dodge.ani"
+    source-sha256 "b735a05b103f51b7395dc6325756b2289e34343849cc7ff0a0bb735327d9d55d"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 0
+        offset -153px -231px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 1
+        offset -153px -231px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 2
+        offset -153px -231px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_swing2_dodge1.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_swing2_dodge1.ani"
+    source-sha256 "959137233e2504764963112c37a670d67bb57b74f8fb97cb33d40a8ba01e60b3"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_dodge.img" 0
+        offset -136px -234px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_dodge.img" 1
+        offset -136px -234px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_dodge.img" 2
+        offset -138px -232px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/gotohell/gotohell_swing2_normal.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/gotohell/gotohell_swing2_dodge2.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_swing2_dodge2.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_swing2_dodge2.ani"
+    source-sha256 "e561156e17a96d7f5d146f91716c990320af3cdfb3e555b7cbeb929f831387a9"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 0
+        offset -158px -215px
+        scale 1 1.1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 1
+        offset -158px -215px
+        scale 1 1.1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing1_dodge.img" 2
+        offset -158px -215px
+        scale 1 1.1
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/thief/effect/animation/gotohell/gotohell_swing2_normal.ani" schema 1 {
+    source "character/thief/effect/animation/gotohell/gotohell_swing2_normal.ani"
+    source-sha256 "314974bf73a2b2713abb15bf5f0062c3b3fc8d7e79d8833687ac27f9b302286b"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_normal.img" 0
+        offset -136px -234px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_normal.img" 1
+        offset -136px -234px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/GotoHell/finish_swing2_normal.img" 2
+        offset -138px -232px
+    }
+    frame 3 {
+        time 80ms
+    }
+}

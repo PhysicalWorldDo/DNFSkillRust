@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/demoniclancer/animation/partisanshoot_body.ani" schema 1 {
+    source "character/demoniclancer/animation/partisanshoot_body.ani"
+    source-sha256 "2ab9e7c22b97775e62db4351311d07f599f6ae3806f6c63cc2325c818b73b5d7"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -248px -331px
+        damagebox -24 -5 -4 50 10 88
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -35 -5 -4 57 10 95
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -28 -5 -4 50 10 95
+        event "play sound" "PARTISAN_SHOOT"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 38
+        offset -247px -331px
+        damagebox -28 -5 -6 48 10 81
+        event "play sound" "DL_PARTISAN_SHOOT"
+        event "offset" "Throw" 67 0 59
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 39
+        offset -248px -331px
+        damagebox -29 -5 -6 45 10 83
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+        damagebox -32 -5 -6 43 10 85
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+        damagebox -31 -5 -6 42 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/partisanshoot/partisanshoot_b.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/partisanshoot/partisanshoot_a.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/partisanshoot/partisanshoot_dust.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

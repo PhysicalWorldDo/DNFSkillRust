@@ -1,0 +1,187 @@
+namespace extension
+
+motion "character/gunblader/animation/downupmoonattack01body_body.ani" schema 1 {
+    source "character/gunblader/animation/downupmoonattack01body_body.ani"
+    source-sha256 "341ef9af7a29951d17961add8e32e9ad6dce38b72556cd5abb47392a2fdc378d"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 175
+        offset -213px -310px
+        damagebox -25 -5 11 54 10 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 176
+        offset -202px -306px
+        damagebox -25 -5 11 84 10 64
+        event "play sound" "RG_GB_DOWNUPMOON_01"
+        event "offset" "romanDashCancelByEvasion" -3 0 19
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 103
+        offset -301px -309px
+        damagebox -32 -5 3 84 10 64
+        event "play sound" "DUM_1_SWISH"
+        event "offset" "first attack" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -301px -309px
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 100
+            field "stay time" 870
+            field "out time" 100
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "hide super armor outline" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 105
+        offset -301px -309px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -301px -309px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -301px -309px
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+}
+
+motion "character/gunblader/animation/downupmoonattack02body_body.ani" schema 1 {
+    source "character/gunblader/animation/downupmoonattack02body_body.ani"
+    source-sha256 "aa8e701976181ee0ddc6957d64509a5d2e9f9a1b1f8a24308a3c5ffb6dcb253e"
+    frame 0 {
+        time 350ms
+    }
+    frame 1 {
+        time 100ms
+        event "offset" "move back" 0 0 0
+    }
+    frame 2 {
+        time 200ms
+        event "play sound" "RG_GB_DOWNUPMOON_04"
+        event "play sound" "DUM_2_SWISH"
+        event "offset" "second attack" 0 0 0
+    }
+}
+
+motion "character/gunblader/animation/downupmoonattack03body_body.ani" schema 1 {
+    source "character/gunblader/animation/downupmoonattack03body_body.ani"
+    source-sha256 "f1528c214d4ddf5ab3537ea3f55e5b35cdacf192343fa551170a16746d7dcfa3"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -240px -312px
+        alpha 0
+        event "rgba" 2 2 2 0
+        event "interpolation" 1
+        event "play sound" "DUM_3_SWISH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -236px -312px
+        alpha 1
+        event "rgba" 2 2 2 255
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 240
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 250
+            field "power" 12
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 300ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -231px -312px
+        alpha 1
+        event "rgba" 2 2 2 255
+        damagebox -15 -5 13 89 10 62
+        event "interpolation" 1
+        event "play sound" "RG_GB_DOWNUPMOON_03"
+        event "offset" "show super armor outline" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -229px -312px
+        damagebox -15 -5 13 89 10 62
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -229px -312px
+        damagebox -15 -5 13 89 10 62
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -229px -312px
+        damagebox -15 -5 13 89 10 62
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/downupmoon/downupmoonattack03body_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/downupmoon/downupmoonattack03body_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/downupmoon/downupmoonattack03body_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/downupmoon/downupmoonattack03body_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

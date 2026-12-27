@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/archer/animation/dropthebeatend_body.ani" schema 1 {
+    source "character/archer/animation/dropthebeatend_body.ani"
+    source-sha256 "c1167175514eb91dc3861fcfc20bbeca602677640f48bc733899505464b52fd8"
+    frame 0 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -15 -5 -3 38 10 79
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateCastEffect" 0 0 0
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 155
+        offset -248px -320px
+        damagebox -16 -5 -3 37 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 156
+        offset -248px -320px
+        damagebox -17 -5 -3 37 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayEndVoiceSound" 0 0 0
+    }
+    frame 3 {
+        time 160ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 153
+        offset -248px -320px
+        damagebox -18 -5 -3 36 10 87
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/dropthebeatloop_body.ani" schema 1 {
+    source "character/archer/animation/dropthebeatloop_body.ani"
+    source-sha256 "b16b8a7b3141aabfa0e7d02441c6aefdecbd42f2cd7cb61369d0d1194fcb543b"
+    frame 0 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 152
+        offset -248px -320px
+        damagebox -19 -5 -3 37 10 89
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/dropthebeatstart_body.ani" schema 1 {
+    source "character/archer/animation/dropthebeatstart_body.ani"
+    source-sha256 "1af52c933088500e619bc6d8b53607c15bb2e1ac4bdd647e93a1b948dd6149bd"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 149
+        offset -248px -320px
+        damagebox -14 -5 -3 39 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayStartVoiceSound" 0 0 0
+        event "offset" "PlayStartEffectSound" 0 0 0
+        event "flash" {
+            field "in time" 120
+            field "stay time" 830
+            field "out time" 300
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 150
+        offset -248px -320px
+        damagebox -15 -5 -3 39 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 151
+        offset -248px -320px
+        damagebox -16 -5 -3 40 10 86
+        event "damage type" "SUPERARMOR"
+    }
+}

@@ -1,0 +1,57 @@
+namespace extension
+
+motion "character/demoniclancer/animation/molehunt_body.ani" schema 1 {
+    source "character/demoniclancer/animation/molehunt_body.ani"
+    source-sha256 "c02134d3f58f3e837c78b02e9f9b7a72a216b3e99bb18f09e0784c5c77204c98"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 25
+        offset -248px -331px
+        damagebox -24 -5 -9 48 10 100
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 26
+        offset -248px -331px
+        damagebox -27 -5 -10 49 10 108
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 27
+        offset -248px -331px
+        damagebox -13 -5 -9 58 10 91
+        event "play sound" "R_DL_MOLE_HUNT"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 146
+        offset -248px -331px
+        damagebox -22 -5 -6 60 10 95
+        event "play sound" "MOLE_HUNT_SWISH"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create explosion" 15 0 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 147
+        offset -248px -331px
+        damagebox -14 -5 -5 42 10 127
+        event "offset" "create explosion bottom" 15 0 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 148
+        offset -248px -331px
+        damagebox -18 -5 -5 45 10 127
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 149
+        offset -248px -331px
+        damagebox -18 -5 -5 47 10 126
+    }
+}

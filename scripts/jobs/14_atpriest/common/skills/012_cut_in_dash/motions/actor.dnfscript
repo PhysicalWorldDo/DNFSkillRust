@@ -1,0 +1,981 @@
+namespace extension
+
+motion "character/priest/atanimation/atcutindash_att_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_att_body.ani"
+    source-sha256 "2a836e9e4d968502461b7c13ac6c3c1be1dbfd5d4159d083f291962b421344f9"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 40
+        offset -250px -290px
+        damagebox 7 -5 39 38 10 40
+        damagebox -13 -5 -1 40 10 40
+        damagebox -13 -5 -4 20 10 3
+        damagebox -13 -5 39 20 10 20
+        damagebox -33 -5 -1 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 41
+        offset -250px -290px
+        damagebox 0 -5 66 40 10 20
+        damagebox 0 -5 26 20 10 40
+        damagebox -40 -5 6 40 10 20
+        damagebox 20 -5 -6 20 10 52
+        damagebox -40 -5 -6 20 10 12
+        damagebox -20 -5 26 20 10 20
+        damagebox 40 -5 -6 7 10 12
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_CUTINDASH_02"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 43
+        offset -250px -290px
+        hitbox -26 -20 -5 225 40 217
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 49
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_SWISH"
+        event "shake" {
+            field "time" 180
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 44
+        offset -250px -290px
+        hitbox -26 -20 -5 220 40 201
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancel scythe skill" 46 0 329
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 4 {
+        time 280ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_att_2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_att_3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_att_4.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_att_5.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_att_6.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_att_demonization_back.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_att_demonization_back.ani"
+    source-sha256 "621b99178ffbc072494b92ea2b692ecf73a9e202301bc409bc0332df6287460c"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 95
+        offset -262px -294px
+        hitbox -26 -20 -8 225 40 220
+        damagebox -40 -5 7 49 10 109
+        event "play sound" "PW_CUTINDASH_DM_02"
+        event "play sound" "CUTINDASH_SWISH"
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 96
+        offset -262px -294px
+        hitbox -26 -20 -5 225 40 217
+        damagebox -57 -5 -2 69 10 115
+    }
+    frame 2 {
+        time 280ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -262px -294px
+        hitbox -26 -20 -6 225 40 218
+        damagebox -57 -5 -2 69 10 115
+        event "offset" "cancel scythe skill" 46 0 329
+        event "offset" "cancel demon skill" -36 0 232
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att3_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att3_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att3_3.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att3_4.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att3_5.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_att_demonization_front.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_att_demonization_front.ani"
+    source-sha256 "06658e6acb21fa23d3936fab8f6286b69c01a84664a99db06d4c19afe19d9753"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 47
+        offset -262px -294px
+        damagebox 5 -5 -1 41 10 115
+        event "play sound" "PW_CUTINDASH_DM_02"
+        event "play sound" "CUTINDASH_SWISH"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 48
+        offset -262px -294px
+        damagebox 5 -5 -1 41 10 115
+    }
+    frame 2 {
+        time 45ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 49
+        offset -262px -294px
+        hitbox -26 -20 -4 225 40 216
+        damagebox -6 -5 3 41 10 115
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 50
+        offset -262px -294px
+        hitbox -26 -20 -4 225 40 216
+        damagebox -6 -5 3 41 10 115
+        event "offset" "cancel demon skill" -34 0 261
+    }
+    frame 4 {
+        time 220ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 50
+        offset -262px -294px
+        hitbox -26 -20 -4 225 40 216
+        damagebox -6 -5 3 41 10 115
+        event "offset" "cancel scythe skill" 46 0 329
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att2_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att2_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att2_3.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att2_4.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_att2_5.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_back_dash_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_back_dash_body.ani"
+    source-sha256 "97c1ad22f810b3b14e1ac954dd24166d52aab6c003d56b421290ba630e1c848e"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+        event "play sound" "CUTINDASH"
+        event "offset" "move" 0 0 -6
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+        event "offset" "cancel scythe skill" 95 0 102
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -243px -273px
+        rotation 0.4363322rad
+        damagebox -40 -5 -1 60 10 86
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_back_dash__2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_back_dash__3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_back_dust_1.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_back_dash_demonization.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_back_dash_demonization.ani"
+    source-sha256 "00fb1396b470c07b28f26ec5ee4dffd0a2a02c49987f5d5490ca746842be4110"
+    frame 0 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+        event "play sound" "R_PW_CUTINDASH_DM_01"
+        event "play sound" "CUTINDASH"
+        event "offset" "move" 0 0 0
+    }
+    frame 1 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+    }
+    frame 3 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+    }
+    frame 4 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+        event "offset" "cancel demon skill" -36 0 232
+        event "offset" "cancel scythe skill" 38 0 154
+    }
+    frame 5 {
+        time 250ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -262px -294px
+        damagebox -41 -5 1 55 10 99
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_back_dash2__2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_back_dash2__3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_back_dust_1.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_front_dash_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_front_dash_body.ani"
+    source-sha256 "a4d2c310ae5bf6180c154de8d939642fce60f463417b008c527b147d5a7c2ff7"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -10 -5 0 40 10 77
+        damagebox -30 -5 0 20 10 57
+        event "play sound" "R_PW_CUTINDASH_01"
+        event "play sound" "CUTINDASH"
+        event "offset" "move" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -10 -5 0 40 10 77
+        damagebox -30 -5 0 20 10 57
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -10 -5 0 40 10 77
+        damagebox -30 -5 0 20 10 57
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -10 -5 0 40 10 77
+        damagebox -30 -5 0 20 10 57
+        event "offset" "cancel scythe skill" -41 0 118
+    }
+    frame 4 {
+        time 250ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -10 -5 0 40 10 77
+        damagebox -30 -5 0 20 10 57
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dash_2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dash_3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dust_1.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_front_dash_demonization.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_front_dash_demonization.ani"
+    source-sha256 "c88e1a54931837b1d598b707152780675c23100c89f22971b85eee2fea40d964"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -24 -5 0 75 10 95
+        event "play sound" "R_PW_CUTINDASH_DM_01"
+        event "play sound" "CUTINDASH"
+        event "offset" "move" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -24 -5 0 75 10 95
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -24 -5 0 75 10 95
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -24 -5 0 75 10 95
+    }
+    frame 4 {
+        time 287ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -24 -5 0 75 10 95
+        event "offset" "cancel scythe skill" 9 0 277
+        event "offset" "cancel demon skill" -36 0 232
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 72
+        offset -262px -294px
+        damagebox -19 -5 -2 43 10 118
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_front_dash2_2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/demonization/atcutindash_front_dash2_3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dust_1.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atcutindash_front_redash_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindash_front_redash_body.ani"
+    source-sha256 "d1890905630d8999770f1fe33c8e11c557558004d82f98ceaab7f8f1f01ebadb"
+    frame 0 {
+        time 20ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -286px -290px
+        damagebox -59 -5 -1 51 10 73
+        damagebox -39 -5 72 20 10 20
+        event "play sound" "CUTINDASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -27 -5 0 50 10 66
+        damagebox 9 -5 56 20 10 20
+        event "offset" "move" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -27 -5 0 50 10 66
+        damagebox 9 -5 56 20 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -27 -5 0 50 10 66
+        damagebox 9 -5 56 20 10 20
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -27 -5 0 50 10 66
+        damagebox 9 -5 56 20 10 20
+        event "offset" "cancel scythe skill" -36 0 109
+    }
+    frame 5 {
+        time 250ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -286px -290px
+        damagebox -27 -5 0 50 10 66
+        damagebox 9 -5 56 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dash_2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dash_3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/atcutindash_front_dust_1.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinattacka_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinattacka_body.ani"
+    source-sha256 "9502081e5d419775381324c264a4a2deb144f36c9d41e7cf5e277334327e56d3"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 129
+        offset -262px -294px
+        damagebox -4 -5 -2 83 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 130
+        offset -262px -294px
+        hitbox -295 -30 0 520 60 140
+        damagebox 6 -5 -5 77 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_SWISH"
+        event "play sound" "PW_CUTINDASH_ORIGINALSIN"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 131
+        offset -262px -294px
+        hitbox -295 -30 0 520 60 140
+        damagebox -6 -5 -3 82 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        hitbox -295 -30 0 520 60 140
+        damagebox -2 -5 -5 75 10 91
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        damagebox 4 -5 -5 69 10 89
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancel demon skill" 0 0 247
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        damagebox -10 -5 -5 84 10 89
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinattacka_last_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinattacka_last_body.ani"
+    source-sha256 "2997d6e5cdeb911a58a5ab8b20d3ea28dd23f83165f73ffe642767a8ce0ba2e5"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 167
+        offset -250px -290px
+        damagebox -4 -5 -2 59 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization end" -15 0 171
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinattackb_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinattackb_body.ani"
+    source-sha256 "08d7148cd60ecfb1b899ae005098650cd0546725a3439071c1150de6483cd954"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 129
+        offset -262px -294px
+        damagebox -4 -5 -2 83 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 130
+        offset -262px -294px
+        hitbox -245 -30 0 470 60 140
+        damagebox 6 -5 -5 77 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_SWISH"
+        event "play sound" "R_PW_CUTINDASH_ORIGINALSIN_DM"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 131
+        offset -262px -294px
+        hitbox -245 -30 0 470 60 140
+        damagebox -6 -5 -3 82 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        hitbox -295 -30 0 520 60 140
+        damagebox -2 -5 -5 75 10 91
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        damagebox 4 -5 -5 69 10 89
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancel demon skill" 0 0 247
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -262px -294px
+        damagebox -10 -5 -5 84 10 89
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing.ani"
+    source-sha256 "484c199174a3f7a0c90406efaf53553d1709f88733eb512c9be53f19e417ddd0"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 92
+        offset -236px -290px
+        damagebox -7 -5 -2 54 10 99
+        event "damage type" "SUPERARMOR"
+        event "offset" "backSwingMove" -26 0 0
+        event "offset" "stepEffect1" -12 0 -26
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -259px -290px
+        scale -1 1
+        damagebox -67 -5 -9 55 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 116
+        offset -323px -279px
+        scale -1 1
+        damagebox -21 -5 12 58 10 90
+        event "damage type" "SUPERARMOR"
+        event "offset" "slashEffect1" -20 0 -29
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 124
+        offset -285px -287px
+        scale -1 1
+        hitbox -215 -30 0 520 60 140
+        damagebox -27 -5 10 58 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_BACK_SWISH"
+        event "play sound" "PW_CUTINDASH_ORIGINALSIN"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "slashEffect2" 2 0 -22
+        event "offset" "backMoveSmoke" 37 0 -33
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 130
+        offset -273px -290px
+        hitbox -215 -30 0 520 60 140
+        damagebox -11 -5 -7 79 10 85
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "stepEffect2" -10 0 -8
+        event "offset" "stopMove" 137 0 -11
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 131
+        offset -271px -290px
+        hitbox -215 -30 0 520 60 140
+        damagebox -8 -5 -6 75 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -269px -290px
+        hitbox -215 -30 0 520 60 140
+        damagebox -5 -5 -9 71 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 132
+        offset -268px -290px
+        damagebox -5 -5 -9 72 10 87
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancel demon skill" 0 0 247
+        event "offset" "cancel human skill" 56 0 100
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_last.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_last.ani"
+    source-sha256 "738d4233d6e5e352153e11aaba08984ec5e0832a5362c951f83a86c6ae814894"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 9
+        offset -250px -290px
+        damagebox -21 -5 -1 39 10 97
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization end" -15 0 171
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_start.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_start.ani"
+    source-sha256 "07d9699efe2e4d9b0b0ef85374cbf15ba90d38324604e07c295fbef68468bd34"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -22 -5 1 72 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_CAST"
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_startnormal.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinbackswing_startnormal.ani"
+    source-sha256 "6396703e659c54787d789fa39e82f45fb8106b4ade390fb3d628960c3557bbb2"
+    frame 0 {
+        time 20ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -19 -5 -3 46 10 93
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_CAST"
+        event "offset" "demonization" 78 0 70
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -34 -5 11 84 10 81
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsindash_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsindash_body.ani"
+    source-sha256 "db1cd08c1c015262cd8bdd66e9c059e12680414bc2dcc8ee14017655105df02d"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -30 -5 11 82 10 81
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "originalSinMove" 91 0 25
+        event "offset" "demonization just end" 2 0 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/lv95atoriginalsin/atcutindashlv95atoriginalsindash_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/lv95atoriginalsin/atcutindashlv95atoriginalsindash_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/lv95atoriginalsin/atcutindashlv95atoriginalsindash_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcutindash/lv95atoriginalsin/atcutindashlv95atoriginalsindash_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinstarta_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinstarta_body.ani"
+    source-sha256 "77e242fe7a52446ffd840fed657a93ce8031fe7b2c8b6445acf0ea73685e08e3"
+    frame 0 {
+        time 20ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -19 -5 -3 46 10 93
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_CAST"
+        event "offset" "demonization" 78 0 70
+        event "offset" "originalSinMove" 76 0 30
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -34 -5 11 84 10 81
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/atcutindashlv95atoriginalsinstartb_body.ani" schema 1 {
+    source "character/priest/atanimation/atcutindashlv95atoriginalsinstartb_body.ani"
+    source-sha256 "3c2821e5d9fdd68d3e39f634616e59eb422c53cff54ad1376291818573224600"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 17
+        offset -262px -294px
+        damagebox -22 -5 1 72 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CUTINDASH_ORIGINALSIN_CAST"
+        event "offset" "originalSinMove" 76 0 30
+    }
+}

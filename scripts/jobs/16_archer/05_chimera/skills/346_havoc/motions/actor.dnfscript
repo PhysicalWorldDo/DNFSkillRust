@@ -1,0 +1,324 @@
+namespace extension
+
+motion "character/archer/animation/havocattacka_body.ani" schema 1 {
+    source "character/archer/animation/havocattacka_body.ani"
+    source-sha256 "663ea91d3a51b6b56e35c0857c757a53ed487940ffe5098e858a6913898d9696"
+    frame 0 {
+        time 250ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 239
+        offset -241px -337px
+        rotation 0.244346rad
+        event "interpolation" 1
+        event "play sound" "CHIMERA_F_HAVOC_SHOT"
+        event "shake" {
+            field "time" 150
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 239
+        offset -241px -332px
+        rotation 0.244346rad
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 248
+        offset -244px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havocattacka_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/archer/animation/havocattackb_body.ani" schema 1 {
+    source "character/archer/animation/havocattackb_body.ani"
+    source-sha256 "12047be683f55cd5973d93b76265c5c506695142b482c2fd4b5ec35c83414813"
+    frame 0 {
+        time 1150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 249
+        offset -244px -320px
+        damagebox -22 -5 41 40 10 20
+        damagebox -2 -5 1 20 10 40
+        damagebox 18 -5 -3 20 10 24
+        damagebox -38 -5 -3 16 10 4
+        damagebox -38 -5 1 36 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHIMERA_F_HAVOC_EXP"
+        event "shake" {
+            field "time" 300
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "PlayVoice02" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havocattackb_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/archer/animation/havocattackready_body.ani" schema 1 {
+    source "character/archer/animation/havocattackready_body.ani"
+    source-sha256 "4168dbd94d8b6d7dfcf7aeec2f4cddc6bb0c08482239c87058b63935331b29e9"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 207
+        offset -269px -320px
+        rotation -0.06981316rad
+        event "offset" "CreateReadySpearEffect" -10 -110 0
+    }
+    frame 1 {
+        time 500ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 207
+        offset -269px -320px
+        rotation -0.06981316rad
+        event "offset" "CreateSpeedLineEffect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havocattackready_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/archer/animation/havoccasting_body.ani" schema 1 {
+    source "character/archer/animation/havoccasting_body.ani"
+    source-sha256 "fbf72a7370684bdd91455d6eaa7f892916187c80a2d5e43392d884a8d25feaf5"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -40 -5 -4 71 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -34 -5 -4 65 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -273px -320px
+        damagebox -35 -5 -4 49 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHIMERA_F_HAVOC_JUMP"
+        event "offset" "CreateDustEffect" 0 0 0
+        event "offset" "PlayVoice01" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 221
+        offset -217px -319px
+        rotation 0.6981315rad
+        damagebox -29 -5 14 49 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartJump" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 221
+        offset -217px -319px
+        rotation 0.6981315rad
+        damagebox -29 -5 14 49 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHIMERA_F_HAVOC_DROP"
+        event "offset" "CreateAxe" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 221
+        offset -217px -319px
+        rotation 0.6981315rad
+        damagebox -29 -5 14 49 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateSword" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 206
+        offset -290px -289px
+        rotation -0.4712388rad
+        damagebox -29 -5 12 49 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateKnife" 0 0 0
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 113
+        offset -221px -287px
+        scale -1 1
+        rotation 0.8028513rad
+        damagebox -25 -5 12 49 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateSpear" 0 0 0
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -210px -254px
+        scale -1 1
+        rotation 1.570796rad
+        damagebox -25 -5 12 49 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -216px -234px
+        scale -1 1
+        rotation 2.024582rad
+        damagebox -25 -5 12 49 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 248
+        offset -247px -250px
+        scale -1 1
+        rotation 3.141592rad
+        event "offset" "CreateAccessories" 0 0 0
+        event "offset" "CreateCans" 0 0 0
+        event "offset" "KeyInputEnable" 0 0 0
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 249
+        offset -247px -250px
+        scale -1 1
+        rotation 3.141592rad
+    }
+    frame 12 {
+        time 500ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 249
+        offset -247px -250px
+        scale -1 1
+        rotation 3.141592rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 10
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 11
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 11
+        follow actor
+        clip "character/archer/effect/animation/havoc/havoccasting_08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/archer/animation/havochang_body.ani" schema 1 {
+    source "character/archer/animation/havochang_body.ani"
+    source-sha256 "6b758699a4427afc84ef36133e21c879ec95f69fe31db7a9f79f710463fef606"
+    frame 0 {
+        time 1000ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 249
+        offset -247px -250px
+        scale -1 1
+        rotation 3.141592rad
+        event "play sound" "CHIMERA_F_HAVOC_CAST"
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havochang_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/havoc/havochang_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

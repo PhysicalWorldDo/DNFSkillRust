@@ -1,0 +1,236 @@
+namespace extension
+
+motion "character/fighter/animation/jumpsuplexfinish_body.ani" schema 1 {
+    source "character/fighter/animation/jumpsuplexfinish_body.ani"
+    source-sha256 "379f0a76bc73451558b83f5fc6d98cf8ae9c11f1b702b923236ef5193e33cebd"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 101
+        offset -179px -343px
+        rotation 1.570796rad
+        event "play sound" "SPIRE_TAKE_DOWN_IMPACT"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 102
+        offset -248px -380px
+        event "offset" "End Jump Start" -2 0 -8
+        event "source-label" 2
+    }
+}
+
+motion "character/fighter/animation/jumpsuplexgrab_body.ani" schema 1 {
+    source "character/fighter/animation/jumpsuplexgrab_body.ani"
+    source-sha256 "62bd32ee472049f4b7affe776f73d4b63432c9096d9728d49d1e35d6bade4358"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 75
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "NORMAL"
+        event "play sound" "FT_HOLD"
+        event "offset" "EffectCorrection" 1 0 41
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 54
+        offset -248px -380px
+        damagebox -17 -5 0 37 10 82
+        event "damage type" "NORMAL"
+        event "play sound" "SPIRE_CAST"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 84
+        offset -248px -380px
+        hitbox -135 -35 20 270 70 70
+        damagebox 1 -5 0 51 10 67
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 64
+        offset -248px -380px
+        scale -1 1
+        hitbox -135 -35 20 270 70 70
+        damagebox -24 -5 0 38 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 37
+        offset -248px -380px
+        scale -1 1
+        hitbox -135 -35 20 270 70 70
+        damagebox -38 -5 0 42 10 61
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 97
+        offset -248px -380px
+        hitbox -100 -35 20 200 70 70
+        damagebox 0 -5 0 33 10 81
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 97
+        offset -248px -380px
+        damagebox 0 -5 0 33 10 81
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexgrab_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/jumpsuplexgrabcannon_body.ani" schema 1 {
+    source "character/fighter/animation/jumpsuplexgrabcannon_body.ani"
+    source-sha256 "e969279d3eccf02a15799a8bf9087564e4be8e6ec61fbd49e02c33d7a2e1ad29"
+    frame 0 {
+        time 20ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 130
+        offset -294px -385px
+        event "play sound" "HOLD_UP_ELBOW_KICK"
+    }
+    frame 1 {
+        time 110ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 131
+        offset -298px -380px
+        event "offset" "Create Grab Cannon" 74 0 66
+        event "offset" "cancelable" 16 0 23
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 132
+        offset -298px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexgrabcannon_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/jumpsuplexjump_body.ani" schema 1 {
+    source "character/fighter/animation/jumpsuplexjump_body.ani"
+    source-sha256 "5c5e2028760d37f55f49d90b5b24d52ea628244a41b76dc54b7a053f73662cdf"
+    frame 0 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 97
+        offset -248px -380px
+        event "play sound" "FT_SPIRE"
+        event "play sound" "HOLD"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 98
+        offset -248px -380px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 99
+        offset -248px -380px
+        event "offset" "JumpStart" -5 0 -19
+    }
+    frame 3 {
+        time 900ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 99
+        offset -248px -380px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 100
+        offset -248px -380px
+    }
+}
+
+motion "character/fighter/animation/jumpsuplexspin_body.ani" schema 1 {
+    source "character/fighter/animation/jumpsuplexspin_body.ani"
+    source-sha256 "e85161bed105304ad77dde884c5ccf95d458f86408b78e92ccf700b08b5a8aba"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 101
+        offset -179px -343px
+        rotation 1.570796rad
+        hitbox -50 -20 0 100 40 110
+        event "offset" "Create Spin Effect" 0 0 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 101
+        offset -179px -343px
+        scale -1 1
+        rotation 1.570796rad
+        hitbox -50 -20 0 100 40 110
+        event "offset" "Create Spin Effect Opposite" -7 0 3
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 101
+        offset -179px -343px
+        rotation 1.570796rad
+        hitbox -50 -20 0 100 40 110
+        event "offset" "Create Spin Effect" 5 0 5
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 101
+        offset -179px -343px
+        scale -1 1
+        rotation 1.570796rad
+        hitbox -50 -20 0 100 40 110
+        event "offset" "Create Spin Effect Opposite" -5 0 4
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexspin_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexspin_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexspin_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexspin_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/jumpsuplex/jumpsuplexspin_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

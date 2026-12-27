@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/gunblader/animation/crescentmoonslash_body.ani" schema 1 {
+    source "character/gunblader/animation/crescentmoonslash_body.ani"
+    source-sha256 "17a5f403cc76ec9bdcd6898981d35a2759bae64f6a66337f3a2d40f234e6f781"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 80
+        offset -221px -310px
+        damagebox 0 -5 -7 70 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_CRESCENT_MOONSLASH"
+        event "offset" "romanDashCancelByEvasion" 135 0 -107
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -221px -310px
+        damagebox 49 -5 -5 70 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "Move" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 82
+        offset -221px -310px
+        damagebox 70 -5 -9 74 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TACTICAL_AGENT_SWISH"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -221px -310px
+        hitbox -29 -20 -13 302 40 272
+        damagebox 60 -5 -7 64 10 122
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -221px -310px
+        hitbox -29 -20 -13 302 40 272
+        damagebox 60 -5 -6 70 10 119
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -221px -310px
+        hitbox -29 -20 -13 302 40 272
+        damagebox 65 -5 -7 70 10 135
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -221px -310px
+        damagebox 66 -5 -9 70 10 138
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -221px -310px
+        damagebox 63 -5 -7 70 10 137
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -221px -310px
+        damagebox 63 -5 -5 70 10 134
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/crescentmoonslash/crescentmoonslash_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/crescentmoonslash/crescentmoonslash_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

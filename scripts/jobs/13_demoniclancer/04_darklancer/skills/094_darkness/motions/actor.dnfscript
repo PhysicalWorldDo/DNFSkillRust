@@ -1,0 +1,65 @@
+namespace extension
+
+motion "character/demoniclancer/animation/darknessstartbody.ani" schema 1 {
+    source "character/demoniclancer/animation/darknessstartbody.ani"
+    source-sha256 "777b7c3401e6770a300740765e5a7be658d32e3fa002f2a883a1db6c7fb33ebb"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -31 -5 -6 57 10 68
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 45 45 45 255
+        damagebox -31 -5 -6 57 10 68
+        event "play sound" "R_DL_DARKNESS"
+        event "play sound" "DARKNESS_CAST"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 95 95 95 255
+        damagebox -31 -5 -6 57 10 68
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 128 128 128 255
+        damagebox -31 -5 -6 57 10 68
+        event "offset" "BuffEnable" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 152 152 152 255
+        damagebox -31 -5 -6 57 10 68
+    }
+    frame 5 {
+        time 320ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        alpha 1
+        event "rgba" 196 196 196 255
+        damagebox -31 -5 -6 57 10 68
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkness/darknessstartfront_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

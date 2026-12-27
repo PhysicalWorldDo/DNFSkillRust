@@ -1,0 +1,247 @@
+namespace extension
+
+motion "character/swordman/atanimation/snakedance1.ani" schema 1 {
+    source "character/swordman/atanimation/snakedance1.ani"
+    source-sha256 "05b68b1a06dfc28dc5d5ad6666cda875d2e4448a4bea8ba835cd173a4fd0b3f6"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 64
+        offset -248px -379px
+        damagebox -28 -5 11 40 10 40
+        damagebox -28 -5 51 58 10 20
+        damagebox -28 -5 -5 20 10 16
+        damagebox 12 -5 -5 18 10 36
+        damagebox -8 -5 71 20 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -21 0 66
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -248px -379px
+        damagebox -9 -5 4 40 10 60
+        damagebox -29 -5 -5 20 10 49
+        damagebox 31 -5 -5 10 10 29
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -18 0 33
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 66
+        offset -248px -379px
+        damagebox 32 -5 25 32 10 40
+        damagebox -28 -5 5 80 10 20
+        damagebox -28 -5 -4 20 10 9
+        damagebox 12 -5 -4 40 10 9
+        damagebox 12 -5 25 20 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 55 0 60
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -248px -379px
+        damagebox 33 -5 26 31 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 51 0 61
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -248px -379px
+        damagebox 33 -5 27 31 10 40
+        damagebox -27 -5 7 80 10 20
+        damagebox -27 -5 -5 20 10 12
+        damagebox 13 -5 -5 20 10 12
+        damagebox 13 -5 27 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance1_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance1_03.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/snakedance2.ani" schema 1 {
+    source "character/swordman/atanimation/snakedance2.ani"
+    source-sha256 "18b91f6522299ae1ee69fc2051d55762c8ab7d7e3b7369af34f77bb159b59483"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 91
+        offset -300px -377px
+        damagebox -56 -7 -6 40 15 109
+        damagebox -16 -7 3 14 15 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -51 0 92
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 114
+        offset -268px -374px
+        hitbox -110 -20 -2 140 40 125
+        damagebox -22 -7 18 40 15 80
+        damagebox -42 -7 -6 20 15 24
+        damagebox -62 -7 58 40 15 20
+        damagebox 18 -7 18 15 15 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 0 0 89
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 115
+        offset -268px -378px
+        hitbox -28 -20 -7 350 40 125
+        damagebox -14 -7 6 60 15 40
+        damagebox 6 -7 46 62 15 20
+        damagebox -34 -7 -6 20 15 32
+        damagebox 26 -7 -6 20 15 12
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CLAWBLADE_01"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -2 0 44
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 116
+        offset -268px -378px
+        hitbox -28 -20 -7 350 40 125
+        damagebox -14 -7 6 60 15 40
+        damagebox 6 -7 46 62 15 20
+        damagebox -34 -7 -6 20 15 32
+        damagebox 26 -7 -6 20 15 12
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -3 0 42
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance3_slash_02.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance3_bot.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance3_top.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance3_smoke_01.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/atanimation/snakedance3.ani" schema 1 {
+    source "character/swordman/atanimation/snakedance3.ani"
+    source-sha256 "2eabdb62f4f76ee5a94bd4672e41b590a832e20b8e87a9a6f2de535ce7f7f843"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 114
+        offset -268px -374px
+        damagebox -22 -7 18 40 15 80
+        damagebox -42 -7 -6 20 15 24
+        damagebox -62 -7 58 40 15 20
+        damagebox 18 -7 18 15 15 20
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -248px -379px
+        damagebox 33 -5 26 34 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 48 0 60
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -248px -379px
+        damagebox 11 -5 4 60 10 60
+        damagebox -29 -5 -5 20 10 9
+        damagebox 31 -5 -5 20 10 9
+        damagebox -29 -5 4 40 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 18 0 32
+        event "offset" "EnableCancelAfterDelaySnakeSwordSkills" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -248px -379px
+        damagebox 12 -5 5 60 10 40
+        damagebox 12 -5 45 61 10 20
+        damagebox -28 -5 -5 20 10 10
+        damagebox 32 -5 -5 20 10 10
+        damagebox -28 -5 5 40 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 20 0 32
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -248px -379px
+        damagebox 12 -5 3 60 10 40
+        damagebox 32 -5 43 42 10 20
+        damagebox -28 -5 -5 20 10 8
+        damagebox 32 -5 -5 20 10 8
+        damagebox -28 -5 3 40 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 23 0 32
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 162
+        offset -231px -379px
+        damagebox -5 -5 10 40 10 80
+        damagebox -25 -5 -6 20 10 36
+        damagebox 15 -5 -6 25 10 16
+        damagebox 35 -5 50 5 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 34 0 55
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance2_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance2_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsnakedance/snakedance2_03.ani"
+        kind add
+        layer-id 10002
+    }
+}

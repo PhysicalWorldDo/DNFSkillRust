@@ -1,0 +1,197 @@
+namespace extension
+
+motion "character/knight/animation/sighoflifevp.ani" schema 1 {
+    source "character/knight/animation/sighoflifevp.ani"
+    source-sha256 "16c4b52ca4f0e14c3f555b66aa5a2854c4099187c7ce33e9957f6d4826ce339b"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 51
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 53
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+        event "play sound" "KN_VO_SIGN_OF_LIFE_VP2_01"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -249px -382px
+        damagebox -26 -5 -3 87 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SIGNOFLIFE_SMASH"
+        event "shake" {
+            field "time" 20
+            field "power" 20
+            field "only me" 1
+            field "only in screen" 0
+        }
+        event "offset" "create exp" 0 0 0
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/signoflife/vp_effect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/signoflifecast.ani" schema 1 {
+    source "character/knight/animation/signoflifecast.ani"
+    source-sha256 "5a3cbdc64df6ac66c1597f6242c1bb97a05dc641fdf8610f9e93a5ad26e16881"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 114
+        offset -249px -382px
+        damagebox -37 -5 -4 62 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SIGNOFLIFE_01"
+        event "play sound" "SIGNOFLIFE_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 115
+        offset -249px -382px
+        damagebox -36 -5 -4 62 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 119
+        offset -249px -382px
+        damagebox -43 -5 -4 64 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -43 -5 -4 64 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/cast_loop01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/signoflifeend.ani" schema 1 {
+    source "character/knight/animation/signoflifeend.ani"
+    source-sha256 "a0ed0cf0cf751ae4034f7e28324c3e7f26e1cf27a4b25fb72de6fc08316811a8"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -249px -382px
+        damagebox -26 -5 -3 87 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SIGNOFLIFE_03"
+        event "play sound" "SIGNOFLIFE_SMASH"
+        event "shake" {
+            field "time" 20
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "createExp" 116 0 0
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/move_slashend.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/signoflifemove.ani" schema 1 {
+    source "character/knight/animation/signoflifemove.ani"
+    source-sha256 "9cdb9201ae21d830b6ac0df82fce8485d3004e3dec67fd351ecebc575da19254"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -249px -382px
+        damagebox -19 -5 -3 64 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SIGNOFLIFE_02"
+        event "play sound" "SIGNOFLIFE_JUMP"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 92
+        offset -249px -382px
+        damagebox -17 -5 1 50 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 93
+        offset -249px -382px
+        damagebox -50 -5 20 83 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 94
+        offset -249px -382px
+        damagebox -39 -5 15 78 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -382px
+        damagebox -26 -5 -3 91 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/move_slash.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/cast_enddust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

@@ -1,0 +1,166 @@
+namespace extension
+
+motion "character/priest/atanimation/talismanoftimebomb.ani" schema 1 {
+    source "character/priest/atanimation/talismanoftimebomb.ani"
+    source-sha256 "fc732bb92c29022851f132c5d741adc4a8344e18083893cd67d53c4660eb72c7"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -14 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable nocast skill" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -14 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_TALISMAN_TIMEBOMB"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -26 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TALISMAN_TIMEBOMB_READY"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -26 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -24 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -24 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -26 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -14 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TALISMAN_TIMEBOMB_THROW"
+        event "offset" "shoot" 50 1 95
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -14 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -14 -5 -4 34 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_start_talisman.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_start_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_start_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/talismanoftimebomb_jump.ani" schema 1 {
+    source "character/priest/atanimation/talismanoftimebomb_jump.ani"
+    source-sha256 "302940c6939069eb38018e0971bb0bacfa9a7e770b23654ae21105773200b408"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 126
+        offset -216px -290px
+        damagebox -2 -5 10 42 10 100
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 127
+        offset -216px -290px
+        damagebox -14 -5 15 42 10 96
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 129
+        offset -216px -290px
+        damagebox -25 -5 3 39 10 92
+        event "offset" "jump shoot" 23 0 55
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 130
+        offset -216px -290px
+        damagebox -24 -5 5 43 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_jump_talisman.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_jump_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/attalismanoftimebomb/talisman_jump_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

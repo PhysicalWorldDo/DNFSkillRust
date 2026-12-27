@@ -1,0 +1,187 @@
+namespace extension
+
+motion "character/gunner/animation/stingerexready.ani" schema 1 {
+    source "character/gunner/animation/stingerexready.ani"
+    source-sha256 "f6756150b29d737153cd9f75f7b10583f6669ec4b0220178e62d7596c475ea94"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 148
+        offset -248px -375px
+        damagebox 7 -5 59 42 10 44
+        damagebox 12 -5 2 20 10 56
+        damagebox -14 -5 0 24 10 28
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 149
+        offset -248px -375px
+        damagebox 5 -5 81 38 10 26
+        damagebox -20 -5 64 28 10 20
+        damagebox 22 -5 60 28 10 20
+        damagebox 8 -5 4 20 10 56
+        damagebox 36 -5 36 20 10 24
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 150
+        offset -248px -375px
+        hitbox -61 -15 72 125 30 129
+        damagebox 9 -5 79 32 10 40
+        damagebox 16 -5 4 20 10 76
+        damagebox 40 -5 66 36 10 20
+        damagebox 68 -5 38 20 10 28
+        damagebox 42 -5 116 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 151
+        offset -248px -375px
+        hitbox 12 -15 58 109 30 117
+        damagebox 21 -5 59 38 10 52
+        damagebox 14 -5 0 70 10 58
+        damagebox 60 -5 88 22 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 151
+        offset -248px -375px
+        hitbox 12 -15 58 109 30 104
+        damagebox 25 -5 55 30 10 60
+        damagebox 16 -5 0 70 10 54
+        damagebox 58 -5 88 28 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fm92stingersw/weaponready.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/fm92stingersw/hitonsubweapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/animation/stingerexshot.ani" schema 1 {
+    source "character/gunner/animation/stingerexshot.ani"
+    source-sha256 "c4bb1444f737aa1ef2b364112d9429936fc20ac2ba32a6ca6bab029e4d8eb38e"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 152
+        offset -248px -375px
+        damagebox 9 -5 53 38 10 48
+        damagebox 4 -5 4 80 10 48
+        damagebox 50 -5 78 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 153
+        offset -248px -375px
+        damagebox 19 -5 55 28 10 60
+        damagebox 10 -5 2 74 10 52
+        damagebox 48 -5 84 28 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 250ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 154
+        offset -248px -375px
+        damagebox 19 -5 57 28 10 52
+        damagebox 10 -5 2 72 10 54
+        damagebox 48 -5 80 28 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fm92stingersw/weaponshoot.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/stingershotadd.ani" schema 1 {
+    source "character/gunner/animation/stingershotadd.ani"
+    source-sha256 "8c7fc164380935f03bfcc1f8a81cd6b56a1cce725fd66764b02f30b88780b3fe"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 152
+        offset -248px -375px
+        damagebox 9 -5 53 38 10 48
+        damagebox 4 -5 4 80 10 48
+        damagebox 50 -5 78 20 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 152
+        offset -256px -375px
+        damagebox 1 -5 53 38 10 48
+        damagebox -4 -5 4 80 10 48
+        damagebox 42 -5 78 20 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "stinger add input enable" 114 0 8
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 153
+        offset -248px -375px
+        damagebox 19 -5 55 28 10 60
+        damagebox 10 -5 2 74 10 52
+        damagebox 48 -5 84 28 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 154
+        offset -248px -375px
+        damagebox 19 -5 57 28 10 52
+        damagebox 10 -5 2 72 10 54
+        damagebox 48 -5 80 28 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/stinger/stingershotadd_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/stinger/stingershotadd_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/stinger/stingershotadd_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+}

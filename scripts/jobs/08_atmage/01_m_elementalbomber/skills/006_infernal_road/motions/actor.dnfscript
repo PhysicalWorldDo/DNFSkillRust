@@ -1,0 +1,144 @@
+namespace extension
+
+motion "character/mage/atanimation/fireroadcast1.ani" schema 1 {
+    source "character/mage/atanimation/fireroadcast1.ani"
+    source-sha256 "8b7f0345251f10fd154cf4eb1abb083f1b1ccaee1be8dc88a1d84f47daa82a16"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "set flag" 1
+        event "offset" "CreateFireRoadEffect" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "FIREROAD_01"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atfireroad/02_cast_noraml_1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atfireroad/03_cast_dodge_1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/atanimation/fireroadcast2.ani" schema 1 {
+    source "character/mage/atanimation/fireroadcast2.ani"
+    source-sha256 "a87edda9a88a9f3c8f120147ab700959a1bc33a26ef7763f8f7562d92aa71ffe"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 68
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "FIREROAD_02"
+    }
+    frame 4 {
+        time 500ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfireroad/02_cast_noraml_2.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfireroad/03_cast_dodge_2.ani"
+        kind add
+        layer-id 10002
+    }
+}

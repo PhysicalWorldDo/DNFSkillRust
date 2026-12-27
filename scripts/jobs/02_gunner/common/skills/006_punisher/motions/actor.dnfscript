@@ -1,0 +1,168 @@
+namespace extension
+
+motion "character/gunner/animation/treadcreatesub.ani" schema 1 {
+    source "character/gunner/animation/treadcreatesub.ani"
+    source-sha256 "6b3fe44b6a945a978b885165ead1f90801105f3ec1bcefe1c40f7bf31683dbda"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 166
+        offset -248px -375px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 167
+        offset -248px -375px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 168
+        offset -248px -375px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 169
+        offset -248px -375px
+        event "offset" "create Stylish Sub" 60 0 0
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 170
+        offset -248px -375px
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 171
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/animation/treadshoot.ani" schema 1 {
+    source "character/gunner/animation/treadshoot.ani"
+    source-sha256 "c6f21a5b635b8192e79690c4e9d35f67cf4bea861d2793152e9107f509c800ab"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 173
+        offset -248px -375px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 174
+        offset -248px -375px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 175
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/animation/treadstepback.ani" schema 1 {
+    source "character/gunner/animation/treadstepback.ani"
+    source-sha256 "e37dad984d076d21ecd4e1b8a7e4f27d83b2531bde7b61241d26be67e7a6bffe"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 176
+        offset -248px -375px
+        event "play sound" "R_GN_PUNISHER_END"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 177
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/animation/treadstepon.ani" schema 1 {
+    source "character/gunner/animation/treadstepon.ani"
+    source-sha256 "e1639baa39b2fcea2087b0215fa0d504e050d7bf67e4785ef62bfe966266a95f"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 166
+        offset -248px -375px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 167
+        offset -248px -375px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 168
+        offset -248px -375px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 169
+        offset -248px -375px
+        event "offset" "create Basic Sub" 60 0 0
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 170
+        offset -248px -375px
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 171
+        offset -248px -375px
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 172
+        offset -248px -375px
+        event "offset" "sound of taking out a gun" 0 0 0
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 173
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/treadshootdust2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/tread.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/animation/trytread.ani" schema 1 {
+    source "character/gunner/animation/trytread.ani"
+    source-sha256 "aea6b92aaba4d69be29cac635dc980aa203139965ccacc93311873d2f1fd3e8c"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 165
+        offset -248px -375px
+        damagebox -4 -5 -2 22 10 124
+        damagebox 10 1 80 33 4 20
+        damagebox -34 2 43 35 3 11
+        damagebox -22 -5 77 23 5 32
+        event "play sound" "GN_PUNISHER"
+        event "play sound" "PUNISHER_SWING"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 166
+        offset -248px -375px
+        hitbox 18 -10 21 52 20 63
+        damagebox 3 -5 0 24 10 125
+        damagebox -23 -5 90 29 10 26
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/trytread.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,88 @@
+namespace extension
+
+motion "character/mage/atanimation/windiness_casting_body.ani" schema 1 {
+    source "character/mage/atanimation/windiness_casting_body.ani"
+    source-sha256 "6b7164a0b5447393163a225901c45bbb3d2047e13a5bf6e3d40e621c4d601b02"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 148
+        offset -248px -378px
+        damagebox -18 -5 -6 38 10 104
+        event "play sound" "R_MW_WINDINESS"
+        event "play sound" "WINDINESS"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 149
+        offset -248px -378px
+        damagebox -28 -5 -6 49 10 101
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -248px -378px
+        damagebox -30 -5 -6 53 10 94
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -248px -378px
+        damagebox -30 -5 -6 53 10 94
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 152
+        offset -248px -378px
+        damagebox -29 -5 -6 53 10 103
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -248px -378px
+        damagebox -28 -5 -6 49 10 103
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -248px -378px
+        damagebox -26 -5 -6 48 10 103
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -248px -378px
+        damagebox -28 -5 -6 49 10 103
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atwindiness/windiness_casting_behind.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atwindiness/windiness_casting_front.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atwindiness/windiness_casting_glow.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atwindiness/windiness_casting_addeffect.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}

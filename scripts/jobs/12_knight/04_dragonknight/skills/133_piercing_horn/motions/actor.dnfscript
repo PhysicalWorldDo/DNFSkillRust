@@ -1,0 +1,336 @@
+namespace extension
+
+motion "character/knight/animation/bursthorn_attack_body.ani" schema 1 {
+    source "character/knight/animation/bursthorn_attack_body.ani"
+    source-sha256 "f0e70dadf0d5932ac2af72ebcc2e18b4317d71ca6ae850c376a81f9d4dd0f4d5"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -249px -382px
+        hitbox 0 -30 11 253 60 88
+        damagebox -23 -5 -3 109 10 77
+        event "damage type" "NORMAL"
+        event "play sound" "BURSTHORN_STAB"
+        event "shake" {
+            field "time" 200
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -249px -382px
+        hitbox 2 -30 11 292 60 93
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        hitbox 0 -30 11 304 60 99
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        hitbox 0 -30 11 308 60 89
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornattackbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornattackbody_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/bursthorn_end_body.ani" schema 1 {
+    source "character/knight/animation/bursthorn_end_body.ani"
+    source-sha256 "c1ec5f0d1db9be148b778ef960a25ccc02b10054172b73a6cafd391b51d4805c"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        damagebox -34 -5 -3 63 10 85
+        event "damage type" "NORMAL"
+        event "offset" "EnableDragonSmash" 47 0 25
+        event "offset" "EnableDragonBurst" 47 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornend_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornend_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornend_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornend_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornend_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/bursthorn_loop_body.ani" schema 1 {
+    source "character/knight/animation/bursthorn_loop_body.ani"
+    source-sha256 "f256f8953cedaa276150fdc46918cd2e24879cdcc53f7bc8f59e7f7760859919"
+    frame 0 {
+        time 800ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornloop_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornloop_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornloop_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/bursthorn_ready_body.ani" schema 1 {
+    source "character/knight/animation/bursthorn_ready_body.ani"
+    source-sha256 "9ba21bdb4b6c0afd98f0885dfa5824f40edb915938e70b4cde10020d74a52240"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        event "damage type" "NORMAL"
+        event "play sound" "R_KN_BURSTHORN"
+        event "play sound" "BURSTHORN_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        damagebox -34 -5 -3 63 10 85
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornready_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/bursthornjumpattackbody_body.ani" schema 1 {
+    source "character/knight/animation/bursthornjumpattackbody_body.ani"
+    source-sha256 "2373cd46a7d6a641f24ce3f1cb62c9b86dacf6fcd186a23cf3c7f3c073216d39"
+    frame 0 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -26 -5 12 62 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_BURSTHORN_AIR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -26 -5 12 62 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -244px -362px
+        damagebox -12 -5 6 46 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -244px -362px
+        damagebox -12 -5 8 46 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -244px -362px
+        damagebox -10 -5 6 52 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURSTHORN_WHOOSH"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -244px -362px
+        damagebox -40 -5 12 66 10 78
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "shoot" 43 0 33
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -244px -362px
+        damagebox -40 -5 12 84 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -244px -362px
+        damagebox -38 -5 12 56 10 94
+        event "damage type" "SUPERARMOR"
+        event "offset" "rebound" 34 0 43
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -244px -362px
+        damagebox -26 -5 10 44 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -244px -362px
+        damagebox -26 -5 12 40 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -26 -5 12 62 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -26 -5 12 62 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -26 -5 12 62 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/bursthorn/bursthornjumpattackbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

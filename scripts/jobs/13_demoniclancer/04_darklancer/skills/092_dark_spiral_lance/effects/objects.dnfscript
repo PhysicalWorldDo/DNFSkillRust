@@ -1,0 +1,531 @@
+namespace extension
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearattackbox.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearattackbox.ani"
+    source-sha256 "2e84c4bee57a085654b757c4f39d75e166d4715bdd2e25ee194271e872a74823"
+    frame 0 {
+        time 80ms
+        hitbox -89 -20 -40 134 40 95
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crack_01.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crack_01.ani"
+    source-sha256 "79a04cd4f9fd91ea200dafd65a47703958ee1908caa15e407ca21b31f96ec557"
+    frame 0 {
+        time 900ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 0
+        offset -78px -53px
+        event "interpolation" 1
+        event "shake" {
+            field "time" 80
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 300ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 0
+        offset -78px -53px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 0
+        offset -78px -53px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crack_02.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crack_02.ani"
+    source-sha256 "6c483a6455637ae62a9ec4dce367d72a67f0b6ef08995a8649ed1915ff951780"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        scale 1.25 1.25
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        scale 1.3 1.3
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        scale 1.35 1.35
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Shockwave.img" 0
+        offset -117px -50px
+        scale 1.37 1.37
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crackdodge.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crackdodge.ani"
+    source-sha256 "ac11e8a2a2c060a0d870808a6edcded4e681c5eb0b8141d564f247b8b2d15709"
+    frame 0 {
+        time 300ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 1
+        offset -78px -53px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 1
+        offset -78px -53px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 1
+        offset -78px -53px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_floorlightning01.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_floorlightning01.ani"
+    source-sha256 "c40890a6748176443119d25d2736b274cd47b895a1ffbdf692c951c69a7c96fc"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 0
+        offset -134px -79px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 1
+        offset -134px -79px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 2
+        offset -134px -79px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 3
+        offset -134px -79px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 4
+        offset -134px -79px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 5
+        offset -134px -79px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 6
+        offset -134px -79px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning.img" 7
+        offset -134px -79px
+    }
+    frame 8 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windbottom.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_shockback.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_spearlight.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_crackdodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_wind.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_floorlightning02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_glow.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_floorlightning02.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_floorlightning02.ani"
+    source-sha256 "5fb20f1dd51e9be5a310ddf73cabecd910d08ab25b6a0af8ab78f31270d721ce"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 0
+        offset -70px -75px
+        alpha 1
+        event "rgba" 198 0 124 255
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 1
+        offset -70px -75px
+        alpha 1
+        event "rgba" 198 0 124 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 2
+        offset -70px -75px
+        alpha 1
+        event "rgba" 198 0 124 255
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 3
+        offset -70px -75px
+        alpha 1
+        event "rgba" 198 0 124 255
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 4
+        offset -70px -75px
+        alpha 0.8470588235294118
+        event "rgba" 198 0 124 216
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 5
+        offset -70px -75px
+        alpha 0.6980392156862745
+        event "rgba" 198 0 124 178
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/05FloorLightning2.img" 6
+        offset -70px -75px
+        alpha 0.2980392156862745
+        event "rgba" 198 0 124 76
+    }
+    frame 7 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_glow.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_glow.ani"
+    source-sha256 "e9c77754fb761d87d6c82108cf816d3f23310666ec30150c65601d9e06d288bb"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Glow2.img" 0
+        offset -58px -44px
+        alpha 1
+        event "rgba" 107 0 165 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Glow2.img" 0
+        offset -58px -44px
+        alpha 0.8
+        event "rgba" 107 0 165 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Glow2.img" 0
+        offset -58px -44px
+        alpha 0.6
+        event "rgba" 107 0 165 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Glow2.img" 0
+        offset -58px -44px
+        alpha 0.4
+        event "rgba" 107 0 165 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/Glow2.img" 0
+        offset -58px -44px
+        alpha 0.2
+        event "rgba" 107 0 165 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_shockback.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_shockback.ani"
+    source-sha256 "be8bf3ab60b46dfcb3cb51ef3ff6d7a6e87768fe5401b6ea4724d22da472bf3a"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/02ShockBack.img" 0
+        offset -56px -106px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/02ShockBack.img" 1
+        offset -56px -106px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/02ShockBack.img" 2
+        offset -56px -106px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/02ShockBack.img" 3
+        offset -56px -106px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/02ShockBack.img" 4
+        offset -56px -106px
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_spearlight.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_spearlight.ani"
+    source-sha256 "f70133e43f876d3b6205000006de37bea44b1c895c2bcdcd9081ea5fa35545eb"
+    frame 0 {
+        time 300ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 8
+        offset -76px -51px
+        scale 2 2
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 8
+        offset -76px -51px
+        scale 2 2
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/SpearManship/Crack.img" 8
+        offset -76px -51px
+        scale 2 2
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_wind.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_wind.ani"
+    source-sha256 "7e0b2d7586397b9cfb847e054d8a14b1f224f21f565d5eca2f3839cf5746f92f"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/10WindTwist2.img" 0
+        offset -130px -127px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/10WindTwist2.img" 1
+        offset -130px -127px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/HelixSpear/10WindTwist2.img" 2
+        offset -130px -127px
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windbottom.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windbottom.ani"
+    source-sha256 "5a646ed5e92d6f007fa7643373402cd4d7669e9804e98474d7a1dccf50a6898c"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/04WindBottom.img" 0
+        offset -105px -79px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/04WindBottom.img" 1
+        offset -105px -79px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/04WindBottom.img" 2
+        offset -105px -79px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/04WindBottom.img" 3
+        offset -105px -79px
+    }
+    frame 4 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop01.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop01.ani"
+    source-sha256 "60c2d8f1e860b7e6c02ec627d716efc257c53b4e1e088880bc361e5848a9393c"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop1.img" 0
+        offset -102px -44px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop1.img" 1
+        offset -102px -44px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop1.img" 2
+        offset -102px -44px
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop02.ani" schema 1 {
+    source "passiveobject/character/demoniclancer/animation/helixspear/helixspearfloorhit_windtop02.ani"
+    source-sha256 "e80ea3566241a3724f3614f3d35a47052a2305d8acc42387cb7dc37be1463f6a"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop2.img" 0
+        offset -14px -101px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop2.img" 1
+        offset -14px -101px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Effect/HelixSpear/11WindTop2.img" 2
+        offset -14px -101px
+    }
+    frame 3 {
+        time 80ms
+    }
+}

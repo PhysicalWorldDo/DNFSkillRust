@@ -1,0 +1,63 @@
+namespace extension
+
+motion "character/knight/animation/resonanceslash_03.ani" schema 1 {
+    source "character/knight/animation/resonanceslash_03.ani"
+    source-sha256 "1f6ba7426718c78b188fdfb8d7676f58e56ad63df2c7aa081d948c326b6d36c6"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 84
+        offset -249px -382px
+        damagebox -15 -40 -3 49 80 94
+        damagebox -15 -5 -3 49 10 94
+        event "play sound" "KN_RESONANCE"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 85
+        offset -249px -382px
+        damagebox -14 -5 -3 47 10 105
+        event "offset" "CreateSwordEffect" 0 1 0
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 86
+        offset -249px -382px
+        damagebox -10 -5 -3 43 10 110
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 87
+        offset -249px -382px
+        hitbox -100 -49 -1 289 100 160
+        damagebox -32 -5 -3 56 10 79
+        event "play sound" "R_DSWD"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 88
+        offset -249px -382px
+        hitbox -117 -50 -5 280 100 160
+        damagebox -33 -5 -3 58 10 82
+        event "offset" "Final Attack Cancel" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 89
+        offset -249px -382px
+        damagebox -33 -5 -3 58 10 83
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 90
+        offset -249px -382px
+        damagebox -33 -5 -3 58 10 83
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/resonance/resonanceslash_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

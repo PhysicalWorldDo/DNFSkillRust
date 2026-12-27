@@ -1,0 +1,1243 @@
+namespace extension
+
+motion "character/mage/animation/layofprimitive_dissolution_body_01.ani" schema 1 {
+    source "character/mage/animation/layofprimitive_dissolution_body_01.ani"
+    source-sha256 "0dc6e7f0f6ad023eaf2ff509baf889f47dcca1da714480dc4d1c98b564ba24f6"
+    frame 0 {
+        time 43ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 64 32 16
+        event "interpolation" 1
+        event "play sound" "PRECENCIA_CHANGE_END"
+    }
+    frame 1 {
+        time 43ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 15
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 128 64 32
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 16
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_dissolution_body_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_dissolution_body_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/layofprimitive_end_attack_02.ani" schema 1 {
+    source "character/mage/animation/layofprimitive_end_attack_02.ani"
+    source-sha256 "ea589d44b705b392debb2da69c2f331893b1f888234ed21c28c0b0e74768293d"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 62
+        offset -330px -416px
+        damagebox -22 -5 29 89 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_3_SHOT"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -1 0 5
+        event "offset" "playGroupSound2" 0 0 0
+        event "coord" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 62
+        offset -330px -416px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox -22 -5 29 89 10 100
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 60
+            field "out time" 120
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "flash" {
+            field "in time" 30
+            field "stay time" 90
+            field "out time" 30
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 30
+            field "only me" 1
+            field "shake type" "RANDOM"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 63
+        offset -330px -416px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox -12 -5 25 89 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox -12 -5 25 87 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 38ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        damagebox -12 -5 25 87 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 38ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 115ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 38ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "return mage" 0 0 10
+    }
+    frame 8 {
+        time 38ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 64
+        offset -330px -416px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_01.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_01_add.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_02_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_08.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer10" {
+        order 10
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_09.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_10.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_11.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_12.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_13.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_14.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_15.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer17" {
+        order 17
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_16.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer18" {
+        order 18
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_17.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer19" {
+        order 19
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_18.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_19.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_20.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_21.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer23" {
+        order 23
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_22.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer24" {
+        order 24
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_23.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer25" {
+        order 25
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_24.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer26" {
+        order 26
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_25.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_26.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer28" {
+        order 28
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_27.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer29" {
+        order 29
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_28.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer30" {
+        order 30
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_29.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer31" {
+        order 31
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_30.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer32" {
+        order 32
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_end_attack_31.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+}
+
+motion "character/mage/animation/layofprimitive_loop_body_00.ani" schema 1 {
+    source "character/mage/animation/layofprimitive_loop_body_00.ani"
+    source-sha256 "adaea80146d62fe9124bce11054c89c69383764e0d76e86af6717bd97000187f"
+    frame 0 {
+        time 55ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -416px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -417px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 55ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -416px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 55ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -417px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 55ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -354px -416px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -417px
+        rotation -0.3490658rad
+        damagebox -38 -5 15 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_00_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_01_add.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_04.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_05.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_06.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_07.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_loop_body_08.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+}
+
+motion "character/mage/animation/layofprimitive_start_body_01.ani" schema 1 {
+    source "character/mage/animation/layofprimitive_start_body_01.ani"
+    source-sha256 "f002a712619b7ff6106493aef90d3d9f8f54b7f052a5e36b0b69059c4886fff6"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        event "interpolation" 1
+        event "play sound" "PRECENCIA_CHANGE_SHORT"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 128 64 32
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 64 32 16
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 50
+            field "stay time" 100
+            field "out time" 100
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_start_body_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_start_body_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_start_front_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_start_back_08.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/mage/animation/layofprimitive_summon_attack_05.ani" schema 1 {
+    source "character/mage/animation/layofprimitive_summon_attack_05.ani"
+    source-sha256 "469a480f58f031e7be98ed167fce654420c57bbed43415147e3acb187cc92fc8"
+    frame 0 {
+        time 29ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 82
+        offset -344px -438px
+        damagebox -21 -5 14 80 10 129
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 1100
+            field "out time" 180
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "playGroupSound1" 0 0 0
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_1_CAST"
+    }
+    frame 1 {
+        time 29ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 82
+        offset -344px -438px
+        damagebox -21 -5 14 80 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 83
+        offset -375px -436px
+        damagebox -56 -5 5 81 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 84
+        offset -375px -436px
+        hitbox -169 -75 -14 387 150 246
+        damagebox -32 -5 8 63 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 85
+        offset -374px -436px
+        hitbox -169 -75 -14 387 150 246
+        damagebox -30 -5 22 54 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 86
+        offset -374px -436px
+        hitbox -169 -75 -14 387 150 246
+        damagebox -30 -5 22 54 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 87
+        offset -374px -436px
+        hitbox -169 -75 -14 387 150 246
+        damagebox -30 -5 22 54 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 59ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 87
+        offset -374px -436px
+        damagebox -30 -5 22 54 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 88
+        offset -374px -436px
+        damagebox -58 -5 20 54 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 40
+        offset -343px -438px
+        damagebox -49 -5 17 53 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 41
+        offset -343px -438px
+        damagebox -49 -5 17 53 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 20ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 42
+        offset -343px -438px
+        damagebox -43 -5 9 60 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 20ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 43
+        offset -343px -438px
+        damagebox -38 -5 9 55 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 20ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 44
+        offset -343px -438px
+        damagebox -38 -5 9 55 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -45 -5 8 53 10 113
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+    }
+    frame 15 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 48 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_2_SPEAR"
+    }
+    frame 16 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 48 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 53 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 52 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 52 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 52 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 52 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 22 {
+        time 15ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -355px -418px
+        rotation -0.3490658rad
+        damagebox -40 -5 8 52 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_00.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_01.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_02.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_04.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_04_add.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_05_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer8" {
+        order 8
+        start-frame 15
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer9" {
+        order 9
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_07.ani"
+        kind no-apply-global-alpha
+        layer-id 10004
+    }
+    layer "layer10" {
+        order 10
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_07_add.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_10.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer13" {
+        order 13
+        start-frame 19
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer14" {
+        order 14
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_12.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer15" {
+        order 15
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_13.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer16" {
+        order 16
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_14.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer17" {
+        order 17
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_15.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer18" {
+        order 18
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/layofprimitive_summon_attack_16.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/layofprimitivenewbody_body.ani" schema 1 {
+    source "character/mage/animation/layofprimitivenewbody_body.ani"
+    source-sha256 "4ebc3ff69fd373305003233918c2797d046ea08fc0c29665d294babc07c60249"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 148
+        offset -270px -378px
+        damagebox -26 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_WZ_VO_PRECENCIA_LAY_OF_PRIMITIVE_01"
+        event "offset" "precenciaTransformEffect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 149
+        offset -270px -378px
+        damagebox -26 -5 9 21 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 150
+        offset -270px -378px
+        damagebox -26 -5 9 21 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_SLASH"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -270px -378px
+        hitbox -219 -71 -19 589 140 201
+        damagebox 0 -5 16 36 10 49
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 180
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -270px -378px
+        hitbox -219 -71 -19 589 140 201
+        damagebox 0 -5 16 36 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "chaserAbsrobEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -270px -378px
+        hitbox -219 -71 -19 589 140 201
+        damagebox -6 -5 16 42 10 43
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -270px -378px
+        hitbox -104 -41 -19 474 78 201
+        damagebox -6 -5 16 42 10 43
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 99
+        offset -248px -378px
+        damagebox -19 -5 5 24 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_CHASER"
+    }
+    frame 8 {
+        time 60ms
+        damagebox -15 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_SPEAR_SPIN"
+    }
+    frame 9 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "scrollStart" 0 0 0
+    }
+    frame 17 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 60ms
+        damagebox -9 -5 9 25 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -269px -378px
+        damagebox -15 -5 11 25 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_WZ_VO_PRECENCIA_LAY_OF_PRIMITIVE_02"
+        event "play sound" "PRECENCIA_LAYOFPRIMITIVE_SHOT"
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 101
+        offset -267px -378px
+        damagebox -7 -5 10 38 10 35
+        event "damage type" "SUPERARMOR"
+        event "offset" "attackEffect" 110 -45 0
+        event "offset" "bodySmoke" -40 30 0
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 155
+        offset -267px -378px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 320
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 155
+        offset -267px -378px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+        event "offset" "attckSmokeBack" -100 -45 0
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 155
+        offset -267px -378px
+        hitbox -52 -100 -68 1100 200 307
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 26 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 155
+        offset -267px -378px
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 27 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 155
+        offset -267px -378px
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 28 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 156
+        offset -267px -378px
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 29 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 157
+        offset -267px -378px
+        damagebox 17 -5 10 42 10 33
+        event "damage type" "SUPERARMOR"
+        event "offset" "precenciaEndEffect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_05.ani"
+        kind no-apply-global-alpha
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/layofprimitive/new/layofprimitivenewbody_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}

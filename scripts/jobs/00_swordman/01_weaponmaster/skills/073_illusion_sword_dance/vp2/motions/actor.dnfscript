@@ -1,0 +1,45 @@
+namespace legacy
+
+motion "character/swordman/animation/illusionslash_vp2.ani" schema 1 {
+    source "character/swordman/animation/illusionslash_vp2.ani"
+    source-sha256 "9f57dc7f4bd123efa40fd435feb41813600970d40410eab60b6e6a555932243c"
+    frame 0 {
+        time 140ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -226px -333px
+        damagebox -1 -5 -4 43 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 32
+        offset -226px -333px
+        damagebox -19 -5 -4 51 10 100
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 100
+            field "out time" 100
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "CreateMirage" 0 0 0
+    }
+    frame 2 {
+        time 680ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 32
+        offset -226px -333px
+        damagebox -19 -5 -4 51 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableMometarySlash" 0 0 0
+    }
+}

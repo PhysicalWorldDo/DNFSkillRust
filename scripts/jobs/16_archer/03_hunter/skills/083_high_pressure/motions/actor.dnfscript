@@ -1,0 +1,146 @@
+namespace extension
+
+motion "character/archer/animation/highpressurefail_body.ani" schema 1 {
+    source "character/archer/animation/highpressurefail_body.ani"
+    source-sha256 "e36d28a0fed9fe28a169766c7dcaa6d2cfa9d5fb9b8ddac819f65fb523e9dc1d"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 174
+        offset -248px -320px
+        damagebox -40 -5 -3 47 10 82
+    }
+}
+
+motion "character/archer/animation/highpressuregrabcannon_body.ani" schema 1 {
+    source "character/archer/animation/highpressuregrabcannon_body.ani"
+    source-sha256 "c8bd72b05ccb3d9274492e17ad6a2c917936efd8ce7955299c428e8cf2996b8e"
+    frame 0 {
+        time 360ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 175
+        offset -248px -320px
+        event "play sound" "HUNTER_F_HIGH_PRESSURE_SHOT"
+        event "play sound" "RG_HUNTER_F_VO_HIGH_PRESSURE_03"
+        event "shake" {
+            field "time" 180
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create bolt" 0 0 0
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 176
+        offset -248px -320px
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+    }
+}
+
+motion "character/archer/animation/highpressureload_body.ani" schema 1 {
+    source "character/archer/animation/highpressureload_body.ani"
+    source-sha256 "d051e3a0cbb147a0109068d6a686feb550e1819321ea2db9d3ba4f9883971bab"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 20
+        offset -248px -320px
+        damagebox -15 -5 -3 28 10 85
+        event "play sound" "RG_HUNTER_F_VO_HIGH_PRESSURE_01"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 201
+        offset -248px -320px
+        damagebox -26 -5 -3 34 10 71
+        event "play sound" "R_HUNTER_F_RELOAD"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 203
+        offset -248px -320px
+        damagebox -26 -5 -3 34 10 70
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 200
+        offset -248px -320px
+        damagebox -29 -5 -3 39 10 68
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 199
+        offset -248px -320px
+        hitbox -43 -20 -5 63 40 72
+        damagebox -24 -5 -3 35 10 76
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        hitbox -35 -20 -5 67 40 72
+        damagebox -22 -5 -3 34 10 79
+        event "play sound" "R_HUNTER_F_CAST_02"
+        event "offset" "create swing effect" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        hitbox -35 -20 -5 122 40 75
+        damagebox -27 -5 -3 36 10 82
+        event "play sound" "RG_HUNTER_F_VO_HIGH_PRESSURE_02"
+        event "offset" "set pos target" 0 0 0
+    }
+}
+
+motion "character/archer/animation/highpressureshoot_body.ani" schema 1 {
+    source "character/archer/animation/highpressureshoot_body.ani"
+    source-sha256 "76261c4e45b1149116d3c74cc68e74b7d39e0cb0b845b6ad1afe28e42004c69f"
+    frame 0 {
+        time 360ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 174
+        offset -248px -320px
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 175
+        offset -248px -320px
+        event "play sound" "HUNTER_F_HIGH_PRESSURE_SHOT"
+        event "play sound" "RG_HUNTER_F_VO_HIGH_PRESSURE_03"
+        event "shake" {
+            field "time" 180
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create bolt" 0 0 0
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 176
+        offset -248px -320px
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+    }
+}

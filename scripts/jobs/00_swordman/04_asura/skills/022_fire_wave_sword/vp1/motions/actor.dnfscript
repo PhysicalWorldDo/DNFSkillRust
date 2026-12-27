@@ -1,0 +1,210 @@
+namespace legacy
+
+motion "character/swordman/animation/firewavevpbody_body.ani" schema 1 {
+    source "character/swordman/animation/firewavevpbody_body.ani"
+    source-sha256 "473fc299b31daf01af4eecda2bfddfbb554d178e849b466d6202283dfb4d2362"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 75
+        offset -232px -333px
+        damagebox -22 -5 0 38 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WAVE_CAST_SWORD_WHOOSH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 77
+        offset -232px -333px
+        damagebox -12 -5 0 39 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 170
+        offset -299px -332px
+        damagebox -10 -5 0 52 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SM_VO_FIRE_WAVE_VP1_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 240
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+        event "shake" {
+            field "time" 120
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 171
+        offset -297px -332px
+        damagebox -25 -5 0 47 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 172
+        offset -297px -332px
+        damagebox -47 -5 0 61 10 58
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FIRE_WAVE_SHOT"
+        event "offset" "Create Flame Sword" 92 0 105
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 173
+        offset -297px -332px
+        damagebox -46 -5 0 60 10 60
+        event "damage type" "SUPERARMOR"
+        event "offset" "Cancel Grand Wave" 0 0 0
+        event "offset" "Cancel StandAloneWave" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -297px -332px
+        damagebox -45 -5 0 59 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -297px -332px
+        damagebox -45 -5 0 59 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -297px -332px
+        damagebox -45 -5 0 59 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 159
+        offset -317px -333px
+        scale -1 1
+        rotation 0.03490658rad
+        damagebox -21 -5 0 42 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_00.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_01.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_02.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_03.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_04.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_05.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_06.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_08.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_09.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_10.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_11.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer11" {
+        order 11
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_12.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer12" {
+        order 12
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_13.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer13" {
+        order 13
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/firewave/firewavevpbody_14.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}

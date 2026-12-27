@@ -1,0 +1,347 @@
+namespace extension
+
+motion "character/archer/animation/hunterattacka.ani" schema 1 {
+    source "character/archer/animation/hunterattacka.ani"
+    source-sha256 "2ab2c0ffc3db0fd5d4f387c49756702bff3ec9f2c875f309138e85e63d04d84f"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 80
+        event "play sound" "R_HUNTER_F_CBOW_01"
+        event "offset" "create attack bolt" 60 0 60
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 80
+    }
+    frame 4 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 80
+    }
+}
+
+motion "character/archer/animation/hunterattackb.ani" schema 1 {
+    source "character/archer/animation/hunterattackb.ani"
+    source-sha256 "1c622819bf91f5fadc2da2caf04a76071f13c3fdb8e5d80a4d2f743cb6d0ac52"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -22 -5 -3 34 10 85
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        damagebox -22 -5 -3 34 10 79
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 199
+        offset -248px -320px
+        damagebox -26 -5 -3 37 10 76
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 200
+        offset -248px -320px
+        damagebox -28 -5 -3 37 10 68
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 201
+        offset -248px -320px
+        damagebox -26 -5 -3 32 10 71
+        event "play sound" "R_HUNTER_F_RELOAD"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 202
+        offset -248px -320px
+        damagebox -26 -5 -3 34 10 70
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        damagebox -21 -5 -3 32 10 79
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -248px -320px
+        damagebox -16 -5 -3 30 10 86
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -21 -5 -3 33 10 85
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -26 -5 -3 35 10 82
+        event "play sound" "R_HUNTER_F_VO_ATK"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 81
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 171
+        offset -248px -320px
+        damagebox -29 -5 -3 36 10 83
+        event "play sound" "R_HUNTER_F_CBOW_02"
+        event "offset" "create attack bolt" 75 0 61
+    }
+    frame 12 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 42 10 83
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 173
+        offset -248px -320px
+        damagebox -33 -5 -3 41 10 83
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -21 -5 -3 33 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 12
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 11
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterattackb_05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/archer/animation/hunterdashattack.ani" schema 1 {
+    source "character/archer/animation/hunterdashattack.ani"
+    source-sha256 "d00866baa3bdb61ff9926ffc9f515de807cbc43e6687fc2b6fe6460e1f655fe8"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 70
+        offset -248px -320px
+        damagebox -12 -5 0 56 10 88
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 71
+        offset -248px -320px
+        damagebox -16 -5 -2 56 10 88
+        event "play sound" "R_HUNTER_F_CBOW_DASHATK"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 72
+        offset -248px -320px
+        damagebox -17 -5 -4 48 10 89
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 73
+        offset -248px -320px
+        damagebox -27 -5 -4 58 10 87
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 74
+        offset -248px -320px
+        hitbox -68 -25 -2 91 50 119
+        damagebox -22 -5 -4 76 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 75
+        offset -248px -320px
+        hitbox -68 -30 1 194 60 53
+        damagebox -20 -5 -1 79 10 80
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 76
+        offset -248px -320px
+        hitbox -55 -30 -2 183 60 116
+        damagebox -21 -5 -1 77 10 87
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 77
+        offset -248px -320px
+        hitbox -69 -25 3 120 50 100
+        damagebox -22 -5 2 77 10 83
+        event "offset" "dash attack back effect" 24 0 58
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 78
+        offset -248px -320px
+        damagebox -22 -5 0 75 10 86
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterdashattackfront_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterdashattackfront_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterdashattackfront_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterdashattackfront_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/hunterjumpattack.ani" schema 1 {
+    source "character/archer/animation/hunterjumpattack.ani"
+    source-sha256 "68001f1b482bd7dfef764fec41e388bc62c66c03f0474fe3af4a0c78f7f18966"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 189
+        offset -248px -318px
+        damagebox -17 -5 33 35 10 58
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 190
+        offset -248px -318px
+        damagebox -16 -5 34 36 10 59
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 191
+        offset -248px -318px
+        damagebox -20 -5 35 42 10 58
+        event "damage type" "NORMAL"
+        event "play sound" "R_HUNTER_F_CBOW_02"
+        event "offset" "create attack bolt" 60 0 40
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 192
+        offset -248px -318px
+        damagebox -18 -5 35 40 10 59
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 192
+        offset -248px -318px
+        damagebox -18 -5 34 40 10 60
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 193
+        offset -248px -318px
+        damagebox -17 -5 39 34 10 52
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/crossshooter/hunterjumpattack_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

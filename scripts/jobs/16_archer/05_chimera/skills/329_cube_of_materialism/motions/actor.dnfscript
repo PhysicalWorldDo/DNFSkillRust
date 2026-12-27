@@ -1,0 +1,74 @@
+namespace extension
+
+motion "character/archer/animation/cubeofmaterialism_body.ani" schema 1 {
+    source "character/archer/animation/cubeofmaterialism_body.ani"
+    source-sha256 "cefb6f2ad3f02f3e31c11e7db1a802fbb578ffd58d50926baef2dd9f8bc42f54"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 131
+        offset -235px -320px
+        damagebox -26 -5 -3 40 10 96
+        damagebox 14 -5 -3 1 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 132
+        offset -235px -320px
+        damagebox -26 -5 -3 40 10 97
+        damagebox 14 -5 -3 1 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -235px -320px
+        damagebox -18 -5 -3 33 10 77
+        damagebox -38 -5 74 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayVoice_CubeOfMaterialism" 0 0 0
+        event "play sound" "CHIMERA_F_MATERIALISM"
+    }
+    frame 3 {
+        time 650ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 134
+        offset -235px -320px
+        damagebox -18 -5 -3 33 10 57
+        damagebox -38 -5 54 53 10 20
+        damagebox -18 -5 74 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -235px -320px
+        damagebox -18 -5 -3 33 10 77
+        damagebox -38 -5 74 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 132
+        offset -235px -320px
+        damagebox -26 -5 -3 40 10 97
+        damagebox 14 -5 -3 1 10 17
+        event "damage type" "SUPERARMOR"
+        event "offset" "ApplyBuff" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cubeofmaterialism/cubeofmaterialism_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cubeofmaterialism/cubeofmaterialism_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

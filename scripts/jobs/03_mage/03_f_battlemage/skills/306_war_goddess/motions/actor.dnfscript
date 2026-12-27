@@ -1,0 +1,121 @@
+namespace extension
+
+motion "character/mage/animation/goddnessofwar_body.ani" schema 1 {
+    source "character/mage/animation/goddnessofwar_body.ani"
+    source-sha256 "e891fad7f4e573225b960bb270e5a080b08074fe8e4bbde2ca435eb7e3ca7573"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -21 -5 -6 24 10 92
+        event "play sound" "TEANA_CHANGE_CAST"
+        event "play sound" "GODDESWAR"
+        event "play sound" "R_WZ_GODDNESSOFWAR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 91
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox -21 -5 -6 28 10 91
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox -21 -5 -6 28 10 91
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox -21 -5 -6 28 10 91
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox -21 -5 -6 19 10 94
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 92
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 66
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 88
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 86
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 68
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 87
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 87
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 86
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 88
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -21 -5 -6 28 10 86
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/goddnessofwar/goddnessofwar_lay.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/goddnessofwar/goddnessofwar_casting.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/goddnessofwar/goddnessofwar_electric.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

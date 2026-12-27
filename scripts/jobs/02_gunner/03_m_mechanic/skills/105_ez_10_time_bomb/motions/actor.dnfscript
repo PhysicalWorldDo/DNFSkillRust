@@ -1,0 +1,121 @@
+namespace extension
+
+motion "character/gunner/animation/ez10counterattackvp2cast.ani" schema 1 {
+    source "character/gunner/animation/ez10counterattackvp2cast.ani"
+    source-sha256 "5b87db2e9e04baf5a9abc10a22acaf0ed1df152e097ad09c2245744573d52e67"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 3 38 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 2 -5 2 30 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 118 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 120 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/animation/ez10counterattackvp2shoot.ani" schema 1 {
+    source "character/gunner/animation/ez10counterattackvp2shoot.ani"
+    source-sha256 "4a1d095d6690cfd02dc27131777031025d114870635542287405badde592d956"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 14 -5 0 38 10 119
+        damagebox 52 -5 120 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/animation/robotez8exvpappear_body.ani" schema 1 {
+    source "character/gunner/animation/robotez8exvpappear_body.ani"
+    source-sha256 "5d691f94ad9a55cb462f37bb9701516744ae2835a6a3cd8ae97da907bcb689ae"
+    frame 0 {
+        time 160ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 128
+        offset -248px -375px
+        damagebox -20 -5 -8 66 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 128
+        offset -248px -375px
+        damagebox -20 -5 -8 66 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/robotez8ex/robotez8exvpappear_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/robotez8exvpdisappear_body.ani" schema 1 {
+    source "character/gunner/animation/robotez8exvpdisappear_body.ani"
+    source-sha256 "649b1da1ac4914cd7a33639088f922c5c5f1fdfc8d75657eba4e1f0247fe066b"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 14
+        offset -248px -375px
+        damagebox -17 -5 0 30 10 126
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ROBOT_EZ10_WARP"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 14
+        offset -248px -375px
+        damagebox -17 -5 0 30 10 126
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 14
+        offset -248px -375px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/robotez8ex/robotez8exvpdisappear_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

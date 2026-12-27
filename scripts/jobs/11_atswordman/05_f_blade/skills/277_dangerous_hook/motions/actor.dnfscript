@@ -1,0 +1,285 @@
+namespace extension
+
+motion "character/swordman/atanimation/dangeroushookattack01_body.ani" schema 1 {
+    source "character/swordman/atanimation/dangeroushookattack01_body.ani"
+    source-sha256 "7a4180c02639e5b4a8db5d6ac4ef198de86e027d34ad04de9acebf79f186d240"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -263px -381px
+        damagebox -44 -5 -3 70 10 69
+        event "play sound" "R_SW_DANGEROUSHOOK"
+        event "play sound" "DANGEROUSHOOK_SWISH"
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 178
+        offset -265px -378px
+        hitbox -43 -60 0 385 120 130
+        damagebox -41 -5 -4 119 10 69
+        event "offset" "create Bottom Effect" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 179
+        offset -265px -378px
+        hitbox -47 -60 0 452 120 129
+        damagebox -29 -5 -15 53 10 87
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 180
+        offset -265px -378px
+        hitbox -78 -60 0 496 120 130
+        damagebox -32 -5 -3 62 10 76
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 226
+        offset -252px -380px
+        hitbox -148 -60 0 567 120 150
+        damagebox -25 -5 -3 64 10 81
+    }
+    frame 5 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -252px -380px
+        hitbox -153 -60 0 192 120 150
+        damagebox -25 -5 -2 65 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -253px -384px
+        rotation -0.08726645rad
+        damagebox -26 -5 2 65 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 210
+        offset -273px -389px
+        damagebox -23 -5 2 61 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -266px -385px
+        damagebox -17 -5 7 77 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -268px -389px
+        rotation -0.04363322rad
+        damagebox -19 -5 11 77 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 212
+        offset -280px -382px
+        damagebox -34 -5 12 72 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_01.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_06.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack01_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/swordman/atanimation/dangeroushookattack02_body.ani" schema 1 {
+    source "character/swordman/atanimation/dangeroushookattack02_body.ani"
+    source-sha256 "e3e8809a90223e723958666c1f068904594eb25908f12b240588125d0ae7406e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 166
+        offset -223px -381px
+        damagebox -19 -5 -3 81 10 73
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DANGEROUSHOOK_HOOK"
+        event "shake" {
+            field "time" 150
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -222px -381px
+        damagebox -18 -5 -4 68 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 4 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 12ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -221px -381px
+        damagebox -20 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack02_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack02_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack02_02.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack02_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdangeroushook/dangeroushookattack02_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

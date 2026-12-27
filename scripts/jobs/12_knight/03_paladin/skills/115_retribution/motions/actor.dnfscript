@@ -1,0 +1,130 @@
+namespace extension
+
+motion "character/knight/animation/retribution_attack1_body.ani" schema 1 {
+    source "character/knight/animation/retribution_attack1_body.ani"
+    source-sha256 "57a77a1bee8e4a20160e20486e5b905feec5f9bfc382377261e1fa54f290f96b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -239px -345px
+        damagebox -21 -5 -6 55 10 79
+        event "play sound" "RETRIBUTION_SHIELD_01"
+        event "play sound" "R_KN_RETRIBUTION"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -217px -351px
+        rotation 0.2617993rad
+        damagebox -7 -5 0 33 10 96
+        event "offset" "create explosion 1" 30 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -241px -357px
+        damagebox -6 -5 0 30 10 109
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/retribution/retribution_attack1_swing.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/retribution_attack2_body.ani" schema 1 {
+    source "character/knight/animation/retribution_attack2_body.ani"
+    source-sha256 "5fc0938ac0dfc7d8958e37476abdcdfcc996d220a69cc956b94d05aa885ce07b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -239px -345px
+        damagebox -5 -5 -4 35 10 78
+        event "play sound" "RETRIBUTION_SHIELD_02"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -239px -345px
+        damagebox -21 -5 -6 55 10 79
+        event "offset" "create explosion 2" 35 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -216px -350px
+        rotation 0.2617993rad
+        damagebox -7 -5 0 33 10 96
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -241px -357px
+        damagebox -6 -5 0 30 10 109
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -16 -5 -3 30 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/retribution/retribution_attack2_swing_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/retribution_cast_body.ani" schema 1 {
+    source "character/knight/animation/retribution_cast_body.ani"
+    source-sha256 "fc479350778ca7d8c0fb4795ce6edb9e91f40835fe60479f563f1136d2b357ec"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 138
+        offset -249px -382px
+        damagebox -20 -5 -3 30 10 89
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 139
+        offset -249px -382px
+        damagebox -28 -5 -3 30 10 87
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -249px -382px
+        damagebox -31 -5 -3 30 10 86
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -32 -5 -3 30 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -32 -5 -3 30 10 86
+        event "offset" "start paladin charging effect" -46 0 89
+    }
+}

@@ -1,0 +1,100 @@
+namespace extension
+
+motion "character/archer/animation/powerfortecharge_body.ani" schema 1 {
+    source "character/archer/animation/powerfortecharge_body.ani"
+    source-sha256 "76be567099c9b033c2639e52966c7fd6dd5b795f84cb0b3435a350b1c4924b6c"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 52
+        offset -248px -320px
+        damagebox -40 -5 -3 41 10 69
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/powerforteshoot_body.ani" schema 1 {
+    source "character/archer/animation/powerforteshoot_body.ani"
+    source-sha256 "76a4b064123e7aca8d3dc5c18629a0907301451ca46912c5e3d5f1690abb20e4"
+    frame 0 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 52
+        offset -248px -320px
+        damagebox -40 -5 -3 41 10 69
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateChargeEndEffect" 40 2 52
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 53
+        offset -248px -320px
+        damagebox -42 -5 -3 40 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "POWER_FORTE_SHOT"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateShootEffect" 0 0 0
+        event "offset" "Shoot" 0 0 0
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 57
+        offset -248px -320px
+        damagebox -44 -5 -3 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 58
+        offset -248px -320px
+        damagebox -44 -5 -3 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -44 -5 -3 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -44 -5 -3 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -44 -5 -3 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/powerfortestart_body.ani" schema 1 {
+    source "character/archer/animation/powerfortestart_body.ani"
+    source-sha256 "0dc1f93a6f109128446cf08d2fdb4e75e988eae5f65e12ded07e3b0897aa63cf"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 50
+        offset -248px -320px
+        damagebox -19 -5 -3 31 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -35 -5 -3 42 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "POWER_FORTE_CAST"
+        event "play sound" "R_AR_POWER_FORTE"
+        event "offset" "CreateProjectile" 40 1 52
+        event "offset" "StartAttraction" 0 0 0
+    }
+}

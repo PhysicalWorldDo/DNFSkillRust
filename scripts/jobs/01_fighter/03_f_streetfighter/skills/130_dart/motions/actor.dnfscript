@@ -1,0 +1,55 @@
+namespace extension
+
+motion "character/fighter/animation/pounceend_body.ani" schema 1 {
+    source "character/fighter/animation/pounceend_body.ani"
+    source-sha256 "9a712c24d37db5d3a5d9113bc32d6b47697123f65198c8d05024a0dbc743a2e0"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 65
+        offset -248px -380px
+        damagebox -12 -5 0 38 10 68
+        event "damage type" "NORMAL"
+        event "offset" "EnableCancelSkills" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 42
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 4
+        offset -248px -380px
+        damagebox -21 -5 0 35 10 97
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/fighter/animation/pouncemove_body.ani" schema 1 {
+    source "character/fighter/animation/pouncemove_body.ani"
+    source-sha256 "49b84637eea753a32f7de4ae60a1f8152f18b09eab29a0cce5c1a9b5c88346a7"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 65
+        offset -248px -380px
+        alpha 0.00784313725490196
+        event "rgba" 255 255 255 2
+        damagebox -12 -5 0 38 10 68
+    }
+}
+
+motion "character/fighter/animation/pouncestart_body.ani" schema 1 {
+    source "character/fighter/animation/pouncestart_body.ani"
+    source-sha256 "6d4a00a75acdf6a5bde53be44b0860f30ad5e622a3b4529b4361a69dc597d12f"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 65
+        offset -248px -380px
+        damagebox -12 -5 0 38 10 68
+        event "damage type" "NORMAL"
+        event "play sound" "R_FT_VO_POUNCE"
+    }
+}

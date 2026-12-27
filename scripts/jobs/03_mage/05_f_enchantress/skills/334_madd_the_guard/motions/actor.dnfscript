@@ -1,0 +1,222 @@
+namespace extension
+
+motion "character/mage/animation/maddyguard_body.ani" schema 1 {
+    source "character/mage/animation/maddyguard_body.ani"
+    source-sha256 "4d500ca2c0c03f3b48afcbcec8e6c4680d46976447d65ddb79c5270f2a62e8cc"
+    frame 0 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 2
+        offset -205px -358px
+        event "play sound" "MAD_APPEAR"
+        event "play sound" "MADDYGUARD"
+    }
+    frame 1 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 3
+        offset -205px -358px
+        scale 0.7 0.7
+    }
+    frame 2 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 4
+        offset -205px -358px
+        scale 0.7 0.7
+    }
+    frame 3 {
+        time 51ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 7
+        offset -205px -358px
+        scale 0.7 0.7
+    }
+    frame 4 {
+        time 76ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 8
+        offset -205px -358px
+        scale 0.7 0.7
+    }
+    frame 5 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 4
+        offset -205px -358px
+        scale 0.7 0.7
+        event "play sound" "R_MADDYGUARD_MAD"
+        event "offset" "CreateMaddyClaw" 0 0 -15
+    }
+    frame 6 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 3
+        offset -205px -358px
+        scale 0.7 0.7
+    }
+    frame 7 {
+        time 76ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 2
+        offset -205px -358px
+    }
+    frame 8 {
+        time 38ms
+        image "Character/Mage/Effect/EnchantressDot/Mad_Big.img" 0
+        offset -205px -358px
+        event "offset" "LowMadSkillCancelFrame" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/maddyguard_sinistersmilingeyes.ani" schema 1 {
+    source "character/mage/animation/maddyguard_sinistersmilingeyes.ani"
+    source-sha256 "74a02da488ed4c664d6165fc0e27a02b2b7f5a08bff148760844178530b128e8"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 16
+        offset -217px -281px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -45 -15 -53 151 30 156
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -202px -281px
+        alpha 1
+        event "rgba" 84 84 84 255
+        hitbox -45 -15 -53 151 30 156
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 47
+        offset -201px -281px
+        alpha 1
+        event "rgba" 148 148 148 255
+        hitbox -45 -15 -53 151 30 156
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 46
+        offset -200px -281px
+        hitbox -45 -15 -53 151 30 156
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 46
+        offset -199px -281px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_wave062.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -3 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_wave062_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_wave043.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_particle023.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_wave006.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 2 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_sinistersmilingeyes_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 3 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_sinistersmilingeyes_02.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 4 0
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_light088.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 5 0
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_light088_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 6 0
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_spark017.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 7 0
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_spark020.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 8 0
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/maddyguard/maddyguard_spark020_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 9 0
+    }
+}

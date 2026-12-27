@@ -1,0 +1,412 @@
+namespace extension
+
+motion "character/gunner/atanimation/suppressioncircularattack_body.ani" schema 1 {
+    source "character/gunner/atanimation/suppressioncircularattack_body.ani"
+    source-sha256 "f5b6d94731c35caf450fee269e331a2cd62af298e096627a47ca7d0a112586dd"
+    frame 0 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -294px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -294px -327px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -287px -327px
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -287px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "PARAMEDIC_F_SUPPRESSION_JUMP"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -287px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/attack/vpringbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/attack/vpringbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/attack/vpringbody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/attack/vpringbody_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunner/atanimation/suppressioncircularend_body.ani" schema 1 {
+    source "character/gunner/atanimation/suppressioncircularend_body.ani"
+    source-sha256 "93e6ee84660d4ce394b6ae25e389686365f30ee7720a17e13a0ad773d3fe8420"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        scale -1 -1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "offset" "start param pre input" 0 0 0
+        event "play sound" "PARAMEDIC_F_SUPPRESSION_LAND"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "end hide" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/vp/end/vpendbody_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/gunner/atanimation/suppressionend_body.ani" schema 1 {
+    source "character/gunner/atanimation/suppressionend_body.ani"
+    source-sha256 "a348d3dbe1112dc8c19b657d62a58b0f827cd31c4bdacdc2c1be3d662b8bebd0"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -838px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "shake" {
+            field "time" 150
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "start param pre input" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -290px -327px
+        event "interpolation" 1
+        event "play sound" "PARAMEDIC_F_SUPPRESSION_RETURN"
+        event "offset" "end hide" 0 0 0
+    }
+    frame 2 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -250px -327px
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -238px -327px
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 0
+        offset -238px -327px
+        damagebox -18 -5 0 39 10 110
+    }
+}
+
+motion "character/gunner/atanimation/suppressionquickstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/suppressionquickstart_body.ani"
+    source-sha256 "5482486902ab78e7199080e08ac5dd5669f6570b25612d78aaa49b0e862fb346"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 264
+        offset -238px -343px
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+        event "operation" 1
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 264
+        offset -238px -343px
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 600
+            field "out time" 420
+            field "max alpha" 204
+            field "rgb" 0 30 10
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "create point effect" 0 0 0
+        event "offset" "start attack" 0 0 0
+        event "play sound" "PARAMEDIC_F_SUPPRESSION_GLITCH_RUSH"
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -838px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "offset" "start hide" 0 0 0
+    }
+    frame 3 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -838px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/gunner/atanimation/suppressionstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/suppressionstart_body.ani"
+    source-sha256 "c13b7f3edd91909d51caa0d37a6d7ef28f62b8923e9ae9b34738367358305d1a"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 260
+        offset -238px -327px
+        damagebox -12 -5 54 32 10 39
+        damagebox -20 -5 0 49 10 54
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "RG_PARAMEDIC_F_VO_APIUS_SUPPRESSION_01" "PLAY_ONLY_ME"
+        event "play sound option" "PARAMEDIC_F_SUPPRESSION_CAST" "PLAY_ONLY_ME"
+        event "flash" {
+            field "in time" 480
+            field "stay time" 540
+            field "out time" 0
+            field "max alpha" 178
+            field "rgb" 0 34 14
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "start scroll" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 261
+        offset -238px -331px
+        damagebox -15 -5 55 33 10 48
+        damagebox -19 -5 0 52 10 55
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create point effect" 0 0 0
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 262
+        offset -238px -335px
+        damagebox -1 -5 82 26 10 28
+        damagebox -28 -5 18 60 10 64
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create boost charge effect" 0 0 0
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 263
+        offset -238px -339px
+        damagebox -13 -5 61 38 10 41
+        damagebox -24 -5 26 63 10 35
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 264
+        offset -238px -343px
+        damagebox -1 -5 91 25 10 23
+        damagebox -13 -5 51 48 10 40
+        damagebox -24 -5 31 68 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 264
+        offset -238px -343px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -838px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "play sound option" "RG_PARAMEDIC_F_VO_SUPPRESSION_02" "PLAY_ONLY_ME"
+        event "play sound option" "PARAMEDIC_F_SUPPRESSION_RUSH" "PLAY_ONLY_ME"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 1300
+            field "out time" 200
+            field "max alpha" 178
+            field "rgb" 0 30 10
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "create circular attack" 0 0 0
+        event "offset" "start attack" 0 0 0
+        event "offset" "start hide" 0 0 0
+    }
+    frame 7 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 218
+        offset -838px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atsuppression/start/startbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

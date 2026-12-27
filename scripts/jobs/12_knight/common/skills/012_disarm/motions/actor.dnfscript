@@ -1,0 +1,189 @@
+namespace extension
+
+motion "character/knight/animation/disarmingattack.ani" schema 1 {
+    source "character/knight/animation/disarmingattack.ani"
+    source-sha256 "20c8a8c4ed267e4e83994dc7e15d361385600e0bb02223912c3ebf4fd9e44f57"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 56
+        offset -249px -382px
+        hitbox 39 -50 19 100 100 82
+        damagebox -30 -5 -4 69 10 78
+        event "play sound" "KN_BROKENARMOR"
+        event "offset" "attakcObjectPos" 88 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 57
+        offset -249px -382px
+        damagebox -29 -5 -4 68 10 79
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 58
+        offset -249px -382px
+        damagebox -28 -5 -4 67 10 80
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 59
+        offset -249px -382px
+        damagebox -28 -5 -4 67 10 80
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/charge4.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/sword.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/hit.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/shoot.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/disarmingcharge.ani" schema 1 {
+    source "character/knight/animation/disarmingcharge.ani"
+    source-sha256 "edfe5c816b124e0bfbe694b8d0d4c5f8cbb20cada6c14afb098fa3f243aceb54"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 6 40 10 80
+        damagebox -31 -5 -3 20 10 9
+        damagebox 9 -5 -3 17 10 29
+        event "play sound" "BROKENARMOR_CAST"
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/charge1_charge1.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/disarmingcharge2.ani" schema 1 {
+    source "character/knight/animation/disarmingcharge2.ani"
+    source-sha256 "1fca452bdfdd3909f461fcc7ddc6180377dda034399972f44c9de08d784786d7"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+        event "play sound" "BROKENARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/charge2_charge3.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/disarmingcharge3.ani" schema 1 {
+    source "character/knight/animation/disarmingcharge3.ani"
+    source-sha256 "a44067cfc0e1ac6d7589c6b54aba2100995de865a19dce040100f38ce18ac17b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disarming/charge3.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/disarmingstart.ani" schema 1 {
+    source "character/knight/animation/disarmingstart.ani"
+    source-sha256 "b899eac109e6ba5ffa94ee898d7400bce3ad4e6f0311f822177a8e73f24ca13f"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 51
+        offset -249px -382px
+        damagebox -30 -5 -3 54 10 89
+        event "offset" "SkillUIUXChargingInput" -42 0 39
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -30 -15 -3 53 30 90
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 53
+        offset -249px -382px
+        damagebox -32 -15 -3 55 30 90
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -31 -15 -3 54 30 91
+        event "play sound" "BROKENARMOR_CAST"
+    }
+}

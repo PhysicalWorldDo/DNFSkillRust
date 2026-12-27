@@ -1,0 +1,290 @@
+namespace extension
+
+motion "character/mage/atanimation/corridor_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/corridor_cast_body.ani"
+    source-sha256 "7d714c0255b2080bc63e908b8d59d1a35fd91b6a5bcb397c597297407cb295cb"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 68
+        offset -267px -379px
+        damagebox -37 -5 24 60 10 40
+        damagebox -37 -5 64 63 10 20
+        damagebox -37 -5 -7 20 10 31
+        damagebox 3 -5 -7 20 10 31
+        damagebox 23 -5 -7 3 10 11
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MW_CORRIDOR_01"
+        event "flash" {
+            field "in time" 560
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -267px -379px
+        damagebox -16 -5 28 40 10 60
+        damagebox -36 -5 -7 20 10 35
+        damagebox 4 -5 -7 20 10 35
+        damagebox 24 -5 -7 5 10 15
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -267px -379px
+        damagebox -35 -5 15 60 10 40
+        damagebox 5 -5 -8 23 10 23
+        damagebox 5 -5 75 20 10 40
+        damagebox -35 -5 -8 20 10 23
+        damagebox -15 -5 55 20 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -267px -379px
+        damagebox -15 -5 69 40 10 40
+        damagebox -35 -5 49 40 10 20
+        damagebox -15 -5 29 40 10 20
+        damagebox -35 -5 -8 20 10 37
+        damagebox 5 -5 -8 20 10 37
+        damagebox 25 -5 -8 3 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -267px -379px
+        damagebox 5 -5 -8 23 10 21
+        damagebox -35 -5 73 40 10 20
+        damagebox -15 -5 33 20 10 40
+        damagebox -35 -5 -8 20 10 61
+        damagebox 5 -5 13 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CORRIDOR_AREA_LIGHT"
+        event "set flag" 100
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -267px -379px
+        damagebox 5 -5 -8 23 10 21
+        damagebox -35 -5 73 40 10 20
+        damagebox -15 -5 33 20 10 40
+        damagebox -35 -5 -8 20 10 61
+        damagebox 5 -5 13 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -267px -379px
+        damagebox 5 -5 -8 23 10 21
+        damagebox -35 -5 73 40 10 20
+        damagebox -15 -5 33 20 10 40
+        damagebox -35 -5 -8 20 10 61
+        damagebox 5 -5 13 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -267px -379px
+        damagebox 5 -5 -8 23 10 21
+        damagebox -35 -5 73 40 10 20
+        damagebox -15 -5 33 20 10 40
+        damagebox -35 -5 -8 20 10 61
+        damagebox 5 -5 13 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_down.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_down_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_down_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_castdust.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_twing1.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_magic.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_up.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_up_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_up_03.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_glow.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_glow_03.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_spin.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_hand.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcorridor/cast/corridor_cast_01_warp.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+}
+
+motion "character/mage/atanimation/corridor_start_body.ani" schema 1 {
+    source "character/mage/atanimation/corridor_start_body.ani"
+    source-sha256 "94199bf180264074c2c735a00e8f2e4ffd22c7c18c29a3c6bd00642e7341a468"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -267px -379px
+        damagebox -24 -5 17 40 10 40
+        damagebox -44 -5 57 60 10 20
+        damagebox -44 -5 -8 20 10 25
+        damagebox -4 -5 -3 33 10 20
+        damagebox 16 -5 17 13 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CORRIDOR_SPREAD"
+        event "shake" {
+            field "time" 160
+            field "power" 9
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -267px -379px
+        damagebox -25 -5 21 40 10 40
+        damagebox -45 -5 61 60 10 20
+        damagebox -45 -5 -8 20 10 29
+        damagebox 15 -5 -8 13 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -267px -379px
+        damagebox -25 -5 21 40 10 40
+        damagebox -45 -5 61 60 10 20
+        damagebox -45 -5 -8 20 10 29
+        damagebox 15 -5 -8 13 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -267px -379px
+        damagebox -25 -5 21 40 10 40
+        damagebox -45 -5 61 60 10 20
+        damagebox -45 -5 -8 20 10 29
+        damagebox 15 -5 -8 13 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -267px -379px
+        damagebox -25 -5 21 40 10 40
+        damagebox -45 -5 61 60 10 20
+        damagebox -45 -5 -8 20 10 29
+        damagebox 15 -5 -8 13 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -267px -379px
+        damagebox -25 -5 21 40 10 40
+        damagebox -45 -5 61 60 10 20
+        damagebox -45 -5 -8 20 10 29
+        damagebox 15 -5 -8 13 10 49
+        event "damage type" "SUPERARMOR"
+    }
+}

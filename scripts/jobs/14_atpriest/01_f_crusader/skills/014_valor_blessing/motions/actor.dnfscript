@@ -1,0 +1,99 @@
+namespace extension
+
+motion "character/priest/atanimation/blessofcouragecast_body.ani" schema 1 {
+    source "character/priest/atanimation/blessofcouragecast_body.ani"
+    source-sha256 "244750b97eda672a24aa308235e06a476946c06f035e6003346900aa091f0e27"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -5 25 10 114
+        event "play sound" "PW_BLESSCOURAGE"
+        event "play sound" "DAWN_BLESS_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 117
+        offset -255px -290px
+        damagebox -9 -5 -5 25 10 112
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -5 25 10 114
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -5 25 10 114
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -5 25 10 114
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atblessofcourage/blessofcouragecast_handcast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atblessofcourage/cast_effect_1.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/blessofcouragestart_body.ani" schema 1 {
+    source "character/priest/atanimation/blessofcouragestart_body.ani"
+    source-sha256 "3213027552f789bc405abcfe09d0c186cb71105d067d01642415b38bb494bfd2"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -255px -290px
+        damagebox -10 -5 -5 25 10 114
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -10 -5 -5 25 10 114
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -10 -5 -5 25 10 114
+        event "play sound" "DAWN_BLESS"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -10 -5 -5 25 10 114
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -10 -5 -5 25 10 114
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atblessofcourage/blessofcouragestart_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

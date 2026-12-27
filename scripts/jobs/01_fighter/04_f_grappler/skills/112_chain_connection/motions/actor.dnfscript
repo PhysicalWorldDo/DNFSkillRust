@@ -1,0 +1,334 @@
+namespace extension
+
+motion "character/fighter/animation/ccatka_body.ani" schema 1 {
+    source "character/fighter/animation/ccatka_body.ani"
+    source-sha256 "05e8c3ceeccd0599e1eb4d4aa4da0920dc7785eb8712f2ef131f1d0ed54489ac"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 121
+        offset -240px -369px
+        damagebox -4 -5 21 46 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 35
+        offset -247px -380px
+        hitbox -25 -15 2 100 30 88
+        damagebox -2 -5 0 42 10 59
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 300
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "cancelable others" 9 0 -8
+        event "offset" "tackle move" 8 0 -23
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 35
+        offset -247px -380px
+        hitbox -25 -15 2 100 30 88
+        damagebox -2 -5 0 42 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 36
+        offset -248px -380px
+        hitbox -25 -15 2 100 30 88
+        damagebox -4 -5 0 42 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 37
+        offset -248px -380px
+        hitbox -25 -15 2 100 30 88
+        damagebox -4 -5 0 42 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 38
+        offset -248px -380px
+        hitbox -25 -15 2 100 30 88
+        damagebox -2 -5 0 40 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 39
+        offset -246px -380px
+        damagebox 0 -5 0 34 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 40
+        offset -245px -380px
+        damagebox -2 -5 0 32 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 41
+        offset -244px -380px
+        damagebox -4 -5 0 34 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 41
+        offset -244px -380px
+        damagebox -4 -5 0 34 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkabody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkabody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/ccatkb02_body.ani" schema 1 {
+    source "character/fighter/animation/ccatkb02_body.ani"
+    source-sha256 "4309c79c725aeb9c14034779fda808126362898ad99017fc7366413d8b026a93"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -248px -359px
+        damagebox -12 -5 32 46 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 102
+        offset -246px -388px
+        damagebox -17 -5 0 45 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HOLD"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 102
+        offset -245px -374px
+        rotation 0.5235987rad
+        damagebox -17 -5 0 45 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 102
+        offset -249px -370px
+        rotation 0.6981316rad
+        damagebox -17 -5 0 45 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 101
+        offset -243px -358px
+        rotation -1.047197rad
+        damagebox -48 -5 0 60 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SCYCLONE_KICK"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -244px -315px
+        rotation 1.570796rad
+        damagebox 0 -5 0 46 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ELVISH_JUMP_SWISH"
+        event "shake" {
+            field "time" 160
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "kick move" 2 0 -6
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -275px -277px
+        rotation 3.141592rad
+        damagebox 0 -5 0 46 10 95
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancelable somersolt" 6 0 -6
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 113
+        offset -242px -374px
+        damagebox -26 -5 26 42 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -244px -371px
+        damagebox -26 -5 33 44 10 52
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancelable others" -1 0 -17
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -244px -371px
+        damagebox -26 -5 33 44 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 46
+        offset -244px -371px
+        damagebox -28 -5 6 40 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 46
+        offset -244px -371px
+        damagebox -28 -5 6 40 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 46
+        offset -244px -371px
+        damagebox -28 -5 6 40 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkb02_effb.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkb02_effa.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkb02_effc.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/ccatkb03_body.ani" schema 1 {
+    source "character/fighter/animation/ccatkb03_body.ani"
+    source-sha256 "052bd14df783266e7c51419f7b9595fd259387362f5428a59f008e287e1d2b03"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -380px
+        damagebox -16 -5 22 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -248px -380px
+        damagebox -12 -5 32 46 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FT_KMKANG"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 160
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "down" 3 0 -4
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FLAMES_EXPLOSION"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancelable others" 5 0 -10
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chainconnection/ccatkb03_effa.ani"
+        kind add
+        layer-id 10001
+    }
+}

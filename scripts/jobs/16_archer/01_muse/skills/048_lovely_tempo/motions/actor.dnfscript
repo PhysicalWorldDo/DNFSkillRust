@@ -1,0 +1,93 @@
+namespace extension
+
+motion "character/archer/animation/lovelytempo_body.ani" schema 1 {
+    source "character/archer/animation/lovelytempo_body.ani"
+    source-sha256 "28e7cbadbd89ddcdeb88dfdbbeaf7588071d7c0b5454e8a5d0a58be69d6433d9"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 147
+        offset -248px -320px
+        damagebox -19 -5 -3 35 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 148
+        offset -248px -320px
+        damagebox -15 -5 -3 39 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 149
+        offset -248px -320px
+        damagebox -14 -5 -3 39 10 84
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 151
+        offset -248px -320px
+        rotation 0.01745329rad
+        damagebox -17 -5 -3 40 10 86
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 152
+        offset -248px -320px
+        damagebox -19 -5 -3 38 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 157
+        offset -248px -320px
+        damagebox -14 -5 -3 38 10 78
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 158
+        offset -248px -320px
+        damagebox -18 -5 -3 41 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 159
+        offset -248px -320px
+        damagebox -22 -5 -3 43 10 91
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/lovelytempo/lovelytempofireworkback.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/lovelytempo/lovelytempofireworkfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/archer/animation/lovelytempocast_body.ani" schema 1 {
+    source "character/archer/animation/lovelytempocast_body.ani"
+    source-sha256 "d6744b2790c68d0ae9752aae0d62dd926a42f5dc9593f527d5e320500f0866b7"
+    frame 0 {
+        time 540ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 146
+        offset -248px -320px
+        damagebox -21 -5 -3 39 10 86
+        event "damage type" "NORMAL"
+        event "play sound" "LOVELY_TEMPO_CAST"
+        event "play sound" "R_AR_LOVELY_TEMPO"
+    }
+}

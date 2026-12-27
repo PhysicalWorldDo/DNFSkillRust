@@ -1,0 +1,65 @@
+namespace legacy
+
+motion "character/swordman/animation/icewave.ani" schema 1 {
+    source "character/swordman/animation/icewave.ani"
+    source-sha256 "a1eedca0fbd50c453b306324049f3154007c2a2894c7bce764282d9e295907f6"
+    frame 0 {
+        time 10000ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 14
+        offset -232px -333px
+        damagebox -10 -5 0 48 10 86
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 15
+        offset -232px -333px
+        damagebox 1 -5 0 56 10 69
+        event "play sound" "R_WAVE_CAST_SWORD_WHOOSH"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 16
+        offset -232px -333px
+        damagebox 55 -5 0 47 10 77
+        event "play sound" "ICE_WAVE_SHOT"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 17
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 18
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "offset" "Cancel Grand Wave" 0 0 0
+        event "offset" "Cancel StandAloneWave" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 19
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "set flag" 65534
+    }
+    frame 8 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+    }
+}

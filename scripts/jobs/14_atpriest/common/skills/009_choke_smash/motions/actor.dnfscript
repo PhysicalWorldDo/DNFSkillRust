@@ -1,0 +1,579 @@
+namespace extension
+
+motion "character/priest/atanimation/neckupscythe_attack1_body.ani" schema 1 {
+    source "character/priest/atanimation/neckupscythe_attack1_body.ani"
+    source-sha256 "8b29179872be4d3f3659e36db4782fa8fd9425c0cccc50db1d3c455c0715dd11"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -23 -5 32 60 10 40
+        damagebox -43 -5 12 40 10 20
+        damagebox 17 -5 12 20 10 20
+        damagebox -43 -5 -3 20 10 15
+        damagebox 37 -5 -3 8 10 15
+        damagebox -3 -5 72 20 10 20
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -23 -5 32 60 10 40
+        damagebox -43 -5 12 40 10 20
+        damagebox 17 -5 12 20 10 20
+        damagebox -43 -5 -3 20 10 15
+        damagebox 37 -5 -3 8 10 15
+        damagebox -3 -5 72 20 10 20
+        event "play sound" "R_PW_NECKUP"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 140
+        offset -250px -290px
+        hitbox -21 -15 2 184 30 124
+        damagebox -23 -5 28 60 10 40
+        damagebox -3 -5 68 69 10 20
+        damagebox -43 -5 8 40 10 20
+        damagebox 17 -5 8 20 10 20
+        damagebox -43 -5 -3 20 10 11
+        damagebox 37 -5 -3 20 10 11
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "grab pos" 87 0 27
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 141
+        offset -250px -290px
+        hitbox -5 -15 21 144 30 94
+        damagebox -43 -5 30 40 10 40
+        damagebox -23 -5 70 60 10 20
+        damagebox -43 -5 -3 20 10 33
+        damagebox -3 -5 10 40 10 20
+        damagebox 37 -5 -3 8 10 13
+        damagebox -3 -5 30 20 10 20
+        event "play sound" "NECKUP_01"
+        event "offset" "grab pos" 87 0 27
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        hitbox 32 -15 28 107 30 87
+        damagebox -43 -5 31 40 10 40
+        damagebox -23 -5 71 60 10 20
+        damagebox -43 -5 -3 20 10 34
+        damagebox -3 -5 11 40 10 20
+        damagebox 37 -5 -3 8 10 14
+        damagebox -3 -5 31 20 10 20
+        event "offset" "grab pos" 87 0 27
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        hitbox 32 -15 28 107 30 87
+        damagebox -43 -5 31 40 10 40
+        damagebox -23 -5 71 60 10 20
+        damagebox -43 -5 -3 20 10 34
+        damagebox -3 -5 11 40 10 20
+        damagebox 37 -5 -3 8 10 14
+        damagebox -3 -5 31 20 10 20
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        damagebox -43 -5 31 40 10 40
+        damagebox -23 -5 71 60 10 20
+        damagebox -43 -5 -3 20 10 34
+        damagebox -3 -5 11 40 10 20
+        damagebox 37 -5 -3 8 10 14
+        damagebox -3 -5 31 20 10 20
+        event "offset" "cancel scythe skill" 114 0 216
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack1_swordred.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack1_swordblue.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack1_shock_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack1_shock_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/atanimation/neckupscythe_attack1_demon.ani" schema 1 {
+    source "character/priest/atanimation/neckupscythe_attack1_demon.ani"
+    source-sha256 "4dcb47784af2276697c74c0a4502312ece48061cb6120f880a4243adbe98f4b1"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 104
+        offset -262px -294px
+        damagebox -7 -5 -5 41 10 123
+        event "play sound" "PW_NECKUP_DM"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 105
+        offset -262px -294px
+        damagebox -7 -5 -5 41 10 123
+        event "play sound" "DGUARDIAN_CATCH"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 106
+        offset -262px -294px
+        damagebox -7 -5 -5 41 10 123
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 107
+        offset -257px -289px
+        hitbox -15 -20 8 330 40 94
+        damagebox -21 -5 -6 41 10 123
+        event "damage type" "UNBREAKABLE"
+        event "set flag" 0
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "grab pos" 271 -20 50
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 107
+        offset -257px -288px
+        hitbox 99 -20 48 244 40 58
+        damagebox -21 -5 -6 41 10 123
+        event "damage type" "UNBREAKABLE"
+        event "offset" "grab pos" 271 -20 50
+    }
+    frame 5 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 107
+        offset -257px -288px
+        damagebox -21 -5 -6 41 10 123
+        event "damage type" "UNBREAKABLE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_3.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_4.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_5.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_6.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack1_7.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/priest/atanimation/neckupscythe_attack2_body.ani" schema 1 {
+    source "character/priest/atanimation/neckupscythe_attack2_body.ani"
+    source-sha256 "a7b973cabea5e9e91e58f16766742a29125e4f611fbd77597283cc2e52e18dfd"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 143
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 144
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 144
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -280px -296px
+        scale -1 1
+        event "offset" "grab pos" 76 -45 39
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 65
+        offset -275px -295px
+        scale -1 1
+        hitbox -209 -25 -10 100 50 100
+        event "play sound option" "NECKUP_02" "NONE"
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "grab pos" -130 -90 9
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 66
+        offset -268px -293px
+        scale -1 1
+        hitbox -209 -25 -10 100 50 100
+        event "set flag" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 67
+        offset -257px -293px
+        scale -1 1
+        hitbox -209 -25 -10 100 50 100
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 68
+        offset -257px -293px
+        scale -1 1
+        hitbox -209 -25 -10 100 50 100
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 69
+        offset -257px -293px
+        scale -1 1
+        hitbox -209 -25 -10 100 50 100
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 69
+        offset -257px -293px
+        scale -1 1
+        event "offset" "cancel scythe skill" 172 0 202
+    }
+    frame 10 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 69
+        offset -257px -293px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_dust.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_swordred.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_swordblue.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_shock_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/neckupscythe_attack2_demon.ani" schema 1 {
+    source "character/priest/atanimation/neckupscythe_attack2_demon.ani"
+    source-sha256 "fcca00dbc692a44fd87b136507616d8ec6835f887679ba13d6c54dc6782d48dc"
+    frame 0 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 108
+        offset -257px -289px
+        damagebox -40 -5 -5 47 10 127
+        event "damage type" "UNBREAKABLE"
+        event "offset" "grab pos" 127 0 53
+    }
+    frame 1 {
+        time 110ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 109
+        offset -257px -289px
+        damagebox -40 -5 -5 47 10 127
+        event "damage type" "UNBREAKABLE"
+        event "play sound" "EARTHQUAKE_CRASH"
+        event "offset" "grab pos" 0 0 0
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 110
+        offset -257px -289px
+        damagebox -40 -5 -5 47 10 127
+        event "damage type" "UNBREAKABLE"
+        event "set flag" 0
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 111
+        offset -255px -284px
+        rotation -0.08726645rad
+        hitbox -62 -20 -18 202 40 100
+        damagebox -16 -5 -5 47 10 117
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 112
+        offset -255px -284px
+        rotation -0.08726645rad
+        hitbox -62 -20 -18 202 40 100
+        hitbox -62 -20 -18 202 40 100
+        hitbox -62 -20 -18 202 40 100
+        damagebox -16 -5 -5 47 10 117
+        event "damage type" "UNBREAKABLE"
+        event "set flag" 1
+        event "offset" "cancel demon skill" 31 0 52
+    }
+    frame 5 {
+        time 110ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 107
+        offset -255px -284px
+        rotation -0.08726645rad
+        hitbox -62 -20 -18 202 40 100
+        hitbox -62 -20 -18 202 40 100
+        hitbox -62 -20 -18 202 40 100
+        damagebox -16 -5 -5 47 10 117
+        event "damage type" "UNBREAKABLE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack2_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack2_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack2_3.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/demonization/neckupscythe_attack2_4.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/atanimation/neckupscythe_attack2_front_body.ani" schema 1 {
+    source "character/priest/atanimation/neckupscythe_attack2_front_body.ani"
+    source-sha256 "90588031a22abdf25265590e78931cfaf5e7617e8f44e7700e96e178c8bb81f8"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 144
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 144
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 144
+        offset -250px -290px
+        event "offset" "grab pos" 92 0 30
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 104
+        offset -231px -282px
+        rotation 0.2617993rad
+        event "offset" "grab pos" 87 0 127
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 105
+        offset -239px -284px
+        hitbox 87 -25 -16 100 50 100
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "grab pos" 128 0 8
+        event "play sound" "NECKUP_02"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 106
+        offset -239px -284px
+        hitbox 95 -25 -15 84 50 100
+        event "set flag" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 107
+        offset -239px -284px
+        hitbox 97 -25 -18 100 50 100
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 107
+        offset -239px -284px
+        hitbox 90 -25 -15 100 50 100
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 107
+        offset -239px -284px
+        event "offset" "cancel scythe skill" -7 0 217
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 107
+        offset -239px -284px
+    }
+    frame 10 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 107
+        offset -239px -284px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_front_dust2.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_front_swordred.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_front_dust.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_front_swordblue.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/neckupscythe_attack2_front_shock.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

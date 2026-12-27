@@ -1,0 +1,383 @@
+namespace extension
+
+motion "character/fighter/atanimation/atroadtohellkick_body.ani" schema 1 {
+    source "character/fighter/atanimation/atroadtohellkick_body.ani"
+    source-sha256 "71903f0154b1fd94fa171748ae3f9957a211865da55c3049d6ca5988def8987c"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 12
+        offset -249px -333px
+        damagebox -31 -5 -1 62 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "startScroll" 137 0 6
+        event "offset" "createDrumEffectObjects" 83 0 25
+        event "operation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -245px -327px
+        damagebox -31 -5 -8 66 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "createMultiHitDummyObject" 112 0 33
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -284px -336px
+        damagebox -79 -5 2 92 10 73
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 400
+            field "out time" 400
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 1000
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -284px -333px
+        damagebox -79 -5 -1 92 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -284px -333px
+        damagebox -79 -5 -1 92 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -284px -333px
+        damagebox -79 -5 -1 92 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -284px -333px
+        damagebox -79 -5 -1 92 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -250px -333px
+        damagebox -36 -5 -2 66 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 21
+        offset -189px -401px
+        rotation 0.5235987rad
+        damagebox 28 -5 71 81 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "playKickSound" 97 0 258
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 119
+        offset -231px -490px
+        damagebox -28 -5 151 75 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 121
+        offset -226px -441px
+        damagebox -42 -5 112 143 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "createExpObject" 129 0 179
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 121
+        offset -278px -426px
+        rotation -0.3490658rad
+        damagebox -94 -5 97 143 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 116
+        offset -266px -392px
+        rotation -0.3490658rad
+        damagebox -64 -5 69 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 21
+        offset -222px -340px
+        rotation 0.5235987rad
+        damagebox -5 -5 10 81 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -245px -327px
+        damagebox -31 -5 -8 66 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "endScroll" 72 0 35
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -254px -334px
+        damagebox -36 -5 -3 59 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 9
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 9
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_12.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_13.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_14.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_15.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer15" {
+        order 15
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_16.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer16" {
+        order 16
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_17.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer17" {
+        order 17
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_18.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer18" {
+        order 18
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_19.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer19" {
+        order 19
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_20.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer20" {
+        order 20
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_21.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_22.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer22" {
+        order 22
+        start-frame 13
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_23.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer23" {
+        order 23
+        start-frame 12
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_24.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer24" {
+        order 24
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_25.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer25" {
+        order 25
+        start-frame 10
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_26.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer26" {
+        order 26
+        start-frame 8
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_27.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer27" {
+        order 27
+        start-frame 8
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_28.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer28" {
+        order 28
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_29.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer29" {
+        order 29
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atroadtohell/atroadtohellkick_30.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+}

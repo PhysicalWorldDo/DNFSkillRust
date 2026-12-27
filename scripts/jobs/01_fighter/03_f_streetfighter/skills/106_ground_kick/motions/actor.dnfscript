@@ -1,0 +1,355 @@
+namespace extension
+
+motion "character/fighter/animation/groundkicknewattack_body.ani" schema 1 {
+    source "character/fighter/animation/groundkicknewattack_body.ani"
+    source-sha256 "fb9eb27a17b36d3bdc11ad077ce2fedc129478d43a18dab2c64ca87dfda29582"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 66
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 26 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GROUNDKICK"
+        event "shake" {
+            field "time" 240
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 68
+        offset -230px -380px
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 69
+        offset -230px -380px
+        damagebox 28 -5 0 32 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -230px -380px
+        damagebox 6 -5 0 32 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewbottom_00.ani"
+        kind create-draw-only-object
+        args 0 0 -10000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_07.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_08.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_15.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/groundkicknewattackvp_body.ani" schema 1 {
+    source "character/fighter/animation/groundkicknewattackvp_body.ani"
+    source-sha256 "eb10e5d171a036b8c0ba68e8d92e58caf19836be01566513cdecde2058a9da6b"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 66
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 26 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GROUNDKICK"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 90
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 67
+        offset -230px -380px
+        hitbox 15 -35 0 210 70 136
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 68
+        offset -230px -380px
+        damagebox 28 -5 0 32 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 69
+        offset -230px -380px
+        damagebox 28 -5 0 32 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -230px -380px
+        damagebox 6 -5 0 32 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewbottom_00.ani"
+        kind create-draw-only-object
+        args 0 0 -10000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_07.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_08.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewattack_15.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/groundkicknewready_body.ani" schema 1 {
+    source "character/fighter/animation/groundkicknewready_body.ani"
+    source-sha256 "6033179eb46ffa2db1c815049fba91411ec34277899fc2308bb45ddf8c811181"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 54
+        offset -248px -380px
+        damagebox -17 -5 0 37 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_FT_VO_GROUND_KICK_01"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -248px -380px
+        damagebox -17 -5 0 39 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 65
+        offset -232px -380px
+        damagebox 4 -5 0 38 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GROUNDKICK_SWISH"
+        event "play sound" "RG_FT_VO_GROUND_KICK_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewready_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/groundkicknewreadyvp_body.ani" schema 1 {
+    source "character/fighter/animation/groundkicknewreadyvp_body.ani"
+    source-sha256 "aab6cf5822e6e1890d5873ba3cf5243f5e58700b3f9c58e58482228613c149e7"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 54
+        offset -248px -380px
+        damagebox -17 -5 0 37 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_FT_VO_GROUND_KICK_01"
+        event "flash" {
+            field "in time" 70
+            field "stay time" 240
+            field "out time" 150
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -248px -380px
+        damagebox -17 -5 0 39 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 65
+        offset -232px -380px
+        damagebox 4 -5 0 38 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GROUNDKICK_SWISH"
+        event "play sound" "RG_FT_VO_GROUND_KICK_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/groundkick/groundkicknewready_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

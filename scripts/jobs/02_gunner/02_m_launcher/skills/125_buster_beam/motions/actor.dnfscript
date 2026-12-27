@@ -1,0 +1,510 @@
+namespace extension
+
+motion "character/gunner/animation/bb2ndatka_body.ani" schema 1 {
+    source "character/gunner/animation/bb2ndatka_body.ani"
+    source-sha256 "107f2d911a23979052be4f36f43517e01e476ca7800c7d44cd784e161fa08865"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -268px -222px
+        scale -1 -1
+        event "offset" "jump3" 3 0 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 116
+        offset -154px -334px
+        scale -1 1
+        rotation 1.570796rad
+        event "play sound" "R_BURSTERBEAM_LASER"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 117
+        offset -252px -421px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -335px -323px
+        scale -1 -1
+        rotation 1.570796rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -322px -341px
+        scale -1 -1
+        rotation 2.268928rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -282px -367px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -284px -368px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -286px -369px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -288px -370px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -290px -371px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bursterbeamnew/bb2ndatka_cannon.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/bursterbeamnew/bb2ndatka_circle.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/animation/bb2ndatkb_body.ani" schema 1 {
+    source "character/gunner/animation/bb2ndatkb_body.ani"
+    source-sha256 "006ed798739418999d5fe9b4b39c0be5ef37e6b2e1cf3c8b74d0f3de04255596"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -266px -231px
+        scale -1 -1
+        event "skill cutscene" 1
+        event "offset" "jump3" 3 0 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 116
+        offset -250px -270px
+        scale -1 -1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 117
+        offset -273px -254px
+        scale -1 -1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 120
+        offset -188px -342px
+        scale -1 -1
+        rotation -1.919862rad
+        event "set flag" 3000
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+        event "play sound" "BURSTERBEAM_FIN"
+        event "play sound" "GN_BURSTERBEAM_02"
+        event "offset" "createFloorEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+        event "flash" {
+            field "in time" 60
+            field "stay time" 60
+            field "out time" 180
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+        event "set flag" 1000
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+        event "shake" {
+            field "time" 720
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -253px -374px
+        hitbox 810 -50 -500 300 100 300
+        hitbox 660 -50 -430 300 100 300
+        hitbox 510 -50 -360 300 100 300
+        hitbox 360 -50 -290 300 100 300
+        hitbox 210 -50 -220 300 100 300
+        hitbox 60 -50 -150 300 100 300
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bursterbeamnew/bb2ndatkb_cannon.ani"
+        kind no-apply-global-alpha
+        layer-id -10009
+    }
+}
+
+motion "character/gunner/animation/bb2ndready_body.ani" schema 1 {
+    source "character/gunner/animation/bb2ndready_body.ani"
+    source-sha256 "17d509fbc03bbb5757a832461c76bb54b3d19bf764ce9db5a6c7f378f29aa53b"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 69
+        offset -248px -375px
+        event "play sound" "BURSTERBEAM_READY_02"
+        event "play sound" "GN_BURSTERBEAM_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 68
+        offset -248px -375px
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 63
+        offset -248px -375px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 68
+        offset -248px -375px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 64
+        offset -248px -375px
+        event "shake" {
+            field "time" 1280
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "jump1" 3 0 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 65
+        offset -248px -375px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 64
+        offset -248px -375px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 65
+        offset -248px -375px
+        event "play sound" "BURSTERBEAM_READY_01"
+        event "offset" "light" 400 0 50
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/bursterbeamnew/bb2ndready_bodyline.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/bb3rdattactend_body.ani" schema 1 {
+    source "character/gunner/animation/bb3rdattactend_body.ani"
+    source-sha256 "856e74ed8d929533fc7d8506744b47f81cc8ba5657e0e4ce17e2d4bbdbc11aed"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -268px -260px
+        rotation 3.141592rad
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -318px -303px
+        rotation -1.570796rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -269px -366px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 120
+        offset -244px -365px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -250px -375px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 68
+        offset -248px -375px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 69
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bursterbeamnew/bb3rdattactend_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

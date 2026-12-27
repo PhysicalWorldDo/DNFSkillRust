@@ -1,0 +1,31 @@
+[package]
+name = "dnf-lab"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+dnf-assets = { path = "../dnf-assets" }
+dnf-audio = { path = "../dnf-audio" }
+dnf-core = { path = "../dnf-core" }
+dnf-runtime = { path = "../dnf-runtime" }
+serde.workspace = true
+serde_json.workspace = true
+dnf-render = { path = "../dnf-render" }
+dnf-script = { path = "../dnf-script" }
+dnf-sim = { path = "../dnf-sim" }
+dnf-skills = { path = "../dnf-skills" }
+eframe.workspace = true
+png.workspace = true
+pollster = "1"
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.18", default-features = false }
+
+[[bin]]
+name = "dnf-skill-lab"
+path = "src/main.rs"

@@ -1,0 +1,93 @@
+namespace extension
+
+motion "character/archer/animation/warmingupbody_body.ani" schema 1 {
+    source "character/archer/animation/warmingupbody_body.ani"
+    source-sha256 "691a1f2da5765d16952e92c27e74877e084b0a6edd85d5be1fc63dcc2d55feca"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 146
+        offset -247px -320px
+        damagebox -20 -5 -3 34 10 86
+        event "damage type" "NORMAL"
+        event "play sound" "R_AR_WARMING_UP"
+        event "play sound" "R_WARMING_UP"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 147
+        offset -248px -320px
+        damagebox -18 -5 -3 34 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 156
+        offset -248px -320px
+        damagebox -15 -5 -3 34 10 83
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 240
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -15 -5 -3 37 10 79
+        event "damage type" "NORMAL"
+        event "offset" "create Warming Up Wave" 0 0 0
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 157
+        offset -248px -320px
+        damagebox -14 -5 -3 37 10 78
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 158
+        offset -248px -320px
+        damagebox -19 -5 -3 42 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 159
+        offset -248px -320px
+        damagebox -21 -5 -3 43 10 91
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 160
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 161
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 161
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/warmingup/warmingupbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

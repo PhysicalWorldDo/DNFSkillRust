@@ -1,0 +1,165 @@
+namespace extension
+
+motion "character/knight/animation/batteringramcast.ani" schema 1 {
+    source "character/knight/animation/batteringramcast.ani"
+    source-sha256 "6a36e29b3b7c096bf2beab5ea2ab72bd805045c2667760134ad110f9ebf8a0cd"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -249px -382px
+        damagebox -45 -5 -4 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 129
+        offset -249px -382px
+        damagebox -56 -5 -5 69 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 130
+        offset -249px -382px
+        damagebox -61 -5 -5 73 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -249px -382px
+        damagebox -66 -5 -5 77 10 71
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BETTERING_RAM_RUSH"
+    }
+}
+
+motion "character/knight/animation/batteringramdash.ani" schema 1 {
+    source "character/knight/animation/batteringramdash.ani"
+    source-sha256 "a3e0cd0b71c6750663dea4a2e987da501558a7135a2f6023f6ac0ba3ceace13a"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -52 -34 -13 118 69 134
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/batteringram/knight/batteringramdash_01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/batteringramend.ani" schema 1 {
+    source "character/knight/animation/batteringramend.ani"
+    source-sha256 "f40e1c04810ab8224c696886f6cb633141acf0052839104799788c071f950236"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -71 -34 -44 142 69 193
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -96 -34 -44 166 69 193
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "Final Attack Cancel" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -96 -34 -44 166 69 193
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        damagebox -47 -5 -5 80 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/batteringram/knight/batteringramdash_end.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/batteringram/knight/batteringramhit_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/batteringram/knight/batteringramhit_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

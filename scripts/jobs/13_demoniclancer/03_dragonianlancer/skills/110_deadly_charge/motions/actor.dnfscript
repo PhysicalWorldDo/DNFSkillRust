@@ -1,0 +1,315 @@
+namespace extension
+
+motion "character/demoniclancer/animation/deathchargeattackfailloopbody.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargeattackfailloopbody.ani"
+    source-sha256 "941fc4e2fdb3d7e2ed30f2e94d75100aedef53d8917f93279a173648333e8ab7"
+    frame 0 {
+        time 480ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargeattackfailstartbody.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargeattackfailstartbody.ani"
+    source-sha256 "229d05b57d81d45bc57c4b68e8b4df1023b0e81e7e55340ee88b11682235296a"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 38
+        offset -248px -331px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 39
+        offset -248px -331px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargebackjump_body.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargebackjump_body.ani"
+    source-sha256 "16d27a8a4719049053937051d5ee822efa202e53ebdec7999f4a25c358de8df0"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        event "play sound" "DEATHCHARGE_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -241px -343px
+        scale -1 1
+        event "offset" "createBackJumpEffect" 70 0 0
+        event "offset" "createBackJumpBottomEffect" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -138px -261px
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 139
+        offset -165px -313px
+        rotation 1.570796rad
+        event "offset" "checkTarget" 0 1 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 142
+        offset -244px -331px
+        scale -1 1
+        event "offset" "createBackJumpLandingEffect" 0 0 0
+        event "play sound" "DL_DEATHCHARGE_02_2"
+    }
+    frame 5 {
+        time 90ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -247px -331px
+    }
+    frame 6 {
+        time 90ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -249px -331px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 159
+        offset -249px -331px
+        scale -1 1
+    }
+    frame 8 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 9 {
+        time 560ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        scale -1 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 255 215 0
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "createBackJumpEffect" 0 1 0
+        event "offset" "createBackJumpEffect" 0 2 0
+        event "offset" "checkTarget" 0 1 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 7
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 7
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargebackjump_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargedashbody_body.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargedashbody_body.ani"
+    source-sha256 "69c743cf1fbd7c9e5b54db291bfc6d0274f9112cf7f19193bfc273a3f6091d90"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -248px -331px
+        event "offset" "createDashEffect" 0 0 0
+        event "offset" "checkTarget" 0 1 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -240px -331px
+        event "play sound" "DEATHCHARGE_RUSH"
+        event "play sound" "DL_DEATHCHARGE_01"
+        event "skill cutscene" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargedashbody_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargedashbody_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargedashbody_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargedashendbody_body.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargedashendbody_body.ani"
+    source-sha256 "778ac34c4bd2811795aa86ed7a3f3f498b768ba104424a77729f224b5591f29a"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -240px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargefinishmotion_body.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargefinishmotion_body.ani"
+    source-sha256 "2f2af15b2f6cc126a6cf8da82a4a7c39f9290c6af423661eddf9d506fb82632f"
+    frame 0 {
+        time 55ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 33
+        offset -261px -331px
+    }
+    frame 1 {
+        time 55ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -261px -331px
+        event "play sound" "DEAMONIC_INFERNO_05"
+    }
+    frame 2 {
+        time 55ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 199
+        offset -224px -331px
+        scale -1 1
+    }
+    frame 3 {
+        time 55ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 200
+        offset -246px -331px
+        scale -1 1
+    }
+    frame 4 {
+        time 55ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 130
+        offset -341px -331px
+        event "play sound" "R_DL_DEATHCHARGE_02_1"
+    }
+    frame 5 {
+        time 400ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -341px -331px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargefinishmotion_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/deathcharge/deathchargefinishmotion_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/deathchargespearattackbody.ani" schema 1 {
+    source "character/demoniclancer/animation/deathchargespearattackbody.ani"
+    source-sha256 "b1e54f7f78922c6e996135133827a8ee859d8156cfaaa2192c38176fbe449fd2"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 38
+        offset -248px -331px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 39
+        offset -248px -331px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+    }
+}

@@ -1,0 +1,40 @@
+namespace extension
+
+motion "character/mage/atanimation/atphantombale_body.ani" schema 1 {
+    source "character/mage/atanimation/atphantombale_body.ani"
+    source-sha256 "c57273c24d63f485551cb8aee97f6b39dfb6b22161c11ffa0187eb84e16584e6"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -248px -378px
+        damagebox -5 -5 -8 45 10 95
+        event "play sound" "MW_PHANTOMBALE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -248px -378px
+        damagebox -5 -5 -8 45 10 95
+        event "offset" "create bat dog" 46 0 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -248px -378px
+        damagebox -5 -5 -8 45 10 95
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -248px -378px
+        damagebox -5 -5 -8 45 10 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atphantombale/calling_blood02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

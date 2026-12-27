@@ -1,0 +1,178 @@
+namespace extension
+
+motion "character/gunner/atanimation/atstingervp_body.ani" schema 1 {
+    source "character/gunner/atanimation/atstingervp_body.ani"
+    source-sha256 "f11763754e7fd5c87101d3dcef7cdde6626ef94cbbbca62e35a9687b57ca1045"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -12 -5 -7 33 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -12 -5 -7 38 10 91
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 320
+            field "stay time" 700
+            field "out time" 200
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        hitbox -100 -15 20 110 30 165
+        damagebox 14 -5 -3 29 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_VO_LANCER_VP1_01"
+        event "play sound" "STINGER_READY"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        hitbox -44 -15 38 138 30 165
+        damagebox 22 -5 -3 46 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 40
+        offset -238px -327px
+        hitbox -8 -15 20 137 30 93
+        damagebox 19 -5 -4 50 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 19 -5 -4 49 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 19 -5 -4 50 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STINGER_SHOT"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -246px -327px
+        damagebox 9 -5 -4 53 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "create short barrel" 134 1 62
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -248px -327px
+        damagebox 8 -5 -4 48 10 104
+        event "damage type" "SUPERARMOR"
+        event "offset" "sub weapon after delay" 0 0 0
+    }
+    frame 9 {
+        time 260ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -249px -327px
+        damagebox 5 -5 -4 51 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atstinger/atstingervp_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atstinger/atstingervp_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/stingerready.ani" schema 1 {
+    source "character/gunner/atanimation/stingerready.ani"
+    source-sha256 "447df1b020ee3aa955c86aee6736ebbf78cadd9aaa598f87731aabb543077d93"
+    frame 0 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 0 38 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 4 -5 -1 35 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 20 -5 -1 46 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 46
+        offset -238px -327px
+        damagebox 16 -5 -1 37 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 47
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/stingershot.ani" schema 1 {
+    source "character/gunner/atanimation/stingershot.ani"
+    source-sha256 "4321ba85fef228c05aed33cdc82dbdb6954e9309a47e6976eccc3603f15e8645"
+    frame 0 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 50
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "sub weapon after delay" 0 0 0
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 51
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "damage type" "SUPERARMOR"
+    }
+}

@@ -1,0 +1,31 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/falkeboltrain/webboltrainbody.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeboltrain/webboltrainbody.ani"
+    source-sha256 "a4f4b0a80c1182acaa6fcf387442f4ec258329335bf3f31952d8ca126f25c4a2"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "createBoltRain" -17 0 43
+        event "play sound" "FALKE_BOLT_RAIN_SHOT"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+    }
+}

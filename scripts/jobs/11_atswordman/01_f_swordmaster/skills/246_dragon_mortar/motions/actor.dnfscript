@@ -1,0 +1,276 @@
+namespace extension
+
+motion "character/swordman/atanimation/dragonupexcasting.ani" schema 1 {
+    source "character/swordman/atanimation/dragonupexcasting.ani"
+    source-sha256 "2c2d9655f564f68d1effc06d39c634bf4a668bab6f1568c3fd2e799e5c31e39f"
+    frame 0 {
+        time 250ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 167
+        offset -248px -379px
+        damagebox -27 -5 7 40 10 60
+        damagebox -27 -5 87 40 10 20
+        damagebox -27 -5 -6 20 10 13
+        damagebox 13 -5 -6 6 10 13
+        damagebox -27 -5 67 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DRAGON_UP_EX_SLASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/casting_cast.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/dragonupexcutting.ani" schema 1 {
+    source "character/swordman/atanimation/dragonupexcutting.ani"
+    source-sha256 "bb9049d4a1d377e9d0f15af773416ce7b2157780e56f737648b8084d96925daf"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 78
+        offset -248px -379px
+        hitbox 3 -25 -23 155 50 174
+        damagebox 12 -5 3 40 10 60
+        damagebox 32 -5 63 30 10 40
+        damagebox -8 -5 -6 20 10 29
+        damagebox 32 -5 -6 20 10 9
+        damagebox 52 -5 23 10 10 20
+        event "play sound" "DRAGON_UP_EX_CAST"
+        event "set flag" 1000
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 79
+        offset -248px -379px
+        hitbox -6 -25 -34 157 50 182
+        damagebox 12 -5 2 40 10 60
+        damagebox 32 -5 62 30 10 40
+        damagebox -8 -5 -7 20 10 29
+        damagebox 32 -5 -7 20 10 9
+        damagebox 52 -5 22 10 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -248px -379px
+        hitbox 25 -25 -9 120 50 171
+        damagebox 11 -5 1 40 10 60
+        damagebox 31 -5 61 31 10 40
+        damagebox -9 -5 -7 20 10 28
+        damagebox 51 -5 21 11 10 20
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 167
+        offset -248px -379px
+        damagebox -44 -5 31 40 10 40
+        damagebox -44 -5 -5 20 10 36
+        damagebox -4 -5 11 20 10 40
+        damagebox 16 -5 -5 8 10 16
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/cutting_cut.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/dragonupexdash.ani" schema 1 {
+    source "character/swordman/atanimation/dragonupexdash.ani"
+    source-sha256 "e3e5471c09b390f25dcec9d897f289f52d2a4777acf62aef0a46b43467e5c95f"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -248px -379px
+        hitbox 12 -15 3 60 30 40
+        hitbox 2 -15 1 150 30 100
+        hitbox -28 -15 -5 20 30 8
+        hitbox 32 -15 -5 20 30 8
+        hitbox -28 -15 3 40 30 20
+        damagebox 12 -5 3 60 10 40
+        damagebox 32 -5 43 42 10 20
+        damagebox -28 -5 -5 20 10 8
+        damagebox 32 -5 -5 20 10 8
+        damagebox -28 -5 3 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/atanimation/dragonupexfrontdash.ani" schema 1 {
+    source "character/swordman/atanimation/dragonupexfrontdash.ani"
+    source-sha256 "a58a968e5a7ef79f92a4f3de4e27de0748e0da2f3e16ced7221743f4396c8225"
+    frame 0 {
+        time 78ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -249px -372px
+        damagebox -40 -5 -3 40 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_SPOUT"
+        event "play sound" "DRAGON_UP_EX_DASH"
+    }
+    frame 1 {
+        time 78ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -249px -372px
+        damagebox -41 -5 -3 41 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 99
+        offset -264px -376px
+        damagebox 15 -5 1 51 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartMove" 30 0 0
+        event "offset" "CreateDragonUpHorizon" 105 1 81
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 102
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 101
+        offset -271px -376px
+        hitbox 0 -15 0 162 30 92
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 102
+        offset -271px -376px
+        damagebox 25 -5 1 50 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanhandeffect_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanhandeffect_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanhandeffect_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/dragonupexfrontdash_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_04.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_05.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atdragonup/atdragonuptalismanbody_06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}

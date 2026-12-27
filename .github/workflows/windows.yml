@@ -1,0 +1,46 @@
+name: Windows x64
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    env:
+      RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-msvc
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify the source archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $src = Join-Path $env:RUNNER_TEMP 'source'
+          $archive = Join-Path $env:RUNNER_TEMP 'source.tar'
+          New-Item -ItemType Directory -Path $src | Out-Null
+          git archive --format=tar --output=$archive HEAD
+          tar -xf $archive -C $src
+          Set-Location $src
+          foreach ($path in 'resources','tools','crates/dnf-res-prep','import-cache','dnf-scriptc','out','local-backups') {
+            if (Test-Path -LiteralPath $path) { throw "Unexpected archive input $path" }
+          }
+          if (Select-String -Path Cargo.toml,Cargo.lock -SimpleMatch 'dnf-res-prep' -Quiet) {
+            throw 'The offline importer is still part of the public workspace'
+          }
+          $target = 'x86_64-pc-windows-msvc'
+          $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'target'
+          cargo fetch --locked --target $target
+          cargo build --locked --offline --target $target --release -p dnf-lab -p dnf-parity
+          $bin = Join-Path $env:CARGO_TARGET_DIR "$target/release"
+          Copy-Item -LiteralPath "$bin/dnf-skill-lab.exe" -Destination DNFSkillRust.exe
+          Get-FileHash -LiteralPath DNFSkillRust.exe
+          & "$bin/dnf-parity.exe" scripts
+          & "$bin/dnf-parity.exe" verify-skills
+          & "$bin/dnf-parity.exe" verify-trials
+          cargo test --locked --offline --target $target --release -p dnf-script -p dnf-assets --lib
+          cargo test --locked --offline --target $target --release -p dnf-script --test profession_resources
+          cargo test --locked --offline --target $target --release -p dnf-parity --bin dnf-parity
+          cargo test --locked --offline --target $target --release -p dnf-runtime --test embedded_equivalence -- --nocapture --test-threads=1

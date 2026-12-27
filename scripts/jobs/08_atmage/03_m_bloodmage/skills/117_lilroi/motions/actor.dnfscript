@@ -1,0 +1,54 @@
+namespace extension
+
+motion "character/mage/atanimation/lilroi_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/lilroi_cast_body.ani"
+    source-sha256 "ceae9142fa175a407a74e85977b64174704b3ea9ab6c0f1ab00a2daeb5aa34f9"
+    frame 0 {
+        time 75ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -248px -378px
+        damagebox -10 -5 -9 40 10 101
+        event "play sound" "MW_LILROI"
+    }
+    frame 1 {
+        time 75ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -248px -378px
+        damagebox -11 -5 -9 60 10 75
+        event "offset" "create bat" -6 0 -2
+    }
+    frame 2 {
+        time 75ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -248px -378px
+        damagebox -11 -5 -9 50 10 85
+    }
+    frame 3 {
+        time 75ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -248px -378px
+        damagebox -13 -5 -9 50 10 89
+    }
+    frame 4 {
+        time 75ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -248px -378px
+        damagebox -10 -5 -9 50 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atlilroi/lilroi_cast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atlilroi/lilroi_cast_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

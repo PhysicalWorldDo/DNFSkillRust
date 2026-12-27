@@ -1,0 +1,469 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/atexecution/blank_md.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/blank_md.ani"
+    source-sha256 "772aa3777f25fd080e773cea59052a5d7b6b539cfe1144e3991e2790579cbcd4"
+    frame 0 {
+        time 80ms
+        hitbox -44 -34 0 83 68 57
+        event "loop"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/end_md.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/end_md.ani"
+    source-sha256 "9525854eb8c1c55be40534958b34f667a6a8ce743d0c249934c11a9a3b3ebcbf"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 4
+        offset -242px -250px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 2
+        offset -242px -250px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 1
+        offset -242px -250px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 0
+        offset -242px -250px
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/forward_md.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/forward_md.ani"
+    source-sha256 "de154e62956cb70299952397598b9b772fc866d71ce60c7305b0121eb9bd7f5c"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 0
+        offset -86px -128px
+        event "play sound" "R_EXECUTION_WAVE"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 1
+        offset -86px -128px
+        event "set flag" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 2
+        offset -86px -128px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 3
+        offset -86px -128px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 4
+        offset -86px -128px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 5
+        offset -86px -128px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Swordman/Effect/ATExecution/particle.img" 6
+        offset -86px -128px
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_create_haze1.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_create_haze1.ani"
+    source-sha256 "32a383a3ebab244e97a8e5093c28a833e72a6bf18a67a97e1bbce480d4c1b3cf"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 6
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 7
+        offset -103px -136px
+        scale 1 0.7
+        alpha 0.2
+        event "rgba" 254 254 254 51
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 8
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 9
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_create_haze2.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_create_haze2.ani"
+    source-sha256 "f0ec7c0331f704b2f6468cc72c3e1284e9ccb849239b2d16749d8c08a37991b9"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 6
+        offset -159px -265px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 7
+        offset -158px -264px
+        alpha 0.3333333333333333
+        event "rgba" 254 254 254 85
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 8
+        offset -159px -265px
+        alpha 0.6666666666666666
+        event "rgba" 255 255 255 170
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 9
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atexecution/haze_create_haze1.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_destroy_haze1.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_destroy_haze1.ani"
+    source-sha256 "495848b4b37a0d81e2f48d57a23846e6fdaf1d0ec6e05cbc445b2e3149f953a1"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 6
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 7
+        offset -103px -136px
+        scale 1 0.7
+        alpha 0.396078431372549
+        event "rgba" 254 254 254 101
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 8
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 9
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_destroy_haze2.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_destroy_haze2.ani"
+    source-sha256 "26c90da36602d287662ef36dc30ac2142e21de38fa8711bbfe0c041e42fd7774"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 6
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 7
+        offset -158px -264px
+        alpha 0.6627450980392157
+        event "rgba" 254 254 254 169
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 8
+        offset -159px -265px
+        alpha 0.32941176470588235
+        event "rgba" 255 255 255 84
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 9
+        offset -159px -265px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atexecution/haze_destroy_haze1.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_loop_haze1.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_loop_haze1.ani"
+    source-sha256 "dee3dcae5e67d95500042be30bf13eda6c1891dfea7093fa808dcaad1ab4642d"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 0
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 1
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 2
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 3
+        offset -103px -136px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 254 254 254 153
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 4
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 5
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 6
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 7
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 8
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze1.img" 9
+        offset -104px -137px
+        scale 1 0.7
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/haze_loop_haze2.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/haze_loop_haze2.ani"
+    source-sha256 "f23371a3c3cc018edc4f0430ecad4c423ff48851e46e8356aff492f126c50269"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 0
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 1
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 2
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 3
+        offset -158px -264px
+        alpha 1
+        event "rgba" 254 254 254 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 4
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 5
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 6
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 7
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 8
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/haze2.img" 9
+        offset -159px -265px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atexecution/haze_loop_haze1.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/loop_md.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/loop_md.ani"
+    source-sha256 "8529ab09fc72f2b5535749a727e28b5d66c7fef0ff5c75a06a464e441e66de47"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 0
+        offset -103px -122px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 1
+        offset -103px -122px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 2
+        offset -103px -122px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 3
+        offset -103px -122px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 4
+        offset -103px -122px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/dot.img" 5
+        offset -103px -122px
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atexecution/start_md.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atexecution/start_md.ani"
+    source-sha256 "057dc46298a4c264f0c77c1e9dcc1159d1f4e99d0131dd01c8353a893f08cd38"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 0
+        offset -242px -250px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 1
+        offset -242px -250px
+        event "play sound" "R_EXECUTION_WAVE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 2
+        offset -242px -250px
+        hitbox -58 -25 -26 122 50 89
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 3
+        offset -242px -250px
+        hitbox -68 -25 -33 136 50 108
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATExecution/MD.img" 4
+        offset -242px -250px
+        hitbox -67 -25 -32 134 50 106
+        event "set flag" 1
+    }
+}

@@ -1,0 +1,203 @@
+namespace extension
+
+motion "character/mage/atanimation/dimensionbomb_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/dimensionbomb_cast_body.ani"
+    source-sha256 "01ef7c0c487147bf1220da8a9ac1fa7f5833f2dcdc8921cac6583a125d816b5c"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 3
+        offset -248px -378px
+        damagebox -19 -5 -1 36 10 100
+        damagebox -19 -5 -6 20 10 5
+        event "play sound" "KALEIDOSCOPE_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 4
+        offset -248px -378px
+        damagebox -19 -5 0 35 10 100
+        damagebox -19 -5 -6 20 10 6
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -248px -378px
+        damagebox -33 -5 48 40 10 40
+        damagebox -13 -5 8 40 10 40
+        damagebox -33 -5 -6 20 10 34
+        damagebox 27 -5 -6 17 10 34
+        damagebox 7 -5 48 20 10 20
+        event "offset" "CreateCastEffect" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 155
+        offset -248px -378px
+        damagebox -13 -5 27 40 10 40
+        damagebox -33 -5 67 60 10 20
+        damagebox -33 -5 7 40 10 20
+        damagebox 27 -5 -6 17 10 33
+        damagebox -33 -5 -6 20 10 13
+    }
+}
+
+motion "character/mage/atanimation/dimensionbomb_shoot_body.ani" schema 1 {
+    source "character/mage/atanimation/dimensionbomb_shoot_body.ani"
+    source-sha256 "4dc16dfbd190ad95b82ffd65e8ebfb791dc8e5f21c66f9d51cc7dc92c963e3a8"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 156
+        offset -248px -378px
+        damagebox -12 -5 11 40 10 60
+        damagebox -12 -5 71 58 10 20
+        damagebox -32 -5 -6 20 10 37
+        damagebox 28 -5 -6 18 10 57
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -248px -378px
+        damagebox -12 -5 30 40 10 40
+        damagebox -12 -5 70 58 10 20
+        damagebox -32 -5 -6 20 10 36
+        damagebox 8 -5 10 38 10 20
+        damagebox 28 -5 -6 18 10 16
+        damagebox 28 -5 30 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -248px -378px
+        damagebox -12 -5 30 40 10 40
+        damagebox -12 -5 70 58 10 20
+        damagebox -32 -5 -6 20 10 36
+        damagebox 8 -5 10 38 10 20
+        damagebox 28 -5 -6 18 10 16
+        damagebox 28 -5 30 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 320ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -248px -378px
+        damagebox -12 -5 30 40 10 40
+        damagebox -12 -5 70 58 10 20
+        damagebox -32 -5 -6 20 10 36
+        damagebox 8 -5 10 38 10 20
+        damagebox 28 -5 -6 18 10 16
+        damagebox 28 -5 30 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atdimensionbomb/dimensionbomb_cast_shoot.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/atanimation/dimensionbombreinforce_body_cast.ani" schema 1 {
+    source "character/mage/atanimation/dimensionbombreinforce_body_cast.ani"
+    source-sha256 "ad7ceb9f44213a1a63d774d4b89aec4f8f9f033cab1ada846e48b4a6b7850609"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -248px -378px
+        damagebox -16 -5 -5 40 10 102
+        damagebox 24 -5 -5 2 10 22
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -248px -378px
+        damagebox -16 -5 -5 40 10 102
+        damagebox 24 -5 -5 2 10 22
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atdimensionbomb/newdimensionbombt_hand_cast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atdimensionbomb/newdimensionbombt_handora_cast.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/dimensionbombreinforce_body_shoot.ani" schema 1 {
+    source "character/mage/atanimation/dimensionbombreinforce_body_shoot.ani"
+    source-sha256 "dc1186913023472f4131ecbe8b9b29ba350e0046b21a9a1176c9d5284d933b97"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -248px -378px
+        damagebox -15 -5 -5 40 10 82
+        damagebox -15 -5 77 71 10 20
+        event "flash" {
+            field "in time" 1000
+            field "stay time" 240
+            field "out time" 80
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -248px -378px
+        damagebox -15 -5 -5 40 10 82
+        damagebox -15 -5 77 69 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -248px -378px
+        damagebox -15 -5 -5 40 10 82
+        damagebox -15 -5 77 71 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -248px -378px
+        damagebox -15 -5 -5 40 10 82
+        damagebox -15 -5 77 69 10 20
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -248px -378px
+        damagebox -15 -5 -5 40 10 82
+        damagebox -15 -5 77 69 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atdimensionbomb/newdimensionbombt_hand_shoot.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atdimensionbomb/newdimensionbombt_handora_shoot.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

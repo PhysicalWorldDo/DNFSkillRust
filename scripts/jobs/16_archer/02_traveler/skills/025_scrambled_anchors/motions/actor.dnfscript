@@ -1,0 +1,216 @@
+namespace extension
+
+motion "character/archer/animation/scrambleanchorattack_body.ani" schema 1 {
+    source "character/archer/animation/scrambleanchorattack_body.ani"
+    source-sha256 "e198291d4ac87138b79f880419bcfca7aead3254f9d1a4f9f889d1e39242423a"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 79
+        offset -250px -325px
+        damagebox -8 -5 27 46 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 86
+        offset -250px -325px
+        damagebox -16 -5 12 54 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 87
+        offset -250px -325px
+        damagebox -29 -5 14 65 10 98
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "attack scramble anchor" 77 0 50
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -250px -325px
+        damagebox -32 -5 13 67 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -250px -325px
+        damagebox -32 -5 13 67 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -250px -325px
+        damagebox -34 -5 24 68 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -250px -325px
+        damagebox -34 -5 24 68 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 84
+        offset -250px -325px
+        damagebox -29 -5 37 58 10 62
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorattack_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorattack_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorattack_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorattack_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/scrambleanchorstarta_body.ani" schema 1 {
+    source "character/archer/animation/scrambleanchorstarta_body.ani"
+    source-sha256 "5115ae91d6e4e41a181d9ed302909841d189a120ac4d5459902734d71f552f32"
+    frame 0 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 24
+        offset -248px -320px
+        damagebox -33 -5 -3 64 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayVoice" 0 0 0
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 109
+        offset -248px -320px
+        damagebox -23 -5 4 42 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "create dusteffect" 0 0 0
+    }
+    frame 2 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -243px -320px
+        damagebox -12 -5 13 28 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SCRAMBLE_ANCHOR_START"
+    }
+    frame 3 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -240px -320px
+        damagebox -15 -5 26 34 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 112
+        offset -240px -325px
+        damagebox -18 -5 41 35 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorstarta_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorstarta_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/scrambleanchorstartb_body.ani" schema 1 {
+    source "character/archer/animation/scrambleanchorstartb_body.ani"
+    source-sha256 "893c0cb0629067ea851a8daa4abdd923b92cfdc286eca4e79e68e68a43fa6bf1"
+    frame 0 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 109
+        offset -248px -320px
+        damagebox -23 -5 4 42 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayVoice" 0 0 0
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -243px -320px
+        damagebox -12 -5 13 28 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SCRAMBLE_ANCHOR_START"
+    }
+    frame 2 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -240px -320px
+        damagebox -15 -5 26 34 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 42ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 112
+        offset -240px -325px
+        damagebox -18 -5 41 35 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorstartb_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/scrambleanchor/scrambleanchorstartb_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

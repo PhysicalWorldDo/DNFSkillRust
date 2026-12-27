@@ -1,0 +1,57 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/icefield/icefield.ani" schema 1 {
+    source "passiveobject/character/mage/animation/icefield/icefield.ani"
+    source-sha256 "5b1a7a854262bde33f4cd16d69039d271706a03751bf2cc0fde9095abae22ef9"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/IceField/m-field.img" 0
+        offset -253px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -250 -20 0 500 40 120
+        hitbox -217 -43 0 434 86 120
+        hitbox -172 -60 0 344 120 120
+        hitbox -113 -71 0 226 142 120
+    }
+}
+
+motion "passiveobject/character/mage/animation/icefield/icefieldfloorappear.ani" schema 1 {
+    source "passiveobject/character/mage/animation/icefield/icefieldfloorappear.ani"
+    source-sha256 "63d8f225530ebb476920ede8c6b5744bb2d53be931878c5c9c5cf304972368bc"
+    frame 0 {
+        time 1000ms
+        image "Character/Mage/Effect/IceField/m-field.img" 0
+        offset -253px -78px
+        scale 0.8 0.8
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Mage/Effect/IceField/m-field.img" 0
+        offset -253px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/icefield/icefieldfloordisappear.ani" schema 1 {
+    source "passiveobject/character/mage/animation/icefield/icefieldfloordisappear.ani"
+    source-sha256 "fdb3d6e31739bf6fb1469960d9c205c5f6321b736abf446c0ce04ed8130438bf"
+    frame 0 {
+        time 2000ms
+        image "Character/Mage/Effect/IceField/m-field.img" 0
+        offset -253px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Mage/Effect/IceField/m-field.img" 0
+        offset -253px -78px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

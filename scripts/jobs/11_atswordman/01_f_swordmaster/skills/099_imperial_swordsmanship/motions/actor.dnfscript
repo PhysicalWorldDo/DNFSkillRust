@@ -1,0 +1,110 @@
+namespace extension
+
+motion "character/swordman/atanimation/weaponcomboheavy1_body.ani" schema 1 {
+    source "character/swordman/atanimation/weaponcomboheavy1_body.ani"
+    source-sha256 "7c40382f1953667cf3dfdb5c18402cc472449622a1fa333ab26efefe38700aab"
+    frame 0 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 177
+        offset -249px -382px
+        damagebox -4 -5 39 68 10 20
+        damagebox -4 -5 19 60 10 20
+        damagebox -44 -5 -1 40 10 20
+        damagebox 16 -5 -1 20 10 20
+        damagebox -44 -5 -2 20 10 1
+        event "play sound" "FENCING_SWDC_01"
+    }
+    frame 1 {
+        time 64ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 178
+        offset -249px -382px
+        hitbox -170 -25 8 286 50 89
+        damagebox 15 -5 49 79 10 20
+        damagebox 15 -5 29 40 10 20
+        damagebox -25 -5 9 60 10 20
+        damagebox -25 -5 0 20 10 9
+        damagebox 15 -5 0 20 10 9
+    }
+    frame 2 {
+        time 64ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 179
+        offset -249px -382px
+        hitbox -135 -25 5 316 50 135
+        damagebox 7 -5 -4 33 10 80
+        damagebox -13 -5 -11 20 10 27
+        damagebox -13 -5 36 20 10 20
+    }
+    frame 3 {
+        time 64ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 50
+        offset -249px -382px
+        hitbox -131 -25 8 308 50 111
+        damagebox 6 -5 24 40 10 60
+        damagebox 26 -5 84 26 10 20
+        damagebox -14 -5 -2 20 10 26
+        damagebox 26 -5 -2 20 10 26
+        damagebox 46 -5 24 6 10 20
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 51
+        offset -249px -381px
+        hitbox -33 -25 18 207 50 174
+        damagebox 6 -5 22 40 10 60
+        damagebox 26 -5 82 26 10 20
+        damagebox -14 -5 -3 20 10 45
+        damagebox 26 -5 -3 20 10 25
+        damagebox 46 -5 22 6 10 20
+    }
+    frame 5 {
+        time 64ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 52
+        offset -249px -382px
+        hitbox 1 -25 64 166 50 112
+        damagebox 16 -5 -2 30 10 97
+        event "offset" "cancel" 22 0 6
+    }
+    frame 6 {
+        time 240ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 52
+        offset -249px -382px
+        damagebox 16 -5 -2 30 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atempiresword/lgswd/weaponcomboheavy1_wind.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/weaponcomboheavy2charge_body.ani" schema 1 {
+    source "character/swordman/atanimation/weaponcomboheavy2charge_body.ani"
+    source-sha256 "04a9b78272ff8865e4f8ad34dd06ad9d76fce7124388cb5437e5cec9f1b6db54"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 52
+        offset -249px -382px
+        damagebox 6 -5 59 52 10 40
+        damagebox 6 -5 19 40 10 40
+        damagebox -14 -5 -2 20 10 41
+        damagebox 26 -5 -1 20 10 20
+        damagebox 46 -5 19 12 10 20
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 9999ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 52
+        offset -249px -382px
+        damagebox 6 -5 59 52 10 40
+        damagebox 6 -5 19 40 10 40
+        damagebox -14 -5 -2 20 10 41
+        damagebox 26 -5 -1 20 10 20
+        damagebox 46 -5 19 12 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+}

@@ -1,0 +1,147 @@
+namespace legacy
+
+motion "character/swordman/animation/outragebreakready.ani" schema 1 {
+    source "character/swordman/animation/outragebreakready.ani"
+    source-sha256 "a9d29620a7ffe924f5eb8a24aef2d3b6942dbbdb136ec502b36d8d2907b8e39b"
+    frame 0 {
+        time 391ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 60
+        offset -244px -333px
+        event "play sound" "OUT_RAGE_BREAK_CAST"
+        event "play sound" "SM_OUTRAGE_BREAK_01"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_ready_none.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_ready_ldodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/outragebreakslash.ani" schema 1 {
+    source "character/swordman/animation/outragebreakslash.ani"
+    source-sha256 "d3d0fcf39d99eb5bff2801f246daad2375af77ef27a9a55ef3935b4a55d13415"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 61
+        offset -236px -333px
+        damagebox -17 -5 0 48 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 62
+        offset -236px -333px
+        damagebox -13 -5 0 38 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 63
+        offset -236px -333px
+        damagebox -22 -5 44 51 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        damagebox -11 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        hitbox -10 -20 -2 188 40 124
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "OUT_RAGE_BREAK_SHOT"
+        event "play sound" "CCRASH_CRASH"
+        event "play sound" "SM_OUTRAGE_BREAK_02"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create shockwave" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+        hitbox -10 -20 -2 188 40 124
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+        hitbox -10 -20 -2 188 40 124
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 1200ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_slash_none.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_slash_ldodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_slash_impact_none.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_slash_impact_ldodge.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak/sword_slash_stone.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

@@ -1,0 +1,517 @@
+namespace extension
+
+motion "passiveobject/character/gunner/animation/flashmineex/bombexplosion.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/bombexplosion.ani"
+    source-sha256 "f6e81b24e1b8b2c37dfbfe5bac9f98bfd69eace88f1c58a739f38731808d45a7"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionGlow.img" 0
+        offset -158px -158px
+        alpha 1
+        event "rgba" 130 0 0 255
+        event "flip type" "ALL"
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionGlow.img" 0
+        offset -158px -158px
+        scale 1.5 1.5
+        alpha 0.8
+        event "rgba" 130 0 0 204
+        event "interpolation" 1
+        event "flip type" "ALL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionGlow.img" 0
+        offset -158px -158px
+        scale 1.5 1.5
+        alpha 0
+        event "rgba" 130 0 0 0
+        event "flip type" "ALL"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/bombexplosiondodge.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/bombexplosiondodge.ani"
+    source-sha256 "4a6870b3dcc624bd58eb52ba267edb1df9c15a84c44858ca5bf66b3235ce20c5"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 0
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 1
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 2
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 3
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 4
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 5
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 6
+        offset -201px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/FlashMineEx/BombExplosionDodge.img" 6
+        offset -201px -147px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/bombexplosion.ani"
+        kind add
+        layer-id -10010
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/bullet.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/bullet.ani"
+    source-sha256 "f84a558ec001ecf146839eb01981f0903e8551ed7b2efd47faadba2218ecfbae"
+    frame 0 {
+        time 1000ms
+        image "Character/Gunner/Effect/FlashMineEx/BulletNormal.img" 0
+        offset -11px -10px
+        hitbox -8 -7 -7 14 14 14
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/bulletdodge.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/bulletdodge.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/bulletdodge.ani"
+    source-sha256 "85a7f45f73079676d85eaecaaef5250eb7a770334eccd71ad1533da3fe8f2b3b"
+    frame 0 {
+        time 200ms
+        image "Character/Gunner/Effect/FlashMineEx/BulletDodge.img" 0
+        offset -11px -10px
+        event "image property: graphic effect" "LINEARDODGE"
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Gunner/Effect/FlashMineEx/BulletDodge.img" 0
+        offset -11px -10px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "source-label" 0
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/expbody.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/expbody.ani"
+    source-sha256 "f2cb0c624309304bd10d0630d4f986d63b190fe587468e81031b40c8e86ef5ca"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 6
+        offset -130px -147px
+        event "play sound" "FLASHMINE_UP"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/mineexpdodge.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/minedodge.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/minedodge.ani"
+    source-sha256 "6f49a4fa87e6e7107245cab69ce4f4c06e3729060a01a5a61fb5ee0540815982"
+    frame 0 {
+        time 1900ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 0
+        offset -28px -156px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 100000ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 0
+        offset -27px -170px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/mineexpdodge.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/mineexpdodge.ani"
+    source-sha256 "92d9b93d1b25cf283ef8ebbb7507e227b447d7a624854f2df67a15f8a41fd92a"
+    frame 0 {
+        time 75ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 1
+        offset -27px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 75ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 2
+        offset -27px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/particle1.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/particle1.ani"
+    source-sha256 "4ebb957dd6f0940bc8f85b7109d4f11f38327ca83c2201901c18651a599f030a"
+    frame 0 {
+        time 700ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 0
+        offset -117px -123px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 0
+        offset -117px -123px
+        rotation -6.28rad
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/particle2.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/particle2.ani"
+    source-sha256 "6224ee1ab718ac35d30d5582677b357d314ca7d158393a28312daa1a4c5e08bc"
+    frame 0 {
+        time 800ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 1
+        offset -117px -123px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 1
+        offset -117px -123px
+        rotation -6.28rad
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/particle3.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/particle3.ani"
+    source-sha256 "358ab3bf1ba5c90d4bbfa487e9c0262fd843400718b0ada383306356561684cc"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 2
+        offset -117px -123px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 2
+        offset -117px -123px
+        rotation -6.28rad
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/particle4.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/particle4.ani"
+    source-sha256 "08b9ca0231dbf0ec8bb179c492a0baabbb7303e149fad0f0e95a379650c4e9a7"
+    frame 0 {
+        time 650ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 3
+        offset -117px -123px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/Effect/FlashMineEx/particle.img" 3
+        offset -117px -123px
+        rotation -6.28rad
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/start.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/start.ani"
+    source-sha256 "732b77b33eea589a2af82660c253f8bf02ab37ca42aefeedc0402112e896f570"
+    frame 0 {
+        time 70ms
+        event "source-label" 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 4
+        offset -24px -51px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 5
+        offset -24px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 6
+        offset -24px -32px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 7
+        offset -24px -30px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 8
+        offset -24px -30px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 50ms
+        hitbox -119 -59 -79 259 119 159
+    }
+    frame 7 {
+        time 50ms
+        hitbox -119 -59 -79 259 119 159
+        event "set flag" 2
+        event "source-label" 6
+    }
+    frame 8 {
+        time 50ms
+        hitbox -119 -59 -79 259 119 159
+        event "source-label" 6
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/startnormal.ani"
+        kind add
+        layer-id -10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/starteffect.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/bombexplosiondodge.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/starteffect.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/starteffect.ani"
+    source-sha256 "ac67cf7bff46bf5bdc2914e79b4a8d3dc527c2a1458b8bd54b60a8d72a1fd980"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombDodge.img" 3
+        offset -28px -156px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/startnormal.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/startnormal.ani"
+    source-sha256 "c49371812e68434b783e67fd047f8a2d1a283fa31edb35f4a286be25a11c6e8f"
+    frame 0 {
+        time 70ms
+        event "source-label" 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombNormal.img" 0
+        offset -16px -23px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombNormal.img" 0
+        offset -16px -23px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombNormal.img" 0
+        offset -16px -23px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/BombNormal.img" 0
+        offset -16px -23px
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Gunner/Effect/FlashMineEx/BombNormal.img" 0
+        offset -16px -23px
+    }
+    frame 6 {
+        time 50ms
+    }
+    frame 7 {
+        time 50ms
+        event "source-label" 6
+    }
+    frame 8 {
+        time 50ms
+        event "source-label" 6
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/waitbody.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/waitbody.ani"
+    source-sha256 "b79169b859cadc19832e316ec5503a10469092d5009e116b5bb764efc4eba730"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 0
+        offset -130px -147px
+        event "play sound" "FLASHMINE_READY"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 1
+        offset -130px -147px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 2
+        offset -130px -147px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 3
+        offset -130px -147px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 4
+        offset -130px -147px
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 4
+        offset -130px -147px
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 4
+        offset -130px -147px
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 4
+        offset -130px -147px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 5
+        offset -130px -147px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 6
+        offset -130px -147px
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 7
+        offset -130px -147px
+    }
+    frame 11 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 6
+        offset -130px -147px
+    }
+    frame 12 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 8
+        offset -130px -147px
+    }
+    frame 13 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 9
+        offset -130px -147px
+    }
+    frame 14 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 10
+        offset -130px -147px
+    }
+    frame 15 {
+        time 70ms
+        image "Character/Gunner/Effect/FlashMineEx/body.img" 10
+        offset -130px -147px
+        hitbox -65 -30 0 130 60 33
+    }
+    layer "layer0" {
+        order 0
+        start-frame 14
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/minedodge.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "passiveobject/character/gunner/animation/flashmineex/waitlight2.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/flashmineex/waitlight2.ani"
+    source-sha256 "b8ebc86e62bb76afbafdea74a5b479bb09b462f2ae10270f2821b6e599114141"
+    frame 0 {
+        time 125ms
+        image "Character/Gunner/Effect/FlashMineEx/LED.img" 0
+        offset -130px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 125ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/flashmineex/minedodge.ani"
+        kind add
+        layer-id 10
+    }
+}

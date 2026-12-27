@@ -1,0 +1,65 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atfang/01.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atfang/01.ani"
+    source-sha256 "64ef156428ed298274353d9ba18b7fdbabe7ff815e336f954aa11b954e96df0c"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 0
+        offset -133px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 1
+        offset -244px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 2
+        offset -259px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/atfang/atfang_sliding.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atfang/atfang_sliding.ani"
+    source-sha256 "c00e802cdc707108f2231ca4f2ebf2479644c670b2b265dc8fecdb14ae6584c1"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 0
+        offset -133px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "play sound" "FANG_SHOOT"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 1
+        offset -244px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 2
+        offset -259px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atfang/01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

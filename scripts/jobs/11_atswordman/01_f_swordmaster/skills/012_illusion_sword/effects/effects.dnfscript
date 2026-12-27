@@ -1,0 +1,34 @@
+namespace extension
+
+motion "character/swordman/effect/animation/atillusionblade/illusion_cast.ani" schema 1 {
+    source "character/swordman/effect/animation/atillusionblade/illusion_cast.ani"
+    source-sha256 "c0861bc771c5814fb9b4581f7c653db5a87092187b611eee6910e8183351dc8e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATIllusionSlash/illusion_cast.img" 0
+        offset -83px -100px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATIllusionSlash/illusion_cast.img" 1
+        offset -79px -100px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "play sound" "ILLUSIONBLADE_CAST"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Swordman/Effect/ATIllusionSlash/illusion_cast.img" 2
+        offset -79px -100px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATIllusionSlash/illusion_cast.img" 2
+        offset -79px -100px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

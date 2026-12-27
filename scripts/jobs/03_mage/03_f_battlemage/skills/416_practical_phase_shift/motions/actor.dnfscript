@@ -1,0 +1,33 @@
+namespace extension
+
+motion "character/mage/animation/warpondamagebmappear_body.ani" schema 1 {
+    source "character/mage/animation/warpondamagebmappear_body.ani"
+    source-sha256 "9f164f177aa3054ccd63a6340b74eb86e149ac9473acb97a34244a72e8bdf04c"
+    frame 0 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        damagebox -18 -5 -8 23 10 85
+        event "play sound" "R_WZ_VO_WARP_ON_DAMAGE"
+        event "play sound" "WARP_ON_DAMAGE"
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        damagebox -18 -5 -8 23 10 85
+        event "offset" "cancel enable" 0 0 0
+    }
+}
+
+motion "character/mage/animation/warpondamagebmdisappear_body.ani" schema 1 {
+    source "character/mage/animation/warpondamagebmdisappear_body.ani"
+    source-sha256 "3a93392bee8632d5c380718fe3451748918a1ef09d43542aad61cf80685455ab"
+    frame 0 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        damagebox -16 -5 5 26 10 78
+        event "play sound" "WARP_ON_DAMAGE_CAST"
+    }
+}

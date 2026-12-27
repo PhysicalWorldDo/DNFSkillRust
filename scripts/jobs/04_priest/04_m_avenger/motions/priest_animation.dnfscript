@@ -1,0 +1,444 @@
+namespace extension
+
+motion "character/priest/animation/metamorphosisawakeningstart.ani" schema 1 {
+    source "character/priest/animation/metamorphosisawakeningstart.ani"
+    source-sha256 "2cf4c3aa574fe16dfad016323591f4f26d059b1dd1d758ab3269e7dfed8e64ff"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 154
+        offset -222px -314px
+        alpha 1
+        event "rgba" 53 53 53 255
+        damagebox -24 -5 -11 62 10 100
+        event "damage type" "UNBREAKABLE"
+        event "play sound" "DGUARDIAN_CHANGE_1"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 155
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -24 -5 -11 61 10 80
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 156
+        offset -222px -314px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        damagebox -24 -5 -11 61 10 80
+        event "interpolation" 1
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 157
+        offset -222px -314px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        damagebox -24 -5 -11 61 10 80
+        event "interpolation" 1
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 4 {
+        time 110ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 158
+        offset -222px -314px
+        alpha 0
+        event "rgba" 0 0 0 0
+        damagebox -24 -5 -11 61 10 80
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 5 {
+        time 320ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/awakening/awakeningstart_avenger.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/awakening/awakeningstart_energyball02.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/awakening/awakeningstart_energyball01.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/awakening/awakeningstart_lightning.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/animation/metamorphosisdash01.ani" schema 1 {
+    source "character/priest/animation/metamorphosisdash01.ani"
+    source-sha256 "7e49af84d8b657baea0ab85775eb3b787c0355af4f5c577d46123db504719039"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 79
+        offset -222px -314px
+        damagebox -41 -5 1 66 10 130
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 80
+        offset -222px -314px
+        damagebox -43 -5 8 62 10 118
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 81
+        offset -222px -314px
+        damagebox -43 -5 8 62 10 118
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 83
+        offset -222px -314px
+        damagebox -66 -5 -3 97 10 111
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 84
+        offset -222px -314px
+        hitbox -56 -30 -23 177 60 206
+        damagebox -55 -5 -3 104 10 89
+        event "play sound" "META_ATK_01"
+        event "offset" "metamorphosis set attack info" 0 0 0
+        event "offset" "metamorphosis dash attack effect" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 85
+        offset -222px -314px
+        hitbox -36 -30 -29 160 60 213
+        damagebox -30 -5 -3 63 10 77
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 86
+        offset -222px -314px
+        hitbox -44 -30 -26 168 60 205
+        damagebox -30 -5 -3 63 10 77
+        event "offset" "enable second upper" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -222px -314px
+        hitbox -16 -30 -26 140 60 197
+        damagebox -30 -5 -3 63 10 77
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -222px -314px
+        damagebox -30 -5 -3 63 10 77
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/dash01/dash01_gauntletn.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/dash01/dash01_gauntletd.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/dash01/dash01_clawnormal.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/dash01/dash01_clawdodge.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/animation/metamorphosisjump.ani" schema 1 {
+    source "character/priest/animation/metamorphosisjump.ani"
+    source-sha256 "dea1c5bd67a84b906c0f512a5f8b4a5b9ef3b4bb683cfebee36933712be4550a"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 103
+        offset -222px -314px
+        damagebox -37 -5 -13 78 10 120
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 104
+        offset -222px -314px
+        damagebox -50 -5 -4 98 10 107
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 105
+        offset -222px -314px
+        damagebox -50 -5 -4 98 10 107
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 106
+        offset -222px -314px
+        damagebox -32 -5 0 70 10 122
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 107
+        offset -222px -314px
+        hitbox -51 -30 -61 186 60 234
+        damagebox -49 -5 -3 106 10 95
+        event "offset" "metamorphosis set attack info" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 108
+        offset -222px -314px
+        hitbox -22 -30 -61 157 60 234
+        damagebox -49 -5 -3 106 10 95
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 109
+        offset -222px -314px
+        hitbox -3 -30 -61 138 60 206
+        damagebox -49 -5 -3 106 10 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_gauntletn01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_gauntletn01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_gauntletn02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_gauntletd02.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_clawnormal.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/attack/jump/jump_clawdodge.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/priest/animation/metamorphosisspinningdeformationawakening.ani" schema 1 {
+    source "character/priest/animation/metamorphosisspinningdeformationawakening.ani"
+    source-sha256 "0c70b19bfc41c54fd2d626a623b40ff4a1e04474eb422481cdff34fe33299bb4"
+    frame 0 {
+        time 80ms
+        hitbox -74 -40 -23 160 80 118
+    }
+    frame 1 {
+        time 80ms
+        hitbox -67 -40 -23 146 80 127
+    }
+    frame 2 {
+        time 80ms
+        hitbox -78 -40 -22 163 80 143
+    }
+    frame 3 {
+        time 80ms
+        hitbox -74 -40 -17 160 80 125
+    }
+    frame 4 {
+        time 80ms
+        hitbox -84 -40 -25 167 80 138
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 2
+        offset -169px -243px
+        hitbox -80 -40 -12 165 80 132
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 3
+        offset -169px -243px
+        hitbox -74 -40 -18 160 80 144
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 4
+        offset -169px -243px
+        hitbox -76 -40 -20 159 80 143
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 5
+        offset -169px -243px
+        hitbox -90 -40 -19 175 80 142
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 6
+        offset -169px -243px
+        hitbox -88 -40 -17 174 80 143
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 7
+        offset -169px -243px
+        hitbox -77 -40 -17 160 80 147
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 8
+        offset -169px -243px
+        hitbox -73 -40 -14 158 80 143
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 9
+        offset -169px -243px
+        hitbox -82 -40 -17 167 80 143
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 10
+        offset -169px -243px
+        hitbox -77 -40 -15 160 80 140
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/Metamorphosis/Fastmove/FastPro_Normal.img" 11
+        offset -169px -243px
+        hitbox -71 -40 -15 156 80 137
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_loop_dustback.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_spin02.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_spin01.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_dodge02.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_normal01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_dodge01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_loop_light02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_loop_light01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/metamorphosis/fastmove/pro_awakening/pro_loop_dustfront.ani"
+        kind add
+        layer-id 10005
+    }
+}

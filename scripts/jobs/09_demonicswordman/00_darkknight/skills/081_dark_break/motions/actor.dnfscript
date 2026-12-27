@@ -1,0 +1,230 @@
+namespace extension
+
+motion "character/swordman/dsanimation/outragebreakready.ani" schema 1 {
+    source "character/swordman/dsanimation/outragebreakready.ani"
+    source-sha256 "b4032bed6a43472ff25001c9e369e416fc91885f944409d2c79f894779541813"
+    frame 0 {
+        time 560ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 60
+        offset -230px -333px
+        damagebox -23 -5 0 44 10 97
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/dsanimation/outragebreakslash.ani" schema 1 {
+    source "character/swordman/dsanimation/outragebreakslash.ani"
+    source-sha256 "942eb09fd4738db8c93c36e50b02ef13359539a213a527825373d70bfabdb98b"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 61
+        offset -222px -333px
+        damagebox -3 -5 0 48 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 62
+        offset -222px -333px
+        damagebox 1 -5 0 38 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 63
+        offset -222px -333px
+        damagebox -8 -5 44 51 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -203px -333px
+        damagebox 1 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -203px -333px
+        damagebox 3 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 1200ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -212px -333px
+        event "offset" "Cancel DarkKnight Combo" -43 0 85
+    }
+}
+
+motion "character/swordman/dsanimation/outragebreakvpbody_body.ani" schema 1 {
+    source "character/swordman/dsanimation/outragebreakvpbody_body.ani"
+    source-sha256 "a7c56f29717607e44deaf4584e1c1437f625ff6b58176ee82de92ab8fe90fac4"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 119
+        offset -222px -333px
+        event "play sound" "DS_OUTRAGE_BREAK_VP2_02"
+        event "play sound" "DARK_BREAK_TORNADO"
+        event "shake" {
+            field "time" 300
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "Create Spin" 114 0 77
+        event "offset" "Cancel DarkKnight Combo" -43 0 85
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 120
+        offset -222px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -222px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak_ds/vp/outragebreakvpbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak_ds/vp/outragebreakvpbody_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/dsanimation/outragebreakvpslash_body.ani" schema 1 {
+    source "character/swordman/dsanimation/outragebreakvpslash_body.ani"
+    source-sha256 "fb526815915049290859d3f787c66989a0986f09e0118d8692c0aa1f19071cf7"
+    frame 0 {
+        time 84ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -203px -333px
+        damagebox 1 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 126ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -203px -333px
+        damagebox 3 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 42ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DS_OUTRAGE_BREAK_VP2_01"
+        event "play sound" "DARK_BREAK_ATK"
+        event "shake" {
+            field "time" 150
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "Create Floor" 147 0 -2
+    }
+    frame 3 {
+        time 42ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 42ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -212px -333px
+        damagebox -2 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 560ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -212px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak_ds/outragebreakvpslash_sword.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/outragebreak_ds/outragebreakvpslash_ldodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

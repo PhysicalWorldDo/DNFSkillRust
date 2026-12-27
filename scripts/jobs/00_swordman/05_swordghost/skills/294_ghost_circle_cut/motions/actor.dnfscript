@@ -1,0 +1,32 @@
+namespace legacy
+
+motion "character/swordman/animation/spinningslashvs_body.ani" schema 1 {
+    source "character/swordman/animation/spinningslashvs_body.ani"
+    source-sha256 "d5de7a2ff6d8362f7bb386f61df6d9f4133cada2c638f60914b73f3e56097b70"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 108
+        offset -232px -333px
+        damagebox 2 -5 0 49 10 80
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 109
+        offset -232px -333px
+        damagebox -17 -5 0 48 10 65
+        event "play sound" "R_BLADESPIRIT"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 164
+        offset -232px -333px
+        damagebox -42 -5 0 58 10 70
+        event "offset" "CreateVengeanceSpirit" 0 0 0
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 165
+        offset -232px -333px
+        damagebox -44 -5 0 60 10 70
+    }
+}

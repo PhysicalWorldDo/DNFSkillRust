@@ -1,0 +1,209 @@
+namespace extension
+
+motion "character/archer/animation/fdpiercer_body.ani" schema 1 {
+    source "character/archer/animation/fdpiercer_body.ani"
+    source-sha256 "5073328ee09d8db136abcfefe85bb35c958d1fe6f63b716ff057efd311980da1"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        hitbox -42 -30 -18 58 60 87
+        damagebox -23 -5 -3 35 10 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HUNTER_F_FD_PIERCER_CAST"
+        event "offset" "enable finisher cancel by boost gear" 0 0 0
+        event "offset" "Enable MassivPiercer" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 177
+        offset -248px -320px
+        hitbox -20 -30 -23 79 60 79
+        damagebox -25 -5 -3 39 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+        hitbox -22 -30 -2 100 60 58
+        damagebox -27 -5 -3 38 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "FDPiercer draw cutin" 0 -120 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        hitbox -30 -30 3 110 60 47
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+        event "offset" "disable finisher cancel by boost gear" 0 0 0
+        event "offset" "finisher ready" 0 0 0
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 182
+        offset -248px -320px
+        damagebox -39 -5 -4 44 10 64
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Disable MassivPiercer" 0 0 0
+        event "offset" "create bolt" 70 0 41
+        event "offset" "play shoot sound" 0 0 0
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 183
+        offset -248px -320px
+        damagebox -40 -5 -4 46 10 63
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+        event "offset" "enable finisher pre input" 0 0 0
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 183
+        offset -248px -320px
+        damagebox -40 -5 -4 46 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        damagebox -37 -5 -4 42 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+        damagebox -26 -5 -3 38 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 177
+        offset -248px -320px
+        damagebox -26 -5 -3 40 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_40.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_41.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_42.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_43.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/fdpiercer/fdpiercerbodyfiring_44.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}

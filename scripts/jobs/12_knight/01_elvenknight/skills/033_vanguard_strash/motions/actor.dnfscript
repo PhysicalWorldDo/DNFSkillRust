@@ -1,0 +1,180 @@
+namespace extension
+
+motion "character/knight/animation/vanguardstratsh_body.ani" schema 1 {
+    source "character/knight/animation/vanguardstratsh_body.ani"
+    source-sha256 "7f2648e1b5ac87684fbdd98162fb56d0f4502feba8ae20eec14c4005cc78839c"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 74
+        offset -249px -380px
+        damagebox -28 -5 -6 49 10 90
+        event "play sound" "KN_VANGUARDSTRATSH_01"
+        event "play sound" "VANGUARDSTRATSH_ASCEND"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 75
+        offset -249px -380px
+        damagebox -36 -5 -6 52 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 36ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 76
+        offset -256px -380px
+        damagebox -58 -5 -4 72 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 36ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 77
+        offset -256px -380px
+        damagebox -58 -5 -4 72 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 36ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -256px -380px
+        damagebox -57 -5 -4 72 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 36ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -256px -380px
+        damagebox -57 -5 -4 72 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 36ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -256px -380px
+        damagebox -57 -5 -4 72 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -256px -380px
+        damagebox -57 -5 -4 72 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -256px -380px
+        damagebox -57 -5 -4 72 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 79
+        offset -258px -380px
+        damagebox -44 -5 -5 71 10 89
+        event "play sound" "KN_VANGUARDSTRATSH_02"
+        event "play sound" "VANGUARDSTRATSH_SWISH"
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 80
+        offset -249px -380px
+        hitbox -57 -64 4 278 136 90
+        damagebox -30 -5 -4 71 10 84
+        event "shake" {
+            field "time" 150
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create" 0 0 0
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 81
+        offset -249px -380px
+        hitbox -57 -64 4 278 136 90
+        damagebox -45 -5 6 89 10 65
+        event "set flag" 2
+        event "offset" "shooting" 121 0 -6
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 92
+        offset -257px -380px
+        scale -1 1
+        damagebox -25 -5 -1 50 10 101
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 86
+        offset -249px -380px
+        damagebox -10 -5 -5 43 10 110
+    }
+    frame 14 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -249px -380px
+        damagebox -19 -5 -5 64 10 100
+    }
+    frame 15 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -380px
+        damagebox -25 -5 -5 50 10 82
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 35
+        offset -249px -380px
+        damagebox -25 -5 -5 51 10 83
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_eff_04.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_body_eff.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_eff_03.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_eff_02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_eff_01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/vanguardstratsh/vanguardstratsh_atk_eff_00.ani"
+        kind add
+        layer-id 10005
+    }
+}

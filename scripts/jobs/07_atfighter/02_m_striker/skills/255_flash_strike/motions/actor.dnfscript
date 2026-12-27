@@ -1,0 +1,197 @@
+namespace extension
+
+motion "character/fighter/atanimation/mommentattackdash_body.ani" schema 1 {
+    source "character/fighter/atanimation/mommentattackdash_body.ani"
+    source-sha256 "a01a16a5deb1833f04b5b04a75338eff4030693435636e0beb856d92c355d0b4"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -279px -329px
+        hitbox -34 -15 18 100 30 89
+        damagebox -9 -5 -4 44 10 112
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -279px -329px
+        hitbox -95 -15 10 167 30 100
+        damagebox -9 -5 -4 44 10 112
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackdash_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/mommentattackhit_body.ani" schema 1 {
+    source "character/fighter/atanimation/mommentattackhit_body.ani"
+    source-sha256 "8e72529b15242234101b77c81b9b6e78416c2bb5551ce2e2c078f4b4c26a1373"
+    frame 0 {
+        time 49ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -320px -329px
+        hitbox -26 -20 11 116 44 100
+        damagebox -44 -5 -6 97 10 104
+        event "damage type" "NORMAL"
+        event "play sound" "MF_MOMMENTATK_01"
+    }
+    frame 1 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -320px -329px
+        hitbox -26 -20 11 116 44 100
+        damagebox -44 -5 -6 97 10 104
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 37
+        offset -246px -329px
+        damagebox -35 -5 -5 86 10 119
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 49ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 38
+        offset -246px -329px
+        damagebox -26 -5 -4 71 10 122
+        event "damage type" "NORMAL"
+        event "play sound" "MF_MOMMENTATK_02"
+        event "offset" "kick ready" -41 0 49
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 39
+        offset -246px -329px
+        hitbox -27 -22 24 204 44 100
+        damagebox 8 -5 -4 124 10 117
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 80
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "set explosion pos" 126 0 77
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 40
+        offset -246px -329px
+        hitbox -27 -22 26 240 44 100
+        damagebox 8 -5 -4 124 10 117
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 41
+        offset -246px -329px
+        hitbox -27 -22 26 240 44 100
+        damagebox 4 -5 -4 93 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 12
+        offset -246px -329px
+        damagebox -28 -5 -5 62 10 116
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_08.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atmommentattack/mommentattackhit_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/fighter/atanimation/mommentattackready_body.ani" schema 1 {
+    source "character/fighter/atanimation/mommentattackready_body.ani"
+    source-sha256 "a31b396e682f240c75b8a42295d640f57ab84795a616dd1447c5e5402a3013d0"
+    frame 0 {
+        time 43ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 27
+        offset -246px -329px
+        damagebox -29 -5 -6 61 10 87
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 43ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 27
+        offset -246px -329px
+        damagebox -29 -5 -6 61 10 87
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 43ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 27
+        offset -246px -329px
+        damagebox -29 -5 -6 61 10 87
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 43ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 49
+        offset -246px -329px
+        damagebox -39 -5 -2 82 10 80
+        event "interpolation" 1
+    }
+}

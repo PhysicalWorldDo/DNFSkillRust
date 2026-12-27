@@ -1,0 +1,59 @@
+namespace extension
+
+motion "character/swordman/dsanimation/tripleslash1.ani" schema 1 {
+    source "character/swordman/dsanimation/tripleslash1.ani"
+    source-sha256 "89e11e950a608d9a9ff0c1870a6e49bc4b944532fba73157746e02429738b9e1"
+    frame 0 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 2
+        offset -241px -333px
+        damagebox -22 -5 0 40 10 103
+        event "play sound" "R_DS_ATK"
+        event "play sound" "R_BRI_CUT"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 3
+        offset -232px -333px
+        hitbox -34 -20 38 176 41 53
+        damagebox -5 -5 0 45 10 90
+        event "offset" "Cancel DarkKnight Combo" -66 0 109
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 4
+        offset -232px -333px
+        hitbox -28 -25 22 133 41 49
+        damagebox -1 -5 0 44 10 91
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 5
+        offset -232px -333px
+        hitbox -66 -25 27 152 41 45
+        damagebox -1 -5 0 46 10 91
+        event "set flag" 65534
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        damagebox -1 -5 0 46 10 91
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/tripleslash_ds/move1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/tripleslash_ds/slash1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

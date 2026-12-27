@@ -1,0 +1,80 @@
+namespace extension
+
+motion "character/knight/animation/interceptattack.ani" schema 1 {
+    source "character/knight/animation/interceptattack.ani"
+    source-sha256 "0c5179fa5373cedd376cf9476a304d5f67b80485d86b6c46a015c9909214bb04"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 39
+        offset -249px -380px
+        hitbox 10 -10 -15 99 20 112
+        damagebox -15 -5 35 45 10 79
+        event "play sound" "R_SHIELD_A"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 40
+        offset -249px -380px
+        hitbox -4 -10 -22 126 20 126
+        damagebox -47 -5 22 85 10 103
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 41
+        offset -249px -380px
+        damagebox -48 -5 20 81 10 103
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 42
+        offset -249px -380px
+        damagebox -48 -5 17 75 10 104
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -249px -380px
+        damagebox -28 -5 21 50 10 88
+    }
+}
+
+motion "character/knight/animation/interceptjump.ani" schema 1 {
+    source "character/knight/animation/interceptjump.ani"
+    source-sha256 "50cb7b8045e62a13e07a0b88409290a67e566e8096eed8403c1cd3f75d5839d4"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 30
+        offset -249px -380px
+        damagebox -23 -5 8 47 10 100
+        event "play sound" "INTERCEPT"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -249px -380px
+        damagebox -13 -5 21 38 10 92
+        event "set flag" 1
+        event "play sound" "KN_INTERCEPT"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -380px
+        damagebox -27 -5 19 45 10 99
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -249px -380px
+        damagebox -20 -5 19 46 10 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/intercept/interceptjump_smoke.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

@@ -1,0 +1,583 @@
+namespace extension
+
+motion "character/priest/atanimation/atrollingrush_d_finish_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_finish_body.ani"
+    source-sha256 "e0ffbddc2a5f856384ca7b63098a54a902bcc8e5dc87c422ade034d36b4464ca"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 124
+        offset -262px -294px
+        hitbox -123 -40 2 359 80 150
+        damagebox -4 -5 2 49 10 121
+        event "play sound" "PW_ROLLINGRUSH_DM_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 10
+            field "out time" 100
+            field "max alpha" 38
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 125
+        offset -262px -294px
+        hitbox -155 -40 2 391 80 150
+        damagebox -4 -5 2 49 10 115
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -261px -294px
+        hitbox -147 -40 -3 321 80 121
+        damagebox -4 -5 2 49 10 115
+        event "offset" "cancel demon skill" -65 0 139
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -260px -294px
+        damagebox -4 -5 2 49 10 115
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -260px -294px
+        damagebox -4 -5 2 49 10 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/05_finish/atrollingrush_d_spin_normal.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/05_finish/atrollingrush_d_spin_dodge_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_d_hit_01_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_hit_01_body.ani"
+    source-sha256 "9c532bc4e0d9ffc56bd9f4972ba363fad5f1ad66e3bc873665493bb6b6884fa5"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 100
+        offset -258px -237px
+        rotation -0.371755rad
+        hitbox -51 -40 -29 231 80 222
+        damagebox 24 -5 23 56 10 61
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 101
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -129 -40 -21 271 80 202
+        damagebox 24 -5 23 56 10 61
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 102
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -101 -40 -73 294 80 234
+        damagebox 24 -5 23 56 10 61
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/02_hit_01/atrollingrush_d_spin_normal_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/02_hit_01/atrollingrush_d_spin_dodge_01_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_d_hit_02_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_hit_02_body.ani"
+    source-sha256 "6436cc19f41daed574b060bbde9edb4cead8f5e36363ffd28fab13a5c6f11faf"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 100
+        offset -258px -237px
+        rotation -0.371755rad
+        hitbox -51 -40 -29 231 80 222
+        damagebox 24 -5 23 56 10 61
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 101
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -129 -40 -21 271 80 202
+        damagebox 24 -5 23 56 10 61
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 102
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -101 -40 -73 294 80 234
+        damagebox 24 -5 23 56 10 61
+        event "offset" "cancel demon skill" -5 0 169
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/03_hit_02/atrollingrush_d_spin_normal_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/03_hit_02/atrollingrush_d_spin_dodge_01_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_d_landing_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_landing_body.ani"
+    source-sha256 "c9bd5d14b3ce8726f4a8a529626de946cd2c2c27ceb0ede8aa55455d5908657b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 100
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -109 -40 -46 294 80 234
+        damagebox -11 -5 23 91 10 61
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 101
+        offset -270px -241px
+        rotation -0.371755rad
+        hitbox -103 -40 -45 294 80 234
+        damagebox -3 -5 23 83 10 61
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -262px -294px
+        damagebox 12 -5 1 57 10 97
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 114
+        offset -262px -294px
+        damagebox -31 -5 -2 78 10 95
+        event "offset" "landing" -1 0 182
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/04_hit_03/atrollingrush_d_spin_normal_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/04_hit_03/atrollingrush_d_spin_dodge_01_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_d_ready_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_ready_body.ani"
+    source-sha256 "c1bba615b87bfb32ba995a9e7b058f7307aba5164b8a3e4de4af70d0e02182b7"
+    frame 0 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 98
+        offset -199px -292px
+        damagebox -59 -5 -1 43 10 104
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 99
+        offset -209px -284px
+        rotation -0.4782201rad
+        damagebox 27 -5 16 60 10 89
+        event "offset" "jump" -3 0 123
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/01_ready/atrollingrush_d_spin_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/01_ready/atrollingrush_d_spin_normal_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/demonization/01_ready/atrollingrush_d_spin_dodge_01_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_d_spin_end_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_d_spin_end_body.ani"
+    source-sha256 "4cf15b093d6e3c225c1e02879b3f3494137ec7e3356252bd5e2c243f69ac260f"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 100
+        offset -270px -241px
+        rotation -0.371755rad
+        damagebox -11 -5 23 91 10 61
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 101
+        offset -270px -241px
+        rotation -0.371755rad
+        damagebox -3 -5 23 83 10 61
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -262px -294px
+        damagebox 12 -5 1 57 10 97
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_finish_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_finish_body.ani"
+    source-sha256 "311c0c966f220ddd2de481ab680b79b5643760d9f95bb3113e5343ea7255cd06"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 158
+        offset -250px -290px
+        damagebox -25 -5 0 44 10 69
+        damagebox -11 -5 67 42 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BEHEAD"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 159
+        offset -250px -290px
+        hitbox -151 -40 -5 321 80 121
+        damagebox -25 -5 0 44 10 69
+        damagebox -11 -5 67 42 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 10
+            field "out time" 100
+            field "max alpha" 38
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "cancel scythe skill" -42 0 178
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 160
+        offset -250px -290px
+        hitbox -124 -40 -7 300 80 123
+        damagebox -25 -5 0 44 10 69
+        damagebox -11 -5 67 42 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 161
+        offset -250px -290px
+        damagebox -25 -5 0 44 10 69
+        damagebox -11 -5 67 42 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/08_finish/atrollingrush_finish_front.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_hit_01_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_hit_01_body.ani"
+    source-sha256 "d7aed10a2e9ab2b46884239d216f819cdf7df736ccdd48c9ba54478e561a05db"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -250px -290px
+        rotation -0.6981316rad
+        hitbox -68 -40 -79 250 80 190
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 32 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 62
+        offset -250px -290px
+        rotation -0.6981316rad
+        hitbox -52 -40 -79 216 80 250
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 47 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 60
+        offset -250px -290px
+        rotation -0.6981316rad
+        hitbox -122 -40 -66 293 80 260
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 44 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/03_hit_01/atrollingrush_hit_01_spin.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/03_hit_01/atrollingrush_hit_01_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_hit_02_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_hit_02_body.ani"
+    source-sha256 "2307c79e946dc46403055dc0965b3094cf3c2a86c358ed78bfeda636d8702b43"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -250px -290px
+        rotation -0.7330381rad
+        hitbox -97 -40 -62 282 80 232
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 32 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 62
+        offset -250px -290px
+        rotation -0.6981316rad
+        hitbox -83 -40 -65 270 80 230
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 47 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 60
+        offset -250px -290px
+        rotation -0.6457717rad
+        hitbox -98 -40 -73 271 80 256
+        damagebox 24 -5 28 41 10 49
+        damagebox 9 -5 11 47 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/04_hit_02/atrollingrush_hit_02_spin.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/04_hit_02/atrollingrush_hit_02_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_landing_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_landing_body.ani"
+    source-sha256 "af8b89b48047a04d58b613661e157bf5401fc7c37ded6cb2d58b8ca4b7c9c271"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -250px -290px
+        rotation -0.5235987rad
+        hitbox -87 -40 -55 250 80 235
+        damagebox 17 -5 28 36 10 60
+        damagebox 9 -5 11 32 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 103
+        offset -250px -290px
+        scale -1 1
+        rotation 0.5235987rad
+        hitbox -53 -40 -21 225 80 171
+        damagebox 26 -5 -5 32 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -250px -290px
+        damagebox -14 -5 28 58 10 49
+        damagebox -19 -5 11 62 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -250px -290px
+        rotation -0.2617993rad
+        damagebox 27 -5 28 54 10 32
+        damagebox 10 -5 0 51 10 28
+        event "damage type" "SUPERARMOR"
+        event "offset" "landing" -1 0 182
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/06_landing/atrollingrush_landing_spin.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/06_landing/atrollingrush_landing_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_ready_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_ready_body.ani"
+    source-sha256 "9a18763310cfae6f1702834186e2dd813be208c414632dab3ab55093d77a88bf"
+    frame 0 {
+        time 180ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 58
+        offset -250px -290px
+        damagebox -35 -5 -3 42 10 67
+        damagebox -35 -5 64 25 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -250px -290px
+        damagebox -11 -5 -4 54 10 67
+        damagebox 1 -5 63 42 10 14
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 63
+        offset -250px -290px
+        rotation -0.3490658rad
+        damagebox -2 -5 -3 38 10 67
+        damagebox 36 -5 38 35 10 40
+        event "damage type" "SUPERARMOR"
+        event "offset" "jump" 0 0 144
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/01_ready/atrollingrush_ready_spin.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrollingrush/01_ready/atrollingrush_ready_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atrollingrush_spin_end_body.ani" schema 1 {
+    source "character/priest/atanimation/atrollingrush_spin_end_body.ani"
+    source-sha256 "24efa373df0865b546d50f7dff4f3409e0739e9519f1d73c437da6b1bf759800"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -250px -290px
+        rotation -0.5235987rad
+        damagebox 17 -5 28 36 10 60
+        damagebox 9 -5 11 32 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 103
+        offset -250px -290px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox 26 -5 -5 32 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -250px -290px
+        damagebox -14 -5 28 58 10 49
+        damagebox -19 -5 11 62 10 17
+        event "damage type" "SUPERARMOR"
+    }
+}

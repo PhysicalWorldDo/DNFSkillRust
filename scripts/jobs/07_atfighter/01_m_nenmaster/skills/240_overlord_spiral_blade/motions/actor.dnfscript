@@ -1,0 +1,649 @@
+namespace extension
+
+motion "character/fighter/atanimation/spiralemperorslap_end_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_end_body.ani"
+    source-sha256 "88117418da24f1715d70859d5477cb788aff30e5e6c39803baebd10972174829"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -327px -329px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -327px -329px
+        event "flash" {
+            field "in time" 80
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -327px -329px
+        event "play sound" "R_MF_SPIRAL_EMPEROSLAP_FIN"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_end_01_electronic.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_end_01_weaponloop.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_end_02_blackline.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_end_03_hit01.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_loop_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_loop_body.ani"
+    source-sha256 "e428dac46337fc742c32da1fc4b38b2f4a61cdb2f080a747c55f3a5c21228d58"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        event "offset" "Create Cannon VP" 90 0 52
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        event "shake" {
+            field "time" 400
+            field "power" 1
+            field "only me" 1
+            field "only in screen" 0
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_loop_01_electronic.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_loop_01_weaponloop.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/spiralemperorslap_loop_02_blackline.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_move_autovp.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_move_autovp.ani"
+    source-sha256 "df12c4ec093213471efb3fa13b1491502ad920206d236e6a6b3f9807c2c191d4"
+    frame 0 {
+        time 200ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        hitbox -53 -30 -7 205 60 132
+        damagebox -25 -5 0 102 10 61
+        event "play sound" "SPIRAL_EMPEROR_SLAP_DASH"
+        event "offset" "CreateImmediatelyExplosion" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_02_blackline.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_01_weaponloop.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_01_hitelectro02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_01_glowblue.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_01_electronic.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_dust.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_move_autovp_base.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_start_autovp.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_start_autovp.ani"
+    source-sha256 "9b301c4ae7b4bcdec076780f2e80004bd8d89aba192836041544ce4fb5655463"
+    frame 0 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        damagebox -28 -5 -3 50 10 99
+        event "play sound" "MF_VO_SPIRAL_EMPEROR_SLAP_VP2_01"
+        event "offset" "Start Reserve Input" 90 0 52
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        damagebox -28 -5 -3 51 10 100
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -246px -329px
+        damagebox -19 -5 -6 40 10 100
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -246px -329px
+        damagebox -19 -5 -6 40 10 100
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 64
+        offset -246px -329px
+        damagebox -18 -5 -2 46 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_start_autovp_00_blueglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_start_autovp_00_castdown.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_start_autovp_01_blackline.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/autovp/spiralemperorslap_start_autovp_00_castup.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_start_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_start_body.ani"
+    source-sha256 "ce322c9913cedd0c218efdc231627a58cf79e12f5844328b565d7e25811a6571"
+    frame 0 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        damagebox -28 -5 -3 59 10 80
+        damagebox -28 -5 -8 20 10 5
+        damagebox 12 -5 -8 19 10 5
+        damagebox -28 -5 77 40 10 20
+        event "play sound" "CHAINLIGHT_CAST"
+        event "play sound" "R_MF_SPIRAL_EMPEROSLAP_READY"
+        event "offset" "Start Reserve Input" 90 0 52
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        damagebox -28 -5 -3 59 10 80
+        damagebox -28 -5 -8 20 10 5
+        damagebox 12 -5 -8 19 10 5
+        damagebox -28 -5 77 40 10 20
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -246px -329px
+        damagebox -19 -5 -6 40 10 100
+        damagebox 21 -5 -8 10 10 22
+        damagebox -39 -5 14 20 10 40
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -246px -329px
+        damagebox -19 -5 -6 40 10 100
+        damagebox 21 -5 -8 10 10 22
+        damagebox -39 -5 14 20 10 40
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 64
+        offset -246px -329px
+        damagebox -18 -5 8 51 10 60
+        damagebox 22 -5 -2 11 10 10
+        damagebox -18 -5 68 40 10 20
+    }
+    frame 5 {
+        time 24ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -246px -329px
+        damagebox 24 -5 68 44 10 40
+        damagebox 24 -5 28 40 10 40
+        damagebox 24 -5 -4 20 10 32
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -326px -329px
+        hitbox -45 -30 5 122 60 112
+        damagebox -10 -5 38 40 10 60
+        damagebox -50 -5 18 40 10 20
+        damagebox 10 -5 -6 20 10 44
+        damagebox -50 -5 -6 20 10 24
+        damagebox 30 -5 58 17 10 20
+        damagebox -30 -5 38 20 10 40
+        damagebox 30 -5 -6 17 10 4
+    }
+    frame 7 {
+        time 200ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        hitbox -53 -30 -7 205 60 132
+        damagebox -10 -5 0 40 10 40
+        damagebox 10 -5 40 75 10 20
+        damagebox -50 -5 -11 20 10 11
+        damagebox 10 -5 -11 20 10 11
+        damagebox 30 -5 0 20 10 20
+        damagebox -50 -5 0 40 10 20
+        event "offset" "CreateImmediatelyExplosion" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_02_blackline.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_01_weaponloop.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_01_hitelectro02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_01_glowblue.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_01_electronic.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_dust.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_base.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_00_blueglow.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_00_castdown.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_01_blackline.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_00_castup.ani"
+        kind add
+        layer-id 10011
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_start_fail_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_start_fail_body.ani"
+    source-sha256 "c69a7e17cb750a8fc1e34252f7dc5b24b2a2e580e29e7a78a98a70345531d96c"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        damagebox -6 -5 -7 56 10 69
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 160
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        damagebox -6 -5 -7 56 10 69
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        damagebox -6 -5 -7 56 10 69
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_00_dust.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_01_electronic.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_01_weaponloop.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_01_hitelectro02.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_02_blackline.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_01_glowblue.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_fail_00_base.ani"
+        kind add
+        layer-id 10007
+    }
+}
+
+motion "character/fighter/atanimation/spiralemperorslap_start_success_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralemperorslap_start_success_body.ani"
+    source-sha256 "5a81ac0b1447d7a8269fdbb8b3efdb71b157da59ab6a2cb0027c0d860ced4f50"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        event "play sound" "MF_SPIRAL_EMPEROSLAP"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 240
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+        event "shake" {
+            field "time" 500
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -326px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_00_dust.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_electronic.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_00_base.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_00_wave.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_weaponloop.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_hitelectro01.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_hitelectro02.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_02_blackline.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_glowblue.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralemperorslap/start/spiralemperorslap_start_success_01_glowglod.ani"
+        kind add
+        layer-id 10010
+    }
+}

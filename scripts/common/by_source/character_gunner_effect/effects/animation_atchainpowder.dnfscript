@@ -1,0 +1,88 @@
+namespace extension
+
+motion "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock1.ani" schema 1 {
+    source "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock1.ani"
+    source-sha256 "f7190baa07b545969f2936377a3776e03c526d786eda2242f68b258214b02f11"
+    frame 0 {
+        time 320ms
+        image "Character/Fighter/Effect/HurricaneSP/attack3.img" 0
+        offset -210px -70px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Fighter/Effect/HurricaneSP/attack3.img" 0
+        offset -210px -70px
+        scale 1.1 1.1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock3.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock2.ani"
+        kind add
+        layer-id -1
+    }
+}
+
+motion "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock2.ani" schema 1 {
+    source "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock2.ani"
+    source-sha256 "0a40181f85a1b094c8e536d04eb6608ae5bd239e3c727fe6f3e91524a63b1046"
+    frame 0 {
+        time 320ms
+        image "Character/Fighter/Effect/HurricaneSP/attack4.img" 0
+        offset -262px -253px
+        scale 1.5 0.5
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Fighter/Effect/HurricaneSP/attack4.img" 0
+        offset -262px -253px
+        scale 2 0.7
+        rotation 1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock3.ani" schema 1 {
+    source "character/gunner/effect/animation/atchainpowder/chainpowdercasting_shock3.ani"
+    source-sha256 "8f803a39acc35f429b60e7787ac49955648671cae3dc19302d9366a56a8b097c"
+    frame 0 {
+        time 240ms
+        image "Character/Fighter/Effect/HurricaneSP/attack3.img" 1
+        offset -210px -70px
+        scale 0.5 0.5
+        alpha 1
+        event "rgba" 255 78 78 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Fighter/Effect/HurricaneSP/attack3.img" 1
+        offset -210px -70px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}

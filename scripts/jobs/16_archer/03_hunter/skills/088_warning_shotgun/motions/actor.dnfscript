@@ -1,0 +1,136 @@
+namespace extension
+
+motion "character/archer/animation/warningshotgun_body.ani" schema 1 {
+    source "character/archer/animation/warningshotgun_body.ani"
+    source-sha256 "1c3b390b69978631f33631d4d817ddf7f0bb57f8dbec6fd9b1b2bfd2e064647e"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 24
+        offset -248px -320px
+        damagebox -15 -5 -3 28 10 81
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -28 -5 -3 38 10 82
+        event "play sound" "HUNTER_F_WARNINGSHOTGUN_SHOT"
+        event "play sound" "R_HUNTER_F_VO_WARNING_SHOTGUN"
+        event "offset" "enable Flare pre input" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -28 -5 -3 38 10 82
+        event "flash" {
+            field "in time" 30
+            field "stay time" 30
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 180
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create bolt" 60 0 50
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 171
+        offset -248px -320px
+        damagebox -31 -5 -3 41 10 83
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    frame 4 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 43 10 85
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 173
+        offset -248px -320px
+        damagebox -33 -5 -3 43 10 83
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -21 -5 -3 32 10 85
+        event "offset" "use Flare pre input" 0 0 0
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -248px -320px
+        damagebox -15 -5 -3 28 10 86
+    }
+}
+
+motion "character/archer/animation/warningshotgun_jumpbody.ani" schema 1 {
+    source "character/archer/animation/warningshotgun_jumpbody.ani"
+    source-sha256 "11150bd25698710a25ca739ff464e3bea77dd5082b5ac0855c720949dc949f3e"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 190
+        offset -262px -316px
+        rotation -0.3490658rad
+        damagebox -12 -5 34 29 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -314px
+        rotation -0.3490658rad
+        damagebox -15 -5 33 36 10 56
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HUNTER_F_WARNINGSHOTGUN_SHOT"
+        event "play sound" "R_HUNTER_F_VO_WARNING_SHOTGUN"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create bolt" 60 0 14
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -313px
+        rotation -0.3490658rad
+        damagebox -16 -5 31 38 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -314px
+        rotation -0.3490658rad
+        damagebox -16 -5 33 38 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 192
+        offset -262px -316px
+        rotation -0.3490658rad
+        damagebox -13 -5 35 34 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 190
+        offset -262px -317px
+        rotation -0.3490658rad
+        damagebox -12 -5 33 29 10 59
+        event "damage type" "SUPERARMOR"
+    }
+}

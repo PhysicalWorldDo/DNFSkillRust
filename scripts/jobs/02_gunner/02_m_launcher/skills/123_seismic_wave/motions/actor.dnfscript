@@ -1,0 +1,71 @@
+namespace extension
+
+motion "character/gunner/animation/seismicwavecasting.ani" schema 1 {
+    source "character/gunner/animation/seismicwavecasting.ani"
+    source-sha256 "12198185d703c6d07d8f8b6bd70703128ce8ac010458cf3c6a8a7d65e2bede70"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 38 10 133
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GN_SEISMICWAVE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 1 -5 -3 32 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/animation/seismicwavecastingfinish.ani" schema 1 {
+    source "character/gunner/animation/seismicwavecastingfinish.ani"
+    source-sha256 "14de5ff5964a4f3722920117ef19ee6c6354e835b80d4470cd720bda9cfe8348"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 5 -5 -5 74 10 151
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_castingb.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_castinga.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

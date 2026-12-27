@@ -1,0 +1,150 @@
+namespace extension
+
+motion "character/priest/animation/crosscrashcast.ani" schema 1 {
+    source "character/priest/animation/crosscrashcast.ani"
+    source-sha256 "c862291d0cf3dd7195eac4db80759fa7a0aa7eef284c36f4e167da837e49f558"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 145
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 146
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "play sound" "R_PR_CROSSCRASH"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 147
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 148
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/crosscrash/cast0.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/crosscrash/castcross0.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/crosscrashshoot.ani" schema 1 {
+    source "character/priest/animation/crosscrashshoot.ani"
+    source-sha256 "e80d21d0a590bbc692661be7a0b7f5175e07f3b9ba4ba96b5ac66bad442cbc3e"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 149
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 150
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 151
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "offset" "projectile" 75 5 105
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 152
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 153
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/crosscrash/cast_cast1.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/crosscrash/cast_castcross1.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/crosscrash/cast_cast2.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/priest/animation/divineagent_cast_body.ani" schema 1 {
+    source "character/priest/animation/divineagent_cast_body.ani"
+    source-sha256 "ae9c3527ef56f4797b4d96a1796310b0291cc321da37768bf4adf089dd619b82"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 145
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 149
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "play sound" "R_PR_CROSSCRASH"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 150
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "offset" "projectile" 75 5 105
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 151
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 152
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 153
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+}

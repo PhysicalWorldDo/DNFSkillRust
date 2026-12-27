@@ -1,0 +1,287 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_astrarush_00.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_astrarush_00.ani"
+    source-sha256 "ec266324b9a62182d0a0789c0397dc9fd2a7786d9e7a820055f5a42727e244e6"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Fast.img" 0
+        offset -68px -55px
+        alpha 1
+        event "rgba" 255 148 84 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Fast.img" 1
+        offset -115px -55px
+        alpha 1
+        event "rgba" 255 148 84 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Fast.img" 3
+        offset -175px -55px
+        alpha 1
+        event "rgba" 255 148 84 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Fast.img" 3
+        offset -175px -55px
+        alpha 1
+        event "rgba" 255 148 84 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Fast.img" 3
+        offset -173px -55px
+        alpha 1
+        event "rgba" 255 148 84 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_astrarush_01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_astrarush_01.ani"
+    source-sha256 "5abab01e56e92756b846ad9f3386ebd0558f8e5294c873c4f9ba80e10583cddb"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+        event "play sound" "SUMMON_ASTR_SCREAM"
+        event "play sound" "DRAGONFANG_DASH"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonfang/dragonfang_astrarush_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack01_01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack01_01.ani"
+    source-sha256 "4fadd3eb2203a79845dbaee47cafabeab3a30238553de2c2b089e21188a6dc36"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 0
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 1
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 2
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack01_body.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack01_body.ani"
+    source-sha256 "80b9c8fd696bd639ae52db9f16b5f1ef7a11c5132a052ba90a4336fb7a56f88b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -156px -177px
+        rotation 0.8726645rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -222px -280px
+        scale -1 1
+        rotation -0.5235987rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -226px -260px
+        scale -1 1
+        rotation -1.22173rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonfang/dragonfang_attack01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack02_01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack02_01.ani"
+    source-sha256 "89e01c8ee14f0b00b1e2fbb2e1fc9228381a8aaaf23d4a4d149e4657eace787f"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 3
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 4
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 5
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack02_body.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack02_body.ani"
+    source-sha256 "4b91736a2770523b2dd31da6e73695ff6460512208052b520da661deb6dceffa"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -182px -166px
+        rotation -0.6108651rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -228px -299px
+        scale 1 -1
+        rotation -1.745329rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -233px -212px
+        scale -1 1
+        hitbox -120 -30 -100 240 60 200
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonfang/dragonfang_attack02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack03_01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack03_01.ani"
+    source-sha256 "9b8d9cd9824c9e1e79749c1917b9260bd7869590d4e88840f0b451fb2c1253cb"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 6
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 7
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/DragonFang/DragonFang_Splash_03.img" 8
+        offset -146px -150px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_attack03_body.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_attack03_body.ani"
+    source-sha256 "6ff45dba2f183bf812144ed92eb80e04bc79ca59ab5235c898b06568f368dfe9"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -108px -227px
+        scale -1 1
+        rotation -0.5235987rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -268px -191px
+        rotation 0.5235987rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -241px -192px
+        rotation 0.6981316rad
+        hitbox -120 -30 -100 240 60 200
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonfang/dragonfang_attack03_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonfang/dragonfang_returnbody03.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonfang/dragonfang_returnbody03.ani"
+    source-sha256 "62d7e51e2466109cb0ac240db85f8565c8b6deabed9aba50858d3c892ae78828"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 48
+        offset -197px -237px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 14
+        offset -197px -237px
+    }
+}

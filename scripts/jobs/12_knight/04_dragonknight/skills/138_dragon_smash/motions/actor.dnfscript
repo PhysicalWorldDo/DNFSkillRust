@@ -1,0 +1,409 @@
+namespace extension
+
+motion "character/knight/animation/dragonsmashattack1_body.ani" schema 1 {
+    source "character/knight/animation/dragonsmashattack1_body.ani"
+    source-sha256 "11e8941b44c79c3b786795b75b671bc7803993109a17b70fae3f2ba7d570ec48"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 90
+        offset -249px -382px
+        damagebox -24 -5 -5 75 10 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DRAGON_SMASH_SWISH_01"
+        event "offset" "DrawFloorDust" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -250px -380px
+        hitbox -21 -45 0 228 90 223
+        damagebox -7 -5 9 31 10 135
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 40
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Jump" 0 0 0
+        event "offset" "DrawJumpDust" 0 0 0
+        event "offset" "DrawDust" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -249px -382px
+        hitbox -21 -45 0 228 90 223
+        damagebox -12 -5 15 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -249px -382px
+        hitbox -21 -45 0 228 90 223
+        damagebox -20 -5 14 38 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack1effect_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/dragonsmashattack1down_body.ani" schema 1 {
+    source "character/knight/animation/dragonsmashattack1down_body.ani"
+    source-sha256 "4c62962a125f02ca7d615f304b4d7734b5ce41f161e1b1e5ef48b9f1cd0b735e"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 104
+        offset -249px -382px
+        damagebox -24 -5 26 48 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 31
+        offset -249px -382px
+        damagebox -21 -5 42 43 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/attack1/dragonsmashattack1down_4_guardeffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/dragonsmashattack2_body.ani" schema 1 {
+    source "character/knight/animation/dragonsmashattack2_body.ani"
+    source-sha256 "0ea3d033a06640a90292d317de68b921c5690f043581c96578c4e23014e02780"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -382px
+        hitbox -66 -45 0 266 90 198
+        damagebox -29 -5 29 40 10 93
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_DRAGON_SMASH_02"
+        event "play sound" "DRAGON_SMASH_SWISH_02"
+        event "shake" {
+            field "time" 120
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "DrawJumpDust" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -382px
+        hitbox -66 -45 0 266 90 198
+        damagebox -21 -5 42 43 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "DrawDust" 0 0 0
+        event "offset" "Jump" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -249px -382px
+        hitbox -66 -45 0 266 90 198
+        damagebox -21 -5 42 43 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 31
+        offset -249px -382px
+        damagebox -21 -5 42 43 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "DrawBodyEffect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2body_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2body_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2body_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2body_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2body_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_03.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_04.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_05.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_06.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_07.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_08.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_09.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/new/newdragonsmashattack2effect_10.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+}
+
+motion "character/knight/animation/dragonsmashknuckleblaster_body.ani" schema 1 {
+    source "character/knight/animation/dragonsmashknuckleblaster_body.ani"
+    source-sha256 "a9d04590cb0b3b8653ee130efaf7e7f132a8edc39db0a14de0a13cdb1a46ec62"
+    frame 0 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -16 -5 27 45 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -14 -5 25 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -14 -5 25 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -382px
+        damagebox -47 -5 33 69 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_DRAGONTOOTH"
+    }
+    frame 4 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -249px -382px
+        damagebox -47 -5 31 88 10 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KNUCKLE_BLASTER_BURST"
+    }
+    frame 5 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -382px
+        damagebox -46 -5 32 59 10 96
+        event "damage type" "SUPERARMOR"
+        event "offset" "airFire" 42 0 68
+    }
+    frame 6 {
+        time 74ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -249px -382px
+        damagebox -29 -5 29 40 10 93
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/dragonsmashmove_body.ani" schema 1 {
+    source "character/knight/animation/dragonsmashmove_body.ani"
+    source-sha256 "5373a62a027c7c00ba453f11031b9b019957b05df2900862d81b1cd298c76c1b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -225px -380px
+        damagebox -25 -5 -5 76 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_DRAGON_SMASH_01"
+        event "play sound" "DRAGON_SMASH_DASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/dragonsmashmove_bodyline.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/move_startdust.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/vpdragonsmash_att2_body.ani" schema 1 {
+    source "character/knight/animation/vpdragonsmash_att2_body.ani"
+    source-sha256 "33113ee0bc765b744be82863abb8cac1e896e92ccfcc8de78b9b889de6381578"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPINNING_RAID_TRACE_DASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -8 -5 0 42 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/vpdragonsmash_att2_wingf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonsmash/vpdragonsmash_att2_dash_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,69 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/vampirechildren/batwave/normal/bat(none)_bat.ani" schema 1 {
+    source "passiveobject/character/knight/animation/vampirechildren/batwave/normal/bat(none)_bat.ani"
+    source-sha256 "3f260ea074136a94896f9a1b1449fc75db91f6ca450a3fdc979af41ff511017c"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 0
+        offset -21px -40px
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 1
+        offset -21px -40px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 2
+        offset -21px -40px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 3
+        offset -21px -40px
+    }
+}
+
+motion "passiveobject/character/knight/animation/vampirechildren/batwave/normal/bat(none)_glow.ani" schema 1 {
+    source "passiveobject/character/knight/animation/vampirechildren/batwave/normal/bat(none)_glow.ani"
+    source-sha256 "dfc05d81be662e925f97e8ebd8d7136532ba1b2482f5d5a7db33fdd939e7ef01"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 16
+        offset -21px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -21 -7 -13 42 15 51
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 17
+        offset -21px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -21 -7 -13 42 15 44
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 18
+        offset -21px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -21 -7 -32 42 15 43
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/VampireChildren/Bat.img" 19
+        offset -21px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -21 -7 -13 42 15 30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/vampirechildren/batwave/normal/bat(none)_bat.ani"
+        kind add
+        layer-id 10001
+    }
+}

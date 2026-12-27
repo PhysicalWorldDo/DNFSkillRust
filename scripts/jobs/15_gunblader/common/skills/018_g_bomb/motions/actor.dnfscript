@@ -1,0 +1,113 @@
+namespace extension
+
+motion "character/gunblader/animation/gbombready_body.ani" schema 1 {
+    source "character/gunblader/animation/gbombready_body.ani"
+    source-sha256 "aa38768a88707c8d875bb1d7fa428109cbce6b710ee6c9c3ceec9251ddb8e5ba"
+    frame 0 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 1 {
+        time 51ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 166
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 2 {
+        time 51ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 166
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 3 {
+        time 51ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 166
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+        event "play sound" "GBOMB_1GRENADE_THROW"
+    }
+    frame 4 {
+        time 59ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 5 {
+        time 34ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 6 {
+        time 34ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 7 {
+        time 34ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+        event "play sound" "R_GB_GRENADE_BOMB"
+    }
+    frame 8 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 143
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+        event "offset" "CreateBomb" 62 1 100
+    }
+    frame 9 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 143
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+        event "offset" "CancelByRollingMove" 0 0 0
+        event "offset" "EnableBurnToSlash" 0 0 0
+    }
+    frame 10 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 144
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 11 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 144
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    frame 12 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 144
+        offset -221px -310px
+        damagebox -15 -5 -7 37 10 130
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/gbomb/gbombready_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/gbomb/gbombready_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/gunblader/effect/animation/gbomb/gbombready_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

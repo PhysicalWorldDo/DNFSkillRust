@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/mage/atanimation/crowlingmist_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/crowlingmist_cast_body.ani"
+    source-sha256 "5a894f7d41aaf79eea21f32185417cf8116f20c561099fa9e4b993d600fbcad5"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 176
+        offset -248px -378px
+        damagebox -36 -5 31 40 10 60
+        damagebox -16 -5 11 39 10 20
+        damagebox -36 -5 -6 20 10 17
+        damagebox 4 -5 -6 19 10 17
+        damagebox 4 -5 31 19 10 40
+        event "play sound" "R_MW_CROWLING_MYST"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcrowlingmist/crowlingmist_cast_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcrowlingmist/crowlingmist_cast_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/crowlingmist_shoot_body.ani" schema 1 {
+    source "character/mage/atanimation/crowlingmist_shoot_body.ani"
+    source-sha256 "124055cef8617787cdb6796b95b153091e65c49399ab3282970895b2186db5f6"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 175
+        offset -248px -378px
+        damagebox -27 -5 -6 47 10 70
+        damagebox -27 -5 64 40 10 20
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 175
+        offset -249px -378px
+        damagebox -28 -5 -6 47 10 70
+        damagebox -28 -5 64 40 10 20
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 175
+        offset -248px -378px
+        damagebox -27 -5 -6 47 10 70
+        damagebox -27 -5 64 40 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcrowlingmist/crowlingmist_shoot_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcrowlingmist/crowlingmist_shoot_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

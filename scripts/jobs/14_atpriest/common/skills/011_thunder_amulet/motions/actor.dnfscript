@@ -1,0 +1,266 @@
+namespace extension
+
+motion "character/priest/atanimation/atpowerofagentshoot_body.ani" schema 1 {
+    source "character/priest/atanimation/atpowerofagentshoot_body.ani"
+    source-sha256 "ee7299fda26234f8516b5bb5e60fb41f76b722307a920900810c6155b0a3ee33"
+    frame 0 {
+        time 88ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -250px -290px
+        damagebox -26 -5 -6 68 10 115
+    }
+    frame 1 {
+        time 110ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -26 -5 -6 68 10 115
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+    }
+    frame 2 {
+        time 110ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -26 -5 -6 68 10 115
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 80
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "shoot" 0 0 0
+    }
+    frame 3 {
+        time 110ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -26 -5 -6 68 10 115
+    }
+    frame 4 {
+        time 110ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -26 -5 -6 68 10 115
+        event "play sound" "R_TALISMAN_LIGHTNING_SHOT"
+        event "offset" "destroy bottom Effect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/lv95atpowerofagent/atpowerofagentshoot_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atpowerofagentstart_body.ani" schema 1 {
+    source "character/priest/atanimation/atpowerofagentstart_body.ani"
+    source-sha256 "297b763dc54ab0f3036ba7c3755da0f4fea87f47a513958bb1f6f1a73c241804"
+    frame 0 {
+        time 56ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 113
+        offset -251px -290px
+        damagebox -28 -5 -6 59 10 115
+        event "play sound" "TALISMAN_LIGHTNING_CAST"
+        event "offset" "enable nocast skill" 0 0 0
+    }
+    frame 1 {
+        time 113ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 114
+        offset -250px -290px
+        damagebox -26 -5 -6 60 10 115
+        event "play sound" "R_PW_TALISMAN_LIGHTNING_02"
+    }
+    frame 2 {
+        time 113ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 115
+        offset -250px -290px
+        damagebox -26 -5 -6 50 10 115
+    }
+    frame 3 {
+        time 113ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -250px -290px
+        damagebox -26 -5 -6 47 10 115
+    }
+    frame 4 {
+        time 56ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 117
+        offset -250px -290px
+        damagebox -24 -5 -6 45 10 113
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/lv95atpowerofagent/atpowerofagentstart_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/lv95atpowerofagent/atpowerofagentstart_02.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/priest/atanimation/talismanoflightning_cast_body.ani" schema 1 {
+    source "character/priest/atanimation/talismanoflightning_cast_body.ani"
+    source-sha256 "ae8f19a6e05ffea65b459ed648c3cdfa7ecad901c865c80e8e7967677b151765"
+    frame 0 {
+        time 38ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 113
+        offset -265px -290px
+        damagebox -23 -5 -6 40 10 115
+        event "play sound" "R_PW_TALISMAN_LIGHTNING"
+    }
+    frame 1 {
+        time 77ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 149
+        offset -265px -290px
+        damagebox -20 -5 -6 28 10 115
+    }
+    frame 2 {
+        time 77ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -265px -290px
+        damagebox -19 -5 -6 27 10 115
+    }
+    frame 3 {
+        time 77ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -265px -290px
+        damagebox -22 -5 -6 30 10 115
+    }
+    frame 4 {
+        time 38ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 117
+        offset -265px -290px
+        damagebox -20 -5 -6 26 10 113
+    }
+    frame 5 {
+        time 38ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -251px -290px
+        damagebox 5 -5 -6 32 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/talismanoflightning_cast_eff02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/talismanoflightning_cast_eff01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/talismanoflightning_shot_body.ani" schema 1 {
+    source "character/priest/atanimation/talismanoflightning_shot_body.ani"
+    source-sha256 "a806590ad715f0ec6f1a0a9daceaffb40bc42711ddab57944ab6a898a9402c13"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 136
+        offset -251px -290px
+        damagebox -10 -5 -6 66 10 51
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 52
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 53
+        event "offset" "shoot" 47 0 0
+        event "play sound" "TALISMAN_LIGHTNING"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 53
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -251px -290px
+        damagebox 4 -5 -6 33 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/talismanoflightning_shot_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/talismanoflightning_shot_body_miko.ani" schema 1 {
+    source "character/priest/atanimation/talismanoflightning_shot_body_miko.ani"
+    source-sha256 "a806590ad715f0ec6f1a0a9daceaffb40bc42711ddab57944ab6a898a9402c13"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 136
+        offset -251px -290px
+        damagebox -10 -5 -6 66 10 51
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 52
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 53
+        event "offset" "shoot" 47 0 0
+        event "play sound" "TALISMAN_LIGHTNING"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -251px -290px
+        damagebox -11 -5 -6 68 10 53
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -251px -290px
+        damagebox 4 -5 -6 33 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanoflightning/talismanoflightning_shot_eff_miko.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

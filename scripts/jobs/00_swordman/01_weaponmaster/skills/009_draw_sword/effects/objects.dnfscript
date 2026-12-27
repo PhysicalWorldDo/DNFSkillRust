@@ -1,0 +1,114 @@
+namespace legacy
+
+motion "passiveobject/character/swordman/animation/momentaryslash/momentaryslashdummy.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/momentaryslash/momentaryslashdummy.ani"
+    source-sha256 "95e6f35a47e5e6eb3ebf726b26c4957f20d26694e43fdd1beeae00bb59c076ca"
+    frame 0 {
+        time 25ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 1 {
+        time 25ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 2 {
+        time 50ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 3 {
+        time 50ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 4 {
+        time 50ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 5 {
+        time 50ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+    frame 6 {
+        time 50ms
+        hitbox -180 -100 -10 350 200 100
+        hitbox -250 -75 -10 500 150 100
+    }
+}
+
+motion "passiveobject/character/swordman/animation/momentaryslash/start.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/momentaryslash/start.ani"
+    source-sha256 "1e6c53c7d8dc28ac9035d94682d95a5a7299173ef9f5003f98d63305beafe3e5"
+    frame 0 {
+        time 10000ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveDodge.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -20 -69 -68 220 137 137
+        hitbox 202 -69 -43 44 137 88
+        event "flip type" "VERTICAL"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveDodge.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "VERTICAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveDodge.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "VERTICAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/momentaryslash/startb.ani"
+        kind add
+        layer-id -10010
+    }
+}
+
+motion "passiveobject/character/swordman/animation/momentaryslash/startb.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/momentaryslash/startb.ani"
+    source-sha256 "d7e094b94dbd7035c23f8569435c5237bc733ee6ec37711447bf3f1c94f48956"
+    frame 0 {
+        time 10000ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveNormal.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        hitbox -20 -60 -100 320 120 200
+        hitbox 300 -60 -69 54 120 137
+        event "flip type" "VERTICAL"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveNormal.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        event "interpolation" 1
+        event "flip type" "VERTICAL"
+    }
+    frame 2 {
+        time 0ms
+        image "Character/Swordman/Effect/MomentarySlashEx/BigWaveNormal.img" 0
+        offset -112px -102px
+        scale 0.7 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "flip type" "VERTICAL"
+    }
+}

@@ -1,0 +1,135 @@
+namespace extension
+
+motion "character/gunner/animation/bashstockattack_body.ani" schema 1 {
+    source "character/gunner/animation/bashstockattack_body.ani"
+    source-sha256 "1d0d03c9ceb056301b91c9a111665177964c072dd66ff116a0a599ee6e8df87e"
+    frame 0 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        hitbox 5 -20 8 136 40 159
+        damagebox 19 -5 0 27 10 123
+        event "play sound" "BASHSTOCK_SWISH"
+        event "shake" {
+            field "time" 60
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "enableCancel" 0 0 0
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 1 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        hitbox 5 -20 8 136 40 159
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 2 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 3 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 4 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 5 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 6 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 7 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 8 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    frame 9 {
+        time 54ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 19 -5 0 27 10 123
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bashstock/attack/bashstockattack_01.ani"
+        kind no-apply-global-alpha
+        layer-id 2790
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bashstock/attack/bashstockattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bashstock/attack/bashstockattack_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bashstock/attack/bashstockattack_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/animation/bashstockstart_body.ani" schema 1 {
+    source "character/gunner/animation/bashstockstart_body.ani"
+    source-sha256 "84e9a49d52c50c2d05f34c32c5a5ec363c9e1fab2eda5cfc0b062e67f96b1b17"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+        damagebox 8 -5 0 30 10 116
+        event "play sound" "R_GN_BASH_STOCK"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+        damagebox 8 -5 6 36 10 110
+        event "offset" "createDust" 24 0 207
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bashstock/attack/bashstockstart_01.ani"
+        kind no-apply-global-alpha
+        layer-id 2795
+    }
+}

@@ -1,0 +1,83 @@
+namespace extension
+
+motion "character/gunner/animation/windmillroll.ani" schema 1 {
+    source "character/gunner/animation/windmillroll.ani"
+    source-sha256 "b5c4b88df651e1aa1502411ae4c7dbb52807da8b20c187ad10dfeb930c165e50"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 115
+        offset -248px -375px
+        hitbox -60 -40 35 153 80 56
+        damagebox -20 -5 0 43 10 62
+        damagebox 24 -5 42 67 10 16
+        damagebox -43 -5 64 23 10 20
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 0 0 50
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 116
+        offset -248px -375px
+        hitbox -82 -40 37 156 80 57
+        damagebox -34 -5 2 67 10 62
+        damagebox -76 -5 65 48 10 20
+        damagebox 34 -5 39 40 10 14
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 117
+        offset -248px -375px
+        hitbox -70 -40 2 140 80 118
+        damagebox -40 -5 0 74 10 67
+        damagebox 11 -5 68 16 10 51
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 118
+        offset -248px -375px
+        hitbox -65 -40 19 130 80 81
+        damagebox -26 -5 2 72 10 48
+        damagebox -12 -5 51 19 10 26
+        damagebox -27 -5 77 20 10 22
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldust2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldust1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/windmillstand.ani" schema 1 {
+    source "character/gunner/animation/windmillstand.ani"
+    source-sha256 "29f4d069cb9f00fb8f5d2f98f6137d390480bb9f6a5cbc797b2146ec39d49e3e"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -248px -375px
+        damagebox -7 -5 5 47 10 95
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 120
+        offset -248px -375px
+        damagebox -23 -5 14 69 10 57
+    }
+}

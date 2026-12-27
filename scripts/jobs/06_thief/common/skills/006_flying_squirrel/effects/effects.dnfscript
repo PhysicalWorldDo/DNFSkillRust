@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/thief/effect/animation/flyingsquirrel/hit.ani" schema 1 {
+    source "character/thief/effect/animation/flyingsquirrel/hit.ani"
+    source-sha256 "b94e3037df120b217a7f04913db3eb1e718deba6f496d719464ab8f3e6002711"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_1.img" 0
+        offset -261px -313px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_1.img" 1
+        offset -261px -313px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_1.img" 2
+        offset -261px -313px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingsquirrel/hitd2.ani"
+        kind create-draw-only-object
+        args 29 0 47
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingsquirrel/hitn1.ani"
+        kind add
+        layer-id -10
+    }
+}
+
+motion "character/thief/effect/animation/flyingsquirrel/hitd2.ani" schema 1 {
+    source "character/thief/effect/animation/flyingsquirrel/hitd2.ani"
+    source-sha256 "3092c8044d8fca5b7f17901d6078afd5ad184b3d93a2860b653539855cea96a0"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_2.img" 0
+        offset -290px -268px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_2.img" 1
+        offset -290px -268px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expdodge_2.img" 2
+        offset -290px -268px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+}
+
+motion "character/thief/effect/animation/flyingsquirrel/hitn1.ani" schema 1 {
+    source "character/thief/effect/animation/flyingsquirrel/hitn1.ani"
+    source-sha256 "e37247e02e991f5312dbfa57c561d99a222e62f6cae40b2442a8ddcbe6f101fd"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expNORMAL_1.img" 0
+        offset -261px -313px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expNORMAL_1.img" 1
+        offset -261px -313px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/FlyingSquirrel/expNORMAL_1.img" 2
+        offset -261px -313px
+    }
+}

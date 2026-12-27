@@ -1,0 +1,68 @@
+namespace legacy
+
+motion "character/swordman/animation/bloodboomcp.ani" schema 1 {
+    source "character/swordman/animation/bloodboomcp.ani"
+    source-sha256 "c1cb49a7ef7c501537b263f86a417cf7c70347423121aa21f034f119cf45844a"
+    frame 0 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 132
+        offset -232px -333px
+        damagebox -19 -5 0 46 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BLOODBOOM_CAST_02"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 132
+        offset -232px -333px
+        damagebox -22 -5 0 46 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+        damagebox -19 -5 0 46 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+        damagebox -19 -5 0 46 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+        damagebox -19 -5 0 46 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+        damagebox -19 -5 0 46 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SM_BLOODBOOM_02"
+        event "play sound" "BLOODBOOM_EXP"
+        event "offset" "create boom" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodboom/casting_bloodboom_castingcp_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodboom/casting_bloodboom_castingcp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

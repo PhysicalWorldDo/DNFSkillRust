@@ -1,0 +1,136 @@
+namespace extension
+
+motion "character/fighter/atanimation/atroarstuncharge.ani" schema 1 {
+    source "character/fighter/atanimation/atroarstuncharge.ani"
+    source-sha256 "944684eb94e8cf26d11918b6380216a94aabcf4732198382dc6930857d56158e"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 82
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 117
+        event "play sound" "MF_SJH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 83
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 119
+    }
+}
+
+motion "character/fighter/atanimation/atroarstunshoot.ani" schema 1 {
+    source "character/fighter/atanimation/atroarstunshoot.ani"
+    source-sha256 "d6f2d92c6b7521846d2d1822dbebff323a27c0f2f975e9ba91429c4a72cf4cdd"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 84
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 100
+        event "play sound" "MSJH"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 85
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 100
+    }
+}
+
+motion "character/fighter/atanimation/atroarstunvp_body.ani" schema 1 {
+    source "character/fighter/atanimation/atroarstunvp_body.ani"
+    source-sha256 "5266139910657fd7e4fa166843a546fdd04cdba1c5896cb13bf5120dc818e9d9"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 15
+        offset -246px -329px
+        damagebox -13 -5 -2 31 10 116
+        event "flash" {
+            field "in time" 240
+            field "stay time" 180
+            field "out time" 60
+            field "max alpha" 40
+            field "rgb" 0 0 0
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 82
+        offset -246px -329px
+        damagebox 1 -5 -1 31 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 82
+        offset -246px -329px
+        damagebox 1 -5 -1 31 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 83
+        offset -246px -329px
+        damagebox 1 -5 -1 31 10 130
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MF_SJH"
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 83
+        offset -246px -329px
+        damagebox 1 -5 -1 31 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 84
+        offset -246px -329px
+        damagebox -15 -5 -1 31 10 104
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 100
+            field "out time" 60
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 220
+            field "power" 5
+            field "only me" 1
+        }
+        event "play sound" "MSJH"
+        event "offset" "Create Roar Stun VP1" 4 21 -21
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 85
+        offset -246px -329px
+        damagebox -15 -5 -1 31 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 85
+        offset -246px -329px
+        damagebox -15 -5 -1 31 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 180ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 85
+        offset -246px -329px
+        damagebox -15 -5 -1 31 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atroarstun/atroarstunvp_body_1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

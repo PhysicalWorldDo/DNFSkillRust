@@ -1,0 +1,445 @@
+namespace extension
+
+motion "character/priest/atanimation/atritualfordragon_finish_a_body.ani" schema 1 {
+    source "character/priest/atanimation/atritualfordragon_finish_a_body.ani"
+    source-sha256 "60a876b666ed2f343fcb60611c8bab712ae2e3edc01e75cf870f81a2fa504155"
+    frame 0 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -32 -5 1 65 10 113
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -32 -5 0 65 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_a/body_glow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_a/front03/front03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atritualfordragon_finish_b_body.ani" schema 1 {
+    source "character/priest/atanimation/atritualfordragon_finish_b_body.ani"
+    source-sha256 "112a4f9da1d0b4f60e8e5ebe69e79a01f2ece5a55990318a5665e1bffff13f9a"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -20 -5 -2 68 10 52
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 400
+            field "power" 4
+            field "only me" 1
+        }
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 125
+            field "max alpha" 100
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "play sound" "RITUAL_DRAGON_FINISH"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -20 -5 -2 68 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -20 -5 -2 68 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -260px -294px
+        damagebox -20 -5 -2 68 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/back01/back01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/ground00/atritualfordragon_finish_b_ground00.ani"
+        kind create-draw-only-object
+        args 0 1 -1000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/ground01/atritualfordragon_finish_b_ground01.ani"
+        kind create-draw-only-object
+        args 0 1 -1000
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/front01/atritualfordragon_finish_b_front01.ani"
+        kind create-draw-only-object
+        args 0 4 1000
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/front02/atritualfordragon_finish_b_front02.ani"
+        kind create-draw-only-object
+        args 0 3 1000
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/front03/atritualfordragon_finish_b_front03.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/finish_b/front04/atritualfordragon_finish_b_front03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atritualfordragon_loop_body.ani" schema 1 {
+    source "character/priest/atanimation/atritualfordragon_loop_body.ani"
+    source-sha256 "798f20b8c9b09b3fe9a4e2449389b0f5883e4cb14debb64e635d3052b480682a"
+    frame 0 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -11 -5 1 32 10 113
+        event "damage type" "SUPERARMOR"
+        event "offset" "create loop" 0 1 0
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -291px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -11 -5 1 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 1 31 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -5 -5 1 27 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -291px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -11 -5 1 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -5 -5 1 26 10 113
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -293px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 1 29 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -291px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -11 -5 1 32 10 113
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -292px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -6 -5 0 27 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/loop/atritualfordragon_loop_body_glow001.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/atritualfordragon_ready_body.ani" schema 1 {
+    source "character/priest/atanimation/atritualfordragon_ready_body.ani"
+    source-sha256 "4dee34ba105fc21ecbc1869aee2e47ab242088c716d01cf7c41393e8c4d19e00"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -260px -294px
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -294px
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RITUAL_DRAGON_CAST"
+        event "play sound" "R_PW_RITUAL_DRAGON"
+        event "offset" "create dragon" 0 -1 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -260px -294px
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 132
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 132
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 132
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RITUAL_DRAGON_SUMMON"
+    }
+    frame 10 {
+        time 800ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -260px -294px
+        hitbox -720 -450 -200 1440 900 800
+        damagebox -9 -5 2 32 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atritualfordragon/ready/atritualfordragon_ready_body_glow001.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

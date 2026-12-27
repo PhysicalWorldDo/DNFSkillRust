@@ -1,0 +1,139 @@
+namespace extension
+
+motion "character/gunner/animation/supernova.ani" schema 1 {
+    source "character/gunner/animation/supernova.ani"
+    source-sha256 "21c46729f3b5b64ec8cae483c115cd0be0ead82cadcc11f46e03d7bae3b54593"
+    frame 0 {
+        time 30ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 0
+        offset -248px -375px
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+    }
+    frame 4 {
+        time 480ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        event "play sound" "SUPERNOVA_CAST"
+        event "play sound" "GN_SUPERNOVA"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 46
+        offset -248px -375px
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 47
+        offset -248px -375px
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        event "play sound" "SUPERNOVA_THROW"
+        event "offset" "throw bomb" 100 0 75
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 53
+        offset -248px -375px
+    }
+    frame 12 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 54
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_bomb.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_dust.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_flare.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_shadow.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_light02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_light01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_brandish.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/supernova/casting_spin.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}

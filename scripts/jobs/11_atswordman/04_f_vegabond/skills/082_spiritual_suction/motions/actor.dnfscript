@@ -1,0 +1,161 @@
+namespace extension
+
+motion "character/swordman/atanimation/inhalationcast.ani" schema 1 {
+    source "character/swordman/atanimation/inhalationcast.ani"
+    source-sha256 "62566362d8f584de0d769db961d98265b66912383a1437164f9df7eb7d95c3f9"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 125
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+        event "play sound" "SW_INHALATION"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 126
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 127
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 128
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+        event "offset" "CreateHoldRangeEffect" 300 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 129
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+        event "play sound" "INHALATION_RISE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_01handcast.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_00glowcast.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/inhalationgrab.ani" schema 1 {
+    source "character/swordman/atanimation/inhalationgrab.ani"
+    source-sha256 "5b8fd2a856b3953dd29d88ba3bbafb3a5413f124b9160128ddd6dbaac5190957"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 130
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 131
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 131
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 131
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_01handgrab.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_00glowgrab.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/inhalationthrow.ani" schema 1 {
+    source "character/swordman/atanimation/inhalationthrow.ani"
+    source-sha256 "ab929e6467f285a32543a15a990c6aa0c362208d540ba40b1a34fd60d02dc0b6"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+        event "play sound" "INHALATION_PULL"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+        event "set flag" 2
+        event "shake" {
+            field "time" 200
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "EnableHermitTripleStep" 0 0 0
+        event "offset" "rapid step enable" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 135
+        offset -248px -379px
+        damagebox -28 -5 -6 52 10 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_01handthrow.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/cast_00glowthrow.ani"
+        kind add
+        layer-id 10002
+    }
+}

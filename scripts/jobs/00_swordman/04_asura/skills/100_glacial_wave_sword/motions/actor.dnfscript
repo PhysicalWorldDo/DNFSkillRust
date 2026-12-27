@@ -1,0 +1,80 @@
+namespace legacy
+
+motion "character/swordman/animation/icewaveexready.ani" schema 1 {
+    source "character/swordman/animation/icewaveexready.ani"
+    source-sha256 "df43c425f9e60567c96a651f56dfa34df0cceda43a5ff0f951099f07faa334cb"
+    frame 0 {
+        time 10000ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 14
+        offset -232px -333px
+        damagebox -10 -5 0 48 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 15
+        offset -232px -333px
+        damagebox 1 -5 0 56 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 16
+        offset -232px -333px
+        damagebox 55 -5 0 47 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 17
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "createIceWaveExPassiveObject" 120 0 0
+        event "offset" "Cancel Grand Wave" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 18
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 19
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+        event "set flag" 65534
+    }
+    frame 8 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/icewaveex/icewave.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,636 @@
+namespace extension
+
+motion "character/thief/animation/excelstrikedash.ani" schema 1 {
+    source "character/thief/animation/excelstrikedash.ani"
+    source-sha256 "838f1217c25eb73b479987ee75caefe23c0060567e7f152d69f9b84289d60895"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 158
+        offset -267px -329px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 160
+        offset -267px -329px
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 161
+        offset -267px -329px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 161
+        offset -267px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/dashend.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/excelstrikeend.ani" schema 1 {
+    source "character/thief/animation/excelstrikeend.ani"
+    source-sha256 "620ab1f0cec2bef73c1f4e961a52c38a7e7f50e2385ed265f6a1f1fb19e50059"
+    frame 0 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -126px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 2 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+    }
+    frame 3 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/endend.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikedustsmallend.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/excelstrikehit1.ani" schema 1 {
+    source "character/thief/animation/excelstrikehit1.ani"
+    source-sha256 "1a0f4633be574989f127256a28a05566a4f49790f9aa068f51f82e820b20be69"
+    frame 0 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeJumpShadow.img" 0
+        offset -430px -319px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeJumpShadow.img" 0
+        offset -456px -345px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "TF_ASTRIKE_1ATK"
+    }
+    frame 2 {
+        time 0ms
+    }
+    frame 3 {
+        time 20ms
+        event "set flag" 1
+    }
+    frame 4 {
+        time 0ms
+        event "offset" "Disable To Input HitEnd Skill" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/hit1start.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikejumpeffect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/excelstrikehit2.ani" schema 1 {
+    source "character/thief/animation/excelstrikehit2.ani"
+    source-sha256 "35a9dcd0b38a912263d3db1bf67e2433590730fcda6f93eb0d1589cb6f2034d3"
+    frame 0 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeJumpShadow.img" 0
+        offset -349px -295px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeJumpShadow.img" 0
+        offset -368px -319px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+    }
+    frame 3 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 142
+        offset -238px -327px
+        event "play sound" "TF_ASTRIKE_2ATK"
+    }
+    frame 4 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 143
+        offset -238px -327px
+        event "set flag" 1
+    }
+    frame 5 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 144
+        offset -238px -327px
+    }
+    frame 6 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -86px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 1
+        offset -86px -328px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit2.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/hit3start.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/excelstrikehit3.ani" schema 1 {
+    source "character/thief/animation/excelstrikehit3.ani"
+    source-sha256 "240eb94dbcad1ec8bc151775425dc847e5980e4ee3d6d30ebfc85885003f0d56"
+    frame 0 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -126px -328px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 1
+        offset -135px -330px
+        scale -1 1
+    }
+    frame 2 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -320px -306px
+    }
+    frame 3 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -183px -234px
+        scale -1 -1
+    }
+    frame 4 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -176px -227px
+        scale -1 -1
+        event "play sound" "TF_ASTRIKE_3ATK"
+    }
+    frame 5 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -361px -292px
+        event "set flag" 1
+    }
+    frame 6 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -242px -333px
+        rotation 1.570796rad
+    }
+    frame 7 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -327px -272px
+    }
+    frame 8 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -183px -304px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 15ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 1
+        offset -153px -304px
+        event "offset" "Disable To Input HitEnd Skill" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/hit3move.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/hit3kickstart.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit3.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/endstart.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/excelstrikehitlb2.ani" schema 1 {
+    source "character/thief/animation/excelstrikehitlb2.ani"
+    source-sha256 "9461567f8d5e0417ab6d6deff9a4809f1e74d9b47f0a443f615a7944e7b605c2"
+    frame 0 {
+        time 40ms
+        event "offset" "Enable To Input Hitend Skill" -54 0 139
+    }
+    frame 1 {
+        time 20ms
+    }
+    frame 2 {
+        time 20ms
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -241px -311px
+        damagebox -5 -5 0 24 10 95
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+        event "offset" "hitend start effect" -18 0 19
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -241px -311px
+        damagebox 7 -5 -2 20 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_DASH_FIN"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -241px -311px
+        damagebox 18 -5 -2 29 10 89
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 148
+        offset -241px -311px
+        damagebox 13 -5 -17 39 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "Disable To Input HitEnd Skill" -213 0 131
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/linkedblastdown2.ani"
+        kind create-draw-only-object
+        args 0 -1 30
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbstart2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehitlb2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbhit2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit4effect3.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/traceeffect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/excelstrikehitlb3.ani" schema 1 {
+    source "character/thief/animation/excelstrikehitlb3.ani"
+    source-sha256 "8c59dc19708910334f2c7bb523fd4e295d0680c8981cedbb62016a9805fd61eb"
+    frame 0 {
+        time 40ms
+        event "offset" "Enable To Input Hitend Skill" -68 0 142
+    }
+    frame 1 {
+        time 20ms
+    }
+    frame 2 {
+        time 20ms
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -241px -311px
+        damagebox -5 -5 0 24 10 95
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+        event "offset" "hitend start effect" -18 0 19
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -241px -311px
+        damagebox 7 -5 -2 20 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_DASH_FIN"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -241px -311px
+        damagebox 18 -5 -2 29 10 89
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 148
+        offset -241px -311px
+        damagebox 13 -5 -17 39 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "Disable To Input HitEnd Skill" 31 0 99
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/linkedblastdown3.ani"
+        kind create-draw-only-object
+        args 0 -1 30
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbstart3.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehitlb3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbhit3.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit4effect5.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/traceeffect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/excelstrikejumpdash_03.ani" schema 1 {
+    source "character/thief/animation/excelstrikejumpdash_03.ani"
+    source-sha256 "5f70ae6b643b05eb2cae029db0ef13bb24186a960d518864b27a4864887557db"
+    frame 0 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -238px -327px
+        damagebox -21 -5 62 67 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -238px -327px
+        damagebox -22 -5 60 60 10 48
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -179px -246px
+        rotation 1.570796rad
+        damagebox -27 -5 37 49 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -299px
+        damagebox -13 -5 49 33 10 63
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TF_ASTRIKE"
+    }
+}
+
+motion "character/thief/animation/excelstrikejumpdash_04.ani" schema 1 {
+    source "character/thief/animation/excelstrikejumpdash_04.ani"
+    source-sha256 "4bd4f78ac8c2dc5cf230ded4fa72392d0d3542c2ea1649c76f04c792378f78d8"
+    frame 0 {
+        time 30ms
+        event "offset" "att" 1 0 6
+    }
+    frame 1 {
+        time 30ms
+    }
+    frame 2 {
+        time 20ms
+        event "play sound" "R_LIGHTNING_DASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/excelstrikejumpdash_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/excelstrikejumpdash_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/excelstrikestart.ani" schema 1 {
+    source "character/thief/animation/excelstrikestart.ani"
+    source-sha256 "f64d35cff513db7956b2d81e417597a4a4abc7497c63e7184f119b0bd85c36d2"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        damagebox 7 -5 -9 52 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+        damagebox 9 -5 -8 55 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "att" 58 0 50
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 9 -5 -12 54 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TF_ASTRIKE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -86px -328px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 1
+        offset -86px -328px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "play sound" "R_LIGHTNING_DASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/startl.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/startr.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/start2.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/excelstrikejumpeffect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/excelstrikedustsmallstart.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

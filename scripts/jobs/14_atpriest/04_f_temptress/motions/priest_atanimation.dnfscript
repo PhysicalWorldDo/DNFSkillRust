@@ -1,0 +1,80 @@
+namespace extension
+
+motion "character/priest/atanimation/demonization_buff.ani" schema 1 {
+    source "character/priest/atanimation/demonization_buff.ani"
+    source-sha256 "3d8a1e3444c3726fbbb75df5fcbbbc2f19336ea54239b30cde0f6a5ca1e8a07f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 38
+        offset -266px -291px
+        damagebox -9 -5 -7 32 10 138
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 39
+        offset -266px -291px
+        damagebox -3 -5 -7 23 10 128
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -266px -291px
+        damagebox -2 -5 -6 20 10 127
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 43
+        offset -266px -291px
+        damagebox 1 -5 -9 22 10 130
+    }
+    frame 4 {
+        time 250ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 44
+        offset -266px -291px
+        damagebox 2 -5 -9 20 10 130
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -266px -291px
+        damagebox -3 -5 -6 26 10 127
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 38
+        offset -266px -291px
+        damagebox -9 -5 -7 28 10 128
+    }
+}
+
+motion "character/priest/atanimation/prideaccel_end_boby.ani" schema 1 {
+    source "character/priest/atanimation/prideaccel_end_boby.ani"
+    source-sha256 "29a4bd1e32646d4127b21d71fbf5fc1d4e3ff73cd08e68d12e8d42098ee46f61"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -250px -290px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -11 -5 46 59 10 40
+        damagebox -11 -5 -6 40 10 32
+        damagebox 9 -5 26 20 10 20
+        event "offset" "demonization end" 4 0 128
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atprideaccel/prideaccel_end_03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atprideaccel/prideaccel_end_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

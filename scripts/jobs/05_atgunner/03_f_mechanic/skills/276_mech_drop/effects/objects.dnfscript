@@ -1,0 +1,353 @@
+namespace extension
+
+motion "passiveobject/character/gunner/animation/atmechadrop/atmechadropdummy.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/atmechadropdummy.ani"
+    source-sha256 "64f8cafa961f827832c7b96fe4dfb4085b373008d9240f18b8ee5e3f59053d47"
+    frame 0 {
+        time 1000ms
+        hitbox -255 -80 -40 525 150 312
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/atmechadropdummycp1.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/atmechadropdummycp1.ani"
+    source-sha256 "f72f94c7ee406b17e711a941cea53aff1f099c36461f49236014b93512d0b680"
+    frame 0 {
+        time 1000ms
+        hitbox -350 -80 -40 700 160 312
+        event "shake" {
+            field "time" 500
+            field "power" 3
+            field "only me" 1
+        }
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mdshadowend_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mdshadowend_00.ani"
+    source-sha256 "2d3e8f4c31ce84b0f84b905c11cac7cdd22e5c5eba8731cdbdff116ae957d3dc"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 2
+        offset -400px -250px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 0 0 0 153
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 1
+        offset -400px -250px
+        scale 1.12 1.12
+        alpha 0.5568627450980392
+        event "rgba" 0 0 0 142
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 1
+        offset -400px -250px
+        scale 1.12 1.12
+        alpha 0.49411764705882355
+        event "rgba" 0 0 0 126
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 0
+        offset -400px -250px
+        scale 1.04 1.04
+        alpha 0.4470588235294118
+        event "rgba" 0 0 0 114
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 0
+        offset -400px -250px
+        scale 0.9 0.9
+        alpha 0.2901960784313726
+        event "rgba" 0 0 0 74
+    }
+    frame 5 {
+        time 400ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/atmechadrop/mdshadowend_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mdshadowend_01.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mdshadowend_01.ani"
+    source-sha256 "7ee6fe297af3e868fc3426634956fade9d84e5e34b88ae11e83204c7d48f1661"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.09803921568627451
+        event "rgba" 0 0 0 25
+    }
+    frame 3 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.2
+        event "rgba" 0 0 0 51
+    }
+    frame 4 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.49411764705882355
+        event "rgba" 0 0 0 126
+    }
+    frame 5 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.1 0.33
+        alpha 0.4
+        event "rgba" 0 0 0 102
+    }
+    frame 6 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.8 0.24
+        alpha 0.4
+        event "rgba" 0 0 0 102
+    }
+    frame 7 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.6 0.18
+        alpha 0.2901960784313726
+        event "rgba" 0 0 0 74
+    }
+    frame 8 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.5 0.15
+        alpha 0.2
+        event "rgba" 0 0 0 51
+    }
+    frame 9 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mdshadowroof.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mdshadowroof.ani"
+    source-sha256 "2b8d82ceaccde1acc035388507e2a3a727fca00caba179af9e69e0e6039a1361"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 2
+        offset -400px -250px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 2
+        offset -400px -250px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 0 0 0 153
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mdshadowstart_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mdshadowstart_00.ani"
+    source-sha256 "c44ffd32c1a0c4431d55102d2c4fba36690710f4064aafdd1617d5ec81601bbe"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+    }
+    frame 3 {
+        time 80ms
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 0
+        offset -400px -250px
+        scale 0.9 0.9
+        alpha 0.2901960784313726
+        event "rgba" 0 0 0 74
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 0
+        offset -400px -250px
+        scale 1.04 1.04
+        alpha 0.4470588235294118
+        event "rgba" 0 0 0 114
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 1
+        offset -400px -250px
+        scale 1.12 1.12
+        alpha 0.49411764705882355
+        event "rgba" 0 0 0 126
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 1
+        offset -400px -250px
+        scale 1.12 1.12
+        alpha 0.5568627450980392
+        event "rgba" 0 0 0 142
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/Effect/ATMechaDrop/MechaDropShadow.img" 2
+        offset -400px -250px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 0 0 0 153
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/atmechadrop/mdshadowstart_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mdshadowstart_01.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mdshadowstart_01.ani"
+    source-sha256 "ce53d0cadc812a38594468c245253dc6fdb04445251747d1cb5c7ea7387144bd"
+    frame 0 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.5 0.15
+        alpha 0.2
+        event "rgba" 0 0 0 51
+        event "play sound" "DROPSHIP_PASSING"
+    }
+    frame 1 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.6 0.18
+        alpha 0.2901960784313726
+        event "rgba" 0 0 0 74
+    }
+    frame 2 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.8 0.24
+        alpha 0.4
+        event "rgba" 0 0 0 102
+    }
+    frame 3 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.1 0.33
+        alpha 0.4
+        event "rgba" 0 0 0 102
+    }
+    frame 4 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.49411764705882355
+        event "rgba" 0 0 0 126
+    }
+    frame 5 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.2
+        event "rgba" 0 0 0 51
+    }
+    frame 6 {
+        time 80ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.6 0.48
+        alpha 0.09803921568627451
+        event "rgba" 0 0 0 25
+    }
+    frame 7 {
+        time 160ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mechadropappear.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mechadropappear.ani"
+    source-sha256 "1e25aa556124b5c12271bc3591c3aab887f65411482f7f8212a984136009cd3d"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/MechaDropShadow.img" 0
+        offset -354px -72px
+        scale 1.2 1.2
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Gunner/Effect/MechaDropShadow.img" 0
+        offset -204px -72px
+        scale 1.5 1.5
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mechadropdisappear.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mechadropdisappear.ani"
+    source-sha256 "2d3644a744ac28c7366821d73f52e92d482c62040e4477682ecf630511497d8f"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/MechaDropShadow.img" 0
+        offset -204px -72px
+        scale 1.5 1.5
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 1000ms
+        image "Character/Gunner/Effect/MechaDropShadow.img" 0
+        offset -204px -72px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "passiveobject/character/gunner/animation/atmechadrop/mechadropmove.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/atmechadrop/mechadropmove.ani"
+    source-sha256 "ade7cab4aa8ce28f9c14308bde500bf1c3f0d5b48e6bc4d2c91c9ebd569e6212"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/Effect/MechaDropShadow.img" 0
+        offset -204px -72px
+        scale 1.5 1.5
+        event "loop"
+    }
+}

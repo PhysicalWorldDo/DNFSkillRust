@@ -1,0 +1,175 @@
+namespace extension
+
+motion "character/thief/animation/backjump.ani" schema 1 {
+    source "character/thief/animation/backjump.ani"
+    source-sha256 "af2d8d73b934a79d49ab75bb33b667028f034ff15c221ac30642fa9344d90bd2"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -238px -327px
+        damagebox -34 -5 74 77 10 23
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -238px -327px
+        damagebox -23 -5 72 77 10 27
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 127
+        offset -238px -327px
+        damagebox -48 -5 59 106 10 31
+    }
+}
+
+motion "character/thief/animation/flyingkickfinish.ani" schema 1 {
+    source "character/thief/animation/flyingkickfinish.ani"
+    source-sha256 "facd976b9814949994b1947ca67a3cc03a6cc6560dfc2336db3b893b1e5e4fe1"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -241px -311px
+        damagebox -5 -5 4 24 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -241px -311px
+        damagebox 7 -5 10 24 10 89
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TF_DIVINGARROW_FIN"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -241px -311px
+        damagebox 18 -5 -2 29 10 75
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DOUBLEP_KICK"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 148
+        offset -241px -311px
+        damagebox 13 -5 -17 32 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 149
+        offset -241px -311px
+        damagebox 13 -5 -17 32 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingkickfinish.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/flyingkickloop1.ani" schema 1 {
+    source "character/thief/animation/flyingkickloop1.ani"
+    source-sha256 "9cd8a75626abe1d93bd0fe8b64fa80471d7d3daf780e02f7ad87a05600eb5bea"
+    frame 0 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 150
+        offset -239px -306px
+        damagebox -7 -5 22 27 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MJAP"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 151
+        offset -239px -306px
+        damagebox -10 -5 22 25 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -239px -306px
+        hitbox -30 -20 -40 130 40 100
+        damagebox -13 -5 22 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingkickhit.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/flyingkickloop2.ani" schema 1 {
+    source "character/thief/animation/flyingkickloop2.ani"
+    source-sha256 "1f530b1058d5bc886312b0d6a06477100fe18afb125133b93d09827d3636e7f6"
+    frame 0 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -239px -306px
+        damagebox -8 -5 11 20 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MJAP"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -239px -306px
+        damagebox -8 -5 20 20 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -239px -306px
+        hitbox -30 -20 -40 130 40 100
+        damagebox -8 -5 26 26 10 47
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingkickhit.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/flyingkicktry.ani" schema 1 {
+    source "character/thief/animation/flyingkicktry.ani"
+    source-sha256 "1082f51531d18e86a8493260daf60a85247e5e52f58c74e1fa45971394645988"
+    frame 0 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 150
+        offset -239px -306px
+        hitbox -30 -20 -40 120 40 100
+        damagebox -13 -5 32 32 10 49
+        event "play sound" "AJUMP"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 60
+        offset -238px -327px
+        damagebox -10 -5 0 30 10 34
+        event "source-label" 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingkicktry.ani"
+        kind add
+        layer-id 10000
+    }
+}

@@ -1,0 +1,244 @@
+namespace extension
+
+motion "character/knight/effect/animation/uppershield/dash.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/dash.ani"
+    source-sha256 "2b32a9d6c5c789ef2ceb89fd1c5a2a18d5d25ba3f0581f0c1fe694e4e4e8d35c"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ExcelStrikeAdd/02.img" 0
+        offset -172px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/ExcelStrikeAdd/02.img" 1
+        offset -172px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/ExcelStrikeAdd/02.img" 2
+        offset -172px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/dashdust.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/dashdust.ani"
+    source-sha256 "3bb5655f350b5bda31c3705dfb25b27ea8a8765551ce94404fe6ac433cac1491"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 1
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 2
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 3
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 4
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 5
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 6
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Effect/Guard/guard_attack_none.img" 7
+        offset -176px -212px
+        scale -1 1
+    }
+    frame 7 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/hit_01.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/hit_01.ani"
+    source-sha256 "e59254efcd1d3a83186140fd8f6104da8b3fe4d045967d1008045dd76ccf06b4"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -122px -133px
+        scale 0.7 0.7
+        alpha 1
+        event "rgba" 0 197 82 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -123px -131px
+        scale 0.7 0.7
+        alpha 0.4980392156862745
+        event "rgba" 0 129 90 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/hit_02.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/hit_02.ani"
+    source-sha256 "078d5a7497bb0a4ef661336a6be50252d780bb4ae55eae22ecf117b9a1bba1f3"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldStark/spark.img" 4
+        offset -270px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldStark/spark.img" 5
+        offset -270px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldStark/spark.img" 6
+        offset -270px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldStark/spark.img" 7
+        offset -270px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/uppershield/hit_03.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/uppershield/hit_01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/hit_03.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/hit_03.ani"
+    source-sha256 "793ef70f665c2c5b4c80497defab983997e6e1543196800a90319c3bbe459165"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/UpperShield/UpperShield3.img" 0
+        offset -110px -68px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/UpperShield/UpperShield3.img" 1
+        offset -110px -68px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/UpperShield/UpperShield3.img" 2
+        offset -110px -68px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/newattack_01.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/newattack_01.ani"
+    source-sha256 "db6ef8398f07b2b379d29ccc9fafdf2e633d927262e04f62fc8e07c945933760"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -6px -190px
+        scale 0.7 0.7
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/uppershield/newattack_02.ani" schema 1 {
+    source "character/knight/effect/animation/uppershield/newattack_02.ani"
+    source-sha256 "4d18ecd9b14dd8b6d9e7e6ba4523d2af99929b0da27f594ef9130c9e96f52253"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Effect/UpperShield/UpperShield5.img" 0
+        offset -24px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Knight/Effect/UpperShield/UpperShield5.img" 1
+        offset -24px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Knight/Effect/UpperShield/UpperShield5.img" 2
+        offset -24px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Knight/Effect/UpperShield/UpperShield5.img" 3
+        offset -24px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Knight/Effect/UpperShield/UpperShield5.img" 4
+        offset -24px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+}

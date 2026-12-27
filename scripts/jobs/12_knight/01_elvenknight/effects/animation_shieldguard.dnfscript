@@ -1,0 +1,77 @@
+namespace extension
+
+motion "character/knight/effect/animation/shieldguard/hit_finish.ani" schema 1 {
+    source "character/knight/effect/animation/shieldguard/hit_finish.ani"
+    source-sha256 "ebd268bee61df15b8079d8231e1a00c40abbba027eb124794747cdcd61a78485"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/HundredSword/finish.img" 0
+        offset -226px -346px
+        scale 0.5 0.7
+        alpha 1
+        event "rgba" 0 129 68 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Swordman/Effect/HundredSword/finish.img" 0
+        offset -226px -346px
+        scale 0.5 0.7
+        alpha 0.7725490196078432
+        event "rgba" 10 139 255 197
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/HundredSword/finish.img" 0
+        offset -226px -346px
+        scale 0.5 0.7
+        alpha 0.09803921568627451
+        event "rgba" 0 129 129 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/shieldguard/hit_hit.ani" schema 1 {
+    source "character/knight/effect/animation/shieldguard/hit_hit.ani"
+    source-sha256 "7c916485f529e43434a84df77baae1b7f694a48314ab542c109aebcad82d2b7d"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldGuard/hit.img" 0
+        offset -227px -237px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldGuard/hit.img" 1
+        offset -227px -237px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldGuard/hit.img" 2
+        offset -227px -237px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldGuard/hit.img" 3
+        offset -227px -237px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldGuard/hit.img" 4
+        offset -227px -237px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldguard/hit_finish.ani"
+        kind add
+        layer-id -1
+    }
+}

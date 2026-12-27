@@ -1,0 +1,85 @@
+namespace extension
+
+motion "character/gunner/effect/animation/atstandby-ready/standby-ready_damagerecovery_body.ani" schema 1 {
+    source "character/gunner/effect/animation/atstandby-ready/standby-ready_damagerecovery_body.ani"
+    source-sha256 "c51a63960c56cbc65584e02602643e16a5da9f9092c594d71b733bb094e6c650"
+    frame 0 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -220px -252px
+        rotation 2.268928rad
+        damagebox 16 -5 134 59 10 20
+        damagebox 16 -5 114 40 10 20
+        damagebox 36 -5 94 39 10 20
+        damagebox 16 -5 74 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -258px -223px
+        rotation 3.490658rad
+        damagebox -20 -5 58 -19 10 59
+        damagebox -40 -5 76 -19 10 40
+        damagebox -59 -5 57 -19 10 39
+        damagebox -79 -5 76 -19 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -286px -270px
+        rotation 4.712388rad
+        damagebox 105 -5 60 -59 10 19
+        damagebox 105 -5 80 -40 10 19
+        damagebox 85 -5 100 -39 10 19
+        damagebox 105 -5 120 -40 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -252px -316px
+        rotation 5.934118rad
+        damagebox -82 -5 94 19 10 59
+        damagebox -62 -5 94 19 10 40
+        damagebox -43 -5 115 19 10 39
+        damagebox -23 -5 95 19 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 250ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -224px -323px
+        rotation -6.021385rad
+        damagebox -16 -5 73 59 10 19
+        damagebox -16 -5 53 40 10 19
+        damagebox 4 -5 33 39 10 19
+        damagebox -16 -5 13 40 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/atstandby-ready/standby-ready_damagerecovery_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/atstandby-ready/standby-ready_damagerecovery_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/atstandby-ready/standby-ready_damagerecovery_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

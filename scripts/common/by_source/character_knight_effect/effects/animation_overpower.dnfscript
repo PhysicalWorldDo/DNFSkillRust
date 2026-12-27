@@ -1,0 +1,76 @@
+namespace extension
+
+motion "character/knight/effect/animation/overpower/overpower_glow.ani" schema 1 {
+    source "character/knight/effect/animation/overpower/overpower_glow.ani"
+    source-sha256 "1eefccb9f87c0326d4f0b31cfc28eb456ed3f94304ddda615453d0ed8384d4b7"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -138px -146px
+        scale 0.7 0.7
+        alpha 1
+        event "rgba" 10 255 201 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -138px -146px
+        scale 0.7 0.7
+        alpha 0.49411764705882355
+        event "rgba" 10 255 201 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/overpower/overpower_shield_01.ani" schema 1 {
+    source "character/knight/effect/animation/overpower/overpower_shield_01.ani"
+    source-sha256 "731b0291991d63d912363c3bd7d982e8da4e0103c61c55a8ea43329a1ebcde42"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower02.img" 0
+        offset -47px -53px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower02.img" 1
+        offset -47px -53px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 500ms
+        image "Character/Knight/Effect/OverPower/OverPower02.img" 2
+        offset -47px -53px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Knight/Effect/OverPower/OverPower02.img" 2
+        offset -47px -53px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower02.img" 2
+        offset -47px -53px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/overpower/overpower_glow.ani"
+        kind add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,128 @@
+namespace extension
+
+motion "character/fighter/animation/hiddensting.ani" schema 1 {
+    source "character/fighter/animation/hiddensting.ani"
+    source-sha256 "b54e669975409cde5418fc90ec60fc9976f3dda9b8c5e83b9563eb8796740dae"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 77
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "offset" "CreateSnake" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 78
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 80
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 83
+        offset -248px -380px
+        damagebox -13 -5 0 36 10 91
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 84
+        offset -248px -380px
+        hitbox 8 -21 15 122 41 73
+        damagebox 1 -5 0 51 10 67
+        event "offset" "ShootSnake" 0 0 0
+        event "offset" "Cancel Throw Web" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 86
+        offset -248px -380px
+        hitbox 8 -20 16 123 40 72
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 87
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 88
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+}
+
+motion "character/fighter/animation/hiddensting_poisonspirit_body.ani" schema 1 {
+    source "character/fighter/animation/hiddensting_poisonspirit_body.ani"
+    source-sha256 "8cfaa059940d6ba0d7c1d820a413e9e4699491f2353b6578387f518a16ebe0f0"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 77
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "play sound" "POISONSPIRIT_HIDDENSTING_SHOT"
+        event "offset" "CreateSnake" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 78
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 80
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 83
+        offset -248px -380px
+        damagebox -13 -5 0 36 10 91
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 84
+        offset -248px -380px
+        damagebox 1 -5 0 51 10 67
+        event "offset" "ShootSnake" 0 0 0
+        event "offset" "Cancel Throw Web" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 84
+        offset -248px -380px
+        damagebox 1 -5 0 51 10 67
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 86
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 87
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 88
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/hiddensting/lv95poisonspirit/hiddensting_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/hiddensting/lv95poisonspirit/hiddensting_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

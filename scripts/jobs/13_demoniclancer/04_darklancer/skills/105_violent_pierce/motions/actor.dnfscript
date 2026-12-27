@@ -1,0 +1,623 @@
+namespace extension
+
+motion "character/demoniclancer/animation/violentpierceattacka_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattacka_body.ani"
+    source-sha256 "5243db5edf53ddb8bc48feae6ee3850c513d2a728085668ab28b62531283d4e6"
+    frame 0 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 190
+        offset -263px -332px
+        damagebox -46 -5 -8 61 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 191
+        offset -263px -332px
+        damagebox -53 -5 -8 61 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIOLENT_PIERCE_READY"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 191
+        offset -264px -332px
+        damagebox -54 -5 -8 60 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 191
+        offset -264px -332px
+        damagebox -54 -5 -8 59 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 191
+        offset -264px -332px
+        damagebox -54 -5 -8 59 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 48ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 191
+        offset -264px -332px
+        damagebox -54 -5 -8 59 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attacka_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackb_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackb_body.ani"
+    source-sha256 "4d1b9486c62c2119bbcf387ffa560a30a1a0d34449246342492fdea1b13a598b"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 195
+        offset -261px -333px
+        damagebox -34 -5 -7 68 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 196
+        offset -256px -334px
+        damagebox -24 -5 -6 70 10 87
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_VIOLENT_PIERCE_01"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -256px -334px
+        damagebox -16 -5 -6 60 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIOLENT_PIERCE_JAVELIN"
+        event "shake" {
+            field "time" 200
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "attackBig" 76 0 42
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -256px -334px
+        damagebox -16 -5 -6 60 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 180ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -256px -334px
+        damagebox -16 -5 -6 60 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackb_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc01_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc01_body.ani"
+    source-sha256 "87f51db07f95e45453cabad0cca072cc297abf35c216dc96138cd90ed1d7f039"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 186
+        offset -247px -330px
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 187
+        offset -255px -333px
+        event "play sound" "R_DL_VIOLENT_PIERCE_02"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 188
+        offset -225px -338px
+        event "play sound" "R_VIOLENT_PIERCE_THROW"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 10
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[normal]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "attackSmall" 96 0 76
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -260px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackc01_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc01backstab_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc01backstab_body.ani"
+    source-sha256 "db6ffb0396ad84006f483b3541805d87f65c943e3a7dca2b3c9b995945d03075"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -308px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -209px -308px
+        rotation 0.5235987rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -212px -296px
+        rotation 0.5235987rad
+        event "play sound" "R_VIOLENT_PIERCE_THROW"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 10
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "attackSmall" 103 0 60
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -248px -307px
+        event "offset" "backStepDown" 52 0 78
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -303px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackc01backstab_02.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc01delay_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc01delay_body.ani"
+    source-sha256 "601f9be47eff5f381e31f9f90b5a87e95149fe6e05d68918a7ef1cbf4801e77a"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -260px -333px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -260px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -260px -333px
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc02_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc02_body.ani"
+    source-sha256 "55eebdfcde21c1fbc1a3f4ad64450b7b2417c95af17866174d23b7d26cee757b"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 182
+        offset -245px -329px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 183
+        offset -252px -329px
+        event "play sound" "R_DL_VIOLENT_PIERCE_02"
+        event "play sound" "R_VIOLENT_PIERCE_THROW"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 10
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "attackSmall" 69 0 86
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -252px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackc02_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc02delay_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc02delay_body.ani"
+    source-sha256 "69aac3f31a958d2dc8b36b384ec3f7af9f67e08acd4255f69abf7f798401c993"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -252px -329px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -252px -329px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -252px -329px
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc03_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc03_body.ani"
+    source-sha256 "86f853d80fe81e52dc871f7e006d5d21cd705bb915b90bf7f22fee909da0a28f"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 186
+        offset -239px -330px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 187
+        offset -249px -333px
+        event "play sound" "R_DL_VIOLENT_PIERCE_02"
+        event "play sound" "R_VIOLENT_PIERCE_THROW"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -252px -333px
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 10
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "attackSmall" 69 0 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackc03_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc03delay_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc03delay_body.ani"
+    source-sha256 "2b8d8fea9f28180d4f500c5dea41d0b2b61f7f29cd348aee12ed9a61e5df0016"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -252px -333px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -252px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 189
+        offset -252px -333px
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc04_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc04_body.ani"
+    source-sha256 "a42e1e5a2bd84e02ecf6b30417e93dea9bf272fd18690601428c0814bfc3a395"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 198
+        offset -259px -333px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 195
+        offset -259px -333px
+        event "play sound" "R_DL_VIOLENT_PIERCE_02"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 196
+        offset -253px -334px
+        event "play sound" "R_VIOLENT_PIERCE_THROW"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 10
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "attackSmall" 78 0 52
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -253px -334px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/violentpierce/attackc04_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackc04delay_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackc04delay_body.ani"
+    source-sha256 "74f888df9224e1b8449da86ef560321a5cea8e20be6dbb16a7283b04bc680e40"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -253px -334px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -253px -334px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 197
+        offset -253px -334px
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattackd_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattackd_body.ani"
+    source-sha256 "e71f8820c5a31e90170c7c3dfb9032c2214c649def942be7f989347256f4cfab"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 69
+        offset -249px -330px
+        alpha 1
+        event "rgba" 221 221 221 255
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        event "play sound" "DL_VIOLENT_PIERCE_03"
+        event "play sound" "VIOLENT_PIERCE_RESONANCE"
+        event "flash" {
+            field "in time" 500
+            field "stay time" 900
+            field "out time" 100
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 900
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 170 170 170 255
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 119 119 119 255
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 68 68 68 255
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 34 34 34 255
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 11 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 13 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -250px -330px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 15 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -249px -330px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+}
+
+motion "character/demoniclancer/animation/violentpierceattacke_body.ani" schema 1 {
+    source "character/demoniclancer/animation/violentpierceattacke_body.ani"
+    source-sha256 "b11881c748933d63b5e5709c512a4f3c7724e3757ac47f35516372a3a78fcbf7"
+    frame 0 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 118
+        offset -249px -330px
+    }
+    frame 1 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 120
+        offset -249px -330px
+        event "play sound" "DL_VIOLENT_PIERCE_04"
+    }
+    frame 2 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 120
+        offset -249px -330px
+    }
+    frame 3 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 121
+        offset -249px -330px
+        event "offset" "cancelStart" 69 0 65
+        event "offset" "CancleSpiralRush" 0 0 0
+    }
+    frame 4 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 5 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 6 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 7 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 8 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 9 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+    frame 10 {
+        time 45ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -249px -330px
+    }
+}

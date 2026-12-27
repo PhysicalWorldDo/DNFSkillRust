@@ -1,0 +1,281 @@
+namespace extension
+
+motion "character/priest/atanimation/atshinecrossnew01body_body.ani" schema 1 {
+    source "character/priest/atanimation/atshinecrossnew01body_body.ani"
+    source-sha256 "aa576887ad1cfee9ee68046fcbf8e1265558282596e7dbd5608ec023e6d39ef5"
+    frame 0 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -244px -290px
+        damagebox 2 -5 -3 49 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 63
+        offset -232px -297px
+        damagebox 16 -5 18 40 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_1ATK_01"
+        event "offset" "Create Attack Effect" 6 0 11
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 71
+        offset -250px -290px
+        hitbox -139 -45 -6 393 90 242
+        damagebox 15 -5 -8 30 10 117
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SHINECROSS_01"
+        event "shake" {
+            field "time" 80
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 72
+        offset -250px -290px
+        hitbox -139 -45 -6 393 90 242
+        damagebox 15 -5 -8 30 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 73
+        offset -250px -290px
+        damagebox 15 -5 -8 30 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew01smoke_00.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atshinecrossnew02body_body.ani" schema 1 {
+    source "character/priest/atanimation/atshinecrossnew02body_body.ani"
+    source-sha256 "72dfe70c027d6a85e444ceeac0c93c0309e1f9720d60da68211c6fd77f71983b"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -240px -298px
+        damagebox -4 -5 -3 37 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 62
+        offset -240px -298px
+        damagebox -2 -5 -3 38 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 63
+        offset -259px -295px
+        damagebox -11 -5 -7 38 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_3ATK_02"
+        event "play sound" "SHINECROSS_02"
+        event "offset" "Create Attack Effect" 2 0 14
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 158
+        offset -228px -290px
+        hitbox -238 -45 -43 531 90 237
+        damagebox 1 -5 -3 46 10 89
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 159
+        offset -235px -290px
+        hitbox -238 -45 -43 531 90 237
+        damagebox -5 -5 -9 46 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 161
+        offset -235px -290px
+        hitbox -238 -45 -43 531 90 237
+        damagebox -5 -5 -9 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 161
+        offset -235px -290px
+        damagebox -5 -5 -9 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02body_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew02smoke_00.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/atshinecrossnew03body_body.ani" schema 1 {
+    source "character/priest/atanimation/atshinecrossnew03body_body.ani"
+    source-sha256 "b7320ac6f2103a9b3e73416de3d24e8bcb8f484c25aacd16e45c241e64e6693e"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 176
+        offset -247px -288px
+        damagebox -27 -5 -6 55 10 108
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 177
+        offset -226px -290px
+        rotation 0.1745329rad
+        damagebox -20 -5 -5 65 10 108
+        event "damage type" "NORMAL"
+        event "play sound" "R_PW_SHINECROSS"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 177
+        offset -227px -288px
+        damagebox -14 -5 -5 68 10 97
+        event "damage type" "NORMAL"
+        event "play sound" "SHINECROSS_03"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 121
+        offset -256px -289px
+        hitbox -147 -50 -62 461 100 262
+        damagebox -17 -5 -3 39 10 89
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 38
+            field "rgb" 255 255 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "Create Attack Effect" 0 0 8
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 179
+        offset -250px -289px
+        hitbox -147 -50 -62 461 100 262
+        damagebox -12 -5 -4 39 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -289px
+        hitbox -147 -50 -62 461 100 262
+        damagebox -12 -5 -4 39 10 89
+        event "damage type" "NORMAL"
+        event "offset" "ShineCrossCanceAbleB" 0 0 0
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -289px
+        damagebox -12 -5 -4 39 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -289px
+        damagebox -12 -5 -4 39 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -289px
+        damagebox -12 -5 -4 39 10 89
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atshinecross/atshinecrossnew03smoke_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

@@ -1,0 +1,22 @@
+namespace extension
+
+motion "passiveobject/character/gunner/animation/fastdraw/fastdraw_bullet_normal.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fastdraw/fastdraw_bullet_normal.ani"
+    source-sha256 "9922862dd1ac3249976dd55eee56a5871b54a30beeb397b9d42f2d67539f71b1"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Effect/FastDraw/Bullet.img" 1
+        offset -5px -2px
+        scale 1 0.5
+        hitbox -12 -16 -36 25 32 40
+        event "operation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fastdraw/fastdraw_bullet_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+}

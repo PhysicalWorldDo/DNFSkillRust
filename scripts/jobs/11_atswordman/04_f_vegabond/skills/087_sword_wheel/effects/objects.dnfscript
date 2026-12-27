@@ -1,0 +1,88 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/atnearblow/pierce_throw(b).ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atnearblow/pierce_throw(b).ani"
+    source-sha256 "c6fab6070c2e116c65b574ecedd89f6d51ccfa12719142e61df775cc2f157dae"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(b).img" 0
+        offset -183px -387px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(b).img" 1
+        offset -183px -387px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(b).img" 2
+        offset -183px -387px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atnearblow/pierce_throw(c).ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atnearblow/pierce_throw(c).ani"
+    source-sha256 "64aba640fe6aa48258fbc2afa2cfdadfb8c6df61eecc395284a20dc491b6a0f5"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(c).img" 1
+        offset -183px -399px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(c).img" 1
+        offset -183px -399px
+        alpha 0.29411764705882354
+        event "rgba" 255 255 255 75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atnearblow/pierce_throw(d).ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atnearblow/pierce_throw(d).ani"
+    source-sha256 "a5b966595e2ec099cec9dffdd24180980887f5edb41e6d026068bcd153ecc36a"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(d).img" 0
+        offset -209px -67px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -171 -40 -58 344 80 110
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(d).img" 1
+        offset -209px -67px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATNearBlow/throw(d).img" 1
+        offset -209px -67px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atnearblow/pierce_throw(b).ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atnearblow/pierce_throw(c).ani"
+        kind add
+        layer-id 10002
+    }
+}

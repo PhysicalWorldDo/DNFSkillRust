@@ -1,0 +1,60 @@
+namespace extension
+
+motion "character/fighter/atanimation/damagelowkick.ani" schema 1 {
+    source "character/fighter/atanimation/damagelowkick.ani"
+    source-sha256 "349cfeff49f186f41c71eab910a69cca30104f5760ad70e4b0420b8d4bf1dfc4"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 16
+        offset -246px -329px
+        damagebox -28 -5 -5 65 10 113
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 144
+        offset -246px -329px
+        damagebox -7 -5 -2 74 10 109
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 145
+        offset -246px -329px
+        hitbox 36 -15 -1 98 30 79
+        damagebox -12 -5 1 122 10 110
+        event "damage type" "NORMAL"
+        event "offset" "create sub" 104 0 42
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 146
+        offset -246px -329px
+        hitbox 24 -15 3 87 30 70
+        damagebox -10 -5 1 119 10 110
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 34
+        offset -246px -329px
+        damagebox 0 -5 1 49 10 115
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 33
+        offset -246px -329px
+        damagebox -31 -5 1 66 10 117
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atdamagelowkick/atdamagelowkick_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

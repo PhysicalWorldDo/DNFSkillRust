@@ -1,0 +1,151 @@
+namespace extension
+
+motion "character/mage/animation/swing.ani" schema 1 {
+    source "character/mage/animation/swing.ani"
+    source-sha256 "14677510b65df07f04c492aa834c06787d1b33f2b7734a79daf4c4bfe58b7abd"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox -9 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 36
+        offset -248px -378px
+        damagebox -13 -5 0 32 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -10 -5 2 27 10 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WZ_SWING"
+        event "play sound" "MAGE_SWING"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -248px -378px
+        hitbox -52 -30 -5 256 60 100
+        damagebox 36 -5 36 40 10 38
+        damagebox 8 -5 1 67 10 34
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -248px -378px
+        damagebox 29 -5 1 37 10 66
+        damagebox -2 -5 16 31 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -248px -378px
+        damagebox 31 -5 0 43 10 67
+        damagebox 1 -5 22 42 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "CancelFrame" 17 0 121
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -248px -378px
+        damagebox 31 -5 -2 39 10 69
+        damagebox 4 -5 18 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/swing_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/swingarmonia_body.ani" schema 1 {
+    source "character/mage/animation/swingarmonia_body.ani"
+    source-sha256 "42d86f47674d88c36850067346f672853b99d0bd562b7305455d42f0552e3d08"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox -9 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_ARMONIA_1_CAST"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 36
+        offset -248px -378px
+        damagebox -13 -5 0 32 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -10 -5 2 27 10 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_ARMONIA_2_SMASH"
+        event "play sound" "WZ_SWING"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -248px -378px
+        hitbox -52 -30 -5 256 60 100
+        damagebox 36 -5 36 40 10 38
+        damagebox 8 -5 1 67 10 34
+        event "damage type" "SUPERARMOR"
+        event "offset" "shoot armonia" 0 1 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -248px -378px
+        damagebox 29 -5 1 37 10 66
+        damagebox -2 -5 16 31 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -248px -378px
+        damagebox 31 -5 0 43 10 67
+        damagebox 1 -5 22 42 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "CancelFrame" 17 0 121
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -248px -378px
+        damagebox 31 -5 -2 39 10 69
+        damagebox 4 -5 18 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/swing/armonia/swingawakening_swing.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/swing/armonia/swingawakening_castingd.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

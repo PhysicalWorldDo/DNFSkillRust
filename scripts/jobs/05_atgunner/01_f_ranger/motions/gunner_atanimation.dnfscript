@@ -1,0 +1,154 @@
+namespace extension
+
+motion "character/gunner/atanimation/gatlinguploop_body.ani" schema 1 {
+    source "character/gunner/atanimation/gatlinguploop_body.ani"
+    source-sha256 "08b8f50053543848c1ecdef755eb6151daa09b5439c2fd45230bc996b5d0b9c0"
+    frame 0 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 48
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "loop"
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 49
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/gatling/atuprapid2a.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atgatlingshootup.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atgatlingshootup2.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunner/atanimation/gatlingupstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/gatlingupstart_body.ani"
+    source-sha256 "e95fd4a28f1b75516149f0af4302d5166c98206163032fc7466ad93cfe8dfaa5"
+    frame 0 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 0 38 10 94
+        event "play sound" "SUBWEAPON_DRAW"
+    }
+    frame 1 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 90
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 4 -5 -1 35 10 112
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        hitbox 15 -15 74 90 30 136
+        damagebox 20 -5 -1 46 10 114
+        event "play sound" "SUBWEAPON_GRAB"
+    }
+    frame 4 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 46
+        offset -238px -327px
+        hitbox 23 -15 26 110 30 112
+        damagebox 16 -5 -1 37 10 99
+    }
+    frame 5 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 47
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/gatling/atuprapid1a.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/windmillroll.ani" schema 1 {
+    source "character/gunner/atanimation/windmillroll.ani"
+    source-sha256 "1726ac39fa7045abe3e860fe004369bf47b1ea3e2e429befb27d3eafbc92ff1f"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 104
+        offset -238px -327px
+        hitbox -73 -40 1 147 80 56
+        damagebox -20 -5 0 43 10 62
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 1 0 -11
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 105
+        offset -238px -327px
+        hitbox -47 -40 21 156 80 57
+        damagebox -20 -5 5 96 10 62
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 106
+        offset -238px -327px
+        hitbox -77 -40 2 154 80 101
+        damagebox -40 -5 0 74 10 67
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 107
+        offset -238px -327px
+        hitbox -96 -40 19 146 80 73
+        damagebox -89 -5 6 113 10 56
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldust2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldust1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/windmilldodgeat.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

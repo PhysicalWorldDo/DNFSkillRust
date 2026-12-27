@@ -1,0 +1,245 @@
+namespace extension
+
+motion "character/archer/animation/painbringerdashend_body.ani" schema 1 {
+    source "character/archer/animation/painbringerdashend_body.ani"
+    source-sha256 "2541ef783ef9112906ae88402196de9921423dc1507028833051577a9c8ef62d"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -61 -5 0 86 10 50
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create dash end effect" 0 0 0
+        event "offset" "enable cancel" 7 0 15
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -61 -5 0 86 10 50
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/painbringerdashmove_body.ani" schema 1 {
+    source "character/archer/animation/painbringerdashmove_body.ani"
+    source-sha256 "ea97fd4c815c0a69b703d6e23906e692a3d1e0e57b670188d4092388055b83a1"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -400px -436px
+        hitbox -58 -30 -7 140 60 151
+        damagebox -54 -5 29 100 10 41
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable preinput" 8 0 48
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -400px -436px
+        hitbox -58 -30 -7 140 60 151
+        damagebox -54 -5 29 100 10 41
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/dashattack/painbringerdashmove_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/dashattack/painbringerdashmove_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/dashattack/painbringerdashmove_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/dashattack/painbringerdashmove_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/painbringerdashstart_body.ani" schema 1 {
+    source "character/archer/animation/painbringerdashstart_body.ani"
+    source-sha256 "25ccf2be0b8ea692568a0106700ebce70f30b0b962454f80a8101e05b4c7709a"
+    frame 0 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -64 -5 0 86 10 48
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_PAIN_BRINGER"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        alpha 1
+        event "rgba" 169 169 169 255
+        damagebox -64 -5 0 86 10 48
+        event "offset" "create Start front Effect" 0 0 0
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        alpha 1
+        event "rgba" 84 84 84 255
+        damagebox -64 -5 0 86 10 48
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -64 -5 0 86 10 48
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 0ms
+        damagebox -64 -5 0 86 10 48
+    }
+}
+
+motion "character/archer/animation/painbringerlv95passivedashend_body.ani" schema 1 {
+    source "character/archer/animation/painbringerlv95passivedashend_body.ani"
+    source-sha256 "47766f9195505d20ccf1ac900e1e2974ed9bb96d1316816c335071c8b644e624"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -59 -5 0 86 10 50
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create dash end effect" 0 0 0
+        event "offset" "enable cancel" -36 0 20
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -59 -5 0 86 10 50
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/painbringerlv95passivedashmove_body.ani" schema 1 {
+    source "character/archer/animation/painbringerlv95passivedashmove_body.ani"
+    source-sha256 "179395d197baabb848037131e4265e2b7bb29d9ab862a1cf39c4903dd572e0d6"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -400px -436px
+        hitbox -58 -30 -7 140 60 151
+        damagebox -54 -5 29 100 10 41
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -400px -436px
+        hitbox -58 -30 -7 140 60 151
+        damagebox -54 -5 29 100 10 41
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/lv95passive/dash/painbringerlv95passivedashmove_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/lv95passive/dash/painbringerlv95passivedashmove_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/lv95passive/dash/painbringerlv95passivedashmove_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/lv95passive/dash/painbringerlv95passivedashmove_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/painbringerlv95passivedashstart_body.ani" schema 1 {
+    source "character/archer/animation/painbringerlv95passivedashstart_body.ani"
+    source-sha256 "e14437691bef5adee947870f2ab3f536c9a0aa651c2b553b50595ec95dfc7fca"
+    frame 0 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -63 -5 0 87 10 52
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_PAIN_BRINGER"
+        event "offset" "create Start front Effect" 0 0 0
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -63 -5 0 87 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -63 -5 0 87 10 52
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable preinput" -46 0 21
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -63 -5 0 87 10 52
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_PAIN_BRINGER_DASH"
+    }
+    frame 4 {
+        time 0ms
+        damagebox -63 -5 0 87 10 52
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/painbringer/lv95passive/dash/painbringerlv95passivedashstart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

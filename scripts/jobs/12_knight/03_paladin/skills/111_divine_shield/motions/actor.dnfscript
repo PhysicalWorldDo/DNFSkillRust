@@ -1,0 +1,319 @@
+namespace extension
+
+motion "character/knight/animation/divineshield_backstep.ani" schema 1 {
+    source "character/knight/animation/divineshield_backstep.ani"
+    source-sha256 "d95c99a2d6eec610883ccb56b3fa75ed0362a3a89f6759cb7f73ce1ef542a067"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 117
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "play sound" "BACK_PALADIN"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 118
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "offset" "StartBackStepAccel" -14 0 -15
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 119
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+    }
+    frame 3 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/divineshield/backstep/front_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/divineshield/backstep/front_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/backstep/backstep_dodgeline.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/divineshield_move.ani" schema 1 {
+    source "character/knight/animation/divineshield_move.ani"
+    source-sha256 "ac008763c6f84771fa87eb976861ff4f796606f94707ef6c14b60ee89dcf6ee7"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 121
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 122
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 123
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 124
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 125
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 128
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+}
+
+motion "character/knight/animation/divineshield_move_back.ani" schema 1 {
+    source "character/knight/animation/divineshield_move_back.ani"
+    source-sha256 "91331fc4ef7e4a9d5393e4efcad34d618d3ce2279dab679ece6bb7f53b302dda"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 128
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 125
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 124
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 123
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 122
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 121
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+}
+
+motion "character/knight/animation/divineshield_stay.ani" schema 1 {
+    source "character/knight/animation/divineshield_stay.ani"
+    source-sha256 "9bc50e24b1bbe8a7a754e91768712d1080c21460cb8b92a4d3ed57cd5fae83d9"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+}
+
+motion "character/knight/animation/divineshieldcast_body.ani" schema 1 {
+    source "character/knight/animation/divineshieldcast_body.ani"
+    source-sha256 "3ef6152022da51145cab39ebce492f5612c0b75c3bc0c1669f9c51b0c63187b3"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 117
+        offset -249px -382px
+        damagebox -30 -5 -4 80 10 96
+        event "play sound" "R_KN_DIVINE_SHIELD"
+        event "play sound" "DIVINE_SHIELD_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 118
+        offset -249px -382px
+        damagebox -32 -5 -4 80 10 96
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 119
+        offset -249px -382px
+        damagebox -30 -5 -4 80 10 96
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -30 -5 -4 80 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/cast/divineshieldcast_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/divineshielddash_body.ani" schema 1 {
+    source "character/knight/animation/divineshielddash_body.ani"
+    source-sha256 "aa0c16ad06defb1bf283a2fe684c16a704eb0e57c3a95435a17151d03a287b8d"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "play sound" "DIVINE_SHIELD_DASH"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 134
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/dash/divineshielddash_line1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/dash/divineshielddash_line2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/dash/start_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/divineshieldguard_body.ani" schema 1 {
+    source "character/knight/animation/divineshieldguard_body.ani"
+    source-sha256 "4fba21602a020e84aa3515e6ae6a7a27cb808c93773d56fab3474122d24f601a"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 117
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "play sound" "DIVINE_SHIELD_GUARD"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 118
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 119
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "offset" "StartBrake" -2 0 -21
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/guard/divineshieldguard_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

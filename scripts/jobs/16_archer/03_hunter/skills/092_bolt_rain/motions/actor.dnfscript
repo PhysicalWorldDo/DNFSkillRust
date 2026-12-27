@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/archer/animation/boltrain_body.ani" schema 1 {
+    source "character/archer/animation/boltrain_body.ani"
+    source-sha256 "4f53820bf4ab4f3a11020a0643be2c0ef86e5c88f7f7d728a012f69d1167349c"
+    frame 0 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        damagebox -22 -5 -3 33 10 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HUNTER_F_BOLT_RAIN_CAST"
+        event "offset" "play talisman sound 1" 0 0 0
+        event "offset" "play sound 1" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 174
+        offset -248px -320px
+        damagebox -40 -5 -3 46 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "play sound 2" 0 0 0
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 174
+        offset -248px -320px
+        damagebox -40 -5 -3 46 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 175
+        offset -248px -320px
+        damagebox -37 -5 -3 47 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HUNTER_F_BOLT_RAIN_SHOT"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create bolt" 50 0 100
+        event "offset" "create shot effect" 0 0 0
+        event "offset" "play talisman sound 2" 0 0 0
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 176
+        offset -248px -320px
+        damagebox -35 -5 -3 48 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/boltrain/boltrain_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/boltrain/boltrainbodyfront_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/boltrain/boltrainbodyfront_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

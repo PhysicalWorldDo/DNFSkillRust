@@ -1,0 +1,76 @@
+namespace extension
+
+motion "character/thief/animation/flamecut.ani" schema 1 {
+    source "character/thief/animation/flamecut.ani"
+    source-sha256 "c0dd966944ca2d56e39ed59fa9d7a6ee99d015098db2563366c264f0c5824ede"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 96
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 99
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 99
+        event "play sound" "FREET_FIREBALL_02"
+        event "set flag" 100
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 98
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+        hitbox -20 -25 13 220 50 89
+        damagebox 1 -5 -1 29 10 98
+        event "offset" "createEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox -20 -25 13 220 50 89
+        damagebox 28 -5 0 33 10 75
+        event "play sound" "R_TF_FIREATK"
+        event "set flag" 101
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox -20 -25 13 220 50 89
+        damagebox 31 -5 0 34 10 66
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        damagebox 31 -5 0 34 10 60
+    }
+    frame 8 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        damagebox 31 -5 0 34 10 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flamecut.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

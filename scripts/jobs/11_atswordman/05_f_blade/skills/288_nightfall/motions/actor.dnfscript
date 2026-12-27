@@ -1,0 +1,764 @@
+namespace extension
+
+motion "character/swordman/atanimation/atnightfallvpattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/atnightfallvpattack_body.ani"
+    source-sha256 "38ffbeb1e077e1d1239245edf837eb769e1e8469bd3a434f3fb16c60a35e88df"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 210
+        offset -317px -320px
+        rotation -1.570796rad
+        damagebox -25 -5 -12 55 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 47
+        offset -210px -325px
+        rotation 1.047197rad
+        damagebox -25 -5 -12 55 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "end opsidian cancle" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -240px -335px
+        damagebox -18 -5 -16 38 10 88
+        event "damage type" "SUPERARMOR"
+        event "offset" "remove slash effect" 3 0 -47
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -240px -335px
+        damagebox -18 -5 -16 38 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_NIGHTFALL_02"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 45
+        offset -240px -384px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -28 -5 35 55 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILDFLOWER_FINALCUT"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 150
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "create sunrise attack" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 47
+        offset -243px -386px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -28 -5 35 55 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -243px -383px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -21 -5 29 38 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -243px -382px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -21 -5 28 38 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -243px -381px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -21 -5 27 38 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -243px -382px
+        hitbox -300 -70 -170 600 150 450
+        damagebox -21 -5 28 38 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpattackbody_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpattackbody_01.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpattackbody_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpattackbody_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpattackbody_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/swordman/atanimation/atnightfallvpdash_body.ani" schema 1 {
+    source "character/swordman/atanimation/atnightfallvpdash_body.ani"
+    source-sha256 "cf4420e7f7d288ea38ee9db0b80d91685233fdeb1c0964a0c9ddc90570855f54"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 109
+        offset -287px -377px
+        rotation -0.1745329rad
+        hitbox -235 -67 -42 300 134 200
+        damagebox -66 -5 21 88 10 88
+        event "damage type" "SUPERARMOR"
+        event "offset" "start dash" 65 0 3
+        event "offset" "start opsidian cancle reservation" 65 0 3
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 110
+        offset -285px -350px
+        hitbox -257 -67 -70 300 134 185
+        damagebox -74 -5 -6 77 10 88
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -212px -278px
+        scale 1 -1
+        rotation -0.6981315rad
+        hitbox -222 -67 -99 320 134 240
+        damagebox -64 -5 44 102 10 44
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "change direction slash effect" -5 0 -55
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -223px -285px
+        scale 1 -1
+        rotation -0.6981315rad
+        hitbox -132 -67 -160 200 134 300
+        damagebox -69 -5 33 102 10 44
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -231px -297px
+        scale 1 -1
+        rotation -0.6981315rad
+        hitbox -130 -67 -179 200 134 300
+        damagebox -67 -5 14 102 10 44
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpdashbody_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpdashbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpdashbody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/atnightfallvpdrop_body.ani" schema 1 {
+    source "character/swordman/atanimation/atnightfallvpdrop_body.ani"
+    source-sha256 "ef4ffc31a0884c49c95316ef1b1d7a758b3042112a421aadba108227b623ada4"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -255px -378px
+        scale -1 1
+        damagebox -44 -5 0 65 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NIGHTFALL_BACKJUMP"
+        event "offset" "SetMoveVelocity" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 111
+        offset -259px -304px
+        scale -1 1
+        damagebox -17 -5 -3 74 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 111
+        offset -272px -321px
+        scale -1 1
+        rotation 5.934117rad
+        damagebox -17 -5 -3 74 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 112
+        offset -273px -359px
+        scale -1 1
+        damagebox -57 -5 44 95 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 112
+        offset -346px -245px
+        scale -1 1
+        rotation 4.433136rad
+        damagebox -32 -5 6 75 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 47
+        offset -214px -374px
+        damagebox 2 -5 -1 52 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 46
+        offset -212px -374px
+        damagebox 4 -5 -1 52 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_add00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_add01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_02.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_add02.ani"
+        kind none-effect-add
+        layer-id 1968
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallairbackjump_add03.ani"
+        kind none-effect-add
+        layer-id 1969
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadyline_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/atnightfallvpready_body.ani" schema 1 {
+    source "character/swordman/atanimation/atnightfallvpready_body.ani"
+    source-sha256 "706594bd160e48853f4fb92deba08535a3fd8f029e5c7c46561b1d6b7667991a"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 103
+        offset -248px -382px
+        damagebox -49 -5 -3 69 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_NIGHTFALL_01"
+        event "offset" "start opsidian cancle" 0 0 0
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 104
+        offset -248px -382px
+        damagebox -40 -5 -3 60 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NIGHTFALL_BACKJUMP"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 105
+        offset -248px -382px
+        damagebox -15 -5 -3 73 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 106
+        offset -248px -382px
+        damagebox -11 -5 -3 101 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NIGHTFALL_SWORD"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create slash effect" 60 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 107
+        offset -248px -382px
+        damagebox -12 -5 -4 101 10 93
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 108
+        offset -248px -382px
+        damagebox -13 -5 -4 101 10 93
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_01.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_02.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_05.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_06.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_07.ani"
+        kind no-apply-global-alpha
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/vp/atnightfallvpreadybody_10.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/swordman/atanimation/nightfallattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/nightfallattack_body.ani"
+    source-sha256 "686fbb9f397fed410400d747c62eefca1ca8086e6f9d6155fdc1336d3f0aade8"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 61
+        offset -249px -382px
+        hitbox -98 -67 -8 402 134 256
+        damagebox -16 -5 -3 87 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_NIGHTFALL_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 150
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -249px -382px
+        hitbox -98 -67 -8 402 134 256
+        damagebox -17 -5 -3 85 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "EndSpectrum" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -249px -382px
+        damagebox -17 -5 -3 85 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -249px -382px
+        damagebox -17 -5 -3 85 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -249px -382px
+        damagebox -17 -5 -3 85 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_add00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_add01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_add02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallattack_add03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/nightfallreadybody_body.ani" schema 1 {
+    source "character/swordman/atanimation/nightfallreadybody_body.ani"
+    source-sha256 "449ebd05f938229b4de89183c2f08e7a83b53fb2c3f02ac470861c3d9a8ec4a2"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 226
+        offset -254px -378px
+        scale -1 1
+        damagebox -36 -5 -1 60 10 75
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_NIGHTFALL_01"
+        event "play sound" "NIGHTFALL_BACKJUMP"
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -255px -378px
+        scale -1 1
+        damagebox -35 -5 0 59 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 111
+        offset -259px -304px
+        scale -1 1
+        damagebox -14 -5 0 77 10 111
+        event "damage type" "SUPERARMOR"
+        event "offset" "SetMoveVelocity" 2 0 4
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 111
+        offset -272px -321px
+        scale -1 1
+        rotation 5.934118rad
+        damagebox -31 -5 18 73 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 112
+        offset -273px -359px
+        scale -1 1
+        damagebox -55 -5 47 90 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 112
+        offset -346px -245px
+        scale -1 1
+        rotation 4.433136rad
+        damagebox -26 -5 15 69 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 59
+        offset -257px -382px
+        damagebox -24 -5 0 56 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 60
+        offset -258px -382px
+        damagebox -21 -5 -3 57 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NIGHTFALL_SWORD"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 60
+        offset -258px -382px
+        damagebox -25 -5 -3 63 10 118
+        event "damage type" "SUPERARMOR"
+        event "offset" "StopMove" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadybody_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadybody_02.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadybody_add00.ani"
+        kind none-effect-add
+        layer-id 1968
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadybody_add01.ani"
+        kind none-effect-add
+        layer-id 1969
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atnightfall/nightfallreadyline_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0 0 0 0
+    }
+}

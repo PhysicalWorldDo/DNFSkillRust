@@ -1,0 +1,166 @@
+namespace extension
+
+motion "character/fighter/animation/crazymountleft.ani" schema 1 {
+    source "character/fighter/animation/crazymountleft.ani"
+    source-sha256 "4405d678d02ca689c98b9010dca6e2cf49585d5131224619139258432a3ff0e2"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 104
+        offset -248px -380px
+        event "play sound" "R_FT_MOUNTAIN_ATK"
+        event "play sound" "CV_HIT"
+        event "shake" {
+            field "time" 180
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "CreateShockWave" 60 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/attackleft_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/attackleft_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/crazymountright.ani" schema 1 {
+    source "character/fighter/animation/crazymountright.ani"
+    source-sha256 "5245d29e0320acb3b4abec609db60201e3a60c6da4cfcd17617f113b81587d74"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 107
+        offset -248px -380px
+        event "play sound" "R_FT_MOUNTAIN_ATK"
+        event "play sound" "CV_HIT"
+        event "shake" {
+            field "time" 180
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "CreateShockWave" 60 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 108
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/attackright_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/attackright_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/vpcrazymount_body.ani" schema 1 {
+    source "character/fighter/animation/vpcrazymount_body.ani"
+    source-sha256 "c6d0ceb9c18f2846c6c9d9c9341898ed68a54ce8295b3c6cacc22ee452eca9e8"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 106
+        offset -248px -380px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 107
+        offset -248px -380px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 107
+        offset -248px -380px
+        event "offset" "CreateShockWave" 54 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 107
+        offset -248px -380px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 107
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/vp/vpcrazymount_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/vp/vpcrazymount_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/vp/vpcrazymount_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/vp/vpcrazymount_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/crazymount/vp/vpcrazymount_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

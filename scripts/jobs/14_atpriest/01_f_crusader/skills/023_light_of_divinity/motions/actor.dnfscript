@@ -1,0 +1,90 @@
+namespace extension
+
+motion "character/priest/atanimation/holylightaria_cast_body.ani" schema 1 {
+    source "character/priest/atanimation/holylightaria_cast_body.ani"
+    source-sha256 "87d8f80492e0ef587d45a12cead131bed8016b5a28e249da85865d41b128f283"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -10 -5 -7 26 10 116
+        event "play sound" "PW_HOLYLIGHT"
+        event "play sound" "CURE_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 117
+        offset -255px -290px
+        damagebox -10 -5 -7 26 10 116
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -10 -5 -7 26 10 116
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -10 -5 -7 26 10 116
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -10 -5 -7 26 10 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholylight/holylightaria_effectcast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/holylightaria_start_body.ani" schema 1 {
+    source "character/priest/atanimation/holylightaria_start_body.ani"
+    source-sha256 "e56c9be9e8765d2e5083beae75574b174c1475b93fef53b855fd6bf2167b45c1"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -255px -290px
+        damagebox -8 -5 -6 22 10 116
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -255px -290px
+        damagebox -8 -5 -6 22 10 116
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 22 10 116
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 22 10 116
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 22 10 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholylight/holylightaria_effecthand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

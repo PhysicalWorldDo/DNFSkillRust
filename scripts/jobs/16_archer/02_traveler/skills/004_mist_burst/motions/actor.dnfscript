@@ -1,0 +1,88 @@
+namespace extension
+
+motion "character/archer/animation/mistburst_body.ani" schema 1 {
+    source "character/archer/animation/mistburst_body.ani"
+    source-sha256 "9c337beedca60a324fce5c8e48ad9032567f8669e9da8fa8811855e2ed7febe0"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 37
+        offset -248px -320px
+        damagebox -32 -5 -3 57 10 87
+        event "play sound" "R_MIST_BURST_SHOOT"
+        event "play sound" "R_AR_MIST_BURST"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 38
+        offset -248px -320px
+        damagebox -34 -5 -4 55 10 95
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 39
+        offset -248px -320px
+        damagebox -41 -5 -4 61 10 95
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 40
+        offset -248px -320px
+        damagebox -42 -5 -4 62 10 95
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 42
+        offset -248px -320px
+        damagebox -45 -5 -4 65 10 95
+        event "offset" "CreateArrow" 50 0 77
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 43
+        offset -248px -320px
+        damagebox -45 -5 -4 65 10 95
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 44
+        offset -248px -320px
+        damagebox -33 -5 -3 63 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/mistbust/mistburst_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/mistbust/mistburst_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/mistbust/mistburst_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/mistbust/mistburst_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

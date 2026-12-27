@@ -1,0 +1,56 @@
+namespace extension
+
+motion "character/thief/animation/flyingsquirrelhit.ani" schema 1 {
+    source "character/thief/animation/flyingsquirrelhit.ani"
+    source-sha256 "ced03a5f8f5281e64570854587507f1e47e03860d9bd8749265955d207400a6e"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -248px -292px
+        damagebox -43 -10 19 79 20 81
+        event "play sound" "TF_SQUIRREL_FIN"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -248px -292px
+        damagebox -19 -10 38 37 20 45
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flyingsquirrel/hit.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/flyingsquirreltry.ani" schema 1 {
+    source "character/thief/animation/flyingsquirreltry.ani"
+    source-sha256 "0cc4a168b7f1f4c1e01a1dbf0273fc3acba607095cbb2bee384628ba8cf63a4a"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -248px -292px
+        damagebox -56 -5 5 71 10 112
+        event "play sound" "R_TF_SQUIRREL"
+        event "set flag" 100
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -248px -292px
+        hitbox -20 -20 0 120 40 100
+        damagebox -46 -8 31 78 17 80
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/flyingsquirrel/try.ani"
+        kind add
+        layer-id 10000
+    }
+}

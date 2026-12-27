@@ -1,0 +1,164 @@
+namespace extension
+
+motion "character/demoniclancer/animation/risinglancerbody.ani" schema 1 {
+    source "character/demoniclancer/animation/risinglancerbody.ani"
+    source-sha256 "ed4fa41a052f74143a2734f0100bd9afb9111ce1d13b659b0f0331aaf84379b9"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -198px -307px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox -46 -5 5 82 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "DL_RISINGLANCER_01" 0 0 0
+        event "offset" "LANCER_JUMP" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -228px -316px
+        scale -1 1
+        damagebox -55 -5 12 82 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -289px -259px
+        scale -1 1
+        rotation -1.570796rad
+        damagebox -42 -5 2 82 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "formless" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -232px -191px
+        scale -1 1
+        rotation -3.141592rad
+        damagebox -33 -5 22 82 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -331px
+        damagebox -51 -5 22 73 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -29 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -29 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "castEffect" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -29 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -29 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -69 -5 38 111 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -248px -331px
+        damagebox -82 -5 36 156 10 87
+        event "damage type" "SUPERARMOR"
+        event "offset" "DL_RISINGLANCER_02" 0 0 0
+        event "offset" "RISINGLANCER_JAVELIN" 0 0 0
+        event "set flag" 0
+        event "shake" {
+            field "time" 140
+            field "power" 7
+            field "only me" 0
+        }
+    }
+    frame 11 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -248px -331px
+        damagebox -60 -5 24 86 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -331px
+        damagebox -47 -5 27 82 10 92
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 13 {
+        time 20ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -248px -331px
+        damagebox -35 -5 29 69 10 81
+    }
+    frame 14 {
+        time 20ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -248px -331px
+        damagebox -35 -5 29 69 10 81
+    }
+    layer "layer0" {
+        order 0
+        start-frame 10
+        follow actor
+        clip "character/demoniclancer/effect/animation/risinglancer/handeff_01.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/demoniclancer/effect/animation/risinglancer/handeff_02.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/demoniclancer/effect/animation/risinglancer/handeff_03.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/risinglancerpickedweapon.ani" schema 1 {
+    source "character/demoniclancer/animation/risinglancerpickedweapon.ani"
+    source-sha256 "4d22c858151549ec577dbb060a9afc9d763b35f71659f4c8d0bac1641ffb6f4c"
+    frame 0 {
+        time 220ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 209
+        offset -410px -365px
+        event "loop"
+    }
+}

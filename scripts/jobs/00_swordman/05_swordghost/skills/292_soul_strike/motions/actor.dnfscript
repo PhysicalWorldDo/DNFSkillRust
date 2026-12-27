@@ -1,0 +1,131 @@
+namespace legacy
+
+motion "character/swordman/animation/whiteghostslashattack_body.ani" schema 1 {
+    source "character/swordman/animation/whiteghostslashattack_body.ani"
+    source-sha256 "c4da47f972f728789e794278d127d41b4d96225da2b227d8496985a1bf9b405b"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 151
+        offset -284px -333px
+        hitbox -60 -40 0 350 80 280
+        damagebox 12 -5 0 63 10 52
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WHITEGHOST_SLASH"
+        event "shake" {
+            field "time" 180
+            field "power" 12
+            field "only me" 1
+            field "shake type" "LEFT DIAGONAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "create boom" 0 14 0
+        event "offset" "create bottom" 0 14 0
+        event "offset" "create blade" 0 8 0
+        event "offset" "clip" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 152
+        offset -284px -333px
+        hitbox -60 -40 0 350 80 280
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+        event "offset" "add attack ready" 14 0 -23
+        event "offset" "cancelable frame" 0 0 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        hitbox -60 -40 0 350 80 280
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        hitbox -60 -40 0 350 80 280
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        hitbox -60 -40 0 350 80 280
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 153
+        offset -284px -333px
+        damagebox 12 -5 0 61 10 52
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/animation/whiteghostslashcast_body.ani" schema 1 {
+    source "character/swordman/animation/whiteghostslashcast_body.ani"
+    source-sha256 "f01a6d65f03d0cb32d2e3c303881a4ad4ba6d220755291b83689daf6f163bd5d"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 147
+        offset -272px -333px
+        damagebox -72 -5 0 48 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 148
+        offset -272px -333px
+        damagebox -68 -5 0 48 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 149
+        offset -276px -333px
+        damagebox -52 -5 0 44 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 150
+        offset -291px -333px
+        damagebox 6 -5 0 46 10 89
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SM_WHITE_GHOSTSLASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/whiteghostslash/whiteghostslashcast_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

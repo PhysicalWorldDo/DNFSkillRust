@@ -1,0 +1,122 @@
+namespace legacy
+
+motion "character/swordman/animation/zigadvent_new.ani" schema 1 {
+    source "character/swordman/animation/zigadvent_new.ani"
+    source-sha256 "c485443634aaafe6570a0093deab6788371d10b781b365a85397c83f6b27b9a0"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 14
+        offset -252px -333px
+        event "play sound" "ZIEG_INVOCATION"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 15
+        offset -252px -333px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 16
+        offset -252px -333px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 17
+        offset -252px -333px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 18
+        offset -252px -333px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 19
+        offset -252px -333px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -252px -333px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -252px -333px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        event "play sound" "SM_ZIEG"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+    }
+    frame 10 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 300
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create zig" 252 0 0
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/zigadvent/floor_cast.ani"
+        kind create-draw-only-object
+        args 0 0 -1001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/zigadvent/zigadventcast_2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/swordman/effect/animation/zigadvent/zigadventcast_1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

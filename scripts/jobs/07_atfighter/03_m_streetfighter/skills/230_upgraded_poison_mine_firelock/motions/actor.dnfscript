@@ -1,0 +1,514 @@
+namespace extension
+
+motion "character/fighter/atanimation/fireworks_cast_body.ani" schema 1 {
+    source "character/fighter/atanimation/fireworks_cast_body.ani"
+    source-sha256 "3b6085a2ca37c2d81469cff88e73689e8601de785863cb1022aa6b1121a55cbb"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 132
+        offset -246px -329px
+        event "play sound" "R_MF_PFIREWORKS_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 129
+        offset -246px -329px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 129
+        offset -246px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 129
+        offset -246px -329px
+        hitbox -170 -150 -1 340 300 158
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 129
+        offset -246px -329px
+        hitbox -170 -150 -1 340 300 158
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 130
+        offset -246px -329px
+        hitbox -170 -150 -1 340 300 158
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 131
+        offset -246px -329px
+        hitbox -170 -150 -1 340 300 158
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 28
+        offset -246px -329px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 16
+        offset -246px -329px
+        event "set flag" 1
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        event "play sound" "R_MF_PFIREWORKS"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_wave.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_weapon.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_upwave.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_upwave01.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_upwave02.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_casthing.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_cast_00_eye.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/fighter/atanimation/fireworks_end_body.ani" schema 1 {
+    source "character/fighter/atanimation/fireworks_end_body.ani"
+    source-sha256 "fba62c7b8a4e576c745884fc32d69aee922eec145921691548fcb79b283ebc53"
+    frame 0 {
+        time 160ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_end_00_weaponback.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "character/fighter/atanimation/fireworks_hit_body.ani" schema 1 {
+    source "character/fighter/atanimation/fireworks_hit_body.ani"
+    source-sha256 "d2872487580a47bf81c4e2f8c8be9aeb99c1ad1089fdb2df1df64fe445cba391"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+        hitbox 8 -35 0 177 70 158
+        event "play sound" "PFIREWORKS"
+        event "shake" {
+            field "time" 500
+            field "power" 20
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+        hitbox 6 -35 -1 185 70 161
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -246px -329px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -246px -329px
+        event "set flag" 1
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -246px -329px
+        event "play sound" "MF_PFIREWORKS_FIN"
+        event "play sound" "PFIREWORKS_EXP"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_weapon.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_glow.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_weaponwhite.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_glass02.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_glass.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_light.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_01_light02.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_2_shine.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_spaceligth01.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_blueline.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_glassnomal.ani"
+        kind add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_redlinenomal.ani"
+        kind add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_redline.ani"
+        kind add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_3_glass.ani"
+        kind add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_hit_0_glow01.ani"
+        kind add
+        layer-id 10015
+    }
+}
+
+motion "character/fighter/atanimation/fireworks_start_body.ani" schema 1 {
+    source "character/fighter/atanimation/fireworks_start_body.ani"
+    source-sha256 "455e5444ef752bd47f2425b33d0e3ea3a0854e2543e6f8d7a055673656739937"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        event "play sound" "PFIREWORKS_CATCH"
+        event "shake" {
+            field "time" 80
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_smoke.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_weapon.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_weaponwhite.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_whiteshine.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_slash.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_line.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_hitinside.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_00_particle.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_01_light.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_00_shine3.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_00_shine2.ani"
+        kind add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_00_shine1.ani"
+        kind add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_00_shine.ani"
+        kind add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_3_glass.ani"
+        kind add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atfireworks/fireworks_start_0_glow01.ani"
+        kind add
+        layer-id 10015
+    }
+}

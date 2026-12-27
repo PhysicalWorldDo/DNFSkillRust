@@ -1,0 +1,524 @@
+namespace extension
+
+motion "character/priest/animation/nuclearpunch_attack_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_attack_body.ani"
+    source-sha256 "c69734ae0eedebab858e09832b62a33cd876ca8657d99e1f46579b056834eb54"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        damagebox 14 -5 1 41 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NUCLEAR_PUNCH_EXP"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 60
+            field "out time" 120
+            field "max alpha" 104
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 400
+            field "power" 15
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        damagebox 14 -5 1 41 10 82
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 63
+        offset -222px -314px
+        damagebox 7 -5 1 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -5 -5 1 38 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -5 -5 1 38 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -5 -5 1 38 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_shockbackglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_shock1.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_wind.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_shock2.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_hand.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_shock3.ani"
+        kind create-draw-only-object
+        args 0 6 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_glow1.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_glow2.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_glow3.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attack_dust.ani"
+        kind create-draw-only-object
+        args 0 10 0
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_attack_talisman_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_attack_talisman_body.ani"
+    source-sha256 "a006c63b5a059a45e35d0f67926bc06c2c0cff31b439962c0b97b3dc8db045d8"
+    frame 0 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 63
+        offset -222px -314px
+        damagebox 7 -5 1 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -5 -5 1 38 10 80
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_attackfailed_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_attackfailed_body.ani"
+    source-sha256 "4f3811ccc420a305b9bd28c94c95632f7284a74315eb6dad6d8be905863850b6"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 63
+        offset -222px -314px
+        damagebox 7 -5 1 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -4 -5 1 40 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -4 -5 1 40 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -4 -5 1 40 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_attackfailed_hand.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_charge_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_charge_body.ani"
+    source-sha256 "bb4b30ff0a7962a5a4211ddcb823496f53509bd68e48d4011f456be45766b1f0"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 4
+        offset -222px -314px
+        damagebox -16 -5 -2 51 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        damagebox -23 -5 3 55 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "createPunchEffect" 99 0 23
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_NUCLEAR_PUNCH"
+        event "play sound" "NUCLEAR_PUNCH_CAST"
+        event "flash" {
+            field "in time" 50
+            field "stay time" 80
+            field "out time" 10
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 120
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 65ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_charge_dustback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_charge_hand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_charge_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_charge_dustfront.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_charge_talisman_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_charge_talisman_body.ani"
+    source-sha256 "f4c2b64bfe184319b5b91c92fb8689d98060c8183982c668d4c70221c6037aee"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 4
+        offset -222px -314px
+        damagebox -16 -5 -2 51 10 103
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 600
+            field "stay time" 400
+            field "out time" 500
+            field "max alpha" 229
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        damagebox -23 -5 3 55 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "startAttraction" -53 0 69
+        event "offset" "createPunchEffect" 99 0 23
+        event "offset" "start zoom in" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NUCLEAR_PUNCH_T_CAST"
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_NUCLEAR_PUNCH"
+        event "play sound" "NUCLEAR_PUNCH_CAST"
+        event "shake" {
+            field "time" 300
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 65ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -18 -5 2 58 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -8 -5 2 53 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/talisman/nuclearpunch_charge_dustback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/talisman/nuclearpunch_charge_hand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/talisman/nuclearpunch_charge_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/talisman/nuclearpunch_charge_dustfront.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_try_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_try_body.ani"
+    source-sha256 "205f3ae0842bf648a6383d87d5c30bc7cee39542a723747ac42bb938c601940a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        hitbox -18 -25 -10 170 50 123
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        hitbox -18 -25 -10 170 50 123
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NUCLEAR_PUNCH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_try_hand.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/nuclearpunch_try_talisman_body.ani" schema 1 {
+    source "character/priest/animation/nuclearpunch_try_talisman_body.ani"
+    source-sha256 "b9fda0737d20eee9957d8e7ad366186d71d6663ebfed728a1d18f3beaa1a4af1"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        hitbox -18 -25 -10 170 50 123
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "finishAttraction" 140 0 200
+        event "play sound" "NUCLEAR_PUNCH"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        hitbox -18 -25 -10 170 50 123
+        damagebox 7 -5 2 48 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/nuclearpunch/nuclearpunch_try_hand.ani"
+        kind add
+        layer-id 10001
+    }
+}

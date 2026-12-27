@@ -1,0 +1,156 @@
+namespace extension
+
+motion "character/demoniclancer/animation/darklancerbackstepattack.ani" schema 1 {
+    source "character/demoniclancer/animation/darklancerbackstepattack.ani"
+    source-sha256 "0fb8b40590f9ef5b234a6d06a7756dbbc08b7db633b36bfcf2a650d75d190806"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -22 -5 -1 28 10 123
+        event "offset" "CreateAbyssSmokeEffect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -331px
+        damagebox -5 -5 33 27 10 87
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -31 -5 47 71 10 64
+        event "play sound" "R_DL_JUMPATK_MANSHIP"
+        event "offset" "CreateBasicAttackEffect" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -248px -331px
+        damagebox -34 -5 36 71 10 66
+        event "play sound" "SPEAR_MANSHIP_03"
+        event "offset" "CreateDarkLancerSpear" 101 -1 39
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -248px -331px
+        damagebox -41 -5 24 67 10 92
+        event "offset" "CreateBasicAttackBackEffect" 0 0 0
+        event "offset" "CreateBasicAttackBackEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -331px
+        damagebox -47 -5 37 57 10 82
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 45
+        offset -252px -327px
+        damagebox -39 -5 42 56 10 62
+    }
+}
+
+motion "character/demoniclancer/animation/darklancerdashattack.ani" schema 1 {
+    source "character/demoniclancer/animation/darklancerdashattack.ani"
+    source-sha256 "07b5818dedb16d4c458dfd24f64cba1450fc8848b362772247c03ff8fbba993f"
+    frame 0 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 182
+        offset -248px -331px
+        damagebox -17 -5 -4 52 10 90
+        event "offset" "CreateAbyssSmokeEffect" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 183
+        offset -248px -331px
+        damagebox -2 -5 -4 57 10 96
+        event "play sound" "R_DL_DASHPATK_MANSHIP"
+        event "play sound" "R_SPEAR_MANSHIP"
+        event "offset" "CreateDarkLancerSpear" 80 0 44
+        event "offset" "CreateBasicAttackEffect" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -248px -331px
+        damagebox 0 -5 -4 53 10 96
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -248px -331px
+        damagebox 0 -5 -4 53 10 96
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -248px -331px
+        damagebox 0 -5 -4 53 10 96
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 184
+        offset -248px -331px
+        damagebox 0 -5 -4 53 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/spearmanship/spearmanshipdashattackdust_00.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/darklancerjumpattack.ani" schema 1 {
+    source "character/demoniclancer/animation/darklancerjumpattack.ani"
+    source-sha256 "77055cf06eda7e77d939b7eb2b3d40c07993e419f575cee845e85b14a0b380a6"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -22 -5 -1 28 10 123
+        event "offset" "CreateAbyssSmokeEffect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -331px
+        damagebox -5 -5 33 27 10 87
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -31 -5 47 71 10 64
+        event "play sound" "R_DL_JUMPATK_MANSHIP"
+        event "offset" "CreateBasicAttackEffect" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -248px -331px
+        damagebox -34 -5 36 71 10 66
+        event "play sound" "SPEAR_MANSHIP_03"
+        event "offset" "CreateDarkLancerSpear" 101 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -248px -331px
+        damagebox -41 -5 24 67 10 92
+        event "offset" "CreateBasicAttackBackEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -331px
+        damagebox -47 -5 37 57 10 82
+    }
+}

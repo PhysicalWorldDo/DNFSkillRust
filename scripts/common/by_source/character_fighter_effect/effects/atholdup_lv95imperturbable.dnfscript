@@ -1,0 +1,49 @@
+namespace extension
+
+motion "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_body.ani" schema 1 {
+    source "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_body.ani"
+    source-sha256 "b39ff9d8e03ce0356ce8338ad5c057a2c607ce27ee2ee45cb86554655f52c6a0"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -255px -331px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 38
+        offset -298px -330px
+        event "play sound" "DOUBLEP_KICK_01"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 39
+        offset -305px -326px
+        event "offset" "create sub grab cannon" 19 0 75
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 41
+        offset -305px -326px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 115
+        offset -250px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_00.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

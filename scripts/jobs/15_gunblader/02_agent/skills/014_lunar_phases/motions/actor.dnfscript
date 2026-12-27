@@ -1,0 +1,730 @@
+namespace extension
+
+motion "character/gunblader/animation/moonphaseattacka_body.ani" schema 1 {
+    source "character/gunblader/animation/moonphaseattacka_body.ani"
+    source-sha256 "621517dc96bb8a35574d582c0d332abd7b56eb5a7a5ea1cc819161c569ed6472"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -226px -310px
+        damagebox -4 -5 -7 86 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -226px -310px
+        hitbox -92 -40 -31 351 80 170
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_MOON_PHASE_01"
+        event "play sound" "MOON_PHASE_01"
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 2 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -226px -310px
+        hitbox -104 -40 -31 351 80 170
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -226px -310px
+        hitbox -116 -40 -31 351 80 170
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable next attack" -81 0 -40
+    }
+    frame 4 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -226px -310px
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -226px -310px
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -226px -310px
+        damagebox 3 -5 -7 86 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create End Effect" 91 0 -37
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/dustaback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_09.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_08.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_07.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_06.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_05.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer9" {
+        order 9
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/a/moonphaseattacka_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunblader/animation/moonphaseattackb_body.ani" schema 1 {
+    source "character/gunblader/animation/moonphaseattackb_body.ani"
+    source-sha256 "0735c9981df3bc78aedc57f69c9f9fdc06ac0f9031050da74aabf3978b69e729"
+    frame 0 {
+        time 25ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 68
+        offset -226px -310px
+        damagebox -32 -5 -7 77 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 25ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -224px -310px
+        damagebox -13 -5 -7 81 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 70
+        offset -221px -310px
+        damagebox 4 -5 -5 60 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_MOON_PHASE_02"
+        event "play sound" "MOON_PHASE_02"
+        event "flash" {
+            field "in time" 45
+            field "stay time" 60
+            field "out time" 160
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 71
+        offset -219px -310px
+        hitbox -158 -40 -88 406 80 345
+        damagebox -18 -5 -5 82 10 96
+        event "damage type" "SUPERARMOR"
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 4 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 72
+        offset -219px -310px
+        hitbox -158 -40 -88 406 80 345
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -219px -310px
+        hitbox -158 -40 -88 406 80 345
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -219px -310px
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable next attack" -81 0 -40
+    }
+    frame 7 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -219px -310px
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -219px -310px
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -219px -310px
+        damagebox -14 -5 -5 68 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create End Effect" 43 0 -30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/dustbback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_17.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_16.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_15.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_14.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_13.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_12.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_11.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_10.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_09.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_08.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_06.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer12" {
+        order 12
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer13" {
+        order 13
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer14" {
+        order 14
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer15" {
+        order 15
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer16" {
+        order 16
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer17" {
+        order 17
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/b/moonphaseattackb_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/gunblader/animation/moonphaseattackc_body.ani" schema 1 {
+    source "character/gunblader/animation/moonphaseattackc_body.ani"
+    source-sha256 "621309a348d80e57f48756f067e05b2b4f0dd83f4a5a65d154953587ca8bb99f"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 80
+        offset -238px -310px
+        damagebox -18 -5 -8 74 10 92
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 80
+            field "out time" 720
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -283px -310px
+        damagebox -15 -5 -8 71 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 82
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -35 -5 -8 80 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_MOON_PHASE_03"
+        event "play sound" "MOON_PHASE_03"
+        event "shake" {
+            field "time" 140
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Stack End" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Black Grow Effect" 14 0 -77
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable next attack" -81 0 -40
+    }
+    frame 6 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create End Effect" 34 0 -33
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/dustcback01_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/dustcback02_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_11.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_10.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_09.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_07.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_05.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer8" {
+        order 8
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer9" {
+        order 9
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+    layer "layer10" {
+        order 10
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer11" {
+        order 11
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer12" {
+        order 12
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer13" {
+        order 13
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/dustcfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonphaseattackvp_body.ani" schema 1 {
+    source "character/gunblader/animation/moonphaseattackvp_body.ani"
+    source-sha256 "63052224cff0f60123ec29d82271a34a0c430c35d3a017c5b5e37cd27c6b165d"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 80
+        offset -238px -310px
+        damagebox -18 -5 -8 74 10 92
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 650
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -283px -310px
+        damagebox -15 -5 -8 71 10 96
+        event "damage type" "SUPERARMOR"
+        event "offset" "createFirstAttackObject" 0 22 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 82
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -35 -5 -8 80 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_MOON_PHASE_03"
+        event "play sound" "MOON_PHASE_03"
+        event "shake" {
+            field "time" 140
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+        event "offset" "createSecondAttackObject" 0 -22 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Stack End" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Black Grow Effect" 14 0 -77
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        hitbox -189 -40 -91 422 80 401
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable next attack" -81 0 -40
+    }
+    frame 6 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 85
+        offset -323px -310px
+        damagebox -45 -5 -8 76 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "StopObjectFollow" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_07.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_05.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonphase/c/moonphaseattackc_03.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+}

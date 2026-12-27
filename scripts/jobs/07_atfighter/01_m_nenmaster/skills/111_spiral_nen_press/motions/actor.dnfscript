@@ -1,0 +1,93 @@
+namespace extension
+
+motion "character/fighter/atanimation/spiralnenshoot.ani" schema 1 {
+    source "character/fighter/atanimation/spiralnenshoot.ani"
+    source-sha256 "509e8f6ed6a0586c4d1088284446e58797a926798d7309ffe1d4d7943e7d1fc6"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 88
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+        event "play sound" "NASUN_CHUL"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+}
+
+motion "character/fighter/atanimation/spiralnenshootcasting_body.ani" schema 1 {
+    source "character/fighter/atanimation/spiralnenshootcasting_body.ani"
+    source-sha256 "db426cba5f1f303713facc2ee2905783e145e96ea4ab67264e501ee57b334852"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -32 -5 0 44 10 110
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -32 -5 0 44 10 110
+        event "play sound" "R_MF_ATTAIN_THE_NATURE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -32 -5 0 44 10 110
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 88
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralnenshoot/spiralnenshootcasting_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/spiralnenshootprepare.ani" schema 1 {
+    source "character/fighter/atanimation/spiralnenshootprepare.ani"
+    source-sha256 "13c482e742ec847094e3de2885938a3afec53bbd2dfe87161d3a17e5df230fba"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -25 -5 -1 33 10 112
+        event "play sound" "R_MF_ATTAIN_THE_NATURE"
+    }
+}

@@ -1,0 +1,110 @@
+namespace extension
+
+motion "character/demoniclancer/animation/hookthrow1.ani" schema 1 {
+    source "character/demoniclancer/animation/hookthrow1.ani"
+    source-sha256 "6978237db8a1634bb74d27f5ba8b3c3d17e32c15e15dd58ecaa262bc9b7a2508"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 130
+        offset -248px -331px
+        damagebox -46 -5 -4 94 10 83
+        event "play sound" "DL_HOOKTHROW_01"
+        event "play sound" "HOOKTHROW_HOOK"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -248px -331px
+        damagebox -36 -5 -5 85 10 88
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 133
+        offset -248px -331px
+        damagebox -44 -5 -4 80 10 81
+        event "offset" "forward" -2 0 -3
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 134
+        offset -248px -331px
+        hitbox -112 -23 -4 305 46 112
+        damagebox -44 -5 -7 115 10 88
+        event "offset" "grab pos 0" 163 0 0
+    }
+    frame 4 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 135
+        offset -248px -331px
+        hitbox -132 -23 -4 312 46 112
+        damagebox -51 -5 -7 93 10 86
+        event "offset" "grab pos -60" -98 0 5
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 136
+        offset -248px -331px
+        hitbox -132 -23 -4 317 46 112
+        damagebox -48 -5 -7 90 10 87
+        event "offset" "grab pos 15" -130 0 -6
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -248px -331px
+        damagebox -48 -5 -7 90 10 87
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/hookthrow/hookthrow1_02.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "character/demoniclancer/animation/hookthrow2.ani" schema 1 {
+    source "character/demoniclancer/animation/hookthrow2.ani"
+    source-sha256 "8e984abf3f41f73acc30735603db53907967cebf38fee614a21f5a83a39886b7"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -241px -331px
+        event "play sound" "DL_HOOKTHROW_02"
+        event "play sound" "HOOKTHROW_THROW"
+        event "offset" "grab pos 60" 25 0 83
+    }
+    frame 1 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 70
+        offset -248px -331px
+        event "offset" "grab pos 90" 20 -1 77
+        event "offset" "throw" 8 0 16
+        event "offset" "mirage" 0 0 0
+        event "offset" "impactSmashOn" 28 0 136
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 71
+        offset -248px -331px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 72
+        offset -248px -331px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 72
+        offset -248px -331px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/hookthrow/hookthrow2_02.ani"
+        kind add
+        layer-id 10001
+    }
+}

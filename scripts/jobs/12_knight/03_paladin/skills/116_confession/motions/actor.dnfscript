@@ -1,0 +1,479 @@
+namespace extension
+
+motion "character/knight/animation/confesion01.ani" schema 1 {
+    source "character/knight/animation/confesion01.ani"
+    source-sha256 "58f7774ad4160b0b239cc03af0827fb9f4b961a0060192faeaa3f920e238a499"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -258px -382px
+        damagebox -26 -5 -5 45 10 72
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -257px -382px
+        damagebox -29 -5 -4 33 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -275px -382px
+        damagebox -41 -5 -4 40 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -275px -382px
+        damagebox -41 -5 -4 40 10 87
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" -46 0 69
+    }
+}
+
+motion "character/knight/animation/confesion02.ani" schema 1 {
+    source "character/knight/animation/confesion02.ani"
+    source-sha256 "c5ba51943b95de776b1fdf03f71f2bed08c7eae82a187a8c670fd35933056dac"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 158
+        offset -275px -382px
+        damagebox -18 -5 -5 30 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 159
+        offset -275px -382px
+        damagebox -36 -5 -5 65 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CONFESION_RELEASE"
+        event "play sound" "R_KN_CONFESION"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 160
+        offset -275px -382px
+        damagebox -34 -5 -5 65 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 161
+        offset -275px -382px
+        damagebox -33 -5 -5 65 10 78
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/confesion03_a_01.ani" schema 1 {
+    source "character/knight/animation/confesion03_a_01.ani"
+    source-sha256 "7e6e412e0216b1033c128f4082f24e45893d347ea02781c18530b8d752e60771"
+    frame 0 {
+        time 1120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 162
+        offset -275px -382px
+        damagebox -33 -5 -5 65 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "create wave" 25 0 57
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/confesion03_a_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/confesion03_a_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/confesion03_n_01.ani" schema 1 {
+    source "character/knight/animation/confesion03_n_01.ani"
+    source-sha256 "7e6e412e0216b1033c128f4082f24e45893d347ea02781c18530b8d752e60771"
+    frame 0 {
+        time 1120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 162
+        offset -275px -382px
+        damagebox -33 -5 -5 65 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "create wave" 25 0 57
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/confesion03_n_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/confesion03_n_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/confesion_backstep_talisman.ani" schema 1 {
+    source "character/knight/animation/confesion_backstep_talisman.ani"
+    source-sha256 "7a931b573357271801cbf0851434e5ed8074aed47f614c790f1d1647f1f2fcba"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 117
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BACK_PALADIN"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 118
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartBackStepAccel" -14 0 -15
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 119
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -37 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/front_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/front_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/backstep_dodgeline.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/confesion_dash_talisman.ani" schema 1 {
+    source "character/knight/animation/confesion_dash_talisman.ani"
+    source-sha256 "3ccfe05ad44a8b6a78515ea71175ed2e4e0d1e04c8bdd625952ea1c0c16d3358"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DIVINE_SHIELD_DASH"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 134
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -237px -384px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/divineshielddash_line1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/divineshielddash_line2.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/start_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/confesion_move_back_talisman.ani" schema 1 {
+    source "character/knight/animation/confesion_move_back_talisman.ani"
+    source-sha256 "92de594adbfd0632238b48e23911a9758660d4a4faa7c813564b0509d38014a5"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 128
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 125
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 124
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 123
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 122
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 121
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/confesion_move_talisman.ani" schema 1 {
+    source "character/knight/animation/confesion_move_talisman.ani"
+    source-sha256 "4ca8d5426822e97f39448bc3cacfb79018bb6528fef3f1b0bb15c7d64668aa5a"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 121
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 122
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 123
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 124
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 125
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 126
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 127
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 128
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/confesion_stay_talisman.ani" schema 1 {
+    source "character/knight/animation/confesion_stay_talisman.ani"
+    source-sha256 "6790174f845ef1881ef56fc59b7f6986a4df19578d337c34a7c41438e6ef9f79"
+    frame 0 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 120
+        offset -249px -382px
+        damagebox -25 -5 -4 80 10 96
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/confesion/talisman/loopshield_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

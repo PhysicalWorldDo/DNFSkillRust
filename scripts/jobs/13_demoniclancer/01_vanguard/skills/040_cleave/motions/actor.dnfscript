@@ -1,0 +1,135 @@
+namespace extension
+
+motion "character/demoniclancer/animation/vanguarddashatk_body.ani" schema 1 {
+    source "character/demoniclancer/animation/vanguarddashatk_body.ani"
+    source-sha256 "0f9894118b4eb25c4287826a477f087799864b82330337b522dbc4b8f3d5c19a"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -239px -332px
+        damagebox -7 -5 5 52 10 67
+        damagebox -26 -5 72 46 10 13
+        damagebox -56 -5 -2 49 10 39
+        event "play sound" "HALBERD_02"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -39 -5 29 68 10 60
+        damagebox -66 -5 -4 34 10 33
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 38
+        offset -248px -331px
+        hitbox -20 -15 15 235 30 70
+        damagebox -27 -5 43 95 10 31
+        damagebox -27 -5 23 45 10 20
+        damagebox -65 -5 -6 39 10 34
+        damagebox 7 -5 -5 37 10 28
+        event "shake" {
+            field "time" 10
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "dash" 3 0 -2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 39
+        offset -248px -331px
+        hitbox -20 -15 15 235 30 70
+        damagebox -36 -5 43 101 10 35
+        damagebox -39 -5 23 54 10 20
+        damagebox -65 -5 -6 37 10 28
+        damagebox 2 -5 -6 39 10 29
+    }
+    frame 4 {
+        time 240ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+        hitbox -20 -15 15 235 30 70
+        damagebox -35 -5 44 97 10 37
+        damagebox -37 -5 24 50 10 20
+        damagebox -65 -5 -6 36 10 31
+        damagebox 2 -5 -6 41 10 30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/normalatk/dashatk_eff.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/vanguardjumpatk_body.ani" schema 1 {
+    source "character/demoniclancer/animation/vanguardjumpatk_body.ani"
+    source-sha256 "c238c0835e699db2aaa93298c160c492cea479e4aeed9373cbf4b84d30a6b074"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -9 -5 62 24 10 40
+        damagebox -29 -5 102 37 10 20
+        damagebox -24 -5 42 25 10 20
+        damagebox -24 -5 -1 12 10 43
+        event "play sound" "HALBERD_JUMPATK"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 133
+        offset -277px -346px
+        rotation -0.5235987rad
+        damagebox 16 -5 59 31 10 27
+        damagebox -10 -5 36 26 10 54
+        damagebox -41 -5 44 31 10 25
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -274px -339px
+        rotation -0.5235987rad
+        hitbox -34 -25 -55 190 50 140
+        damagebox -11 -5 64 58 10 43
+        damagebox -3 -5 11 32 10 53
+        damagebox -49 -5 44 46 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -248px -331px
+        hitbox -19 -25 -18 225 50 180
+        damagebox -60 -5 103 86 10 13
+        damagebox -40 -5 80 66 10 23
+        damagebox -40 -5 63 40 10 17
+        damagebox -42 -5 24 13 10 39
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -331px
+        damagebox -27 -5 59 40 10 53
+        damagebox -44 -5 39 33 10 20
+        damagebox 13 -5 72 22 10 26
+        damagebox -47 -5 59 20 10 20
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 44
+        offset -248px -331px
+        damagebox -31 -5 33 51 10 38
+        damagebox -28 -5 91 40 10 20
+        damagebox -15 -5 71 40 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/normalatk/jumpatk_eff.ani"
+        kind add
+        layer-id 10001
+    }
+}

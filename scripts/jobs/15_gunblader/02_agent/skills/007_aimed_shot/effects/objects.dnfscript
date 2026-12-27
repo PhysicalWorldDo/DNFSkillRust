@@ -1,0 +1,100 @@
+namespace extension
+
+motion "passiveobject/character/gunblader/animation/sigtingshot/bullet_00.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/sigtingshot/bullet_00.ani"
+    source-sha256 "59ddcace9a3e611988b0682a552e0a7513c2bef2b7655da67774489a3cfac5df"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 0
+        offset -155px -60px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -115 -20 -66 130 40 97
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 0
+        offset -155px -59px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -115 -20 -66 130 40 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/sigtingshot/bullet_02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/sigtingshot/bullet_03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/sigtingshot/bullet_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/sigtingshot/bullet_01.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/sigtingshot/bullet_01.ani"
+    source-sha256 "76d7110b1475f7154981117918b9414057c1a1b02372297709a254792d53a455"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 1
+        offset -155px -60px
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 1
+        offset -155px -59px
+        scale 1.1 1.1
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/sigtingshot/bullet_02.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/sigtingshot/bullet_02.ani"
+    source-sha256 "4d6d37035288f3e746523ba512e6fda4b50bcebf564a414a7fc3fb7234e6b5ee"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 2
+        offset -155px -60px
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 2
+        offset -155px -59px
+        scale 1.1 1.1
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/sigtingshot/bullet_03.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/sigtingshot/bullet_03.ani"
+    source-sha256 "92e6ce262212c5e70fa19172e0f84cb4ad770ef2d5d99bed51460c55c1870e17"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/Sightingshot/02Bullet.img" 0
+        offset -235px -11px
+        scale 0.5 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/Sightingshot/02Bullet.img" 0
+        offset -230px -11px
+        scale 0.4 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

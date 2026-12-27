@@ -1,0 +1,116 @@
+namespace extension
+
+motion "character/gunblader/animation/coreshieldcastend_body.ani" schema 1 {
+    source "character/gunblader/animation/coreshieldcastend_body.ani"
+    source-sha256 "c3b1c507e67d8fdbd1d6ed5c85c000f026afc63ed8298f3e07649234c8fe1b0d"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 143
+        offset -219px -310px
+        damagebox -23 -5 -7 54 10 132
+        event "play sound" "GB_CORE_SHIELD_01"
+        event "play sound" "CORESHIELD_CAST"
+        event "offset" "create ball" 63 0 106
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 144
+        offset -219px -310px
+        damagebox -22 -5 -7 53 10 132
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 144
+        offset -219px -310px
+        damagebox -22 -5 -7 52 10 132
+    }
+}
+
+motion "character/gunblader/animation/coreshieldcastloop_body.ani" schema 1 {
+    source "character/gunblader/animation/coreshieldcastloop_body.ani"
+    source-sha256 "1781f6ac47d37c7fbdd35e2fb31c9116910cb3dcf40620f2b726097b5779c932"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -220px -310px
+        damagebox -22 -5 -7 55 10 131
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcastloop_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcastloop_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/coreshieldcastloop_intension_body.ani" schema 1 {
+    source "character/gunblader/animation/coreshieldcastloop_intension_body.ani"
+    source-sha256 "1781f6ac47d37c7fbdd35e2fb31c9116910cb3dcf40620f2b726097b5779c932"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -220px -310px
+        damagebox -22 -5 -7 55 10 131
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcastloop_intension_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcastloop_intension_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/coreshieldcaststart_body.ani" schema 1 {
+    source "character/gunblader/animation/coreshieldcaststart_body.ani"
+    source-sha256 "2a895103609285ac5877477dc13d2fb7dfc6f537b7f8503ee7850be58134ce15"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -220px -310px
+        damagebox -22 -5 -7 55 10 131
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -220px -310px
+        damagebox -22 -5 -7 55 10 131
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcaststart_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/coreshield/coreshieldcaststart_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

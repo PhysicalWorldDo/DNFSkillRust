@@ -1,0 +1,507 @@
+namespace extension
+
+motion "character/swordman/atanimation/pikesword.ani" schema 1 {
+    source "character/swordman/atanimation/pikesword.ani"
+    source-sha256 "1784f169d567e3e21fe8ad521ba2e12b0df0bee779a48391f2267d7e3fa35e55"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 -2 61 10 101
+        event "play sound" "SW_PIKESWORD"
+        event "play sound" "PIKESWORD_02"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -46 0 73
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 98
+        offset -241px -368px
+        damagebox 5 -5 -6 69 10 83
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 12 0 72
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 99
+        offset -241px -368px
+        damagebox 13 -5 -2 86 10 81
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 97 0 69
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -241px -368px
+        damagebox 26 -5 -3 109 10 84
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 133 0 70
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 101
+        offset -241px -368px
+        damagebox 22 -5 -5 111 10 88
+        event "set flag" 1
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 132 0 70
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 102
+        offset -241px -367px
+        damagebox 21 -5 -4 110 10 85
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 131 0 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesword_wdodge.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesword_spark.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesword_dodge.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesword_swtop.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/atanimation/pikesword_end_body.ani" schema 1 {
+    source "character/swordman/atanimation/pikesword_end_body.ani"
+    source-sha256 "a53c09c6a490619a54a6f8e1941154bd38a28a6a0cc0e9e631d9ec0a2b7c3afc"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 98
+        offset -241px -372px
+        damagebox 8 -5 58 60 10 19
+        damagebox 28 -5 38 52 10 20
+        damagebox 28 -5 18 40 10 20
+        damagebox 28 -5 -6 20 10 24
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 12 0 77
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -45 0 76
+        event "offset" "EnableCancelAfterDelaySnakeSwordSkills" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_swbot.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_swtop.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_thunder.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_dodge.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_spark.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_adddodge.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_end_addnormal.ani"
+        kind add
+        layer-id 10007
+    }
+}
+
+motion "character/swordman/atanimation/pikesword_start_body.ani" schema 1 {
+    source "character/swordman/atanimation/pikesword_start_body.ani"
+    source-sha256 "dffb3aac1321a1efbb5a59177d633848c92db3376e411378bf4e28fbd7eb22d9"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -372px
+        damagebox -31 -5 -2 61 10 100
+        event "play sound" "SW_PIKESWORD"
+        event "play sound" "PIKESWORD_02"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -47 0 76
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 98
+        offset -241px -372px
+        damagebox 5 -5 -6 69 10 83
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 12 0 76
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 99
+        offset -241px -372px
+        damagebox 13 -5 -2 86 10 81
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 97 0 71
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -241px -372px
+        damagebox 26 -5 -3 109 10 84
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 134 0 76
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 101
+        offset -241px -372px
+        damagebox 22 -5 -5 111 10 88
+        event "set flag" 1
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 133 0 75
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 102
+        offset -241px -372px
+        damagebox 21 -5 -4 110 10 85
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 130 0 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_swbot.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_swtop.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_wdodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_wind.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_dodge.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_thunder.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_dodge.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_spark.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_adddodge.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_addnormal.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_blacke.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_blackd.ani"
+        kind add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_blackc.ani"
+        kind add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_blackb.ani"
+        kind add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/devilswordtech/pikesword_start_blacka.ani"
+        kind add
+        layer-id 10014
+    }
+}
+
+motion "character/swordman/atanimation/pikesworddrag.ani" schema 1 {
+    source "character/swordman/atanimation/pikesworddrag.ani"
+    source-sha256 "c89247048aea54203497f45028386b5edc61cf4d11d38230c7cbf8f351cea8e0"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 98
+        offset -239px -368px
+        damagebox 8 -5 58 60 10 20
+        damagebox 28 -5 38 52 10 20
+        damagebox 28 -5 18 40 10 20
+        damagebox 28 -5 -6 20 10 24
+        event "set flag" 3
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 14 0 74
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -45 0 72
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 97
+        offset -240px -368px
+        damagebox -31 -5 9 40 10 40
+        damagebox -51 -5 69 60 10 20
+        damagebox -31 -5 49 60 10 20
+        damagebox -31 -5 -7 20 10 16
+        damagebox 9 -5 -7 20 10 36
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_swbot.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_swtop.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_wdodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_wind.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_dodge.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_thunder.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atpikesword/pikesworddrag_spark.ani"
+        kind add
+        layer-id 10006
+    }
+}

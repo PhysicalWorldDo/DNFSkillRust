@@ -1,0 +1,163 @@
+namespace legacy
+
+motion "character/swordman/animation/ghoststepupper.ani" schema 1 {
+    source "character/swordman/animation/ghoststepupper.ani"
+    source-sha256 "75ada927eb8896b508795d8fcb108549ba4e6e3921c4b559c180b347ea5b4482"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 14
+        offset -232px -333px
+        damagebox -10 -5 -4 52 10 92
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 15
+        offset -232px -333px
+        damagebox 1 -5 -4 56 10 80
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 16
+        offset -232px -333px
+        hitbox -32 -13 0 179 26 94
+        hitbox -32 -10 0 179 23 94
+        damagebox 55 -5 -1 48 10 81
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 17
+        offset -232px -333px
+        hitbox 35 -13 1 137 26 138
+        hitbox 15 -10 1 156 23 138
+        damagebox 55 -5 -3 48 10 102
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 18
+        offset -232px -333px
+        damagebox 54 -5 -3 49 10 101
+        event "offset" "EnableMometarySlash" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 19
+        offset -232px -333px
+        damagebox 54 -5 -2 48 10 101
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 54 -5 -2 48 10 101
+        event "set flag" 65534
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 54 -5 -2 48 10 101
+    }
+    frame 8 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 54 -5 -2 48 10 101
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/ghoststep/new/newghoststepnormalattackeffectd_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/ghoststep/new/newghoststepnormalattackeffectd_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/newghoststepslashmovebody_body.ani" schema 1 {
+    source "character/swordman/animation/newghoststepslashmovebody_body.ani"
+    source-sha256 "45b24528b511009b1ec8f6df4133cb4f9408a552d8acec85d9385cd526d874de"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 160
+        offset -300px -329px
+        event "interpolation" 1
+        event "play sound" "GHOSTSTEP_SLASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 161
+        offset -300px -329px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 162
+        offset -300px -329px
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+        event "offset" "CancelableTiming" 27 0 5
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 163
+        offset -300px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ghoststep/newslash/newghoststepslashmovebody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ghoststep/newslash/newghoststepslashmovebody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ghoststep/newslash/newghoststepslashmovebody_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,88 @@
+namespace extension
+
+motion "character/gunner/animation/c4remoteexp_body.ani" schema 1 {
+    source "character/gunner/animation/c4remoteexp_body.ani"
+    source-sha256 "6c06db43b74ac8449730187f3ced3ab79389dc9c8957b8585b3d0a9e6e3cf39c"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 3 38 10 123
+        event "play sound" "GN_FLYING_C4_FIRE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 2 -5 2 30 10 128
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 118 20 10 20
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 120 20 10 20
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 14 -5 0 38 10 119
+        damagebox 52 -5 120 20 10 20
+    }
+}
+
+motion "character/gunner/animation/c4remoteexthrow.ani" schema 1 {
+    source "character/gunner/animation/c4remoteexthrow.ani"
+    source-sha256 "8c7fa3baaa9f0c85e09fad87d16e96e4d6cff73bb4e44f5eb831d4120c4463a8"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 199
+        offset -248px -375px
+        damagebox -46 -5 0 54 10 115
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 200
+        offset -248px -375px
+        damagebox -21 -5 1 32 10 130
+        damagebox -53 -5 -1 35 10 45
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 201
+        offset -248px -375px
+        damagebox -18 -5 -1 45 10 83
+        damagebox 24 -5 46 38 10 20
+        event "set flag" 1
+        event "offset" "create disk" 40 0 50
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 202
+        offset -248px -375px
+        damagebox -7 -5 1 42 10 83
+        damagebox -30 -5 77 39 10 20
+        damagebox -39 -5 -1 39 10 20
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+}
+
+motion "character/gunner/animation/c4remoteready.ani" schema 1 {
+    source "character/gunner/animation/c4remoteready.ani"
+    source-sha256 "1271114441c05eaa17815fc361458744ce389a54fea13ad39bbc3b7d57f606fb"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 23
+        offset -248px -375px
+        damagebox -17 -5 -1 38 10 124
+        event "play sound" "R_GN_C4"
+    }
+}

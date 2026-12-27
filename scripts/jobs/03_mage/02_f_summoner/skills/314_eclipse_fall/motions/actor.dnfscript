@@ -1,0 +1,92 @@
+namespace extension
+
+motion "character/mage/animation/bugfallcastbodycast.ani" schema 1 {
+    source "character/mage/animation/bugfallcastbodycast.ani"
+    source-sha256 "4ea7150f1f53a9cf07b20498046cbdc59498121da376a12e246342c0f08bbd86"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 62
+        offset -248px -378px
+        event "play sound" "WZ_RAMOS_BUGFALL_01"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -248px -378px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+    }
+    frame 3 {
+        time 1920ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/ramos/mealcastbody01_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/ramos/mealcastbody01_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/bugfallcastbodyshoot.ani" schema 1 {
+    source "character/mage/animation/bugfallcastbodyshoot.ani"
+    source-sha256 "a4c66a5d65b9a923bd664e8c4a071ef74a82e832b50129a58a8c417e37629cda"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 71
+        offset -248px -378px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+        hitbox -20 -18 11 101 36 70
+        event "play sound" "WZ_RAMOS_BUGFALL_02"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 73
+        offset -248px -378px
+        hitbox -20 -18 11 101 36 70
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 74
+        offset -248px -378px
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/ramos/mealcastbody02_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/ramos/mealcasteffect_08.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

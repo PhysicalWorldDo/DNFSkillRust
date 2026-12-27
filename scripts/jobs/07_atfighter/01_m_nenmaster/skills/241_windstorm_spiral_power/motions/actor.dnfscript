@@ -1,0 +1,94 @@
+namespace extension
+
+motion "character/fighter/atanimation/spiralgaleforce_cast1_body_02.ani" schema 1 {
+    source "character/fighter/atanimation/spiralgaleforce_cast1_body_02.ani"
+    source-sha256 "110f1a6ea37ed3fe9dcc2f2b500be5cf3a6f3818fc715c318bd3c05f6e1d89b5"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 82
+        offset -246px -329px
+        damagebox -9 -5 -1 40 10 120
+        damagebox -9 -5 -5 20 10 4
+        damagebox 31 -5 79 13 10 20
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 83
+        offset -246px -329px
+        damagebox -9 -5 -5 40 10 95
+        damagebox 11 -5 90 30 10 40
+        damagebox -9 -5 90 20 10 20
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -245px -330px
+        damagebox -19 -5 26 40 10 40
+        damagebox 1 -5 66 40 10 20
+        damagebox -19 -5 -9 20 10 35
+        damagebox 21 -5 -9 20 10 55
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -245px -330px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox -19 -5 26 40 10 40
+        damagebox 1 -5 66 40 10 20
+        damagebox -19 -5 -9 20 10 35
+        damagebox 21 -5 -9 20 10 55
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 154
+        offset -241px -337px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        damagebox -10 -5 45 40 10 40
+        damagebox -50 -5 85 112 10 20
+        damagebox -10 -5 25 20 10 20
+        damagebox 30 -5 -6 20 10 51
+        damagebox -30 -5 -6 20 10 31
+        event "shake" {
+            field "time" 150
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "cast attack" 7 0 -10
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 155
+        offset -241px -337px
+        damagebox -13 -5 46 40 10 40
+        damagebox -53 -5 86 116 10 20
+        damagebox -13 -5 26 20 10 20
+        damagebox 27 -5 -6 20 10 52
+        damagebox -33 -5 -6 20 10 32
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 155
+        offset -241px -337px
+        damagebox -13 -5 46 40 10 40
+        damagebox -53 -5 86 116 10 20
+        damagebox -13 -5 26 20 10 20
+        damagebox 27 -5 -6 20 10 52
+        damagebox -33 -5 -6 20 10 32
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atspiralgaleforce/spiralgaleforce_cast1_effect_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/atspiralgaleforce/dust_01.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}

@@ -1,0 +1,107 @@
+namespace extension
+
+motion "character/mage/atanimation/ragingwind_a_body.ani" schema 1 {
+    source "character/mage/atanimation/ragingwind_a_body.ani"
+    source-sha256 "68d2a89ae716b6218950522a746ba2940a05dcd2bb097e30ee5b2bc431e8bc83"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -248px -378px
+        damagebox -3 -5 -2 32 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MW_RAGING_WIND"
+        event "play sound" "RAGING_WIND_CAST"
+        event "offset" "CreateWind" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -247px -378px
+        damagebox -3 -5 -2 32 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 65
+        offset -248px -378px
+        damagebox -3 -5 -2 32 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 66
+        offset -249px -378px
+        damagebox -3 -5 -2 32 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAGING_WIND"
+        event "shake" {
+            field "time" 40
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 67
+        offset -248px -378px
+        damagebox -3 -5 -2 32 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -256px -379px
+        damagebox -25 -5 -7 65 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -255px -379px
+        alpha 1
+        event "rgba" 221 221 221 255
+        damagebox -23 -5 -8 63 10 123
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -255px -379px
+        alpha 1
+        event "rgba" 170 170 170 255
+        damagebox -23 -5 -8 63 10 117
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 3
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/mage/atanimation/ragingwind_b_body.ani" schema 1 {
+    source "character/mage/atanimation/ragingwind_b_body.ani"
+    source-sha256 "a93e2bbb3b0e7d19d80abad79f000566f1615a26ae35bf8ba654a9e4001913af"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -255px -379px
+        alpha 1
+        event "rgba" 119 119 119 255
+        event "offset" "delay cancel" 0 0 0
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atragingwind/ragingwind_b_eye.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

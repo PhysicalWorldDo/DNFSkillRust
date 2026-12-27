@@ -1,0 +1,235 @@
+namespace extension
+
+motion "character/archer/animation/polaris_body.ani" schema 1 {
+    source "character/archer/animation/polaris_body.ani"
+    source-sha256 "1aa68ff8f9d2a13401fadd2cb3274a7c1aa3a080c882fd143d26a63b6ef407c3"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 60
+        offset -248px -320px
+        event "flash" {
+            field "in time" 200
+            field "stay time" 780
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 61
+        offset -248px -320px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 65
+        offset -248px -320px
+        event "play sound" "POLARIS_CAST"
+        event "play sound" "RG_AR_POLARIS_SKL_01"
+        event "skill cutscene" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 65
+        offset -248px -320px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        event "play sound" "POLARIS_SHOT"
+        event "play sound" "RG_AR_POLARIS_SKL_02"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 66
+        offset -248px -320px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 240
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "CreateArrow" -9 0 -10
+        event "offset" "CreateFlash" -9 0 -10
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 66
+        offset -248px -320px
+        event "offset" "SetUpCancel" 0 0 0
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 67
+        offset -248px -320px
+    }
+    frame 20 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 68
+        offset -248px -320px
+    }
+    frame 21 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+    }
+    frame 22 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+    }
+    frame 23 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+    }
+    frame 24 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 17
+        follow actor
+        clip "character/archer/effect/animation/polaris/polarisshootback_00.ani"
+        kind create-draw-only-object
+        args 0 -3 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/polaris/polaris_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/polaris/polaris_02.ani"
+        kind no-apply-grobal-alpha
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/polaris/polaris_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/polaris/polaris_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/polaris/polaris_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/polaris/polarisbottom_00.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 -1000
+    }
+    layer "layer7" {
+        order 7
+        start-frame 17
+        follow actor
+        clip "character/archer/effect/animation/polaris/polarisshootfront_00.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer8" {
+        order 8
+        start-frame 17
+        follow actor
+        clip "character/archer/effect/animation/polaris/polarisshootbottom_01.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}

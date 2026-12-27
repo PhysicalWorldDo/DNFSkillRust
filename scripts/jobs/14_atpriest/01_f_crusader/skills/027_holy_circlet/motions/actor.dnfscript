@@ -1,0 +1,233 @@
+namespace extension
+
+motion "character/priest/atanimation/holycirclet_a_body.ani" schema 1 {
+    source "character/priest/atanimation/holycirclet_a_body.ani"
+    source-sha256 "49df0e596157653350166ceca176dba674ca77b37a2594e4ae0bb504031e36b6"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -20 -5 -3 41 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -18 -5 -5 29 10 111
+        event "damage type" "SUPERARMOR"
+        event "offset" "ShootHolyCirclet" 300 0 70
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -24 -5 -4 29 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -23 -5 -3 28 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -17 -5 -5 38 10 111
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -16 -5 -5 36 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -18 -5 -5 38 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -18 -5 -5 38 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -18 -5 -5 39 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -17 -5 -5 39 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atholycirclet/holycirclet_a_bodyeff02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atholycirclet/holycirclet_a_bodyeff01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/holycirclet_b_body.ani" schema 1 {
+    source "character/priest/atanimation/holycirclet_b_body.ani"
+    source-sha256 "538f6f35fb5f372790f0e9f0860e65bdcec46f6355804b13c0ac62c1231b50fe"
+    frame 0 {
+        time 150ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -25 -5 -4 31 10 114
+        event "shake" {
+            field "time" 40
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -25 -5 -4 31 10 114
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -25 -5 -4 39 10 109
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -19 -5 -4 37 10 107
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholycirclet/holycirclet_b_bodyeff.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/vpholycircletbody_body.ani" schema 1 {
+    source "character/priest/atanimation/vpholycircletbody_body.ani"
+    source-sha256 "c81f15ec580d7f836960e27fe6c4482c69aac671c5af717546d082b35a24530b"
+    frame 0 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 12
+        offset -250px -288px
+        damagebox -26 -5 -6 40 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -20 -5 -3 41 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_HOLYCIRCLET"
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -18 -5 -5 29 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -24 -5 -4 29 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 276ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -24 -5 -4 29 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -250px -288px
+        damagebox 2 -5 -7 35 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 136
+        offset -250px -288px
+        damagebox 14 -5 -9 38 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ARMAGEDDON_STRIKE_CAST"
+        event "offset" "Append Circlet" 49 0 0
+    }
+    frame 7 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -288px
+        damagebox 14 -5 -9 38 10 50
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 8 {
+        time 69ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -250px -288px
+        damagebox 14 -5 -9 38 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 368ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -250px -288px
+        damagebox 14 -5 -9 38 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atholycirclet/vp/vpholycircletbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

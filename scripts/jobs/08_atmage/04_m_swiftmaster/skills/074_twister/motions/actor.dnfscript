@@ -1,0 +1,114 @@
+namespace extension
+
+motion "character/mage/atanimation/tornado_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/tornado_cast_body.ani"
+    source-sha256 "25b1d27ac1574244514659f0ba44f9cd134977e450bcaafbac11e73fd4ad362c"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -258px -380px
+        damagebox -8 -5 3 31 10 91
+        event "play sound" "R_MW_TORNADO"
+        event "play sound" "TORNADO_CAST"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -259px -380px
+        damagebox -8 -5 -5 31 10 99
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -259px -380px
+        damagebox -18 -5 -7 41 10 95
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -259px -380px
+        damagebox -18 -5 -7 41 10 95
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -260px -380px
+        damagebox -8 -5 3 44 10 64
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -261px -380px
+        damagebox -16 -5 -7 50 10 81
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -261px -380px
+        damagebox -18 -5 -5 51 10 80
+        event "set flag" 1
+        event "offset" "delay cancel" 0 0 0
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 76
+        offset -261px -380px
+        damagebox -18 -5 -5 52 10 79
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_back_dust02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_back_dust01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_back_glow.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_eff02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_eff03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_eff01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/attornado/tornado_cast_dust.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

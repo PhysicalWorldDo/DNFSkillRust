@@ -1,0 +1,1870 @@
+namespace extension
+
+motion "character/thief/animation/shadowpierce01_body.ani" schema 1 {
+    source "character/thief/animation/shadowpierce01_body.ani"
+    source-sha256 "81b5a84055349a5b5eaf667ce6c49a343adbd3125c808ae41640f5dc938fc200"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 12
+        offset -238px -327px
+        damagebox -23 -5 -8 42 10 106
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -31 -5 -8 45 10 100
+    }
+    frame 2 {
+        time 110ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -272px -326px
+        rotation -0.6981316rad
+        damagebox 1 -5 -7 39 10 118
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 86
+        offset -187px -327px
+        hitbox -23 -20 0 108 40 118
+        damagebox 30 -5 -9 50 10 102
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -187px -327px
+        hitbox 0 -20 -2 175 40 116
+        damagebox 67 -5 -8 48 10 81
+        event "play sound" "TF_ASTRIKE_1ATK"
+        event "shake" {
+            field "time" 120
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "throw dagger" 142 0 56
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -187px -327px
+        damagebox 61 -5 -8 50 10 75
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -187px -327px
+        damagebox 53 -5 -8 61 10 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifenormal03.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifenormal02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifedodge03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifedodge02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifenormal01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_knifedodge01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce01_attacknormal.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowpierce04_body.ani" schema 1 {
+    source "character/thief/animation/shadowpierce04_body.ani"
+    source-sha256 "680590d11b905a1d773f5e8260316b025963a5d0c07282891664173b9a407fcc"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -210px -327px
+        damagebox 27 -5 -10 58 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -210px -327px
+        damagebox 29 -5 -10 58 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -210px -327px
+        damagebox 25 -5 -11 73 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -210px -327px
+        event "play sound" "SHADOW_PIERCE_DASH"
+    }
+    frame 4 {
+        time 740ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce04_knifenormal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce04_knifedodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce04_dust.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce04_smoke.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/shadowpierce05_body.ani" schema 1 {
+    source "character/thief/animation/shadowpierce05_body.ani"
+    source-sha256 "8d5da1d72ec414145a26f118e0438e5052ee80a90f60a7c29ce899611e071cd0"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -238px -278px
+    }
+    frame 1 {
+        time 110ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -217px -272px
+        event "shake" {
+            field "time" 100
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "pull dagger" 15 0 2
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -216px -272px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -222px -327px
+        hitbox -17 -30 2 234 60 96
+        event "play sound" "R_SHADOW_PIERCE_SWISH"
+        event "play sound" "R_TF_SHADOW_PIERCE"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "play finish sound" 32 0 -26
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -222px -327px
+        hitbox 0 -30 0 217 60 98
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -222px -327px
+    }
+    frame 6 {
+        time 400ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -222px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_knifenormal02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_knifedodge02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_smoke1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_knifenormal01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_knifedodge01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_pickup1.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_pickup2.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_smoke2.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_shock.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_atk2.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_smoke3.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_dust2.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_atk1.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_blood.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer14" {
+        order 14
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_glow.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer15" {
+        order 15
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce05_dust.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+}
+
+motion "character/thief/animation/shadowpierce06_body.ani" schema 1 {
+    source "character/thief/animation/shadowpierce06_body.ani"
+    source-sha256 "7425f88aef4e7fe4190dd02d3cd2d58060598bf6e4ff33ffa388d9a3c1c27148"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -209px -327px
+        hitbox -19 -35 -3 286 70 78
+        event "play sound" "R_SHADOW_PIERCE_SWISH"
+        event "offset" "chainReactionOn" 0 0 0
+        event "shake" {
+            field "time" 150
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -215px -327px
+        hitbox 0 -35 -3 267 70 78
+        event "offset" "release hold" 35 0 -4
+    }
+    frame 2 {
+        time 420ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -215px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_knifenormal02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_knifenormal01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_newlayer.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_smoke1.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_dust2.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_dust.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_smoke2.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_smoke3.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_attack.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_glow1.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_blood1.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_blood2.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpierce06_glow2.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+}
+
+motion "character/thief/animation/shadowpierce07_body.ani" schema 1 {
+    source "character/thief/animation/shadowpierce07_body.ani"
+    source-sha256 "a562ec9c197a1d577862d3458f9b1edf5b467bbe66bb7fd0bb4b3f0ebaf94055"
+    frame 0 {
+        time 740ms
+        event "play sound" "SHADOW_PIERCE_DASH"
+    }
+}
+
+motion "character/thief/animation/shadowpiercecpshadow_body.ani" schema 1 {
+    source "character/thief/animation/shadowpiercecpshadow_body.ani"
+    source-sha256 "66acb7647e101740601110b543414e33798a5e512e6f3a78aa043884ccd62c93"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 130
+        offset -266px -223px
+        scale -1 1
+        alpha 0.4980392156862745
+        event "rgba" 0 0 0 127
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 121
+        offset -266px -223px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 122
+        offset -266px -223px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 123
+        offset -266px -223px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 124
+        offset -266px -223px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 124
+        offset -266px -223px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -320px -265px
+        scale -1 1
+        alpha 0.4980392156862745
+        event "rgba" 0 0 0 127
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -330px -265px
+        scale -1 1
+        alpha 0.24705882352941178
+        event "rgba" 0 0 0 63
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -330px -265px
+        scale -1 1
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/cp/shadowpiercecpshadow_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/cp/shadowpiercecpshadow_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/cp/shadowpiercecpshadow_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/shadowpiercefinish_16.ani" schema 1 {
+    source "character/thief/animation/shadowpiercefinish_16.ani"
+    source-sha256 "dbbfe3b1387388f547baeb76a070ac289c10097fb2c057bc45f06ecae8a71112"
+    frame 0 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        alpha 1
+        event "rgba" 96 71 71 255
+        hitbox -20 -20 0 140 40 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        alpha 1
+        event "rgba" 132 117 117 255
+        hitbox -20 -20 0 140 40 100
+        event "play sound" "R_TF_SHADOW_PIERCE"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 350
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "pull dagger" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        hitbox -20 -20 0 140 40 100
+        event "play sound" "R_SHADOW_PIERCE_SWISH"
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+        event "offset" "chainReactionOn" 0 0 0
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -238px -327px
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -238px -327px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        hitbox -20 -20 0 220 40 100
+        event "play sound" "R_SHADOW_PIERCE_SWISH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 70
+            field "out time" 120
+            field "max alpha" 76
+            field "rgb" 139 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "release hold" 0 0 0
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+        hitbox -20 -20 0 220 40 100
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+        hitbox -20 -20 0 220 40 100
+    }
+    frame 10 {
+        time 500ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_00.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_01.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_02.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_03.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_04.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_05.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_06.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer7" {
+        order 7
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_07.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer8" {
+        order 8
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_08.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_09.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_10.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer11" {
+        order 11
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_11.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer12" {
+        order 12
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_12.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer13" {
+        order 13
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_13.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer14" {
+        order 14
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_14.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_15.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_17.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_18.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_19.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_20.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_21.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_22.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_23.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_24.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_25.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_26.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer26" {
+        order 26
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_27.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer27" {
+        order 27
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_28.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer28" {
+        order 28
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_29.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer29" {
+        order 29
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_30.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer30" {
+        order 30
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_31.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer31" {
+        order 31
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_32.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer32" {
+        order 32
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_33.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer33" {
+        order 33
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_34.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer34" {
+        order 34
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_35.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer35" {
+        order 35
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_36.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer36" {
+        order 36
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_37.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer37" {
+        order 37
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_38.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer38" {
+        order 38
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_39.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer39" {
+        order 39
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_40.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer40" {
+        order 40
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_41.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer41" {
+        order 41
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_42.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer42" {
+        order 42
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_43.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer43" {
+        order 43
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_44.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer44" {
+        order 44
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_45.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer45" {
+        order 45
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_46.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer46" {
+        order 46
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_47.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer47" {
+        order 47
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_48.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer48" {
+        order 48
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercefinish_49.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+}
+
+motion "character/thief/animation/shadowpiercejumpmove_body.ani" schema 1 {
+    source "character/thief/animation/shadowpiercejumpmove_body.ani"
+    source-sha256 "0bf10f5a87d0da89c93faa94ecb8be2a1edbce4b0cb4d60ae818213ce4b6c6a6"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -346px
+        event "play sound" "SHADOW_PIERCE_DASH"
+    }
+    frame 1 {
+        time 740ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpiercejumpmove_knifenormal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpiercejumpmove_knifedodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpiercejumpmove_smoke.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowpiercejumpthrow_body.ani" schema 1 {
+    source "character/thief/animation/shadowpiercejumpthrow_body.ani"
+    source-sha256 "0df7a116ab3fc95cb682379cf07be88ea8f090b4b3e52d6c2f5635c8dd6e7c13"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -248px -292px
+        damagebox -20 -10 48 35 20 69
+        damagebox -37 -10 -10 64 20 57
+        damagebox -58 -10 94 40 20 17
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -248px -292px
+        hitbox -2 -15 31 75 30 90
+        damagebox -19 -10 0 98 20 99
+        damagebox -62 -10 0 52 20 43
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -248px -292px
+        hitbox 18 -15 25 59 30 81
+        damagebox -20 -10 6 85 20 85
+        damagebox -61 -10 7 67 20 41
+        damagebox -36 -10 92 48 20 25
+        damagebox -19 -10 0 98 20 99
+        damagebox -62 -10 0 52 20 43
+        event "play sound" "SHADOW_PIERCE_THROW"
+        event "offset" "jump throw" 77 0 37
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -248px -292px
+        hitbox 22 -15 25 51 30 67
+        damagebox -35 -9 44 55 19 77
+        damagebox -50 -10 7 71 20 38
+        damagebox -19 -10 0 98 20 99
+        damagebox -62 -10 0 52 20 43
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 58
+        offset -248px -292px
+        damagebox -35 -9 42 55 19 77
+        damagebox -58 -10 7 82 20 37
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/shadowpiercejumpthrow_effect.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "character/thief/animation/shadowpierceteleport_03.ani" schema 1 {
+    source "character/thief/animation/shadowpierceteleport_03.ani"
+    source-sha256 "e2a111a53f45c477d471eb2a7dfeecbbef27620d56e8bd9afa2b8c477143015a"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_10.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleport_12.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}
+
+motion "character/thief/animation/shadowpierceteleportair_00.ani" schema 1 {
+    source "character/thief/animation/shadowpierceteleportair_00.ani"
+    source-sha256 "838ccda3bfd0212451001a3b510ac12415a290b2c5580b17fa31d0ff1b5edd69"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -238px -327px
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -238px -327px
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleportair_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleportair_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpierceteleportair_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowpiercethrow_10.ani" schema 1 {
+    source "character/thief/animation/shadowpiercethrow_10.ani"
+    source-sha256 "10b5f0ed34a902352bf7da4df728dbf33d9516644e766c195808a524c596feb3"
+    frame 0 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -29 -5 10 40 10 60
+        damagebox -49 -5 70 60 10 20
+        damagebox -29 -5 -8 20 10 18
+        damagebox 31 -5 -8 8 10 18
+        damagebox 11 -5 10 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -252px -327px
+        damagebox -23 -5 28 57 10 40
+        damagebox -43 -5 68 60 10 20
+        damagebox -43 -5 8 40 10 20
+        damagebox 17 -5 -6 17 10 34
+        damagebox -43 -5 -6 20 10 14
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -244px -327px
+        damagebox 10 -5 49 40 10 60
+        damagebox 10 -5 -3 20 10 52
+        damagebox 50 -5 69 6 10 20
+        damagebox -10 -5 69 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -246px -324px
+        damagebox -9 -5 48 40 10 60
+        damagebox -29 -5 28 40 10 20
+        damagebox -9 -5 -2 20 10 30
+        damagebox 31 -5 68 4 10 20
+        damagebox -29 -5 48 20 10 40
+        damagebox -29 -5 -2 20 10 10
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        damagebox 26 -5 12 40 10 60
+        damagebox -34 -5 -8 40 10 20
+        damagebox 26 -5 -8 20 10 20
+        damagebox 66 -5 32 19 10 20
+        damagebox 6 -5 32 20 10 20
+        damagebox -14 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "throw dagger" 142 0 56
+        event "play sound" "SHADOW_PIERCE_THROW"
+        event "play sound" "TF_ASTRIKE_1ATK"
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -238px -327px
+        damagebox 6 -5 7 60 10 40
+        damagebox 6 -5 47 61 10 20
+        damagebox -34 -5 -8 40 10 15
+        damagebox 26 -5 -8 20 10 15
+        damagebox -14 -5 7 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+        damagebox 6 -5 8 60 10 40
+        damagebox 6 -5 48 61 10 20
+        damagebox -34 -5 -8 40 10 16
+        damagebox 26 -5 -8 20 10 16
+        damagebox -14 -5 8 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+        damagebox 6 -5 8 60 10 40
+        damagebox 6 -5 48 61 10 20
+        damagebox -34 -5 -8 40 10 16
+        damagebox 26 -5 -8 20 10 16
+        damagebox -14 -5 8 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_00.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_01.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_02.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_03.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_04.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_05.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_06.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_07.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_11.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_12.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_13.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_14.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_15.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_16.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_17.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_18.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_19.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_20.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_21.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_22.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrow_23.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+}
+
+motion "character/thief/animation/shadowpiercethrowair_10.ani" schema 1 {
+    source "character/thief/animation/shadowpiercethrowair_10.ani"
+    source-sha256 "09b4f205e2bd7a10ceae38b1cf16100a90348160dfb9ea8d15302dd05b47e7e6"
+    frame 0 {
+        time 144ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -244px -292px
+    }
+    frame 1 {
+        time 72ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -244px -292px
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -244px -292px
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -244px -292px
+        event "play sound" "SHADOW_PIERCE_THROW"
+        event "play sound" "TF_ASTRIKE_1ATK"
+        event "offset" "throw dagger" 77 0 2
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 58
+        offset -244px -292px
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 72ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -244px -292px
+    }
+    frame 6 {
+        time 96ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -244px -292px
+    }
+    frame 7 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -244px -292px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_00.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_01.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_02.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_03.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_04.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_05.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_06.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_07.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer10" {
+        order 10
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_11.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer11" {
+        order 11
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_12.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer12" {
+        order 12
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_13.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer13" {
+        order 13
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_14.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer14" {
+        order 14
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_15.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer15" {
+        order 15
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_16.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer16" {
+        order 16
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_17.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer17" {
+        order 17
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_18.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowpierce/new/shadowpiercethrowair_19.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}

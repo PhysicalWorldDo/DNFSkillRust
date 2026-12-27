@@ -1,0 +1,99 @@
+namespace extension
+
+motion "character/mage/atanimation/teleport1.ani" schema 1 {
+    source "character/mage/atanimation/teleport1.ani"
+    source-sha256 "89922bb0a18c18e9f2a97509c4a0e10ec56cbe3917281f26119fc73c47c5c812"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 45
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "TELEPORT_ACT"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 46
+        offset -248px -406px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 46
+        offset -248px -412px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atteleport/move/02_line_dodge.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/atanimation/teleport2.ani" schema 1 {
+    source "character/mage/atanimation/teleport2.ani"
+    source-sha256 "6646e49ccf304921d07421e94a4f04db375cb3b132df5df4d4a201b7e837f03e"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 48
+        offset -248px -405px
+        damagebox -11 -5 27 24 10 85
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 49
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 50
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 50
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 50
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atteleport/arrival/00_ground_dodge.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atteleport/arrival/01_smokeback_normal.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atteleport/arrival/03_smokefront_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atteleport/arrival/02_line_dodge.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

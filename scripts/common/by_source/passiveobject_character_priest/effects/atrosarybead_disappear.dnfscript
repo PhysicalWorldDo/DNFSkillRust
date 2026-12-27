@@ -1,0 +1,43 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/atrosarybead/disappear/disappear.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atrosarybead/disappear/disappear.ani"
+    source-sha256 "8da4e8601d4fed4fb3b9b0e8ede7dcb085140a34925142a9c2e81fc5037fc663"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Weapon/rosary/pg_rosary2600d.img" 0
+        offset -250px -250px
+        scale 1.02 1
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 1 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/atrosarybead/disappear/disappeareffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/atrosarybead/disappear/disappeareffect.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atrosarybead/disappear/disappeareffect.ani"
+    source-sha256 "cc54a45d6d621845f7aa876d6120475a70c1b755c7c8102011166adc34881201"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATRosaryShooting/RosaryShooting.img" 11
+        offset -40px -38px
+        alpha 0.49411764705882355
+        event "rgba" 10 201 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATRosaryShooting/RosaryShooting.img" 10
+        offset -39px -37px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

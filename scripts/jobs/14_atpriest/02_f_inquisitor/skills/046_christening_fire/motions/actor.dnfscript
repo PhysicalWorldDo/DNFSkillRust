@@ -1,0 +1,315 @@
+namespace extension
+
+motion "character/priest/atanimation/flameofbaptism_body.ani" schema 1 {
+    source "character/priest/atanimation/flameofbaptism_body.ani"
+    source-sha256 "fb47292e3eb8cc964938a6efbb007e41373f9e58156fff2e218e17b470302243"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -26 -5 -3 53 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_FLAME_BAPTISM_01"
+        event "play sound" "FLAME_BAPTISM_SPLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -28 -5 -3 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -32 -5 -3 53 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 94
+        offset -241px -279px
+        damagebox -7 -5 8 55 10 95
+        event "damage type" "SUPERARMOR"
+        event "offset" "create flame object" 0 0 0
+    }
+    frame 4 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -240px -283px
+        damagebox -7 -5 8 76 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -250px -290px
+        scale -1 1
+        damagebox -57 -5 14 76 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 98
+        offset -274px -290px
+        damagebox -44 -5 14 57 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 99
+        offset -274px -289px
+        damagebox -44 -5 14 57 10 94
+        event "damage type" "SUPERARMOR"
+        event "offset" "FastEndTiming" 0 0 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -26 -5 -2 57 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -290px
+        damagebox -40 -5 -4 61 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -290px
+        damagebox -40 -5 -4 61 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 140
+        offset -250px -290px
+        damagebox -15 -5 -2 61 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 250
+            field "power" 3
+            field "only me" 0
+        }
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 141
+        offset -250px -290px
+        damagebox -35 -5 -4 61 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_FLAME_BAPTISM_02"
+    }
+    frame 13 {
+        time 480ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        damagebox -35 -5 -4 61 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/flameofbaptism_21.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/flameofbaptism_20.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/flameofbaptism_18.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/flameofbaptism_17.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/flameofbaptism_16.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/vpflameofbaptism_body.ani" schema 1 {
+    source "character/priest/atanimation/vpflameofbaptism_body.ani"
+    source-sha256 "4de1a3c448397b4d33bc32a5aed53d50efeea2fb43f1d08f8b5200de71f868cb"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -26 -5 -3 53 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_FLAME_BAPTISM_01"
+        event "play sound" "FLAME_BAPTISM_SPLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -28 -5 -3 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -32 -5 -3 53 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 94
+        offset -241px -279px
+        damagebox -7 -5 8 55 10 95
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "create flame object" 0 0 0
+    }
+    frame 4 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -240px -283px
+        damagebox -7 -5 8 76 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -250px -290px
+        scale -1 1
+        damagebox -57 -5 14 76 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 98
+        offset -274px -290px
+        damagebox -44 -5 14 57 10 94
+        event "damage type" "SUPERARMOR"
+        event "offset" "add back effect" 0 0 0
+    }
+    frame 7 {
+        time 66ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 99
+        offset -274px -289px
+        damagebox -44 -5 14 57 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -26 -5 -2 57 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -290px
+        damagebox -40 -5 -4 61 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -290px
+        damagebox -40 -5 -4 61 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 140
+        offset -250px -290px
+        damagebox -15 -5 -2 61 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 250
+            field "power" 7
+            field "only me" 0
+        }
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 141
+        offset -250px -290px
+        damagebox -35 -5 -4 61 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_FLAME_BAPTISM_02"
+        event "play sound" "FLAME_BAPTISM_FIRE"
+    }
+    frame 13 {
+        time 480ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        damagebox -35 -5 -4 61 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/vp/vpflameofbaptism_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/vp/vpflameofbaptism_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/vp/vpflameofbaptism_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/vp/vpflameofbaptism_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atflameofbaptism/vp/vpflameofbaptism_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

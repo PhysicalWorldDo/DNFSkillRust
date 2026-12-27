@@ -1,0 +1,107 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/aticearea/icerain/01_icebit_normal.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/aticearea/icerain/01_icebit_normal.[pvp].ani"
+    source-sha256 "d06c05d425b4a1d5eb660ccd3435bcf9b49deff45490df1bb3f33496fcc013ef"
+    frame 0 {
+        time 240ms
+        image "Character/Mage/Effect/ATIceArea/01_icebit_normal.img" 0
+        offset -49px -98px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "set flag" 1
+        event "play sound" "R_ICEAREA_ICE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/01_icebit_normal.img" 0
+        offset -49px -85px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/01_icebit_normal.img" 0
+        offset -49px -97px
+    }
+    frame 3 {
+        time 9999ms
+        image "Character/Mage/Effect/ATIceArea/01_icebit_normal.img" 0
+        offset -49px -97px
+        hitbox -14 -16 12 26 33 55
+        event "set flag" 2
+        event "play sound" "R_ICEAREA_FALL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/aticearea/icerain/02_icebit_dodge.ani"
+        kind add
+        layer-id 1
+    }
+}
+
+motion "passiveobject/character/mage/animation/aticearea/icerain/03_iceboom_dodge.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/aticearea/icerain/03_iceboom_dodge.[pvp].ani"
+    source-sha256 "dca7b0f508d984f1f7a504d208ba3e765b89525f5f27dc93ac98578fd72dda21"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 0
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -53 -10 -54 116 20 111
+        event "play sound" "R_ICEAREA_CRASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 1
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -52 -10 -51 101 20 102
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 2
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 3
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 4
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 5
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 6
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 380ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 7
+        offset -126px -121px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Effect/ATIceArea/03_iceboom_dodge.img" 7
+        offset -126px -121px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

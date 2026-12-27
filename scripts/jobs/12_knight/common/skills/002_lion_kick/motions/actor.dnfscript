@@ -1,0 +1,98 @@
+namespace extension
+
+motion "character/knight/animation/lionkickbody.ani" schema 1 {
+    source "character/knight/animation/lionkickbody.ani"
+    source-sha256 "b481e06c52143657ff7da4beb4ddea63097518b924711096969817a95ffd8051"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 182
+        offset -248px -382px
+        damagebox -21 -5 -2 67 10 76
+        event "play sound" "KN_LIONKICK"
+    }
+    frame 1 {
+        time 110ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 183
+        offset -249px -382px
+        damagebox 15 -5 -2 34 10 88
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 184
+        offset -249px -382px
+        hitbox 10 -19 -1 103 40 101
+        damagebox -17 -5 -3 98 10 95
+        event "play sound" "LIONKICK"
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create smoke" 40 0 0
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 185
+        offset -249px -382px
+        hitbox 10 -19 -1 103 40 101
+        damagebox -17 -5 -3 98 10 93
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -249px -382px
+        damagebox -16 -5 -3 96 10 91
+    }
+    frame 5 {
+        time 15ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -249px -382px
+        damagebox -16 -5 -3 96 10 91
+    }
+    frame 6 {
+        time 15ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -249px -382px
+        damagebox -16 -5 -3 96 10 91
+    }
+    frame 7 {
+        time 15ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -249px -382px
+        damagebox -16 -5 -3 96 10 91
+    }
+    frame 8 {
+        time 15ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -249px -382px
+        damagebox -16 -5 -3 96 10 91
+    }
+    frame 9 {
+        time 15ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 185
+        offset -249px -382px
+        damagebox -17 -5 -3 98 10 93
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 187
+        offset -249px -382px
+        damagebox -7 -5 -3 34 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/lionkick/body_floor.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lionkick/body_foot.ani"
+        kind add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,121 @@
+namespace extension
+
+motion "character/gunner/animation/dangerclose.ani" schema 1 {
+    source "character/gunner/animation/dangerclose.ani"
+    source-sha256 "b66302307695f813f34ce946f5c309d326fcd2f676e5a311d7aa162e4439aabc"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 38 10 133
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GN_DANGERCLOSE"
+        event "offset" "autoTarget" 0 0 0
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 1 -5 -3 32 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 5 -5 -5 74 10 151
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 5 -5 -5 74 10 151
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/dangerclose/castbody_01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/dangerclosevpready.ani" schema 1 {
+    source "character/gunner/animation/dangerclosevpready.ani"
+    source-sha256 "cef3a914462f479ea15d077947c0fc8f5af73f3191545c10cbaf238d671a4ec5"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 38 10 133
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GN_DANGERCLOSE"
+        event "offset" "autoTarget" 0 0 0
+        event "play sound" "DANGERCLOSE_TARGET"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 1 -5 -3 32 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/animation/dangerclosevpshoot.ani" schema 1 {
+    source "character/gunner/animation/dangerclosevpshoot.ani"
+    source-sha256 "8326d0560b0917a0c6e7faa4a96deefcd480a0ab379cc56b32cb0efcda521aad"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 5 -5 -5 74 10 151
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 5 -5 -5 74 10 151
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dangerclose/castbody_vp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

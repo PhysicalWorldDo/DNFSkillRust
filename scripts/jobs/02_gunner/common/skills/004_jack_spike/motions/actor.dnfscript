@@ -1,0 +1,55 @@
+namespace extension
+
+motion "character/gunner/animation/aerialknee.ani" schema 1 {
+    source "character/gunner/animation/aerialknee.ani"
+    source-sha256 "3d3b97485132cf6a8e8bf213ac5e94e4b2dc075f168931bb08d8c3c21a6e031c"
+    frame 0 {
+        time 250ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 155
+        offset -248px -375px
+        damagebox -7 -5 50 79 10 26
+        damagebox -24 -5 2 54 10 52
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GN_JACKSPIKE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 156
+        offset -248px -375px
+        hitbox 27 -19 38 36 38 88
+        hitbox -9 -19 17 49 38 55
+        damagebox -1 -5 53 49 10 50
+        damagebox 12 -5 2 20 10 50
+        event "play sound" "JACKSPIKE_SWING"
+        event "offset" "start slide" 0 0 0
+    }
+    frame 2 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 157
+        offset -248px -375px
+        hitbox 19 -19 38 45 38 87
+        damagebox -1 -5 53 49 10 50
+        damagebox 10 -5 4 20 10 48
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 158
+        offset -248px -375px
+        damagebox -3 -5 52 59 10 54
+        damagebox 8 -5 0 20 10 52
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 159
+        offset -248px -375px
+        damagebox -36 -5 -2 54 10 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/aerialkneekick.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

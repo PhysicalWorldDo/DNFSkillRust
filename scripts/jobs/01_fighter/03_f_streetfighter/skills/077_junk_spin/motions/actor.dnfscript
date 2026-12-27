@@ -1,0 +1,107 @@
+namespace extension
+
+motion "character/fighter/animation/junkspin.ani" schema 1 {
+    source "character/fighter/animation/junkspin.ani"
+    source-sha256 "3e188d8b0677b27e2194f9f96fb64e99b99c310f95716369fc3733d577d30017"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -242px -380px
+        scale -1 1
+        damagebox -31 -5 0 39 10 78
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 56
+        offset -256px -380px
+        damagebox -3 -5 0 35 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 60
+        offset -264px -380px
+        scale -1 1
+        damagebox -20 -5 0 37 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 39
+        offset -266px -380px
+        damagebox -18 -5 0 34 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -242px -380px
+        scale -1 1
+        damagebox -31 -5 0 39 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 56
+        offset -256px -380px
+        damagebox -3 -5 0 35 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 60
+        offset -264px -380px
+        scale -1 1
+        damagebox -20 -5 0 37 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 39
+        offset -266px -380px
+        damagebox -18 -5 0 34 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/junkspin/down2_normal.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/junkspin/down1_dodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/junkspin/up1_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/junkspin/up2_normal.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/junkspin/down3_normal.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 -1000
+    }
+}

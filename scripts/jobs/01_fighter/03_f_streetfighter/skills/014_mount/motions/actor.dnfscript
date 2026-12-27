@@ -1,0 +1,277 @@
+namespace extension
+
+motion "character/fighter/animation/mount.ani" schema 1 {
+    source "character/fighter/animation/mount.ani"
+    source-sha256 "68a271f4926f62a6209ffd7450ab08930a62f1c3053163c764a084a1a40ddb3a"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 103
+        offset -248px -380px
+        event "play sound" "FT_MOUNTAIN"
+    }
+}
+
+motion "character/fighter/animation/mountend.ani" schema 1 {
+    source "character/fighter/animation/mountend.ani"
+    source-sha256 "5595fd3f644754a7b9c79bba2e0ab293bd453bbf2f009474272547b090b51e9a"
+    frame 0 {
+        time 250ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 108
+        offset -248px -380px
+        event "play sound" "MOUNT_CHARGE"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 108
+        offset -248px -380px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 103
+        offset -248px -380px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 104
+        offset -248px -380px
+        event "play sound" "R_FT_MOUNTAIN_ATK"
+        event "play sound" "CV_HIT_FIN"
+        event "shake" {
+            field "time" 180
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "CreateLastShockWave" 60 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+}
+
+motion "character/fighter/animation/mountleft.ani" schema 1 {
+    source "character/fighter/animation/mountleft.ani"
+    source-sha256 "2236341b06fb3803e8d7902232ee37121f5f9f69ebc9fd4976d3147f6ba1be05"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 104
+        offset -248px -380px
+        event "play sound" "R_FT_MOUNTAIN_ATK"
+        event "play sound" "CV_HIT"
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 105
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/attackleft_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/attackleft_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/mountright.ani" schema 1 {
+    source "character/fighter/animation/mountright.ani"
+    source-sha256 "7b25638b650c3b1c357b76133d25d1b318dc8818ef761e5b1aece57b340a3326"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 107
+        offset -248px -380px
+        event "play sound" "R_FT_MOUNTAIN_ATK"
+        event "play sound" "CV_HIT"
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 108
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/attackright_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/attackright_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/mountspreadpoisonmove_body.ani" schema 1 {
+    source "character/fighter/animation/mountspreadpoisonmove_body.ani"
+    source-sha256 "efe51ec996396473345eee1655abfc72b7c0cc631a4a7a8a8d788e8cea0f394d"
+    frame 0 {
+        time 20ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 117
+        offset -248px -380px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 118
+        offset -248px -380px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 119
+        offset -248px -380px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "MOUNT_GRAB"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/poisonrigidty/mountendback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/poisonrigidty/mountendfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/mountspreadpoisonstart_body.ani" schema 1 {
+    source "character/fighter/animation/mountspreadpoisonstart_body.ani"
+    source-sha256 "acf2ebda9cc022e5dd404c99902e74e9487c4ef3fe84b7cdc869d9596530e183"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        hitbox -160 -50 -4 320 100 70
+        damagebox -10 -5 0 36 10 59
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MOUNT_POISON"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        hitbox -260 -85 0 520 170 90
+        damagebox -10 -5 0 36 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        hitbox -260 -85 0 520 170 90
+        damagebox -10 -5 0 36 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        hitbox -260 -85 0 520 170 90
+        damagebox -10 -5 0 36 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/mount/poisonrigidty/mountstartback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/mount/poisonrigidty/mountstartfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/mount/poisonrigidty/mountstartbottom_00.ani"
+        kind create-draw-only-object
+        args 0 1 -10000
+    }
+}
+
+motion "character/fighter/animation/mounttry.ani" schema 1 {
+    source "character/fighter/animation/mounttry.ani"
+    source-sha256 "eae308fcb2f3eb4160aa1cfa310b5bd359e8c884da1ccb2377c094e2cae6d8c9"
+    frame 0 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        hitbox -40 -25 1 100 50 73
+        damagebox -12 -5 0 39 10 30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/mount/try.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

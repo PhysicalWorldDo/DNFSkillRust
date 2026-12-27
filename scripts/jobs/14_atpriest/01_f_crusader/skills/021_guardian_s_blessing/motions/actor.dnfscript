@@ -1,0 +1,104 @@
+namespace extension
+
+motion "character/priest/atanimation/blessofprotectioncast_body.ani" schema 1 {
+    source "character/priest/atanimation/blessofprotectioncast_body.ani"
+    source-sha256 "3f1c133965416909532c013e412d0af693a1359db4853a379e2bb049a56daf13"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -6 25 10 115
+        event "play sound" "PW_BLESSPROTECTION"
+        event "play sound" "BLESSPROTECTION_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 117
+        offset -255px -290px
+        damagebox -9 -5 -6 25 10 112
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -6 25 10 115
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -6 25 10 115
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 116
+        offset -255px -290px
+        damagebox -9 -5 -6 25 10 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atblessofprotection/blessofprotectioncast_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/blessofprotectionstart_body.ani" schema 1 {
+    source "character/priest/atanimation/blessofprotectionstart_body.ani"
+    source-sha256 "c65e351d41d759ede0b97b5086ca85fa725150ada41a267ecb21c2974f69fc58"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -255px -290px
+        damagebox -8 -5 -6 24 10 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atblessofprotection/blessofprotectionstart_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atblessofprotection/start_sky.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}

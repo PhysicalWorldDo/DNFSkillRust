@@ -1,0 +1,66 @@
+namespace extension
+
+motion "character/fighter/atanimation/shouldercharge.ani" schema 1 {
+    source "character/fighter/atanimation/shouldercharge.ani"
+    source-sha256 "854e8050f4671d52f4e486ff74f869e68cebbe6d94b7e238c71e17b817f0deed"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -258px -329px
+        damagebox -27 -5 0 37 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CCRASH_MOVING"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -258px -329px
+        hitbox -36 -25 10 69 50 96
+        damagebox -36 -5 1 40 10 89
+        event "damage type" "SUPERARMOR"
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 109
+        offset -258px -329px
+        hitbox -2 -25 10 81 50 101
+        damagebox 0 -5 0 37 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CSANKO_SHOCK"
+        event "shake" {
+            field "time" 150
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "__CORRECTION_ATTACK_FRAME__" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 110
+        offset -258px -329px
+        hitbox -2 -25 10 79 50 101
+        damagebox -3 -5 1 37 10 96
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 110
+        offset -258px -329px
+        hitbox -2 -25 10 82 50 101
+        damagebox -3 -5 1 37 10 96
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 110
+        offset -258px -329px
+        hitbox -2 -25 10 81 50 101
+        damagebox -3 -5 1 37 10 96
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 110
+        offset -258px -329px
+        hitbox -2 -25 10 81 50 101
+        damagebox -3 -5 1 37 10 96
+    }
+}

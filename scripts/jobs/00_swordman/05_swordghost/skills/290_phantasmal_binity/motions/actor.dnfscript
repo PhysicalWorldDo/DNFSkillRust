@@ -1,0 +1,47 @@
+namespace legacy
+
+motion "character/swordman/animation/spiritconversion_body.ani" schema 1 {
+    source "character/swordman/animation/spiritconversion_body.ani"
+    source-sha256 "85ccc8185974c5a6340b1e816a8390b669cf5ed27e5bbfc9bc68c7177767c2b7"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 175
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SM_SPIRITCONVERSION_BS"
+        event "play sound" "SPIRIT_CONVERSION_BS"
+    }
+    frame 1 {
+        time 550ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 560ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SM_SPIRITCONVERSION_VS"
+        event "offset" "AppendBuff" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/spiritconversion/spiritconversionbuff_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/spiritconversion/spiritconversionbuff_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

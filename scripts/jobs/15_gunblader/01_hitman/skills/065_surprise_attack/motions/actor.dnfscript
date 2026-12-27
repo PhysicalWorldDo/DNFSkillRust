@@ -1,0 +1,62 @@
+namespace extension
+
+motion "character/gunblader/animation/suddenstrikeattack_body.ani" schema 1 {
+    source "character/gunblader/animation/suddenstrikeattack_body.ani"
+    source-sha256 "7c1eba04b03aca8401e4951846e58914bbf4856511dbb553ab91fee384e5fd35"
+    frame 0 {
+        time 500ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -197px -253px
+        rotation 0.785398rad
+        damagebox -35 -5 0 77 10 72
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_CUVERINGFIRE_STANDING_SMG"
+        event "shake" {
+            field "time" 500
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "CreateShootingGunEffect" 72 0 66
+        event "offset" "CreateDummyAttackBox" 72 0 66
+    }
+}
+
+motion "character/gunblader/animation/suddenstrikeend_body.ani" schema 1 {
+    source "character/gunblader/animation/suddenstrikeend_body.ani"
+    source-sha256 "0c855ae3de671c5d414a52bca295e9b37b7235c457b621ef2f77a485bd38aa26"
+    frame 0 {
+        time 240ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 150
+        offset -221px -310px
+        damagebox -17 -5 -12 42 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+        event "offset" "HelixDiveEnableCancelAfterDelay" 0 0 0
+        event "offset" "EnableCancelAfterDelayAlphaStrike" 0 0 0
+    }
+}
+
+motion "character/gunblader/animation/suddenstrikeready_body.ani" schema 1 {
+    source "character/gunblader/animation/suddenstrikeready_body.ani"
+    source-sha256 "fdea56a2adde28f1a775f98d6115a6d12ecde534a3885b1c2c4d55397b476604"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -206px -288px
+        rotation 0.2617993rad
+        damagebox 4 -5 -11 34 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GB_SUDDEN_STRIKE"
+        event "play sound" "SUDDENSTRIKE_SLIDE"
+        event "offset" "CreateReadyDustEffect" 50 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -194px -273px
+        rotation 0.5235987rad
+        damagebox 6 -5 -26 36 10 113
+        event "damage type" "SUPERARMOR"
+    }
+}

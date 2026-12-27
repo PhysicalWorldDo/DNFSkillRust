@@ -1,0 +1,35 @@
+namespace extension
+
+sound "FT_VO_JOINT_SMASH_01_B" schema 1 {
+  voice "sounds/char/fighter/ft_vo_joint_smash_01_b.ogg"
+}
+
+sound "FT_VO_JOINT_SMASH_01_C" schema 1 {
+  voice "sounds/char/fighter/ft_vo_joint_smash_01_c.ogg"
+}
+
+sound "JOINTSMASH_ELBOW" schema 1 {
+  file "sounds/char/fighter/effect/jointsmash_elbow.ogg"
+}
+
+sound "JOINTSMASH_KNEE" schema 1 {
+  file "sounds/char/fighter/effect/jointsmash_knee.ogg"
+}
+
+sound "JOINTSMASH_MOVE" schema 1 {
+  file "sounds/char/fighter/effect/jointsmash_move.ogg"
+}
+
+sound "RG_FT_VO_JOINT_SMASH_01" schema 1 {
+  program "RG_FT_VO_JOINT_SMASH_01"
+  choice "FT_DESTRUCTION_01" 33
+  choice "FT_VO_JOINT_SMASH_01_B" 34
+  choice "FT_VO_JOINT_SMASH_01_C" 33
+}
+
+sound "RG_FT_VO_JOINT_SMASH_02" schema 1 {
+  program "RG_FT_VO_JOINT_SMASH_01"
+  choice "FT_DESTRUCTION_03" 33
+  choice null 34
+  choice null 33
+}

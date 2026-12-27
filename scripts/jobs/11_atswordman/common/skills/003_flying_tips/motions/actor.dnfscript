@@ -1,0 +1,108 @@
+namespace extension
+
+motion "character/swordman/atanimation/siryun.ani" schema 1 {
+    source "character/swordman/atanimation/siryun.ani"
+    source-sha256 "a18f12eff88dcfe46ae5afd228bd2a5e1658e8fd607b3dced05143f67d77a1f5"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 64
+        offset -248px -379px
+        damagebox -28 -5 11 40 10 40
+        damagebox -28 -5 51 58 10 20
+        damagebox -28 -5 -5 20 10 16
+        damagebox 12 -5 -5 18 10 36
+        damagebox -8 -5 71 20 10 20
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -248px -379px
+        damagebox -9 -5 4 40 10 60
+        damagebox -29 -5 -5 20 10 49
+        damagebox 31 -5 -5 10 10 29
+        event "play sound" "SW_SIRYUN"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 66
+        offset -248px -379px
+        damagebox 32 -5 25 32 10 40
+        damagebox -28 -5 5 80 10 20
+        damagebox -28 -5 -4 20 10 9
+        damagebox 12 -5 -4 40 10 9
+        damagebox 12 -5 25 20 10 20
+        event "play sound" "SIRYUN_01"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -248px -379px
+        damagebox 33 -5 26 31 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -248px -379px
+        damagebox 33 -5 27 31 10 40
+        damagebox -27 -5 7 80 10 20
+        damagebox -27 -5 -5 20 10 12
+        damagebox 13 -5 -5 20 10 12
+        damagebox 13 -5 27 20 10 20
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -248px -379px
+        damagebox 33 -5 26 34 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -248px -379px
+        damagebox 11 -5 4 60 10 60
+        damagebox -29 -5 -5 20 10 9
+        damagebox 31 -5 -5 20 10 9
+        damagebox -29 -5 4 40 10 20
+        event "play sound" "SIRYUN_02"
+        event "set flag" 1
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -248px -379px
+        damagebox 12 -5 5 60 10 40
+        damagebox 12 -5 45 61 10 20
+        damagebox -28 -5 -5 20 10 10
+        damagebox 32 -5 -5 20 10 10
+        damagebox -28 -5 5 40 10 20
+        event "offset" "EnableHermitTripleStep" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -248px -379px
+        damagebox 12 -5 3 60 10 40
+        damagebox 32 -5 43 42 10 20
+        damagebox -28 -5 -5 20 10 8
+        damagebox 32 -5 -5 20 10 8
+        damagebox -28 -5 3 40 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsiryun/siryunattack_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

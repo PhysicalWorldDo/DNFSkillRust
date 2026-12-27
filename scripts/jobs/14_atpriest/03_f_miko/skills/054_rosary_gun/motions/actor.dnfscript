@@ -1,0 +1,64 @@
+namespace extension
+
+motion "character/priest/atanimation/rosaryshooting_jump.ani" schema 1 {
+    source "character/priest/atanimation/rosaryshooting_jump.ani"
+    source-sha256 "bdfe4b89567f55947ced9f96f41832116e4ca42424a0da68bd4086ff9c2c1f31"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 126
+        offset -216px -290px
+        damagebox -9 -5 15 50 10 93
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 127
+        offset -216px -290px
+        damagebox -13 -5 28 44 10 97
+        event "play sound" "R_PW_ROSARY_SHOOTING"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 129
+        offset -216px -290px
+        damagebox -27 -5 -2 55 10 99
+        event "offset" "shootstart" 0 0 0
+    }
+    frame 3 {
+        time 1000000ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 130
+        offset -216px -290px
+        damagebox -24 -5 -2 54 10 103
+    }
+}
+
+motion "character/priest/atanimation/rosaryshooting_stand.ani" schema 1 {
+    source "character/priest/atanimation/rosaryshooting_stand.ani"
+    source-sha256 "c6e19c5df32a16dab356cc177a6b86305710fe7b47ddf89ec3eb641762b2d9ab"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -24 -5 -4 37 10 110
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -37 -5 -4 41 10 114
+        event "play sound" "R_PW_ROSARY_SHOOTING"
+        event "offset" "SkillUIUXAdditionalInput" -35 0 24
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -19 -5 -4 39 10 110
+        event "offset" "shootstart" 0 0 0
+    }
+    frame 3 {
+        time 10000ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -20 -5 -4 38 10 110
+    }
+}

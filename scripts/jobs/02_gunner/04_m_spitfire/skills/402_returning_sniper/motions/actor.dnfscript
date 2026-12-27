@@ -1,0 +1,195 @@
+namespace extension
+
+motion "character/gunner/animation/returnedsniper_end_body.ani" schema 1 {
+    source "character/gunner/animation/returnedsniper_end_body.ani"
+    source-sha256 "4662c86650f7f92cee309eb487c876d6a714b62d2208a74782e1eef560cbd577"
+    frame 0 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+        damagebox -17 -5 0 58 10 61
+        event "damage type" "SUPERARMOR"
+        event "offset" "c4 cancel" 140 0 -26
+    }
+}
+
+motion "character/gunner/animation/returnedsniper_start_body.ani" schema 1 {
+    source "character/gunner/animation/returnedsniper_start_body.ani"
+    source-sha256 "09821f85c3db77dfb51c42d0f0f28b99413eb6e0f8482f12540a9c595ee06abc"
+    frame 0 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+        damagebox -17 -5 0 58 10 61
+        damagebox -17 -5 0 58 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/returnedsniper_radioappear1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/returnedsniper_radioappear2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/animation/returnedsnipervpbodyshoot_body.ani" schema 1 {
+    source "character/gunner/animation/returnedsnipervpbodyshoot_body.ani"
+    source-sha256 "170b740bb83c9d8494f5a290eb9f28490b6e89e8ec05e361c55ef0871f442f7e"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 13
+        offset -248px -375px
+        damagebox -22 -5 -9 45 10 136
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 1000
+            field "out time" 0
+            field "max alpha" 200
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 14
+        offset -248px -375px
+        damagebox -22 -5 -9 45 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 38 10 133
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 194
+        offset -248px -375px
+        damagebox 1 -5 -3 32 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+        event "offset" "call sniper" 112 0 31
+        event "play sound" "SNIPING_RETURNED_BLACKHOVER_CAST"
+    }
+    frame 6 {
+        time 240ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 196
+        offset -248px -375px
+        damagebox 5 -5 -5 62 10 152
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 193
+        offset -248px -375px
+        damagebox -16 -5 -5 38 10 133
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body.img" 13
+        offset -248px -375px
+        damagebox -22 -5 -9 45 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_09.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_13.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/returnedsniper/vp/body/returnedsnipervpbodyshoot_10.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

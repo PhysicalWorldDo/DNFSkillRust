@@ -1,0 +1,226 @@
+namespace extension
+
+motion "character/fighter/atanimation/atthundercannon_body.ani" schema 1 {
+    source "character/fighter/atanimation/atthundercannon_body.ani"
+    source-sha256 "f6f9688359c3ec42d98d75a54e0299dc2def5a71c8bc12eff70d476ee4b90c55"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -346px -329px
+        hitbox -80 -30 -10 150 60 90
+        damagebox -29 -5 -8 58 10 69
+        event "damage type" "NORMAL"
+        event "play sound" "THUNDERCANNON_EXP"
+        event "play sound" "R_MF_THUNDERCANNON"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -346px -329px
+        damagebox -29 -5 -8 58 10 69
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 20
+            field "stay time" 160
+            field "out time" 250
+            field "max alpha" 20
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "Create Cannon" 18 0 0
+    }
+    frame 2 {
+        time 500ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 160
+        offset -346px -329px
+        damagebox -29 -5 -8 58 10 69
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 330
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_back09.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_back10.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_front12.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_front13.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_front14.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthundercannon/atthundercannon_front15.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/fighter/atanimation/atthundercannon_ready_body.ani" schema 1 {
+    source "character/fighter/atanimation/atthundercannon_ready_body.ani"
+    source-sha256 "f452a29ab67cfbfcd9215b1daca5c6738d9e262be9240b35d36e69957e767eeb"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+        event "play sound" "THUNDERCANNON_CAST"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 152
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 153
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 153
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 153
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 153
+        offset -246px -329px
+        damagebox -38 -5 -5 59 10 74
+        damagebox -38 -5 -5 59 10 74
+        event "damage type" "NORMAL"
+    }
+}

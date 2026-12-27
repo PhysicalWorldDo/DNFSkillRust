@@ -1,0 +1,118 @@
+namespace legacy
+
+motion "character/swordman/animation/releasewavebody_00.ani" schema 1 {
+    source "character/swordman/animation/releasewavebody_00.ani"
+    source-sha256 "58354cb5dc730c4d476085782ed77f2d864f8647760eb646a1e8918ebac0fc9e"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+        damagebox -12 -5 0 42 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SM_VO_RELEASE_WAVE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 132
+        offset -232px -333px
+        damagebox -17 -5 0 42 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 133
+        offset -222px -333px
+        damagebox -13 -5 0 24 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Passive Object" 0 0 0
+        event "offset" "create front effect" 0 0 0
+        event "offset" "create back effect" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 134
+        offset -222px -333px
+        damagebox -14 -5 0 24 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 135
+        offset -222px -333px
+        damagebox -14 -5 0 24 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 136
+        offset -222px -333px
+        damagebox -14 -5 0 24 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 300ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+        damagebox -14 -5 0 24 10 110
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/animation/releasewavedashbody_00.ani" schema 1 {
+    source "character/swordman/animation/releasewavedashbody_00.ani"
+    source-sha256 "354af9b9656599f923827ec04214ae5522104102660822dea96d95b8adecd0ae"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        damagebox 4 -5 0 46 10 78
+        event "play sound" "RELEASE_WAVE_ELECTRIC_DASH"
+        event "play sound" "SM_VO_RELEASE_WAVE_02"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        hitbox -206 -120 -77 320 240 230
+        damagebox 12 -5 4 63 10 53
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create Dash Effect" 0 0 0
+        event "offset" "move" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        damagebox 4 -5 0 46 10 78
+    }
+}
+
+motion "character/swordman/animation/releasewaveready.ani" schema 1 {
+    source "character/swordman/animation/releasewaveready.ani"
+    source-sha256 "bd8728a50496d87b22588bbba2dbbd6b6943daf8ab5b0c77c568bda510c93133"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 128
+        offset -232px -333px
+        damagebox -13 -5 0 46 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 129
+        offset -232px -333px
+        damagebox -13 -5 0 46 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 130
+        offset -232px -333px
+        damagebox -13 -5 0 46 10 89
+        event "damage type" "SUPERARMOR"
+    }
+}

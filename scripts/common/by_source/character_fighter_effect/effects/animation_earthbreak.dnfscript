@@ -1,0 +1,47 @@
+namespace extension
+
+motion "character/fighter/effect/animation/earthbreak/earthbreakjump_00.ani" schema 1 {
+    source "character/fighter/effect/animation/earthbreak/earthbreakjump_00.ani"
+    source-sha256 "634732b8dc1415952cb11d361c85237015fd0e6043f280d927e6a76c05459469"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 4
+        offset -248px -380px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -380px
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -380px
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -380px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -248px -380px
+        event "interpolation" 1
+    }
+}
+
+motion "character/fighter/effect/animation/earthbreak/earthbreakstomp_00.ani" schema 1 {
+    source "character/fighter/effect/animation/earthbreak/earthbreakstomp_00.ani"
+    source-sha256 "ad5b3b79f52dcd23494232d9ef383f093e1d3d0a5dd6473c87b75908e04c046d"
+    frame 0 {
+        time 480ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        event "shake" {
+            field "time" 180
+            field "power" 3
+            field "only me" 1
+        }
+    }
+}

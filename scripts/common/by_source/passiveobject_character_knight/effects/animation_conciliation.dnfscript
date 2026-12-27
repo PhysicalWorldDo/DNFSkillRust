@@ -1,0 +1,56 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/conciliation/conciliation_c_floor01.[pvp].ani" schema 1 {
+    source "passiveobject/character/knight/animation/conciliation/conciliation_c_floor01.[pvp].ani"
+    source-sha256 "e0f9adcb7ca233f6a0072554f373b5863c9395994b211336780045b991bccbaa"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/Conciliation/Floor02.img" 0
+        offset -431px -416px
+        hitbox -220 -50 0 440 100 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/Conciliation/Floor02.img" 1
+        offset -431px -416px
+        hitbox -220 -50 0 440 100 100
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Knight/Effect/Conciliation/Floor02.img" 2
+        offset -431px -416px
+        hitbox -220 -50 0 440 100 100
+    }
+    frame 3 {
+        time 800ms
+        image "Character/Knight/Effect/Conciliation/Floor02.img" 2
+        offset -431px -416px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Effect/Conciliation/Floor02.img" 2
+        offset -431px -416px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 5 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/conciliation/conciliation_c_floor02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/conciliation/conciliation_c_floor03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

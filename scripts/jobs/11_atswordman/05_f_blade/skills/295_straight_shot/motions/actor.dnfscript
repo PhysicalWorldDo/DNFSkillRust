@@ -1,0 +1,533 @@
+namespace extension
+
+motion "character/swordman/atanimation/straightshotattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/straightshotattack_body.ani"
+    source-sha256 "98fd750419d59318bbb5df0dd256b2c8e9d727bfb80358a149e054252b2fb9f6"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 222
+        offset -277px -382px
+        damagebox -39 -5 -4 101 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_STRAIGHTSHOT_02"
+        event "offset" "StartMove" -60 0 0
+        event "offset" "CreateEffect1" -60 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 223
+        offset -288px -382px
+        hitbox -127 -90 0 646 180 200
+        damagebox -39 -5 -4 101 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRAIGHTSHOT_SLASH"
+        event "play sound" "STRAIGHTSHOT_GROUNDHIT"
+        event "shake" {
+            field "time" 240
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "CreateEffect2" -60 0 0
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -283px -382px
+        hitbox -127 -90 0 646 180 200
+        damagebox -34 -5 -4 102 10 87
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "offset" "AttackTarget" -60 0 0
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -281px -382px
+        hitbox -127 -90 0 646 180 200
+        damagebox -32 -5 -4 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -281px -382px
+        hitbox -127 -90 0 646 180 200
+        damagebox -32 -5 -4 102 10 87
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableCancel" -60 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -281px -382px
+        hitbox -127 -90 0 646 180 200
+        damagebox -32 -5 -4 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -281px -382px
+        damagebox -32 -5 -4 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotattack_01.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotattack_02.ani"
+        kind no-apply-global-alpha
+        layer-id 1968
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotattack_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotattack_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/straightshotcast_body.ani" schema 1 {
+    source "character/swordman/atanimation/straightshotcast_body.ani"
+    source-sha256 "8b7a1b3c7dc956471757ed35195207d05a458249703acf2ec3734799d2f57b4b"
+    frame 0 {
+        time 84ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -248px -382px
+        damagebox -43 -5 -2 64 10 89
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRAIGHTSHOT_READY"
+        event "play sound" "RG_SW_STRAIGHTSHOT_01"
+        event "flash" {
+            field "in time" 150
+            field "stay time" 500
+            field "out time" 200
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 224ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -248px -382px
+        damagebox -47 -5 -2 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 84ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -246px -382px
+        damagebox -42 -5 -2 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 84ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -245px -382px
+        damagebox -41 -5 -3 68 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotcast_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotcast_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/attack/straightshotcast_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/straightshotcpattackabody_body.ani" schema 1 {
+    source "character/swordman/atanimation/straightshotcpattackabody_body.ani"
+    source-sha256 "2b8fc8a4eac2c33355ab3cd24c81eec4dda3e03a821808da211dad48238ce18e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 31
+        offset -258px -398px
+        rotation -0.4363323rad
+        damagebox -23 -5 32 99 10 41
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -243px -396px
+        rotation -0.5235987rad
+        damagebox -23 -5 32 99 10 41
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_STRAIGHTSHOT_02"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -243px -396px
+        rotation -0.5235987rad
+        damagebox -23 -5 32 99 10 41
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -243px -396px
+        rotation -0.5235987rad
+        damagebox -23 -5 32 99 10 41
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpattackabody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpattackabody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpattackabody_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/straightshotcpattackbbody_body.ani" schema 1 {
+    source "character/swordman/atanimation/straightshotcpattackbbody_body.ani"
+    source-sha256 "ba19a71a67b5febad60184f4acdd5c0ad987717781d8c42b2855241c42ee11d4"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 223
+        offset -270px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -21 -5 -7 101 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRAIGHTSHOT_SLASH"
+        event "play sound" "STRAIGHTSHOT_GROUNDHIT"
+        event "shake" {
+            field "time" 240
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "AttackTarget" -60 0 0
+        event "offset" "create air attack effect" 40 0 60
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -257px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -8 -5 -7 102 10 87
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "offset" "EnableCancel" -60 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -252px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -3 -5 -7 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -251px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -2 -5 -7 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -250px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -1 -5 -7 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 224
+        offset -250px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -1 -5 -7 102 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 240ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 223
+        offset -250px -379px
+        hitbox -260 -100 -50 620 200 500
+        damagebox -1 -5 -7 101 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/bladekeeper_00.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpattackbbody_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/straightshotcpready_body.ani" schema 1 {
+    source "character/swordman/atanimation/straightshotcpready_body.ani"
+    source-sha256 "3e7c4ff7b9f6ed94e27d24770eaa1ba5a77ac1705a536c553f0c86fb50fa20d8"
+    frame 0 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 46
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRAIGHTSHOT_READY"
+        event "play sound" "RG_SW_STRAIGHTSHOT_01"
+        event "flash" {
+            field "in time" 150
+            field "stay time" 500
+            field "out time" 200
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_00.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_01.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_04.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_10.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_08.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atstraightshot/vp/straightshotcpready_09.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

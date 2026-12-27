@@ -1,0 +1,431 @@
+namespace extension
+
+motion "character/priest/animation/homerunnewattacka_body.ani" schema 1 {
+    source "character/priest/animation/homerunnewattacka_body.ani"
+    source-sha256 "4154e4b038b2ba8ab644ae0851c07029377654384ca11fa0887d6e4fb7e44556"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 24
+        offset -222px -314px
+        damagebox -18 -7 0 31 14 128
+        damagebox 6 -7 16 36 14 48
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 25
+        offset -222px -314px
+        damagebox -18 -7 0 31 14 128
+        damagebox 6 -7 14 36 14 51
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+        hitbox -81 -16 29 113 32 106
+        damagebox 13 -7 1 39 14 122
+        event "play sound" "HOME_RUN_SWISH_01"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 27
+        offset -222px -314px
+        hitbox 25 -16 64 140 32 65
+        hitbox 62 -16 -14 134 32 83
+        hitbox -35 -16 102 158 32 71
+        damagebox 4 -7 -1 52 14 78
+        event "shake" {
+            field "time" 180
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 28
+        offset -222px -314px
+        hitbox 97 -10 -17 97 32 74
+        damagebox 5 -7 3 58 14 64
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 29
+        offset -222px -314px
+        damagebox 5 -7 3 58 14 64
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox 5 -7 3 58 14 64
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox 5 -7 3 58 14 64
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox 5 -7 3 58 14 64
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattacka_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/animation/homerunnewattackb_body.ani" schema 1 {
+    source "character/priest/animation/homerunnewattackb_body.ani"
+    source-sha256 "9c39c8d14aeb33b2b1c103bc16327251f92a1c8284980d93b0c674eda4991e98"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -204px -314px
+        hitbox -92 -25 -61 98 50 131
+        hitbox -92 0 20 98 50 50
+        event "play sound" "HOME_RUN_SWISH_02"
+        event "offset" "createDust" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 45
+        offset -204px -314px
+        hitbox 0 -20 20 125 50 50
+        hitbox 0 -25 -34 196 50 104
+        event "play sound" "HOME_RUN_EXP"
+        event "shake" {
+            field "time" 240
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "hit" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 48
+        offset -204px -314px
+        hitbox -20 -80 20 91 50 50
+        hitbox -17 -25 -9 213 50 200
+        event "offset" "cancleToTheBest7Hit" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 49
+        offset -204px -314px
+        hitbox -204 -15 0 109 30 50
+        hitbox -204 -25 0 109 50 50
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 50
+        offset -204px -314px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 51
+        offset -204px -314px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -204px -314px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -204px -314px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -204px -314px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackb_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackb_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackb_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackb_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackb_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/homerunnewattackc_body.ani" schema 1 {
+    source "character/priest/animation/homerunnewattackc_body.ani"
+    source-sha256 "d3e5cff76b8ba38983e0da4ae0f335d072b8c431335fd2c83470d138446bec4b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+        damagebox -5 -7 2 39 14 122
+        event "play sound" "HOME_RUN_SWISH_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 27
+        offset -222px -314px
+        hitbox -17 -25 -9 213 50 200
+        damagebox -14 -7 0 52 14 78
+        event "play sound" "HOME_RUN_EXP"
+        event "shake" {
+            field "time" 240
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "createDust" 0 0 0
+        event "offset" "hit" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 28
+        offset -222px -314px
+        hitbox -17 -25 -9 213 50 200
+        damagebox -13 -7 4 58 14 64
+        event "offset" "cancleToTheBest7Hit" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 29
+        offset -222px -314px
+        hitbox -17 -25 -9 213 50 200
+        damagebox -13 -7 4 58 14 64
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox -13 -7 4 58 14 64
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox -13 -7 4 58 14 64
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox -13 -7 4 58 14 64
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox -13 -7 4 58 14 64
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 30
+        offset -222px -314px
+        damagebox -13 -7 4 58 14 64
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackc_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackc_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackc_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackc_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/homerun/homerunnewattackc_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/homerunnewloopready_body.ani" schema 1 {
+    source "character/priest/animation/homerunnewloopready_body.ani"
+    source-sha256 "9e1dc9276fbe36edf36cd73fe44272ac43921c921bb2ec1317fb70b1b185492a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+    }
+    frame 3 {
+        time 1800ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+        event "offset" "addDust" 0 0 0
+    }
+}
+
+motion "character/priest/animation/homerunnewloopreadyb_body.ani" schema 1 {
+    source "character/priest/animation/homerunnewloopreadyb_body.ani"
+    source-sha256 "ef90fa0e226bc8b3a33e950d0f509cb9d9cb0e1127505cdf25d9d4fbaf9fe2a7"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 34
+        offset -202px -309px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 26
+        offset -222px -314px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 23
+        offset -222px -314px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+        event "offset" "addDust" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 43
+        offset -199px -314px
+        rotation -0.122173rad
+    }
+}

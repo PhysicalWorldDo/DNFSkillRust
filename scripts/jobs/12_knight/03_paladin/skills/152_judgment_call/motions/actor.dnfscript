@@ -1,0 +1,564 @@
+namespace extension
+
+motion "character/knight/animation/judgementcallattack_body.ani" schema 1 {
+    source "character/knight/animation/judgementcallattack_body.ani"
+    source-sha256 "20116282d5b367283d51101a64ee20bc7dc0170b0a910aab33ed6de3ac0f8b85"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 142
+        offset -243px -381px
+        event "play sound" "KN_JUDGEMENT_CALL_02"
+        event "offset" "EndInputDirectionCheck" 60 0 19
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 143
+        offset -243px -381px
+        event "offset" "CreateAttackPassive" 8 0 -19
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 144
+        offset -243px -381px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -243px -381px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -243px -381px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -243px -381px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -243px -381px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -243px -381px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    frame 13 {
+        time 320ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -243px -381px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/attack/judgementcallattackstay_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/attack/judgementcallattackangel_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/attack/judgementcallattack_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/attack/judgementcallattack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/judgementcallend_body.ani" schema 1 {
+    source "character/knight/animation/judgementcallend_body.ani"
+    source-sha256 "18c7cde8c92c9dbdcd3265f26d423549f2accdb6035004de8a645da4d19842f2"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 138
+        offset -243px -381px
+        event "play sound" "JUDGEMENT_CALL_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 20
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 139
+        offset -243px -381px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -243px -381px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -243px -381px
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -243px -381px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallendangel_03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallendlightpillarback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallend_04.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallend_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallend_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallend_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallend_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/end/judgementcallendlightpillarfront_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/judgementcallloop_body.ani" schema 1 {
+    source "character/knight/animation/judgementcallloop_body.ani"
+    source-sha256 "1d7960bf39e25bd2de8d27bb461440a5863f2b1780e81141e82737c04554afcd"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+        event "shake" {
+            field "time" 1440
+            field "power" 1
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_06.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_05.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_04.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/loop/judgementcallloop_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/judgementcallstart_body.ani" schema 1 {
+    source "character/knight/animation/judgementcallstart_body.ani"
+    source-sha256 "f6745ed2d4a408d72423a0723fcb5b755fe53b3ad82750f38cf9d0de270b50d1"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -257px -383px
+        event "play sound" "R_KN_JUDGEMENT_CALL_01"
+        event "offset" "StartInputDirectionCheck" 35 0 22
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 139
+        offset -257px -383px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -257px -383px
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -257px -383px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 167
+        offset -257px -383px
+        event "shake" {
+            field "time" 500
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 167
+        offset -257px -383px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 500
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[cover]"
+        }
+        event "offset" "SenterMoveCamera" -6 0 -20
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 168
+        offset -257px -383px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -257px -383px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstartlightpillarback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_07.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_06.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_05.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_04.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstart_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/judgementcall/start/judgementcallstartlightpillarfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

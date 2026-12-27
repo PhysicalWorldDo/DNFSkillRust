@@ -1,0 +1,548 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff01.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff01.ani"
+    source-sha256 "25ce657e700ecba0f256d3a575a78d94efee827afafc171e650b3b5ee8fae609"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 1
+        offset -61px -113px
+        scale 1 0.95
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 1
+        offset -60px -112px
+        scale 1.1 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 1
+        offset -53px -113px
+        scale 1 0.8
+        alpha 1
+        event "rgba" 255 253 215 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 1
+        offset -27px -113px
+        scale 0.7 0.7
+        alpha 1
+        event "rgba" 255 252 147 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff02.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff02.ani"
+    source-sha256 "5df8b9abb8dd7adb47388ee277606f85f95d28e3b54bd4e1eda42c8fc16b2216"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 3
+        offset 4px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 3
+        offset 4px -70px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff03.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff03.ani"
+    source-sha256 "4c9b00d3ed070418a9f6e62dfc379785376d1fab8b1b6780450b3d403a92f804"
+    frame 0 {
+        time 50ms
+        hitbox -61 -15 -102 123 30 215
+    }
+    frame 1 {
+        time 50ms
+        hitbox -60 -15 -103 123 30 215
+    }
+    frame 2 {
+        time 50ms
+        hitbox -53 -15 -102 123 30 215
+    }
+    frame 3 {
+        time 50ms
+        hitbox -27 -15 -102 123 30 215
+    }
+    frame 4 {
+        time 50ms
+    }
+    frame 5 {
+        time 0ms
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        alpha 0
+        event "rgba" 255 255 255 0
+        hitbox 4 -15 -62 68 30 132
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        hitbox 4 -15 -62 68 30 132
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 9 {
+        time 50ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_a_eff01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass01.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass01.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass01.ani"
+    source-sha256 "bd5c902ffdcd2ee1fc93ceb77fd383338277f928addede599d6447ecda2a36bb"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 2
+        offset -336px -238px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.6
+        event "rgba" 197 0 0 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0
+        event "rgba" 197 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass02.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_a_pass02.ani"
+    source-sha256 "c45e43893148fac0d3f430080c790232e89a758db63b67700629e9add2b9657b"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 2
+        offset -336px -238px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.6
+        event "rgba" 197 0 0 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0
+        event "rgba" 197 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff01.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff01.ani"
+    source-sha256 "a986901534419a0e440a08806cc7fe659629621c514476889a883bd4022c190c"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 0
+        offset -62px -113px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 0
+        offset -61px -113px
+        scale 1.1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 0
+        offset -55px -112px
+        scale 1 0.9
+        alpha 1
+        event "rgba" 255 253 215 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 0
+        offset -28px -114px
+        scale 0.7 0.7
+        alpha 1
+        event "rgba" 255 252 147 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff02.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff02.ani"
+    source-sha256 "5df8b9abb8dd7adb47388ee277606f85f95d28e3b54bd4e1eda42c8fc16b2216"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 3
+        offset 4px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 3
+        offset 4px -70px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff03.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff03.ani"
+    source-sha256 "352ed88bba8785ac84c1f49f3f1ca59715419e62dbf3a3e63b720e31c3653359"
+    frame 0 {
+        time 50ms
+        hitbox -62 -15 -102 123 30 215
+    }
+    frame 1 {
+        time 50ms
+        hitbox -61 -15 -102 123 30 215
+    }
+    frame 2 {
+        time 50ms
+        hitbox -55 -15 -103 123 30 215
+    }
+    frame 3 {
+        time 50ms
+        hitbox -28 -15 -101 123 30 215
+    }
+    frame 4 {
+        time 50ms
+    }
+    frame 5 {
+        time 0ms
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        alpha 0
+        event "rgba" 255 255 255 0
+        hitbox 4 -15 -62 68 30 132
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        hitbox 4 -15 -62 68 30 132
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Swordman/Effect/ATGoreCross/Shoot.img" 5
+        offset 52px -33px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 9 {
+        time 50ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_b_eff01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass03.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass02.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass01.ani"
+        kind add
+        layer-id 10005
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass01.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass01.ani"
+    source-sha256 "bd5c902ffdcd2ee1fc93ceb77fd383338277f928addede599d6447ecda2a36bb"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 2
+        offset -336px -238px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.6
+        event "rgba" 197 0 0 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 -1.6
+        rotation 0.5759585rad
+        alpha 0
+        event "rgba" 197 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass02.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass02.ani"
+    source-sha256 "c45e43893148fac0d3f430080c790232e89a758db63b67700629e9add2b9657b"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 2
+        offset -336px -238px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.6
+        event "rgba" 197 0 0 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0.4
+        event "rgba" 197 0 0 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/Effect/LightningDance/kick.img" 1
+        offset -323px -245px
+        scale 1.2 1.6
+        rotation -0.5759585rad
+        alpha 0
+        event "rgba" 197 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass03.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atgorecross/projectile_b_pass03.ani"
+    source-sha256 "df088cf373d512c7cce7998360ac4f92843be568ac31ad0c0551c01e1d9c3745"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Hit.img" 10
+        offset -82px -165px
+        scale 0.9 1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Swordman/Effect/ATGoreCross/Hit.img" 10
+        offset -71px -165px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Effect/ATGoreCross/Hit.img" 10
+        offset -72px -165px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Swordman/Effect/ATGoreCross/Hit.img" 10
+        offset -72px -165px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+    }
+}

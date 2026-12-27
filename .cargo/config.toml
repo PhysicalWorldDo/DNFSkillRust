@@ -1,0 +1,5 @@
+# The installed x86_64-pc-windows-gnu toolchain ships GNU ld 2.30, which
+# crashes while linking the eframe/wgpu dependency graph. The toolchain's
+# bundled rust-lld is resolved by rustc without a machine-specific path.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"

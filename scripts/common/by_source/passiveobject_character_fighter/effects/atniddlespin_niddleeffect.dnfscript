@@ -1,0 +1,46 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/atniddlespin/niddleeffect/atniddlespin.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atniddlespin/niddleeffect/atniddlespin.ani"
+    source-sha256 "c539137a3114328338b4d51bad30f0527393f36dfa24fe75291e280f0fab8ba9"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 0
+        offset -58px -16px
+        hitbox -36 -40 -70 85 80 140
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 1
+        offset -58px -16px
+        hitbox -5 -40 -70 55 80 140
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/fighter/animation/atniddlespin/niddleeffect/atniddlespindodge.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atniddlespin/niddleeffect/atniddlespindodge.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atniddlespin/niddleeffect/atniddlespindodge.ani"
+    source-sha256 "90a278c8650a8bf3caaf6c8b83ebeae1db8abc8242c9704790f9462f129f7db9"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 0
+        offset -58px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 1
+        offset -58px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

@@ -1,0 +1,114 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_explosion_bomb.[pvp].ani" schema 1 {
+    source "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_explosion_bomb.[pvp].ani"
+    source-sha256 "1f65e51a425c2e7e03842f79ea5585e802840121e8caf968675eb0784ccecd4a"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 0
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -64 -25 -60 126 51 122
+        event "play sound" "TALISMAN_OPPRESSION_EXP"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 10
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 1
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 2
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 3
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 4
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/Bomb01.img" 5
+        offset -139px -142px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_explosion_talisman.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_explosion_bombadd.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_loop_talisman.[pvp].ani" schema 1 {
+    source "passiveobject/character/priest/animation/attalismanofoppression/attalismanofoppression_loop_talisman.[pvp].ani"
+    source-sha256 "5e5fec1e790609cfeec87556afb9e7a1a97be192b86319c1b8694b0321d49c0e"
+    frame 0 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 0
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+        event "loop"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 1
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 2
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 3
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 4
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Priest/Effect/ATTalismanOfOppression/TalismanMove.img" 5
+        offset -78px -69px
+        hitbox -44 -22 -50 88 30 100
+    }
+}

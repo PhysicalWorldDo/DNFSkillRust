@@ -1,0 +1,65 @@
+namespace extension
+
+motion "character/thief/animation/blameofdead.ani" schema 1 {
+    source "character/thief/animation/blameofdead.ani"
+    source-sha256 "00c430d99bab3ff281888950cdb54bdc27866556fac7e6011263d47f1746a382"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+        damagebox -32 -5 1 33 10 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+        damagebox -31 -5 -3 34 10 100
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        damagebox -31 -5 -3 31 10 100
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 42
+        offset -238px -327px
+        damagebox -16 -5 -3 36 10 94
+        event "play sound" "TF_GRUDGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+        event "play sound" "GRUDGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+        event "set flag" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 46
+        offset -238px -327px
+        damagebox -13 -5 -1 39 10 87
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/blameofdead/floornormalstart.ani"
+        kind add
+        layer-id 10000
+    }
+}

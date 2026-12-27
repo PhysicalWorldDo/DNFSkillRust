@@ -1,0 +1,80 @@
+namespace extension
+
+motion "character/swordman/atanimation/immaculatedeathbody_body.ani" schema 1 {
+    source "character/swordman/atanimation/immaculatedeathbody_body.ani"
+    source-sha256 "d03e1cee375e45761dc7c0310cf7c86d579e7246b5e383aff408e889fc104d01"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body0000.img" 82
+        offset -249px -380px
+        damagebox -36 -13 32 40 30 80
+        damagebox -16 -13 -5 34 30 37
+        event "damage type" "SUPERARMOR"
+        event "play sound" "IMMACULATE_DAETH_CAST"
+        event "play sound" "R_SW_VO_IMMACULATE_DEATH_DT"
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body0000.img" 83
+        offset -249px -380px
+        damagebox -35 -13 14 40 30 100
+        damagebox -15 -13 -5 33 30 19
+        damagebox 5 -13 14 13 30 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body0000.img" 85
+        offset -249px -380px
+        damagebox 28 -13 -5 37 30 80
+        damagebox 8 -13 -5 20 30 40
+        damagebox -12 -13 -5 20 30 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateBodyEffect" 0 0 0
+        event "play sound" "R_SPATA_NOCTIS_02"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body0000.img" 86
+        offset -249px -380px
+        damagebox 28 -13 11 37 30 60
+        damagebox -12 -13 -5 20 30 16
+        damagebox 48 -13 -5 17 30 16
+        damagebox 8 -13 11 20 30 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body0000.img" 87
+        offset -249px -380px
+        damagebox 28 -13 12 36 30 60
+        damagebox -12 -13 -5 20 30 17
+        damagebox 48 -13 -5 16 30 17
+        damagebox 8 -13 12 20 30 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atimmaculatedeath/immaculatedeathbody_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atimmaculatedeath/immaculatedeathbody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atimmaculatedeath/immaculatedeathbody_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

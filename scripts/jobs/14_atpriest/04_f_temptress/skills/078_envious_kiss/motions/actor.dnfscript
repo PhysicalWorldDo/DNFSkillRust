@@ -1,0 +1,522 @@
+namespace extension
+
+motion "character/priest/atanimation/enviouskissdash.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissdash.ani"
+    source-sha256 "3f9771cac8c95088f332f6a1ad8fb39a47eb258c4a687e4aeb09041f540fdba8"
+    frame 0 {
+        time 33ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 58
+        offset -262px -294px
+        event "play sound" "UNHOLYFURY_SWISH_01"
+        event "offset" "demonization just end" -3 0 142
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 16
+        offset -233px -294px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 20
+        offset -196px -294px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 52ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_bodyshadow.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_bodyshadow_weapon.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/dash_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/atanimation/enviouskissfinish.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissfinish.ani"
+    source-sha256 "5102e7bf43aa427a6586f943f8ec4efece089a50232b94d6cb75466f22ef9d4e"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 114
+        offset -277px -294px
+        scale -1 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -277px -294px
+        scale -1 1
+        hitbox -120 -30 -50 438 60 280
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 350
+            field "max alpha" 255
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 500
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 124
+        offset -279px -295px
+        scale -1 1
+        hitbox -136 -30 -40 438 60 280
+        event "play sound" "DEVASTATE"
+        event "play sound" "PW_ENVIOUSKISS_DM_03_1"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 125
+        offset -262px -294px
+        scale -1 1
+        hitbox -120 -30 -50 438 60 280
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -262px -294px
+        scale -1 1
+        hitbox -120 -30 -50 438 60 280
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -262px -294px
+        scale -1 1
+        hitbox -120 -30 -50 438 60 280
+        event "offset" "cancel demon skill" -81 0 244
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -262px -294px
+        scale -1 1
+        hitbox -120 -30 -50 438 60 280
+    }
+}
+
+motion "character/priest/atanimation/enviouskissfinishhuman.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissfinishhuman.ani"
+    source-sha256 "ae45206ce50b320b9760cec6146e8a193a913fa8ca3e671e94e708352ac9249a"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 38
+        offset -250px -290px
+        scale -1 1
+        event "offset" "demonization just end" -3 0 142
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/changehuman_body.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/changehuman_weapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/enviouskisshold.ani" schema 1 {
+    source "character/priest/atanimation/enviouskisshold.ani"
+    source-sha256 "5cf9639667a3914c9e45ffa1029e3f352caa3ba4b6c7d13e4a305fa495f88f74"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -327px -294px
+        scale -1 1
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 116
+        offset -323px -284px
+        scale -1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 82
+        offset -262px -294px
+        scale -1 1
+        event "shake" {
+            field "time" 300
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 83
+        offset -262px -294px
+        scale -1 1
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 83
+        offset -262px -294px
+        scale -1 1
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 83
+        offset -262px -294px
+        scale -1 1
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 83
+        offset -262px -294px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/hold_bodyshadow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/hold_bodyshadow_weapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/hold_scythenormal.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/hold_scythedodge.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/holdloop_scythenormal.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/holdloop_scythedodge.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/priest/atanimation/enviouskissthrow.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissthrow.ani"
+    source-sha256 "f77f98c34269c4bde502e5669be34bef990913487b6ddcc0c92f0361202abbb7"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 29
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization" -3 0 142
+        event "offset" "demonization complete" 1 0 172
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 30
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 31
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "ENVIOUSKISS_CAST" "NONE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 32
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 33
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 34
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 34
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 34
+        offset -237px -294px
+        damagebox -3 -5 0 22 10 118
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/enviouskissthrowhuman.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissthrowhuman.ani"
+    source-sha256 "8a069e9b51fcc10e4d0bd07aa9f54bfd3de91f0a469b385d6d778b71ce3c394b"
+    frame 0 {
+        time 40ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 113
+        offset -250px -290px
+        damagebox -3 -5 0 20 10 108
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization just end" -3 0 142
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 114
+        offset -250px -290px
+        damagebox -3 -5 0 20 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/throwhumanbody_body.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/throwhumanbody_body_weapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/throwhumanbody_effect01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atenviouskiss/throwhumanbody_effect02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/atanimation/enviouskissvp_body.ani" schema 1 {
+    source "character/priest/atanimation/enviouskissvp_body.ani"
+    source-sha256 "e1c6634a46213c3b37d77815f3dcae50bc79c7092a257a9cdf534986c75c81d4"
+    frame 0 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 38
+        offset -262px -294px
+        event "play sound" "R_PW_VO_ENVIOUS_KISS_VP2_02"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 128 0 128
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "demonization" 0 0 0
+        event "offset" "demonization complete" 0 0 172
+    }
+    frame 1 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 39
+        offset -262px -294px
+    }
+    frame 2 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -262px -294px
+    }
+    frame 3 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 41
+        offset -262px -294px
+    }
+    frame 4 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 41
+        offset -262px -294px
+    }
+    frame 5 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 41
+        offset -262px -294px
+    }
+    frame 6 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -262px -294px
+        event "play sound" "ENVIOUS_KISS_EXP"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 153
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 320
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "Explosion" 41 0 143
+    }
+    frame 7 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -262px -294px
+    }
+    frame 8 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -262px -294px
+    }
+    frame 9 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -262px -294px
+    }
+    frame 10 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -262px -294px
+    }
+    frame 11 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 39
+        offset -262px -294px
+        event "offset" "cancel demon skill" -81 0 244
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 12 {
+        time 65ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 38
+        offset -262px -294px
+    }
+}

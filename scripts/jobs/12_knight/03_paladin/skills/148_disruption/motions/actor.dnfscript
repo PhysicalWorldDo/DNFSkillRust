@@ -1,0 +1,191 @@
+namespace extension
+
+motion "character/knight/animation/disruptionattack1_body.ani" schema 1 {
+    source "character/knight/animation/disruptionattack1_body.ani"
+    source-sha256 "40d523355f3cb7d7b9566b3a488f8ac4943b5178ba08330be92e23d3a2b39e92"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -23 -5 -3 30 10 88
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 66
+        offset -249px -382px
+        damagebox -28 -5 -3 35 10 88
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 67
+        offset -249px -382px
+        damagebox -15 -5 -3 35 10 83
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 68
+        offset -249px -382px
+        damagebox 1 -5 -3 35 10 88
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 98
+        offset -249px -382px
+        damagebox 4 -5 -5 45 10 69
+        event "play sound" "R_DISRUPTION_SWISH_01"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 99
+        offset -249px -382px
+        hitbox -105 -25 0 210 50 80
+        damagebox 4 -5 -5 45 10 79
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 100
+        offset -249px -382px
+        hitbox -105 -25 0 210 50 80
+        damagebox 7 -5 -5 45 10 81
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 101
+        offset -249px -382px
+        hitbox -105 -25 0 210 50 80
+        hitbox 0 -25 0 108 50 230
+        damagebox -5 -5 9 25 10 135
+        event "offset" "start jump" 85 0 34
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -249px -382px
+        hitbox -105 -25 0 210 50 80
+        hitbox 0 -25 0 108 50 230
+        damagebox -8 -5 15 25 10 130
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -249px -382px
+        hitbox 0 -25 0 108 50 230
+        damagebox -8 -5 15 25 10 130
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -249px -382px
+        damagebox -8 -5 15 25 10 130
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -249px -382px
+        damagebox -12 -5 14 30 10 109
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/disruption/disruptionattack1_slash1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/disruption/disruptionattack1_slash2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/disruptionattack2_body.ani" schema 1 {
+    source "character/knight/animation/disruptionattack2_body.ani"
+    source-sha256 "eff4a637a64fdf7e9338c49ad5b3566aec251839bed26847777e4c5744187a48"
+    frame 0 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -14 -5 25 25 10 109
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -373px
+        hitbox -55 -25 -62 200 50 200
+        damagebox -12 -5 24 32 10 78
+        event "play sound" "R_KN_DISRUPTION"
+        event "play sound" "DISRUPTION_SWISH_02"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -249px -372px
+        hitbox -55 -25 -62 200 50 200
+        damagebox -13 -5 21 53 10 79
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -371px
+        damagebox -18 -5 21 30 10 96
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -249px -359px
+        damagebox -21 -5 6 30 10 93
+        event "offset" "create floor" 101 0 -9
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -249px -382px
+        damagebox -17 -5 -5 38 10 72
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disruption/disruptionattack2_slash3.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/disruption/disruptionattack2_slash4.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/disruptioncasting_body.ani" schema 1 {
+    source "character/knight/animation/disruptioncasting_body.ani"
+    source-sha256 "345e6d7a80eccfbf736c8c8a367297f27de27f64b3d1c64f8e984006c7af05a0"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -17 -5 -3 30 10 89
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -23 -5 -3 35 10 88
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        damagebox -24 -5 -3 35 10 85
+        event "offset" "start paladin charging effect" 18 0 62
+    }
+}

@@ -1,0 +1,182 @@
+namespace legacy
+
+motion "passiveobject/character/swordman/animation/outragebreak/bloodexp_damage.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/outragebreak/bloodexp_damage.ani"
+    source-sha256 "a1d40ac119bdb6b04257dc318060dd4f6fba324aa899c3d785c48c75390eae56"
+    frame 0 {
+        time 760ms
+        hitbox -220 -75 -41 440 150 212
+        event "shake" {
+            field "time" 500
+            field "power" 5
+            field "only me" 1
+        }
+        event "play sound" "OUT_RAGE_BREAK_EXP"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/outragebreak/floor.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/outragebreak/floor.ani"
+    source-sha256 "27a2bfa1468bb1604f3592bd71c7bfa38de7f0c886f348d048dfdd22700846dc"
+    frame 0 {
+        time 100ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        hitbox -230 -75 -41 440 150 94
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+        hitbox -230 -75 -41 440 150 94
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+    }
+    frame 3 {
+        time 1500ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+    }
+    frame 4 {
+        time 1000ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 0
+        offset -390px -272px
+        scale 1.3 1.3
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/outragebreak/floor_over.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/outragebreak/floor_blood.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/swordman/animation/outragebreak/floor_blood.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/outragebreak/floor_blood.ani"
+    source-sha256 "4ce8ba8ee1f1bb584ab9b2d768d2dbc10d5636d9e1ec48dc270d837769629bde"
+    frame 0 {
+        time 800ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 7
+        offset -390px -272px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 8
+        offset -390px -272px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 9
+        offset -390px -272px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 1260ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 10
+        offset -390px -272px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 1000ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 10
+        offset -390px -272px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 0ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 10
+        offset -390px -272px
+        scale 1.3 1.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/outragebreak/floor_over.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/outragebreak/floor_over.ani"
+    source-sha256 "487fce7cf40083854318c31406fc5066024f04f4c0125108a808e9df084cac6c"
+    frame 0 {
+        time 100ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+    }
+    frame 3 {
+        time 1500ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+    }
+    frame 4 {
+        time 1000ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Swordman/Effect/OutRageBreak/outragebreak_floor.img" 1
+        offset -390px -272px
+        scale 1.3 1.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+}

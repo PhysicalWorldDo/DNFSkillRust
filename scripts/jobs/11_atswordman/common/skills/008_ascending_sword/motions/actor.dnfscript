@@ -1,0 +1,94 @@
+namespace extension
+
+motion "character/swordman/atanimation/liftslash.ani" schema 1 {
+    source "character/swordman/atanimation/liftslash.ani"
+    source-sha256 "6cd789e2105c60bbbcb4a54022e50682289a305cabd4d750838d29709262f99e"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 64
+        offset -252px -380px
+        damagebox -32 -5 12 40 10 40
+        damagebox -32 -5 52 58 10 20
+        damagebox -32 -5 -4 20 10 16
+        damagebox 8 -5 -4 18 10 36
+        damagebox -12 -5 72 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -252px -380px
+        damagebox -13 -5 5 40 10 60
+        damagebox -33 -5 -4 20 10 49
+        damagebox 27 -5 -4 10 10 29
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_HIDDENBLADE_02"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 78
+        offset -264px -380px
+        hitbox -25 -10 -5 155 20 163
+        damagebox -4 -5 4 40 10 60
+        damagebox 16 -5 64 30 10 40
+        damagebox -24 -5 -5 20 10 29
+        damagebox 16 -5 -5 20 10 9
+        damagebox 36 -5 24 10 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SW_LIFTSLASH"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 79
+        offset -264px -380px
+        hitbox -24 -10 -5 168 20 163
+        damagebox -4 -5 3 40 10 60
+        damagebox 16 -5 63 30 10 40
+        damagebox -24 -5 -6 20 10 29
+        damagebox 16 -5 -6 20 10 9
+        damagebox 36 -5 23 10 10 20
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -264px -380px
+        damagebox -5 -5 2 40 10 60
+        damagebox 15 -5 62 31 10 40
+        damagebox -25 -5 -6 20 10 28
+        damagebox 35 -5 22 11 10 20
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -264px -380px
+        damagebox -5 -5 2 40 10 60
+        damagebox 15 -5 62 31 10 40
+        damagebox -25 -5 -6 20 10 28
+        damagebox 35 -5 22 11 10 20
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -264px -380px
+        damagebox -5 -5 2 40 10 60
+        damagebox 15 -5 62 31 10 40
+        damagebox -25 -5 -6 20 10 28
+        damagebox 35 -5 22 11 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atliftslash/liftslash_hand.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atliftslash/liftslash_sword.ani"
+        kind add
+        layer-id 10002
+    }
+}

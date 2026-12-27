@@ -1,0 +1,67 @@
+namespace extension
+
+motion "character/knight/animation/dementionmoltrevive.ani" schema 1 {
+    source "character/knight/animation/dementionmoltrevive.ani"
+    source-sha256 "cad9fc9f263300f39a370a4fddf5a16d0f4ec6f364641e11ec4588e57950d93f"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        event "play sound" "KN_DIMENSION_MOLT"
+        event "play sound" "DIMENSION_MOLT_CAST"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dementionmolt/body_glow.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dementionmolt/effect2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dementionmolt/effect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/dementionmoltwatinggadian.ani" schema 1 {
+    source "character/knight/animation/dementionmoltwatinggadian.ani"
+    source-sha256 "d0cc96f6d338637a3353e5f9123e61946c2d37a81eec9432897b91a2f74e68f3"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+    }
+    frame 1 {
+        time 1000ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+    }
+}

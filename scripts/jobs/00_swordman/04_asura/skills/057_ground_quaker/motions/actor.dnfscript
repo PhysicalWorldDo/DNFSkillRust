@@ -1,0 +1,161 @@
+namespace legacy
+
+motion "character/swordman/animation/shockwaveareanewskin_00.ani" schema 1 {
+    source "character/swordman/animation/shockwaveareanewskin_00.ani"
+    source-sha256 "70f388723cc5da0ca06992e36276a17cdaebf8becac70293190ce186cb50cda1"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        damagebox -11 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SM_JAKYEOL_WAVE_01"
+        event "operation" 1
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "JAKYEOL_FLASH"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SM_JAKYEOL_WAVE_02"
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "CreateShockWaveAreaObject" 200 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "IsAbleInputOtherSkill" 0 0 0
+        event "offset" "Cancel Indaramang" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/shockwavearea/new/shockwaveareanewskin_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/swordman/animation/shockwaveareanewskinend.ani" schema 1 {
+    source "character/swordman/animation/shockwaveareanewskinend.ani"
+    source-sha256 "00a86f4d18e9ec332519ec9c0e7f8c5e5f7711ec6f177017133f8242f4a52703"
+    frame 0 {
+        time 170ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "operation" 1
+    }
+}

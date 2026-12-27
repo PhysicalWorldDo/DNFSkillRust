@@ -1,0 +1,156 @@
+namespace extension
+
+motion "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor.ani" schema 1 {
+    source "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor.ani"
+    source-sha256 "163a04dcb354e33c218c374e1e606a2090a8d77aff30f8cfe58bf42a0833e04f"
+    frame 0 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 0
+    }
+    frame 7 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 1
+    }
+    frame 8 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 2
+    }
+    frame 9 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 3
+    }
+    frame 10 {
+        time 160ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 4
+    }
+    frame 11 {
+        time 320ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 0
+        offset -115px -34px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "source-label" 5
+    }
+}
+
+motion "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor2.ani" schema 1 {
+    source "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor2.ani"
+    source-sha256 "bced1ebc96ba7fe08a98aa1a82f19603473fccaf09ef6c9f747c9e0f1a8b9339"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 1
+        offset -115px -34px
+        scale 1.1 1.2
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Knight/Effect/NaturesGuardian/floor.img" 1
+        offset -115px -34px
+        scale 1.1 1.2
+    }
+}
+
+motion "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_flower.ani" schema 1 {
+    source "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_flower.ani"
+    source-sha256 "23bfdbe62a5afffcd6fcbd018941c71151eacc0fccb30f958dd484d4adb18beb"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/NaturesGuardian/flower.img" 10
+        offset -76px -50px
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Knight/Effect/NaturesGuardian/flower.img" 10
+        offset -76px -50px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor2.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/naturesguardian/loop/naturesguardianfloor_floor.ani"
+        kind add
+        layer-id -1
+    }
+}

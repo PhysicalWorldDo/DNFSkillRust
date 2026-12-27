@@ -1,0 +1,468 @@
+namespace extension
+
+motion "character/knight/animation/dragontooth01_06.ani" schema 1 {
+    source "character/knight/animation/dragontooth01_06.ani"
+    source-sha256 "d069142ba186eb855030f64f96ff751e83c80c358086a153a27432f6b8f2cf91"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -249px -382px
+        damagebox -39 -5 -3 60 10 86
+        event "play sound" "R_KN_DRAGONTOOTH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -38 -5 -3 60 10 86
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 144
+        offset -249px -382px
+        hitbox -48 -40 11 269 80 105
+        damagebox -27 -5 -5 71 10 77
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -249px -382px
+        hitbox -76 -40 11 301 80 105
+        damagebox -28 -5 -5 56 10 85
+        event "play sound" "DRAGONTOOTH_01"
+        event "offset" "dragonToothAttackCancel" 54 0 114
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -249px -382px
+        hitbox -98 -40 11 322 80 105
+        damagebox -28 -5 -5 56 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -382px
+        damagebox -26 -5 -5 54 10 85
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -382px
+        damagebox -26 -5 -5 54 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_dust.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_07.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth01_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/dragontooth02_05.ani" schema 1 {
+    source "character/knight/animation/dragontooth02_05.ani"
+    source-sha256 "e75bfbe44f6fd4bb623be83027e653e495fb1ac3aa5cbe03dff49056334edfac"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -249px -382px
+        damagebox -25 -5 -4 63 10 87
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_DRAGONTOOTH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 158
+        offset -249px -382px
+        damagebox -25 -5 -5 63 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 159
+        offset -249px -382px
+        hitbox -42 -30 11 287 60 100
+        damagebox -27 -5 -5 76 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DRAGONTOOTH_02"
+        event "offset" "EnableDragonSmash" 101 0 67
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 160
+        offset -250px -382px
+        hitbox 17 -30 11 227 60 100
+        damagebox -27 -5 -5 77 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "dragonToothAttackCancel" 50 0 59
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 161
+        offset -249px -382px
+        hitbox 10 -30 11 235 60 100
+        damagebox -26 -5 -5 78 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 162
+        offset -249px -382px
+        damagebox -26 -5 -5 78 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth02_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth02_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth02_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth02_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/knight/animation/dragontooth03_07.ani" schema 1 {
+    source "character/knight/animation/dragontooth03_07.ani"
+    source-sha256 "f3f930f71fb41e1e75c925ed7e5b52af9171eabe255dd6be142cc5804fcd4f18"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -249px -382px
+        damagebox -22 -5 -3 42 10 93
+        event "play sound" "R_KN_DRAGONTOOTH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -264px -354px
+        damagebox -29 -5 -3 53 10 109
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -274px -351px
+        damagebox -41 -5 -4 45 10 99
+    }
+    frame 3 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -224px -350px
+        rotation 0.3490658rad
+        hitbox -59 -40 11 280 80 155
+        damagebox -22 -5 -1 88 10 79
+        event "play sound" "DRAGONTOOTH_03"
+        event "offset" "EnableDragonSmash" -2 0 133
+    }
+    frame 4 {
+        time 62ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -221px -354px
+        rotation 0.3490658rad
+        hitbox -59 -40 11 280 80 155
+        damagebox -18 -5 4 59 10 96
+        event "offset" "dragonToothAttackCancel" 55 0 124
+    }
+    frame 5 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -253px -382px
+        hitbox -159 -40 11 174 80 155
+        damagebox -23 -5 -3 64 10 100
+    }
+    frame 6 {
+        time 41ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -234px -382px
+        damagebox -24 -5 -5 60 10 72
+    }
+    frame 7 {
+        time 27ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -234px -382px
+        damagebox -24 -5 -5 60 10 72
+    }
+    frame 8 {
+        time 27ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -234px -382px
+        damagebox -24 -5 -5 60 10 72
+    }
+    frame 9 {
+        time 27ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -234px -382px
+        damagebox -24 -5 -5 60 10 72
+    }
+    frame 10 {
+        time 27ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -234px -382px
+        damagebox -26 -5 -4 61 10 76
+    }
+    frame 11 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 8
+        offset -249px -382px
+        damagebox -25 -5 -3 55 10 88
+    }
+    frame 12 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 8
+        offset -249px -382px
+        damagebox -25 -5 -3 55 10 88
+    }
+    frame 13 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 8
+        offset -249px -382px
+        damagebox -25 -5 -3 55 10 88
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_dust01.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_09.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_08.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontooth03_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/knight/animation/dragontoothjump_03.ani" schema 1 {
+    source "character/knight/animation/dragontoothjump_03.ani"
+    source-sha256 "f5ae5b5fce26a8d042f76cf2e58234f1580fee7a597f2509f32a15883e7926d1"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -244px -362px
+        damagebox -8 -5 3 38 10 92
+        event "play sound" "R_KN_DRAGONTOOTH"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -244px -362px
+        damagebox -22 -5 1 45 10 99
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -244px -362px
+        damagebox -15 -5 1 46 10 95
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 39
+        offset -244px -362px
+        damagebox -10 -5 17 45 10 79
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 39
+        offset -244px -362px
+        damagebox -10 -5 17 45 10 79
+        event "play sound" "DRAGONTOOTH_SHOOT"
+        event "offset" "fire" 32 0 49
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 40
+        offset -244px -362px
+        damagebox -42 -5 4 85 10 103
+        event "set flag" 1
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 41
+        offset -244px -362px
+        damagebox -43 -5 2 81 10 103
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 42
+        offset -244px -362px
+        damagebox -43 -5 -1 75 10 104
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -244px -362px
+        damagebox -28 -5 8 64 10 82
+    }
+    frame 9 {
+        time 10ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -244px -362px
+        damagebox -14 -5 -4 44 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontoothjump_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontoothjump_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/dragontooth/dragontoothjump_start02.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+}

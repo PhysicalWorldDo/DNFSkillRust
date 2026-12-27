@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/mage/animation/lavapotionair_body.ani" schema 1 {
+    source "character/mage/animation/lavapotionair_body.ani"
+    source-sha256 "ab90a099931d1614cd288a090722e6fcfd416e8837d7bf8fc711aa53a37c7a38"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -248px -378px
+        damagebox -26 -5 20 30 10 62
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -267px -366px
+        damagebox -29 -5 4 38 10 57
+        event "play sound" "LAVA_MEDICINE_FALL"
+        event "offset" "Create Potion" 10 0 79
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -267px -366px
+        damagebox -26 -5 9 39 10 43
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -267px -366px
+        damagebox -26 -5 9 35 10 43
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -267px -366px
+        damagebox -26 -5 9 38 10 43
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -267px -366px
+        damagebox -26 -5 9 40 10 43
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/lavapotion/lavapotionair_potion.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/lavapotionairdash_body.ani" schema 1 {
+    source "character/mage/animation/lavapotionairdash_body.ani"
+    source-sha256 "4c6585e18bc3bbbf4e344cb7fa55d255a79c5c7d4d6c2d52a995c0b79087de38"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -248px -378px
+        damagebox -26 -5 20 30 10 62
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -267px -366px
+        damagebox -29 -5 4 38 10 57
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -267px -366px
+        damagebox -26 -5 9 39 10 43
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -267px -366px
+        damagebox -26 -5 9 35 10 43
+        event "offset" "Create Potion" 0 0 0
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -267px -366px
+        damagebox -26 -5 9 38 10 43
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -267px -366px
+        damagebox -26 -5 9 40 10 43
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/lavapotion/lavapotionair_potion.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

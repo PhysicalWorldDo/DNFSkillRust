@@ -1,0 +1,134 @@
+namespace extension
+
+motion "character/mage/atanimation/push.ani" schema 1 {
+    source "character/mage/atanimation/push.ani"
+    source-sha256 "61c9c2f4024c1530745f8f0e8cc0839407278088f96714800732e3f506beec22"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 124
+        offset -289px -379px
+        damagebox -44 -5 -5 30 10 90
+        event "damage type" "UNBREAKABLE"
+        event "play sound" "PUSHOUT_02"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 125
+        offset -293px -379px
+        damagebox -52 -5 -3 29 10 88
+        event "damage type" "UNBREAKABLE"
+        event "play sound" "MW_KNAJANG"
+    }
+}
+
+motion "character/mage/atanimation/pushattack.ani" schema 1 {
+    source "character/mage/atanimation/pushattack.ani"
+    source-sha256 "d96bfa7de33fc6d5a49aa360442e39e2c86da7ee0bedc1a5571b6096211671b6"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 126
+        offset -272px -379px
+        damagebox -5 -5 -2 24 10 85
+        event "damage type" "UNBREAKABLE"
+        event "set flag" 1
+        event "offset" "PushOutHoldObject" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 127
+        offset -272px -379px
+        damagebox -13 -5 -3 32 10 85
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 128
+        offset -272px -379px
+        damagebox -16 -5 -2 38 10 85
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 128
+        offset -272px -379px
+        damagebox -16 -5 -2 31 10 85
+        event "damage type" "UNBREAKABLE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atpush/00_push_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atpush/01_shock_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/pushgrab.ani" schema 1 {
+    source "character/mage/atanimation/pushgrab.ani"
+    source-sha256 "55ee7af9e851d15e379c6498cf23c9062194a77d02a6a7e01115a0ebb4ef91db"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 120
+        offset -272px -379px
+        damagebox -22 -5 -4 40 10 81
+        event "play sound" "PUSHOUT_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 121
+        offset -248px -379px
+        hitbox 7 -21 20 87 42 70
+        damagebox 19 -5 1 29 10 75
+        event "set flag" 3
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 122
+        offset -245px -379px
+        hitbox 6 -17 20 81 38 69
+        damagebox 16 -5 -1 32 10 76
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 123
+        offset -242px -379px
+        hitbox 6 -17 20 81 38 69
+        damagebox 20 -5 -2 30 10 79
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 123
+        offset -242px -379px
+        hitbox 6 -17 20 81 38 69
+        damagebox 20 -5 -2 30 10 79
+        event "damage type" "UNBREAKABLE"
+        event "source-label" 3
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 123
+        offset -242px -379px
+        hitbox 6 -17 20 81 38 69
+        damagebox 20 -5 -2 30 10 79
+        event "damage type" "UNBREAKABLE"
+        event "source-label" 3
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atpush/00_push_dodge_ready.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

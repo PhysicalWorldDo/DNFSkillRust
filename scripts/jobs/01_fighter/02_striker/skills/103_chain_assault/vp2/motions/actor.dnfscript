@@ -1,0 +1,186 @@
+namespace legacy
+
+motion "character/fighter/animation/oneelbowchainhitvpback_body.ani" schema 1 {
+    source "character/fighter/animation/oneelbowchainhitvpback_body.ani"
+    source-sha256 "b51661167f2787043e7b97808b2165d0e770a8a63f6f78d83977eb4ee73c0e7b"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -299px -384px
+        damagebox -22 -5 -4 30 10 84
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -299px -384px
+        damagebox -22 -5 -2 32 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/oneelbowchainhit/vp/oneelbowchainhitvpbackbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/oneelbowchainhit/vp/oneelbowchainhitvpbackbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/oneelbowchainhitvpfinish_body.ani" schema 1 {
+    source "character/fighter/animation/oneelbowchainhitvpfinish_body.ani"
+    source-sha256 "97c92000d4335affc25acb81ace799655f52b45d07e3cf8c130cc8e1795ddd36"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -304px -379px
+        hitbox -8 -18 -1 59 36 136
+        damagebox 9 -5 -2 44 10 80
+        event "play sound" "FT_VO_ONE_ELBOW_CHAIN_HIT_VP2_03"
+        event "play sound" "ONE_ELBO_CHAIN_FIN"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 120
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -304px -379px
+        hitbox -8 -18 -1 59 36 136
+        damagebox 8 -5 -2 44 10 80
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        hitbox -8 -18 -1 59 36 136
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        hitbox -8 -18 -1 59 36 136
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        hitbox -8 -18 -1 59 36 136
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -304px -379px
+        damagebox 1 -5 -2 44 10 80
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -234px -381px
+        damagebox 0 -5 -2 35 10 95
+    }
+}
+
+motion "character/fighter/animation/oneelbowchainhitvpstart_body.ani" schema 1 {
+    source "character/fighter/animation/oneelbowchainhitvpstart_body.ani"
+    source-sha256 "34bb0bed5591ee71c4bea3ca6618d44fee69326749d1534a282640778affa493"
+    frame 0 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -295px -379px
+        rotation -0.1745329rad
+        damagebox -12 -5 -2 32 10 86
+    }
+    frame 1 {
+        time 22ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 50
+        offset -260px -374px
+        scale -1 1
+        rotation -0.1745329rad
+        damagebox -8 -5 -2 36 10 62
+        event "play sound" "ONE_ELBO_CHAIN_KICK"
+    }
+    frame 2 {
+        time 22ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 50
+        offset -260px -374px
+        scale -1 1
+        rotation -0.1745329rad
+        damagebox -8 -5 -2 36 10 62
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 134
+        offset -231px -317px
+        rotation 0.6108651rad
+        hitbox -88 -18 -30 210 36 54
+        damagebox -12 -5 -2 52 10 41
+        event "play sound" "FT_VO_ONE_ELBOW_CHAIN_HIT_VP2_01"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 113
+        offset -252px -306px
+        scale 1 -1
+        hitbox -16 -18 -23 132 36 52
+        damagebox -22 -5 -2 29 10 52
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 125
+        offset -241px -378px
+        scale -1 1
+        damagebox -30 -5 -2 30 10 61
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 64
+        offset -248px -378px
+        damagebox -14 -5 -2 36 10 77
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -250px -376px
+        rotation -0.08726644rad
+        damagebox -21 -5 -4 38 10 83
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -299px -384px
+        damagebox -24 -5 -4 36 10 83
+    }
+}

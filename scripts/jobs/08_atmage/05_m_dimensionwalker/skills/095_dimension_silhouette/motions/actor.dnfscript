@@ -1,0 +1,155 @@
+namespace extension
+
+motion "character/mage/atanimation/silhouette_shoot_body.ani" schema 1 {
+    source "character/mage/atanimation/silhouette_shoot_body.ani"
+    source-sha256 "373476a0b21e6009bb9272de3f6c9934f12f8c08069062d3762bd958e8d347c8"
+    frame 0 {
+        time 15ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -248px -378px
+        alpha 1
+        event "rgba" 120 200 255 255
+        hitbox -28 -30 -3 94 60 200
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -248px -378px
+        alpha 1
+        event "rgba" 120 200 255 255
+        hitbox -28 -30 -3 94 60 200
+    }
+    frame 2 {
+        time 15ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -248px -378px
+        alpha 1
+        event "rgba" 120 200 255 255
+        hitbox -28 -30 -3 94 60 200
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atsilhouette/silhouette_shoot_avatar.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/mage/atanimation/silhouette_shootend_body.ani" schema 1 {
+    source "character/mage/atanimation/silhouette_shootend_body.ani"
+    source-sha256 "f1e2df7eb8b3109479b690ab1ba536211d8b81e0182933f2b8838c77667a4a31"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -248px -378px
+        alpha 1
+        event "rgba" 120 200 255 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -241px -378px
+        alpha 0.8980392156862745
+        event "rgba" 120 200 255 229
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -236px -378px
+        alpha 0.8
+        event "rgba" 120 200 255 204
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -234px -378px
+        alpha 0.6980392156862745
+        event "rgba" 120 200 255 178
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -234px -378px
+        alpha 0
+        event "rgba" 120 200 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atsilhouette/silhouette_shootend_avatar.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/mage/atanimation/silhouettecastbody.ani" schema 1 {
+    source "character/mage/atanimation/silhouettecastbody.ani"
+    source-sha256 "e31122da9adc72d48996fadb4aa91f3ea2e5a00d151a4c678c7326697114da50"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 171
+        offset -248px -378px
+        damagebox -13 -5 18 33 10 80
+        damagebox 7 -5 0 13 10 18
+        event "play sound" "MW_SILHOUETTE"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 172
+        offset -248px -378px
+        damagebox -13 -5 23 35 10 80
+        damagebox 7 -5 -1 15 10 24
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 173
+        offset -248px -378px
+        damagebox -8 -5 5 40 10 100
+        damagebox -8 -5 -1 20 10 6
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 174
+        offset -248px -378px
+        damagebox -17 -5 -1 40 10 104
+        damagebox 23 -5 63 2 10 20
+    }
+}
+
+motion "character/mage/atanimation/silhouettecastbody2.ani" schema 1 {
+    source "character/mage/atanimation/silhouettecastbody2.ani"
+    source-sha256 "94975bbd7cd58a38345414cd366d78f1120f8818a3d6a8846d381eddd4e48476"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 66
+        offset -248px -378px
+        damagebox -7 -5 -5 49 10 40
+        damagebox -27 -5 55 69 10 20
+        damagebox -27 -5 35 60 10 20
+        damagebox -27 -5 -8 20 10 23
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 67
+        offset -248px -378px
+        damagebox -2 -5 17 40 10 60
+        damagebox -22 -5 -8 20 10 25
+        damagebox 18 -5 -3 20 10 20
+        damagebox 38 -5 -8 3 10 5
+        damagebox -22 -5 37 20 10 20
+        damagebox 38 -5 17 3 10 20
+    }
+}

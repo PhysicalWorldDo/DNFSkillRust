@@ -1,0 +1,1452 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/chainbrake/finisheffbot_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finisheffbot_01.ani"
+    source-sha256 "df90953a758d7f218e89594500321925be5408cfa2cb5f724fe58f1e117f596d"
+    frame 0 {
+        time 160ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 560ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.87 0.8
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finisheffbot_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finisheffbot_02.ani"
+    source-sha256 "4d3a98349075ae128f1d5f27bc175e17f9a454f353bddb230d86ad1d80482d3b"
+    frame 0 {
+        time 160ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.34 0.34
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.54 0.54
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.67 0.67
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finisheffbot_03.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finisheffbot_03.ani"
+    source-sha256 "53fab9e0699ee674876775c64642dc0908808ecb0845532d17c8e432c1312389"
+    frame 0 {
+        time 600ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+    }
+    frame 1 {
+        time 320ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finisheffbot_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finisheffbot_01.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_02.ani"
+    source-sha256 "c520d9b8b0b486591c04e122fd061e70d06fc8518af4a7184ea85afb57898295"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 9
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+        event "play sound" "CHAINBRAKE_EXP"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 160
+            field "out time" 400
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 10
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 11
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 12
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 13
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_10.ani"
+        kind add
+        layer-id -10008
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_09.ani"
+        kind add
+        layer-id -10007
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_08.ani"
+        kind add
+        layer-id -10006
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_07.ani"
+        kind add
+        layer-id -10005
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_06.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_05.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_04.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/finishefftop_03.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_03.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_03.ani"
+    source-sha256 "e9b7f0f54db277b3096d61c01a04df276dc2900de92315dd2fe70a6aee494e0d"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 0
+        offset -8px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 1
+        offset 32px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 2
+        offset 47px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 0
+        offset 49px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 0
+        offset 77px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 1
+        offset 77px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 2
+        offset 77px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_04.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_04.ani"
+    source-sha256 "7862d92dae722e92c3062de30c193b6b591c81b8599c73410d8b2f1f73b32860"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 0
+        offset 26px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 1
+        offset 26px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 2
+        offset 26px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_05.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_05.ani"
+    source-sha256 "59418505fbf9a3fa89a102b953397d1318f5df0a2479b47b42e701ac3d6ea2f5"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 420ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_06.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_06.ani"
+    source-sha256 "0ed6938a6b0e2f9a5c6083cb1845f63a6ab8a95ee65fd47dbf84a87f0dd7bd36"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 0
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 1
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 2
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 3
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 4
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 5
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 6
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 7
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 8
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 9
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_07.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_07.ani"
+    source-sha256 "da4b8ef59ca7dd9588b63eec8a30c8554867e249898ccc73f561d16dffc60faa"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 4
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 5
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 6
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 7
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 8
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 9
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 10
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_08.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_08.ani"
+    source-sha256 "ff9a5a2aa2c2144fe07dbb79aedb9dabd20634eef02ab6749befe08b18bcd7e2"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 1
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 2
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 3
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 3
+        offset -195px -277px
+        rotation 1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_09.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_09.ani"
+    source-sha256 "57292876ede22271d3483332ca03a0de90bdf58652507bb6fcb45686c191e2f4"
+    frame 0 {
+        time 60ms
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 0
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 1
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 2
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 3
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 4
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 5
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 6
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 7
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 9 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/finishefftop_10.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/finishefftop_10.ani"
+    source-sha256 "795d62a832e0704525c9864dea1fe46b57bb246d369c20c0dff30ad1ff8d7395"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 9
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 10
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 11
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 12
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 13
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 13
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 8 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/nnfinish_ready_eff.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/nnfinish_ready_eff.ani"
+    source-sha256 "d5bb10e55dacd50f072173b85f8bbe47cd982300a901cfd30244096530640ed4"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 0
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 1
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 2
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 3
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -169 -15 -108 395 30 331
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 4
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -169 -15 -108 395 30 331
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 5
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -169 -15 -108 395 30 331
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 6
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -169 -15 -108 395 30 331
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 7
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -169 -15 -108 395 30 331
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 8
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_01.img" 9
+        offset -169px -223px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_01.ani"
+    source-sha256 "df90953a758d7f218e89594500321925be5408cfa2cb5f724fe58f1e117f596d"
+    frame 0 {
+        time 160ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 560ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 26
+        offset -322px -145px
+        scale 0.87 0.8
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_02.ani"
+    source-sha256 "4d3a98349075ae128f1d5f27bc175e17f9a454f353bddb230d86ad1d80482d3b"
+    frame 0 {
+        time 160ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.34 0.34
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.54 0.54
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/Vajra/Vajra_finish_Eff.img" 27
+        offset -322px -155px
+        scale 0.67 0.67
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_03.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_03.ani"
+    source-sha256 "53fab9e0699ee674876775c64642dc0908808ecb0845532d17c8e432c1312389"
+    frame 0 {
+        time 600ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+    }
+    frame 1 {
+        time 320ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/EarthBreak/floor.img" 0
+        offset -291px -353px
+        scale 0.67 0.67
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finisheffbot_01.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_02.ani"
+    source-sha256 "6374467386d6d1dd3d116964c35130e90e09230b10b04bdfa6012fe2f9756638"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 9
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+        event "play sound" "CHAINBRAKE_EXP"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 160
+            field "out time" 400
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 10
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 11
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 12
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 13
+        offset -454px -456px
+        scale 1.1 1.4
+        hitbox -150 -45 -6 300 90 150
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATGigaBlade/giga_smoke.img" 14
+        offset -454px -456px
+        scale 1.1 1.4
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_06.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_05.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_04.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_03.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_03.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_03.ani"
+    source-sha256 "216b5f22c12b971fd1d773dfa7faa38ea6ef888aac1fc96e86614ba7c4b1b440"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 0
+        offset -54px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 1
+        offset -14px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 2
+        offset 1px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/7_el-p1_dodge.img" 0
+        offset 3px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 0
+        offset 31px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 1
+        offset 31px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2(1)_dodge.img" 2
+        offset 31px -20px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_04.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_04.ani"
+    source-sha256 "7beaf7f8bad0cd11246721a6af89ca75d353b357f854174c20ccd7a0663e991c"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 0
+        offset -20px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 1
+        offset -20px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Effect/ATLightningWall/8_el-p2_dodge.img" 2
+        offset -20px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_05.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_05.ani"
+    source-sha256 "ad9c690699bd03b9fb990f33c0e29a26fce516ba6d14e205242fd020dd7617a3"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 420ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_00.img" 0
+        offset -354px -493px
+        scale 0.7 0.7
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_06.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_06.ani"
+    source-sha256 "57011160ef5adafbacaef2992b59013b63a7c6b860ac61cad311d35fba6fdbad"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 0
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 1
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 2
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 3
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 4
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 5
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 6
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 7
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 8
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/ATChainBrake/ChainBrake_02.img" 9
+        offset -170px -500px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_07.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_07.ani"
+    source-sha256 "fa038f6d6aca727ac4413f287d76fa645c9b57e3522ce8aa0fe37122d9dcf2c5"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 4
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 5
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 6
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 7
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 8
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 9
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 10
+        offset -196px -278px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_10.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_09.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_08.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_08.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_08.ani"
+    source-sha256 "1c67e9435d687f62f508f79572c750251043b86d7c9f8c8463b831e74773b03d"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 1
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 2
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 3
+        offset -195px -277px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_Exp.img" 3
+        offset -195px -277px
+        rotation 1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_09.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_09.ani"
+    source-sha256 "f5569bdb2a9aaa9fe9ff2c77de29b5502e2e1a107e33b7ed371ebb06848c245b"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 0
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 1
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 2
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 3
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 4
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 5
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 6
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 7
+        offset 11px -55px
+        scale 2 1.4
+        rotation 0.8726645rad
+    }
+    frame 8 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_10.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/chainbrake/vp02/finishefftop_10.ani"
+    source-sha256 "b9bfeaedf94b29ddd998701c0dff9b931779463f129012eedc64afec164c8f3b"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 9
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 10
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 11
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 12
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 13
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATFistofHellFire/FistofHellFire_Fire_ExpNormal.img" 13
+        offset -206px -198px
+        scale 1.4 1.4
+        rotation 1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 6 {
+        time 60ms
+    }
+}

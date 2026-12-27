@@ -1,0 +1,140 @@
+namespace extension
+
+motion "character/demoniclancer/animation/chainlance_dash.ani" schema 1 {
+    source "character/demoniclancer/animation/chainlance_dash.ani"
+    source-sha256 "be81a8f123a94ace3926b990d7690cd3a31dd0b0479aec58e2744bab8ee63d83"
+    frame 0 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -248px -331px
+        damagebox -45 -5 -4 79 10 88
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "fearless mirage" 0 0 0
+    }
+    frame 1 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -45 -5 -4 79 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -45 -5 -4 79 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 36
+        offset -248px -331px
+        damagebox -45 -5 -4 79 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 65ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -337px
+        hitbox -44 -28 10 233 56 109
+        damagebox -43 -5 6 102 10 75
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 5 {
+        time 65ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -337px
+        hitbox -44 -28 10 233 56 109
+        damagebox -43 -5 6 102 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/chainlance/chainlance_04.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/chainlance/chainlance_05.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/chainlance/chainlance_06.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/chainlance/chainlance_08.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/roundslashvpchanlance_body.ani" schema 1 {
+    source "character/demoniclancer/animation/roundslashvpchanlance_body.ani"
+    source-sha256 "4276709df894a31e2455613844185853b9b5b7ec255d824203f18794b6346395"
+    frame 0 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 104
+        offset -248px -331px
+        damagebox -56 -5 -6 97 10 90
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 38
+        offset -248px -331px
+        hitbox -37 -28 5 300 56 107
+        damagebox -48 -5 -6 91 10 81
+        event "damage type" "NORMAL"
+        event "set flag" 0
+        event "shake" {
+            field "time" 80
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "mirage" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 39
+        offset -248px -331px
+        hitbox -37 -28 5 300 58 107
+        damagebox -48 -5 -6 91 10 81
+        event "damage type" "NORMAL"
+        event "play sound" "CHAINLANCE_STAB_L"
+    }
+    frame 3 {
+        time 180ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 40
+        offset -248px -331px
+        damagebox -48 -5 -6 91 10 81
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/chainlance/vp/roundslashvpchanlance_01.ani"
+        kind create-draw-only-object-follow-parent-auto-detach-state
+        args 0 1 0
+    }
+}

@@ -1,0 +1,147 @@
+namespace extension
+
+motion "character/priest/animation/heavenlycombinationvp.ani" schema 1 {
+    source "character/priest/animation/heavenlycombinationvp.ani"
+    source-sha256 "0eabd1362a1a41560149abd241dc81e3d321779261dceb7c64db69cb08ee7dfc"
+    frame 0 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -23 -7 -2 51 14 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_HCOMBI_RIGHT"
+    }
+    frame 1 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        damagebox -12 -7 0 52 14 79
+        event "damage type" "SUPERARMOR"
+        event "offset" "start first input move" 0 0 0
+    }
+    frame 2 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 62
+        offset -222px -314px
+        hitbox -96 -50 -57 312 100 204
+        damagebox 16 -7 1 43 14 78
+        damagebox -3 -7 -2 34 14 41
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "create effectA" 50 0 0
+    }
+    frame 3 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 63
+        offset -222px -314px
+        hitbox -96 -50 -57 312 100 204
+        damagebox -2 -7 4 54 14 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 79ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 53
+        offset -222px -314px
+        damagebox -9 -7 1 45 14 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 79ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 64
+        offset -222px -314px
+        damagebox -2 -7 4 54 14 77
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move" 0 0 0
+    }
+    frame 6 {
+        time 126ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 54
+        offset -222px -314px
+        damagebox -9 -7 1 45 14 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_HCOMBI_LEFT"
+        event "offset" "set attack info" 0 0 0
+    }
+    frame 7 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 55
+        offset -222px -314px
+        damagebox -12 -7 0 50 14 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "start second input move" 0 0 0
+    }
+    frame 8 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 56
+        offset -222px -314px
+        hitbox -103 -50 -57 333 100 204
+        damagebox -1 -7 2 59 14 74
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "create effectB" 50 0 0
+    }
+    frame 9 {
+        time 47ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 57
+        offset -222px -314px
+        hitbox -103 -50 -57 333 100 204
+        damagebox -1 -7 2 59 14 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 110ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        damagebox -1 -7 2 59 14 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 79ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        damagebox -17 -7 2 50 14 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop finish attack" 0 0 0
+        event "offset" "stop move" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/heavenlycombination/effect2vp.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/heavenlycombination/effect1vp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/heavenlycombination/heavenlycombinationvpabody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 8
+        follow actor
+        clip "character/priest/effect/animation/heavenlycombination/heavenlycombinationvpbbody_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

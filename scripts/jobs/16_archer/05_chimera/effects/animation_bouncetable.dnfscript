@@ -1,0 +1,51 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/bouncetable/bouncetablearrow_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/bouncetable/bouncetablearrow_00.ani"
+    source-sha256 "85f700b87b2db6e2ec6fe060a89260621b28af163510a253ec87e15e70667cb1"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Effect/ChimeraWeapon/SpearN.img" 0
+        offset -163px -6px
+        hitbox -169 -40 -33 178 80 120
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/bouncetable/bouncetablearrow_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/bouncetable/bouncetablearrow_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/bouncetable/bouncetablearrow_01.ani"
+    source-sha256 "6d4e27942b9a4916d3634da608b45241041c41d7ff9fd2bb677c539021549a10"
+    frame 0 {
+        time 50ms
+        image "Common/CommonEffect2/Bullet/Bullet019.img" 11
+        offset -599px -301px
+        scale 0.5 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 50ms
+        image "Common/CommonEffect2/Bullet/Bullet019.img" 11
+        offset -599px -301px
+        scale 0.6 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop start"
+    }
+}
+
+motion "passiveobject/character/archer/animation/bouncetable/bouncetablespear_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/bouncetable/bouncetablespear_00.ani"
+    source-sha256 "712fa2444a12244a746d2839e4febf5b04f3533f31f95e99b883d5db3f34e62f"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Effect/ChimeraWeapon/SpearN.img" 0
+        offset -84px -6px
+    }
+}

@@ -1,0 +1,178 @@
+namespace extension
+
+motion "character/priest/atanimation/wheelofpunishment_start_body.ani" schema 1 {
+    source "character/priest/atanimation/wheelofpunishment_start_body.ani"
+    source-sha256 "72ec6c2f7e46285aea857a6b4d84f57d6ede502532481b361a45c7a4480a643a"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 64
+        offset -250px -290px
+        damagebox 1 -5 -7 65 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_WHEEL_PUNISHMENT"
+        event "offset" "EffectCorrection" -100 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 70
+        offset -250px -290px
+        damagebox 24 -5 -7 64 10 97
+        event "damage type" "SUPERARMOR"
+        event "offset" "create wheel" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 71
+        offset -250px -290px
+        damagebox 10 -5 -7 35 10 139
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 72
+        offset -250px -290px
+        damagebox 10 -5 -7 35 10 139
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WHEEL_PUNISHMENT_APPEAR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 73
+        offset -250px -290px
+        damagebox 11 -5 -7 35 10 139
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 73
+        offset -250px -290px
+        damagebox 10 -5 -7 35 10 139
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 41
+        offset -250px -290px
+        damagebox -20 -5 -7 61 10 93
+        event "damage type" "SUPERARMOR"
+        event "offset" "add fire effect" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 42
+        offset -250px -290px
+        damagebox -20 -5 -7 55 10 99
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 43
+        offset -250px -290px
+        damagebox -25 -5 -7 55 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 44
+        offset -250px -290px
+        damagebox -25 -5 -7 55 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -25 -5 -7 55 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -25 -5 -7 55 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_6.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_sword.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_f8.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_f7.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_f4.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_2.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_d3.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atwheelofpunishment/wheelofpunishment_start_attack1_spark.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}

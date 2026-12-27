@@ -1,0 +1,63 @@
+namespace extension
+
+motion "character/priest/animation/duckingstraight.ani" schema 1 {
+    source "character/priest/animation/duckingstraight.ani"
+    source-sha256 "ecdbdc8527e848487d245bf692fddf82bb5484603ee1a1ca1f07219548a121ef"
+    frame 0 {
+        time 30ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -13 -7 0 59 14 84
+        event "play sound" "PR_DSTRAIGHT"
+        event "play sound" "DSTRAIGHT"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        hitbox -7 -16 31 62 32 44
+        damagebox -13 -7 0 59 14 84
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 11
+        offset -222px -314px
+        hitbox 1 -16 39 58 32 44
+        damagebox -8 -7 0 54 14 84
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 12
+        offset -222px -314px
+        hitbox 49 -16 39 82 32 50
+        damagebox 11 -7 0 55 14 84
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 13
+        offset -222px -314px
+        hitbox 49 -16 39 82 32 50
+        damagebox 12 -7 -1 59 14 84
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 14
+        offset -222px -314px
+        hitbox 49 -16 39 82 32 50
+        damagebox 16 -7 1 59 14 84
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 15
+        offset -222px -314px
+        damagebox -8 -7 0 59 14 84
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/duckingstraight.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

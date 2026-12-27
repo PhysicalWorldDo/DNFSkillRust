@@ -1,0 +1,218 @@
+namespace extension
+
+motion "character/archer/animation/massivepiercer_body.ani" schema 1 {
+    source "character/archer/animation/massivepiercer_body.ani"
+    source-sha256 "1d7aec72ea408f72af4148ed1f23ec3e7cf5b4f306a8291718cfd7e9813932a7"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        hitbox -42 -30 -18 58 60 87
+        damagebox -22 -5 -3 34 10 79
+        event "play sound" "R_HUNTER_F_CAST_01"
+        event "offset" "enable finisher cancel by boost gear" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 177
+        offset -248px -320px
+        hitbox -20 -30 -23 79 60 79
+        damagebox -25 -5 -3 39 10 76
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+        hitbox -22 -30 -2 100 60 58
+        damagebox -25 -5 -3 36 10 70
+        event "play sound" "RG_HUNTER_F_VO_MASSIVE_PIERCER_02"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        hitbox -30 -30 3 110 60 47
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+        event "offset" "finisher ready" 0 0 0
+        event "offset" "disable finisher cancel by boost gear" 0 0 0
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 182
+        offset -248px -320px
+        damagebox -39 -5 -4 43 10 64
+        event "play sound" "RG_HUNTER_F_VO_MASSIVE_PIERCER_01"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 50
+            field "out time" 30
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+            field "shake type" "HORIZONTAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "create passive" 52 0 40
+        event "offset" "create shot effect" 0 0 0
+        event "offset" "play shot sound" 0 0 0
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 183
+        offset -248px -320px
+        damagebox -40 -5 -4 46 10 63
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+        event "offset" "enable finisher pre input" 0 0 0
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 183
+        offset -248px -320px
+        damagebox -40 -5 -4 46 10 63
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        damagebox -37 -5 -4 41 10 60
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+        damagebox -25 -5 -3 36 10 70
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 177
+        offset -248px -320px
+        damagebox -25 -5 -3 39 10 76
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/massivepiercer/massivepiercer_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/massivepiercer/massivepiercer_shot.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/massivepiercer_jumpbody.ani" schema 1 {
+    source "character/archer/animation/massivepiercer_jumpbody.ani"
+    source-sha256 "449a43e6cd8417c7d555dd6b74465da13ea57749d55b7f9589f07d49c645d24a"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 190
+        offset -262px -316px
+        rotation -0.3490658rad
+        damagebox -12 -5 34 29 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -314px
+        rotation -0.3490658rad
+        damagebox -15 -5 33 36 10 56
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_HUNTER_F_VO_MASSIVE_PIERCER_02"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "create passive" 27 0 13
+        event "offset" "play shot sound" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -313px
+        rotation -0.3490658rad
+        damagebox -16 -5 31 38 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 191
+        offset -262px -314px
+        rotation -0.3490658rad
+        damagebox -16 -5 33 38 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 192
+        offset -262px -316px
+        rotation -0.3490658rad
+        damagebox -13 -5 35 34 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 190
+        offset -262px -317px
+        rotation -0.3490658rad
+        damagebox -12 -5 33 29 10 59
+        event "damage type" "SUPERARMOR"
+    }
+}

@@ -1,0 +1,149 @@
+namespace legacy
+
+motion "character/fighter/animation/dashpunch.ani" schema 1 {
+    source "character/fighter/animation/dashpunch.ani"
+    source-sha256 "72767b1b96856ff30313490b3b28d7f8849614f844bc9bbbe9fa19577648ac01"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -20 -5 0 29 10 84
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 0 49 10 80
+        event "offset" "startMove" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 0 49 10 80
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 0 49 10 80
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 0 49 10 80
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 0 49 10 80
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 73
+        offset -248px -380px
+        damagebox -10 -5 0 46 10 84
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/dashpunch/lv95passive/dashpuncheffectfront_ud95.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 2 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/dashpunch/lv95passive/dashpunchdustfront_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 2 0
+    }
+}
+
+motion "character/fighter/animation/dashpunch_body_95.ani" schema 1 {
+    source "character/fighter/animation/dashpunch_body_95.ani"
+    source-sha256 "c982c85869d456932de331eebe8ca45bbeabdd428b77e2fabc4cb410c36b7bd0"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -16 -5 -2 32 10 90
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 -2 44 10 86
+        event "play sound" "R_DASH_PUNCH_WHOOSH"
+        event "offset" "startMove" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 -2 44 10 86
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 -2 44 10 86
+        event "offset" "createShockWave" 62 0 68
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 -2 44 10 86
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox 10 -18 30 80 36 60
+        damagebox -10 -5 -2 44 10 86
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 73
+        offset -248px -380px
+        damagebox -16 -5 -2 48 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/dashpunch/lv95passive/dashpuncheffectback_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/dashpunch/lv95passive/dashpuncheffectfront_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/dashpunch/lv95passive/dashpunchdustfront_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 2 0
+    }
+}

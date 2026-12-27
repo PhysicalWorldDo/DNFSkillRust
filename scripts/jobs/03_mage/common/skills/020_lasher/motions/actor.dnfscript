@@ -1,0 +1,402 @@
+namespace extension
+
+motion "character/mage/animation/dominionpowerup_swing01_body.ani" schema 1 {
+    source "character/mage/animation/dominionpowerup_swing01_body.ani"
+    source-sha256 "2c1d7713192c69d6ea3fab9932500d54a87978284c52247493111711863bf9b1"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 148
+        offset -247px -378px
+        damagebox -12 -5 -3 47 10 86
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 149
+        offset -247px -378px
+        damagebox -13 -5 -1 39 10 82
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 150
+        offset -247px -378px
+        damagebox -13 -5 -1 38 10 89
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -247px -378px
+        hitbox -69 -60 40 231 120 87
+        damagebox 4 -5 -4 73 10 79
+        event "play sound" "DOMINION_WHIP_01"
+        event "offset" "createDust" -2 0 -5
+        event "offset" "checkInputNextSwing" -46 0 -7
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 98
+        offset -247px -378px
+        hitbox -120 -60 -50 474 120 200
+        damagebox -30 -5 -9 65 10 81
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 99
+        offset -247px -378px
+        hitbox -182 -60 -50 539 120 200
+        damagebox -34 -5 -9 60 10 82
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+        event "offset" "checkStartNextSwing" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/swing01/dominionpowerup_swing01_front02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/swing01/dominionpowerup_swing01_front01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/dominionpowerup_swing02_body.ani" schema 1 {
+    source "character/mage/animation/dominionpowerup_swing02_body.ani"
+    source-sha256 "5545ce8622e60b6fbfacc675f34bdbadbfed8956f2bf0d954c4847bdb873f563"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+        event "offset" "createDust" -2 0 -5
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 159
+        offset -247px -378px
+        damagebox -18 -5 -2 49 10 74
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 101
+        offset -247px -378px
+        hitbox -217 -60 -50 402 120 200
+        damagebox -7 -5 -9 84 10 67
+        event "play sound" "DOMINION_WHIP_02"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 164
+        offset -247px -378px
+        hitbox -216 -60 -50 595 120 200
+        damagebox 10 -5 -5 52 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        hitbox -216 -60 -50 595 120 200
+        damagebox 9 -5 -6 55 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        damagebox 9 -5 -6 55 10 85
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        damagebox 9 -5 -6 55 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/swing02/dominionpowerup_swing02_front02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/swing02/dominionpowerup_swing02_hit_front.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/dominionpowerupawakening1_body.ani" schema 1 {
+    source "character/mage/animation/dominionpowerupawakening1_body.ani"
+    source-sha256 "9f62d27bed63ed927cff74ceb0e597ec76d5c9a29ccfa8cd0eec66ce6f2ec83c"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 148
+        offset -247px -378px
+        damagebox -12 -5 -3 47 10 86
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 149
+        offset -247px -378px
+        damagebox -13 -5 -1 39 10 82
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 150
+        offset -247px -378px
+        damagebox -13 -5 -1 38 10 89
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -247px -378px
+        hitbox -69 -60 40 231 120 87
+        damagebox 4 -5 -4 73 10 79
+        event "play sound" "POSTICUSLUNA_WHIP_01"
+        event "offset" "createDust" -2 0 -5
+        event "offset" "checkInputNextSwing" -30 0 42
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 98
+        offset -247px -378px
+        hitbox -120 -60 -50 474 120 200
+        damagebox -30 -5 -9 65 10 81
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 99
+        offset -247px -378px
+        hitbox -182 -60 -50 539 120 200
+        damagebox -34 -5 -9 60 10 82
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+        event "offset" "checkStartNextSwing" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_dustback.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_dustfront.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_siknormal1.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_siknormal2.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_sikdodge1.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening1_sikdodge2.ani"
+        kind create-draw-only-object
+        args 0 5 0
+    }
+}
+
+motion "character/mage/animation/dominionpowerupawakening2_body.ani" schema 1 {
+    source "character/mage/animation/dominionpowerupawakening2_body.ani"
+    source-sha256 "3c3ad6f8b8bb9599c20442b5eba5f5ad099e3e31941094d67fe74e9474f02d71"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 100
+        offset -247px -378px
+        damagebox -34 -5 -9 63 10 83
+        event "offset" "createDust" -2 0 -5
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 159
+        offset -247px -378px
+        damagebox -18 -5 -2 49 10 74
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 101
+        offset -247px -378px
+        hitbox -217 -60 -50 402 120 200
+        damagebox -7 -5 -9 84 10 67
+        event "play sound" "POSTICUSLUNA_WHIP_02"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 164
+        offset -247px -378px
+        hitbox -216 -60 -50 595 120 200
+        damagebox 10 -5 -5 52 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        hitbox -216 -60 -50 595 120 200
+        damagebox 9 -5 -6 55 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        damagebox 9 -5 -6 55 10 85
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 165
+        offset -247px -378px
+        damagebox 9 -5 -6 55 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening2_dustback.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening2_dustfront.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening2_siknormal1.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/dominionpowerup/lv95posticusluna/dominionpowerupawakening2_siknormal2.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}
+
+motion "character/mage/animation/whip.ani" schema 1 {
+    source "character/mage/animation/whip.ani"
+    source-sha256 "8a7c2c59779c4d212f5251f690b49c8e610ee68425ec7187e2172db11a86fc60"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 148
+        offset -248px -378px
+        damagebox -9 -5 0 31 10 85
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 149
+        offset -248px -378px
+        damagebox -13 -5 0 32 10 80
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 150
+        offset -248px -378px
+        damagebox -10 -5 2 27 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 151
+        offset -248px -378px
+        hitbox -30 -20 51 110 20 39
+        damagebox 36 -5 36 40 10 38
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 152
+        offset -248px -378px
+        hitbox 22 -15 25 128 30 67
+        damagebox 29 -5 1 37 10 66
+        damagebox -2 -5 16 31 10 25
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 153
+        offset -248px -378px
+        hitbox 13 -15 25 121 30 67
+        damagebox 31 -5 0 43 10 67
+        damagebox 1 -5 22 42 10 20
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 154
+        offset -248px -378px
+        damagebox 31 -5 -2 39 10 69
+        damagebox 4 -5 18 33 10 20
+    }
+}

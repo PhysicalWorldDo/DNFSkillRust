@@ -1,0 +1,306 @@
+namespace extension
+
+motion "character/fighter/atanimation/holdupaddgrabeffect_body.ani" schema 1 {
+    source "character/fighter/atanimation/holdupaddgrabeffect_body.ani"
+    source-sha256 "f17eb3932b397d8da76984a8d312252206749153dbc9362377049f9c45f32474"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 63
+        offset -246px -329px
+        damagebox -12 -5 -6 120 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -246px -329px
+        hitbox -6 -35 0 162 70 130
+        damagebox -27 -5 -6 79 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DOUBLEP_KICK"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        hitbox -6 -35 0 162 70 130
+        damagebox -28 -5 -8 59 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -329px
+        hitbox -6 -35 0 162 70 130
+        damagebox -28 -5 -8 59 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -246px -329px
+        hitbox -6 -35 0 162 70 130
+        damagebox 24 -5 -4 44 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -246px -329px
+        damagebox 30 -5 -6 97 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -246px -329px
+        damagebox 30 -5 -6 97 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/addgrabeffectback_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/addgrabeffectfront_03.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/atanimation/holdupdefinitegrabattack_body.ani" schema 1 {
+    source "character/fighter/atanimation/holdupdefinitegrabattack_body.ani"
+    source-sha256 "f7f8f5abd9f000ee335bb88c25177237864253751006f89e7c97d28bec449844"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -255px -331px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 38
+        offset -298px -330px
+        event "play sound" "DOUBLEP_KICK_01"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 39
+        offset -305px -326px
+        event "offset" "Create DefiniteGrab Sub" 19 0 75
+        event "offset" "Cancel Charge Spear" 0 0 0
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 41
+        offset -305px -326px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 115
+        offset -250px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/lv95imperturbable/holdupdefinitegrabattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/holdupgrabcannon.ani" schema 1 {
+    source "character/fighter/atanimation/holdupgrabcannon.ani"
+    source-sha256 "8259389664c2ee28a9bddccb57927129c3b6a4c93245f233df6b0c4e5b76149d"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -266px -332px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 62
+        offset -269px -330px
+        event "play sound" "BELBOW_CATCH"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 63
+        offset -269px -330px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 63
+        offset -269px -330px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -255px -331px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 38
+        offset -298px -330px
+        event "play sound" "DOUBLEP_KICK_01"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 39
+        offset -305px -326px
+        event "offset" "create sub grab cannon" 19 0 75
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 41
+        offset -305px -326px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 115
+        offset -250px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/grabcannonspinrear.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/grabcannonspinfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/grabcannonholdup.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/holduphit.ani" schema 1 {
+    source "character/fighter/atanimation/holduphit.ani"
+    source-sha256 "8f5dda7a63776232ce04cf6fc458321ac9aa1590f9e252571b0ba3254c0cba4c"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -255px -331px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 38
+        offset -298px -330px
+        event "play sound" "DOUBLEP_KICK_01"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 39
+        offset -305px -326px
+        event "offset" "create sub" 47 0 67
+        event "offset" "Cancel Charge Spear" 0 0 0
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 41
+        offset -305px -326px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 115
+        offset -250px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/spinrear.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/spinfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/holduphold.ani" schema 1 {
+    source "character/fighter/atanimation/holduphold.ani"
+    source-sha256 "00290b5b3705b2556c22b358c021cca645fc78371bea75029a0f9bf18f813593"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -266px -332px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 62
+        offset -269px -330px
+        event "play sound" "BELBOW_CATCH"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 63
+        offset -269px -330px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 63
+        offset -269px -330px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/holdup.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/holduptry.ani" schema 1 {
+    source "character/fighter/atanimation/holduptry.ani"
+    source-sha256 "cc69fa3e0ba410ed5e7a5d7fb2be6912f8b65e45ef5d6cb431cf7b9d7620c41f"
+    frame 0 {
+        time 400ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 22
+        offset -252px -333px
+        hitbox -44 -15 -1 100 30 52
+        damagebox -22 -5 -2 44 10 53
+        event "play sound" "BELBOW_SIT"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atholdup/holduptry.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

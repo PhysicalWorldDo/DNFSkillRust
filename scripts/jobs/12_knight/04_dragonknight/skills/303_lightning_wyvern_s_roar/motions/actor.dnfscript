@@ -1,0 +1,463 @@
+namespace extension
+
+motion "character/knight/animation/lightningroarastrabody_12.ani" schema 1 {
+    source "character/knight/animation/lightningroarastrabody_12.ani"
+    source-sha256 "f70ae90701760142f1e3e2841f0f7ddfef03567d19b0be65f92afcd60e74dc71"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -396px
+        event "play sound" "KN_LIGHTNINGROAR_DRAGON"
+        event "play sound" "LIGHTNINGROAR_CAST_DRAGON"
+        event "flash" {
+            field "in time" 420
+            field "stay time" 0
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 0
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -253px -402px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -253px -415px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -441px
+        event "offset" "Create Dust 1" 2 0 205
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -438px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -452px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -453px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -423px
+        event "play sound" "LIGHTNINGROAR_SHOT_DRAGON"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 240
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -387px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -392px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -400px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -411px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -411px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -411px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -408px
+    }
+    frame 15 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -397px
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -249px -392px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/astra/lightningroarastrabody_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/astra/lightningroarastrabody_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/astra/lightningroarastrabody_16.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/astra/lightningroarastrabody_17.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/astra/lightningroarastrabody_31.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/lightningroarattackairbody_46.ani" schema 1 {
+    source "character/knight/animation/lightningroarattackairbody_46.ani"
+    source-sha256 "86846abc1ffa6f08ecc74f201d7dabe3f4608ac8dd3364174c06df8642deb0f4"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -249px -382px
+        damagebox -36 -5 29 70 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGROAR_CAST"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 300
+            field "out time" 330
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+            field "shake type" "RANDOM"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "play sound" "KN_BURSTHORN_02"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -20 -5 22 54 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -18 -5 23 52 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -19 -5 23 53 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_LIGHTNINGROAR_01_B_3"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -18 -5 19 60 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -382px
+        damagebox -50 -5 29 78 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGROAR_SHOT"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -382px
+        damagebox -51 -5 29 68 10 104
+        event "damage type" "SUPERARMOR"
+        event "offset" "fire" 22 0 91
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -18 -5 19 61 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/lightningroarattackbody_46.ani" schema 1 {
+    source "character/knight/animation/lightningroarattackbody_46.ani"
+    source-sha256 "ca8edad8d85d48865ed75d3aaa5f08fbb368e86eb81e18958f98d2f94d9875eb"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -249px -382px
+        damagebox -36 -5 29 70 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGROAR_CAST"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 300
+            field "out time" 330
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+            field "shake type" "RANDOM"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -20 -5 22 54 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -18 -5 23 52 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -19 -5 23 53 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -18 -5 19 60 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -382px
+        damagebox -50 -5 29 78 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNINGROAR_SHOT"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -382px
+        damagebox -51 -5 29 68 10 104
+        event "damage type" "SUPERARMOR"
+        event "offset" "fire" 22 0 91
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -18 -5 19 61 10 117
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_KN_LIGHTNINGROAR_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_44.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_45.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_43.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_47.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_48_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_49.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_53.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/fire/lightningroarairbody_stormbreath_c05_01_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/lightningroarbodyjump_46.ani" schema 1 {
+    source "character/knight/animation/lightningroarbodyjump_46.ani"
+    source-sha256 "7cb389abe1b35ed2be91eb4d32372369671ace713c79b29ab8b0c76fd945f2e4"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 30
+        offset -249px -382px
+        damagebox -27 -5 3 57 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 31
+        offset -249px -382px
+        damagebox -27 -5 31 57 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -249px -382px
+        damagebox -27 -5 25 57 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -249px -382px
+        damagebox -22 -5 13 52 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/jump/lightningroarbodyjump_43.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/knight/animation/lightningroarbodyready_46.ani" schema 1 {
+    source "character/knight/animation/lightningroarbodyready_46.ani"
+    source-sha256 "51c42a0d9be94f1a8831d4bea35305ff1c01279536b7bc2af0d5f95850937f6e"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 6
+        offset -249px -382px
+        damagebox -29 -5 -3 59 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_KN_LIGHTNINGROAR_01"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lightningroar/ready/lightningroarbodyready_43.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

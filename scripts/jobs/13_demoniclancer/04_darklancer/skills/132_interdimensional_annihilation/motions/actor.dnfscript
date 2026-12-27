@@ -1,0 +1,739 @@
+namespace extension
+
+motion "character/demoniclancer/animation/darkdestroyofspearendbody_00.ani" schema 1 {
+    source "character/demoniclancer/animation/darkdestroyofspearendbody_00.ani"
+    source-sha256 "ae013f35a9b68143cf04afebacfd5680bcddd3fedc5ee2422abbcd0fc5ca04ab"
+    frame 0 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 240ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        event "offset" "ReleaseHideMapObject" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkdestroyofspear/body/darkdestroyofspearendbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkdestroyofspear/body/darkdestroyofspearendbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/darkdestroyofspearmainbody_00.ani" schema 1 {
+    source "character/demoniclancer/animation/darkdestroyofspearmainbody_00.ani"
+    source-sha256 "a6dbae5f7d316e69ebe0765396087ba87595d350687c14a350b9d96c150b03d9"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 0
+        offset -248px -331px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DARK_DESTROY_1_START"
+        event "camera" "DarkDestroyOfSpear"
+        event "offset" "HideMapObject" 0 0 0
+        event "offset" "CreateBodyEffect" 0 0 0
+        event "offset" "CreateCoverEffect" 0 0 0
+        event "offset" "CreateBottomEffect" 0 0 0
+        event "offset" "CreateBackGroundEffect" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 0
+        offset -248px -331px
+        alpha 1
+        event "rgba" 132 132 132 255
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 0
+        offset -248px -331px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 1
+        offset -248px -331px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 1
+        offset -248px -331px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 2
+        offset -248px -331px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 2
+        offset -248px -331px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 2
+        offset -248px -331px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 3
+        offset -248px -331px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        event "offset" "CreateFirstEncroachAttackObject" 0 0 0
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        event "play sound" "RG_DL_DARK_DESTROY_02"
+        event "shake" {
+            field "time" 200
+            field "power" 14
+            field "only me" 1
+        }
+    }
+    frame 11 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        event "play sound" "DARK_DESTROY_2_FINGERSNAP"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 240
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 13 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        event "offset" "CreateCrackEffect" 0 0 0
+    }
+    frame 15 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 212 212 212 255
+    }
+    frame 18 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 167 167 167 255
+    }
+    frame 19 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 121 121 121 255
+    }
+    frame 20 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 117 117 117 255
+    }
+    frame 21 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 91 91 91 255
+    }
+    frame 22 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 69 69 69 255
+    }
+    frame 23 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 54 54 54 255
+    }
+    frame 24 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 54 54 54 255
+        event "interpolation" 1
+    }
+    frame 25 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 54 54 54 255
+        event "interpolation" 1
+        event "offset" "CreateLanceAttackEffect" 0 0 0
+    }
+    frame 26 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    frame 27 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 28 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 29 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 30 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 31 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "shake" {
+            field "time" 900
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "CreateEncroachSpearAttackObject" 0 0 0
+    }
+    frame 32 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 33 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 34 {
+        time 180ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 4
+        offset -248px -331px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 35 {
+        time 60ms
+    }
+    frame 36 {
+        time 60ms
+    }
+    frame 37 {
+        time 60ms
+    }
+    frame 38 {
+        time 60ms
+    }
+    frame 39 {
+        time 60ms
+    }
+    frame 40 {
+        time 60ms
+    }
+    frame 41 {
+        time 60ms
+    }
+    frame 42 {
+        time 60ms
+    }
+    frame 43 {
+        time 60ms
+        event "offset" "LockPartyPlayerCutScene" 1 0 0
+        event "skill cutscene" 1
+    }
+    frame 44 {
+        time 60ms
+    }
+    frame 45 {
+        time 60ms
+    }
+    frame 46 {
+        time 60ms
+    }
+    frame 47 {
+        time 60ms
+    }
+    frame 48 {
+        time 60ms
+    }
+    frame 49 {
+        time 60ms
+    }
+    frame 50 {
+        time 60ms
+    }
+    frame 51 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 5
+        offset -70px -2643px
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "interpolation" 1
+        event "play sound option" "DARK_DESTROY_3_APPEAR" "PLAY_MY_GLOBAL"
+    }
+    frame 52 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 5
+        offset -70px -2643px
+    }
+    frame 53 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 6
+        offset -70px -2643px
+        event "play sound" "RG_DL_DARK_DESTROY_03_A"
+    }
+    frame 54 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 7
+        offset -70px -2643px
+    }
+    frame 55 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 8
+        offset -70px -2643px
+    }
+    frame 56 {
+        time 120ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 9
+        offset -70px -2643px
+    }
+    frame 57 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 9
+        offset -70px -2643px
+    }
+    frame 58 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 10
+        offset -70px -2643px
+        event "play sound" "RG_DL_DARK_DESTROY_03_B"
+        event "shake" {
+            field "time" 300
+            field "power" 20
+            field "only me" 1
+        }
+    }
+    frame 59 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 11
+        offset -70px -2643px
+    }
+    frame 60 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 12
+        offset -70px -2643px
+    }
+    frame 61 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 13
+        offset -70px -2643px
+    }
+    frame 62 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 63 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 64 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 65 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 66 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 67 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 68 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 69 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 70 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 71 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 72 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 73 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 74 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 75 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        event "play sound option" "DARK_DESTROY_4_END" "PLAY_MY_GLOBAL"
+    }
+    frame 76 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+    }
+    frame 77 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        event "shake" {
+            field "time" 480
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "LockPartyPlayerCutScene" 0 0 0
+    }
+    frame 78 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 79 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 80 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 81 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 82 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 83 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 84 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 85 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 86 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 87 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 88 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "shake" {
+            field "time" 240
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 89 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "offset" "CreateFinishCoverEffect" 0 0 0
+    }
+    frame 90 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 91 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 92 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 93 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 94 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "RG_DL_DARK_DESTROY_04_A"
+    }
+    frame 95 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 96 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 97 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 98 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "RG_DL_DARK_DESTROY_04_B"
+    }
+    frame 99 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 100 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "shake" {
+            field "time" 200
+            field "power" 14
+            field "only me" 1
+        }
+        event "offset" "CreateDarkExplosionSpearAttackObject" 0 0 0
+    }
+    frame 101 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 102 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DarkDestroyOfSpear/Awakebody_DarkLancer_0000.img" 14
+        offset -70px -2643px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "shake" {
+            field "time" 750
+            field "power" 30
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkdestroyofspear/body/darkdestroyofspearmainbody_02.ani"
+        kind no-apply-global-alpha-and-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkdestroyofspear/body/darkdestroyofspearmainbody_01.ani"
+        kind no-apply-global-alpha-and-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/darkdestroyofspear/body/darkdestroyofspearmainbody_02_01.ani"
+        kind no-apply-global-alpha-and-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/darkdestroyofspearstartbody_294.ani" schema 1 {
+    source "character/demoniclancer/animation/darkdestroyofspearstartbody_294.ani"
+    source-sha256 "3ac701d01e71a6f71438015dd5dd1d6767857bb31591ff4ef2ed2a049a624d29"
+    frame 0 {
+        time 1ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 143 143 143 255
+    }
+    frame 1 {
+        time 1ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+}

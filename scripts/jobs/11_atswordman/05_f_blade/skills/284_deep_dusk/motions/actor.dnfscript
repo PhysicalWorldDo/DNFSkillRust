@@ -1,0 +1,99 @@
+namespace extension
+
+motion "character/swordman/atanimation/deepduskbody_body.ani" schema 1 {
+    source "character/swordman/atanimation/deepduskbody_body.ani"
+    source-sha256 "999fbb6afd0705e082c83aa53d6ba451217ad41a08321d32d1752eebc8ab4ec0"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 168
+        offset -249px -381px
+        damagebox -45 -5 -3 122 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SW_DEEPDUSK"
+        event "play sound" "DEEPDUSK"
+        event "flash" {
+            field "in time" 50
+            field "stay time" 100
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 250
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "CreateAttackObject" 150 1 78
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 168
+        offset -249px -381px
+        damagebox -45 -5 -3 122 10 69
+        event "damage type" "SUPERARMOR"
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        damagebox -45 -5 -3 68 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        damagebox -45 -5 -2 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -246px -382px
+        damagebox -45 -5 -2 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -246px -382px
+        damagebox -45 -5 -2 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -246px -382px
+        damagebox -45 -5 -2 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdeepdusk/deepduskbody_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdeepdusk/deepduskbody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdeepdusk/deepduskbody_03.ani"
+        kind none-effect-add
+        layer-id 1967
+    }
+}

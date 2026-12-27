@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/thief/animation/summonzombie_acheron.ani" schema 1 {
+    source "character/thief/animation/summonzombie_acheron.ani"
+    source-sha256 "fa361392828fd1f48eee5c70f8a10b2c30d1e8ad8479b065d40eb7f65da56134"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+        damagebox -32 -5 1 33 10 100
+        event "play sound" "TF_GRUDGE"
+        event "play sound" "ACHERON_SUMMON_ZOMBIE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+        damagebox -31 -5 -3 34 10 100
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        damagebox -31 -5 -3 31 10 100
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 42
+        offset -238px -327px
+        damagebox -16 -5 -3 36 10 94
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+        event "offset" "create BottomEffect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+        event "set flag" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 1 -5 -6 58 10 64
+        event "offset" "create Zombie Shadow" 150 0 0
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 46
+        offset -238px -327px
+        damagebox -13 -5 -1 39 10 87
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/summonzombie/passivezombiecasting_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/summonzombie/passivezombiecasting_01.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}

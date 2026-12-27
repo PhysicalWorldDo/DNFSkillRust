@@ -1,0 +1,77 @@
+namespace extension
+
+motion "character/priest/atanimation/prayfororacle_cast.ani" schema 1 {
+    source "character/priest/atanimation/prayfororacle_cast.ani"
+    source-sha256 "a222de59814ae6b299dcdb3c1cbbd0ff7b5acd18f8beb0ad025fcd4329066080"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 149
+        offset -250px -290px
+        damagebox -3 -5 -6 26 10 115
+        event "play sound" "R_PW_PRAY_ORACLE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -250px -290px
+        damagebox -3 -5 -6 26 10 115
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 149
+        offset -250px -290px
+        damagebox -3 -5 -6 26 10 115
+        event "play sound" "PRAY_ORACLE_CAST"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -250px -290px
+        damagebox -3 -5 -6 26 10 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atprayfororacle/prayfororacle_casting.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/prayfororacle_shoot.ani" schema 1 {
+    source "character/priest/atanimation/prayfororacle_shoot.ani"
+    source-sha256 "8365036af941282a4ff991a6bd3a086ba915d36206bfe92bd51539a83cbfe34b"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 118
+        offset -250px -290px
+        damagebox -2 -5 -6 21 10 115
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -2 -5 -6 21 10 115
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -2 -5 -6 21 10 115
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 119
+        offset -250px -290px
+        damagebox -2 -5 -6 21 10 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atprayfororacle/prayfororacle_shoot_casting.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

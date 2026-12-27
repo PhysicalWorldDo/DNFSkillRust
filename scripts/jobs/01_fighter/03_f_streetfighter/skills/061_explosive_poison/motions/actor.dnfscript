@@ -1,0 +1,363 @@
+namespace extension
+
+motion "character/fighter/animation/poisonexplosion_kick_body.ani" schema 1 {
+    source "character/fighter/animation/poisonexplosion_kick_body.ani"
+    source-sha256 "27f2865b90b74eb16a36cd3e5aa915f24eabbcb0711c73b758c140848ccab63d"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -248px -380px
+        event "play sound" "FT_POISON_ERECTION"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -174px -373px
+        rotation 1.047197rad
+        event "offset" "EnableCancel" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -154px -334px
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 101
+        offset -160px -455px
+        rotation 0.785398rad
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 101
+        offset -120px -360px
+        rotation 1.832595rad
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 102
+        offset -243px -414px
+        rotation 0.5235987rad
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 102
+        offset -230px -385px
+        rotation 0.785398rad
+        event "offset" "DisableCancel" 0 0 0
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 32
+        offset -248px -380px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 47
+        offset -248px -380px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 48
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosion/poisonexplosion_kick_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosion/poisonexplosion_kick_kick.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/poisonexplosion_start_body.ani" schema 1 {
+    source "character/fighter/animation/poisonexplosion_start_body.ani"
+    source-sha256 "aa068a87ff93a364fd73c67d3777fb9998ecbe04a0744fc57cdc7db08b0a9175"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 74
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "POISON_ERECTION_READY"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 75
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 76
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 77
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 54
+        offset -248px -380px
+        damagebox -17 -5 0 37 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "ConstConstSpeed" -11 0 24
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 84
+        offset -248px -380px
+        hitbox -8 -50 -3 130 100 100
+        damagebox 1 -5 0 51 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 99
+        offset -248px -380px
+        hitbox 0 -50 -5 110 100 100
+        damagebox 4 -5 0 37 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 99
+        offset -248px -380px
+        hitbox -2 -50 -3 109 100 100
+        damagebox 4 -5 0 37 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 98
+        offset -248px -380px
+        damagebox 4 -5 0 39 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosion/poisonexplosion_start_charge_n.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosion/poisonexplosion_start_charge_d.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/poisonexplosioncustom_kick_body.ani" schema 1 {
+    source "character/fighter/animation/poisonexplosioncustom_kick_body.ani"
+    source-sha256 "27f2865b90b74eb16a36cd3e5aa915f24eabbcb0711c73b758c140848ccab63d"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -248px -380px
+        event "play sound" "FT_POISON_ERECTION"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -174px -373px
+        rotation 1.047197rad
+        event "offset" "EnableCancel" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 66
+        offset -154px -334px
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 101
+        offset -160px -455px
+        rotation 0.785398rad
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 101
+        offset -120px -360px
+        rotation 1.832595rad
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 102
+        offset -243px -414px
+        rotation 0.5235987rad
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 102
+        offset -230px -385px
+        rotation 0.785398rad
+        event "offset" "DisableCancel" 0 0 0
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 32
+        offset -248px -380px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 47
+        offset -248px -380px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 48
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_kick_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_kick_kick.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/poisonexplosioncustom_start_body.ani" schema 1 {
+    source "character/fighter/animation/poisonexplosioncustom_start_body.ani"
+    source-sha256 "7130420762f0f0e9fc162b0637fcdab921a2f2749d2d65ea65a7eae73756033f"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 74
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "POISON_CUSTOM_READY"
+        event "shake" {
+            field "time" 50
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 75
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 76
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 77
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 54
+        offset -248px -380px
+        damagebox -17 -5 0 37 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "ConstConstSpeed" -3 0 43
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 84
+        offset -248px -380px
+        hitbox -11 -50 -3 175 100 100
+        damagebox 1 -5 0 51 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "POISON_CUSTOM_GRAB"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 99
+        offset -248px -380px
+        hitbox -11 -50 -3 175 100 100
+        damagebox 4 -5 0 37 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 99
+        offset -248px -380px
+        hitbox -11 -50 -3 175 100 100
+        damagebox 4 -5 0 37 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 98
+        offset -248px -380px
+        damagebox 4 -5 0 39 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_start_charge1_d.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_start_charge2_n.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_start_charge2_d.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/poisonexplosioncustom/poisonexplosioncustom_start_attack_d.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

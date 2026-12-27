@@ -1,0 +1,152 @@
+namespace extension
+
+motion "character/thief/animation/gasolinefire.ani" schema 1 {
+    source "character/thief/animation/gasolinefire.ani"
+    source-sha256 "9cadeada5aa52be583f49edbfbe900f8991c81f893f63f31431d4c08b3f9afc3"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 12
+        offset -238px -327px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        event "play sound" "GASOLINEFIRE_APPEAR"
+        event "set flag" 1
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        event "flash" {
+            field "in time" 40
+            field "stay time" 80
+            field "out time" 240
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/gasolinefire/gasolinefireact_scrolleff.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/gasolinefire/gasolinefireact_scroll.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "character/thief/animation/gasolinefirejump.ani" schema 1 {
+    source "character/thief/animation/gasolinefirejump.ani"
+    source-sha256 "b5da49357bd01090012c207cb7aa9310b6a99df56500c83a51c71a73ca2ccb90"
+    frame 0 {
+        time 240ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 48
+        offset -238px -266px
+        damagebox -19 -5 0 49 10 70
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -239px -292px
+        damagebox -24 -5 -6 49 10 90
+    }
+    frame 2 {
+        time 10ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -239px -292px
+        damagebox -24 -5 -6 49 10 90
+        event "offset" "createObject" 0 0 0
+    }
+}

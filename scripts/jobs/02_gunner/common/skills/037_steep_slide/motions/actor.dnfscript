@@ -1,0 +1,87 @@
+namespace extension
+
+motion "character/gunner/animation/highangleslidingattack_body.ani" schema 1 {
+    source "character/gunner/animation/highangleslidingattack_body.ani"
+    source-sha256 "7945cd2b5109f00b2e285475070878cf1a16dd0047d7e8181de0c6ca3e0a8a55"
+    frame 0 {
+        time 220ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 111
+        offset -248px -375px
+        hitbox -47 -10 -9 124 20 33
+        damagebox -55 -5 0 131 10 24
+        event "play sound" "SLIDING"
+        event "offset" "enableCancel" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 113
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 114
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 113
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 114
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -248px -375px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aerialdashattack.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/highangleslidingready_body.ani" schema 1 {
+    source "character/gunner/animation/highangleslidingready_body.ani"
+    source-sha256 "1d6a5396ddbe0610201bb32c15e3f6afbebe1f706a50c9f8faff335569c968a8"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 103
+        offset -248px -375px
+        damagebox 14 -5 61 51 10 30
+        damagebox -2 -5 14 36 10 46
+        damagebox -22 -5 22 20 10 20
+        damagebox -42 -5 -6 20 10 30
+        event "loop"
+    }
+}

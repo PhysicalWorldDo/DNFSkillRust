@@ -1,0 +1,216 @@
+namespace extension
+
+motion "character/mage/animation/elementalquake_castingend_body.ani" schema 1 {
+    source "character/mage/animation/elementalquake_castingend_body.ani"
+    source-sha256 "2218edf65cd33ba4e98daab2cc670f59f2cd57b178f9198e971cb6e2d715df82"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 83
+        offset -248px -378px
+        damagebox -7 -5 13 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 84
+        offset -248px -378px
+        damagebox -11 -5 4 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 85
+        offset -248px -378px
+        damagebox -11 -5 3 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/castingend_beam.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/elementalquake_castingloopa_body.ani" schema 1 {
+    source "character/mage/animation/elementalquake_castingloopa_body.ani"
+    source-sha256 "4e051ecab4be9f592edd51bb16f945ec1fc06185a7fbe5a2427e9397eb1c6602"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 48
+        offset -248px -383px
+        damagebox -12 -5 28 25 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -389px
+        damagebox -12 -5 36 25 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/castingloopa_beam.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/elementalquake_castingloopb_body.ani" schema 1 {
+    source "character/mage/animation/elementalquake_castingloopb_body.ani"
+    source-sha256 "1d4ebce46d6227ca83a13eba4ee0d7e14700caa6ea92116804b676daae4f21d7"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 51
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 52
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 51
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 52
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/castingloopb_beam.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/elementalquake_castingstart_body.ani" schema 1 {
+    source "character/mage/animation/elementalquake_castingstart_body.ani"
+    source-sha256 "cfbf292377b5f868c5650060b7a102d8a4c182c066477bdf2ca4347dacdca0ee"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -12 -5 -7 26 10 57
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 920ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -12 -5 -7 26 10 57
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/castingstarteffect_stone.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/castingstart_crack.ani"
+        kind create-draw-only-object
+        args 0 1 -1000
+    }
+}
+
+motion "character/mage/animation/elementalquake_vp_shoot_body.ani" schema 1 {
+    source "character/mage/animation/elementalquake_vp_shoot_body.ani"
+    source-sha256 "30277c320a677486f58f5e10c750689a36d8cdfe4894f7fa380e81d6b017823b"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 51
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 52
+        offset -248px -393px
+        damagebox -16 -5 42 28 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 83
+        offset -248px -378px
+        damagebox -7 -5 13 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 84
+        offset -248px -378px
+        damagebox -11 -5 4 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 85
+        offset -248px -378px
+        damagebox -11 -5 3 28 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/elementalquake/vp_shoot_beam.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

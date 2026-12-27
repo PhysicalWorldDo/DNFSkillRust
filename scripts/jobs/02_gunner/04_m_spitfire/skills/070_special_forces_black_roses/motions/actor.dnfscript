@@ -1,0 +1,73 @@
+namespace extension
+
+motion "character/gunner/animation/blackrosecast_body.ani" schema 1 {
+    source "character/gunner/animation/blackrosecast_body.ani"
+    source-sha256 "31ecdae87f6557772d23dda8c8f20d3ce82824a1f6bfe2ffd4ccac74ad89ea22"
+    frame 0 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -16 -5 3 38 10 123
+        event "play sound" "GN_BLACKROSE"
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 2 -5 2 30 10 128
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 118 20 10 20
+    }
+    frame 3 {
+        time 250ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 14 -5 0 34 10 119
+        damagebox 48 -5 120 20 10 20
+    }
+    frame 4 {
+        time 500ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+        damagebox 14 -5 0 38 10 119
+        damagebox 52 -5 120 20 10 20
+        event "offset" "create black rose" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/blackrose/cast1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/blackrose/cast2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/blackrose/blast1.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/blackrose/blast2.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

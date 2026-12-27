@@ -1,0 +1,71 @@
+namespace extension
+
+motion "character/priest/atanimation/violentassault_loop_body.ani" schema 1 {
+    source "character/priest/atanimation/violentassault_loop_body.ani"
+    source-sha256 "8aa68e0c603cf44e17ed2c4a5cf3ac8524b022334b95ffd61ed0d8cebee71460"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 101
+        offset -250px -290px
+        hitbox -2 -20 3 86 40 100
+        damagebox -11 -5 36 31 10 68
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 101
+        offset -250px -290px
+        hitbox -2 -20 3 86 40 100
+        damagebox -11 -5 36 32 10 68
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atviolentassault/violentassault_loop_swordeffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atviolentassault/violentassault_loop_bodyeffect.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/violentassault_start_body.ani" schema 1 {
+    source "character/priest/atanimation/violentassault_start_body.ani"
+    source-sha256 "603490eb0694489e8952ba3a8e99161bc0459c1d3020984ade0db163e4ceda60"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 47
+        offset -250px -290px
+        damagebox -11 -5 12 29 10 98
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 100
+        offset -250px -291px
+        damagebox -26 -5 42 40 10 68
+        event "play sound" "VIOLENT_ASSAULT"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atviolentassault/violentassault_start_swordeffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atviolentassault/violentassault_start_bodyeffect.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

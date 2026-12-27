@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/fighter/atanimation/illusionbomb_attach_body.ani" schema 1 {
+    source "character/fighter/atanimation/illusionbomb_attach_body.ani"
+    source-sha256 "69cfeb07ea8282dfe5509fb3a9854d782f00e781ac10c78f2d7c3b4ec359db0c"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 154
+        offset -246px -329px
+        damagebox -11 -5 -12 42 10 107
+        event "play sound" "R_MF_KENSIN_CALL"
+        event "play sound" "R_LIGHTSHOT"
+        event "play sound" "ILLUSIONBOMB_EXP"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 155
+        offset -246px -329px
+        damagebox -14 -5 -10 47 10 106
+    }
+    frame 2 {
+        time 258ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -8 -5 -6 48 10 89
+        event "set flag" 1000
+        event "offset" "Absorb" 1 0 110
+    }
+    frame 3 {
+        time 258ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -8 -5 -6 48 10 89
+    }
+    frame 4 {
+        time 258ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -8 -5 -6 48 10 89
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -8 -5 -6 48 10 89
+        event "offset" "Self Explosion" 9 0 102
+    }
+}
+
+motion "character/fighter/atanimation/illusionbomb_summon_body.ani" schema 1 {
+    source "character/fighter/atanimation/illusionbomb_summon_body.ani"
+    source-sha256 "00dadfe22227c15b98bd352a79020e34b3931a5c6b0bc244b64a225feabd2763"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -20 -5 25 40 10 40
+        damagebox -20 -5 65 60 10 20
+        damagebox -20 -5 -10 20 10 35
+        damagebox 20 -5 -10 20 10 55
+        event "play sound" "MF_KENSIN"
+        event "play sound" "ILLUSIONBOMB_CAST"
+        event "play sound" "ILLUSIONBOMB_SHADOW"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 156
+        offset -246px -329px
+        damagebox -20 -5 25 40 10 40
+        damagebox -20 -5 65 60 10 20
+        damagebox -20 -5 -10 20 10 35
+        damagebox 20 -5 -10 20 10 55
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 155
+        offset -246px -329px
+        damagebox -18 -5 18 40 10 60
+        damagebox -58 -5 78 116 10 20
+        damagebox -38 -5 -2 40 10 20
+        damagebox 22 -5 -14 20 10 52
+        damagebox -38 -5 -14 20 10 12
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 154
+        offset -246px -329px
+        damagebox -15 -5 17 40 10 60
+        damagebox -55 -5 77 112 10 20
+        damagebox -35 -5 -14 20 10 31
+        damagebox 25 -5 -14 20 10 51
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atillusionbomb/illusionbomb_summon_01.ani"
+        kind add
+        layer-id 10001
+    }
+}

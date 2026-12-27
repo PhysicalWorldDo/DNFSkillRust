@@ -1,0 +1,171 @@
+namespace extension
+
+motion "character/gunner/animation/raytheoncirt_body.ani" schema 1 {
+    source "character/gunner/animation/raytheoncirt_body.ani"
+    source-sha256 "7ee89804fd0b92a7290e9b243e5497b72a765eddb6ec7504d2cb4b608e1c8b37"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 186
+        offset -248px -375px
+        hitbox -39 -20 17 97 40 131
+        damagebox -24 -5 2 44 10 126
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_GN_RAYTHEON_CIRT_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 185
+        offset -248px -375px
+        hitbox -39 -20 17 97 40 169
+        damagebox -24 -5 2 44 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 28
+        offset -248px -375px
+        hitbox -28 -20 10 86 40 130
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 26
+        offset -248px -375px
+        hitbox -28 -20 10 86 40 120
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        hitbox -28 -20 10 86 40 120
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        hitbox -28 -20 10 86 40 120
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 420
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 20
+            field "only me" 1
+            field "shake type" "HORIZONTAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "createFireObject" 123 0 82
+        event "offset" "enableCancel" 0 0 0
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 8 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_GN_RAYTHEON_CIRT_02"
+    }
+    frame 10 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 25
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 26
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 180ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 26
+        offset -248px -375px
+        damagebox -24 -5 0 29 10 130
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/raytheoncirt/raytheoncirt_weaponhandle.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/raytheoncirt/raytheoncirt_front15.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/raytheoncirt/raytheoncirt_front17.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,68 @@
+namespace extension
+
+motion "character/gunblader/animation/exocet_body.ani" schema 1 {
+    source "character/gunblader/animation/exocet_body.ani"
+    source-sha256 "19f4d8c70ff05815701c5ec98a8785e2031112d7b2f5267db1e52f3d2dc833c7"
+    frame 0 {
+        time 41ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -16 -5 -7 35 10 131
+    }
+    frame 1 {
+        time 41ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -16 -5 -7 37 10 132
+    }
+    frame 2 {
+        time 41ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -16 -5 -7 37 10 132
+    }
+    frame 3 {
+        time 69ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -16 -5 -7 37 10 132
+        event "play sound" "GB_EXOCET"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 160
+        offset -221px -310px
+        damagebox -8 -5 -7 42 10 131
+        event "play sound" "EXOCET_FIRE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 161
+        offset -221px -310px
+        damagebox -10 -5 -7 43 10 131
+    }
+    frame 6 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 162
+        offset -221px -310px
+        damagebox -10 -5 -7 45 10 131
+        event "play sound" "EXOCET_EXP"
+        event "offset" "shoot exocet" 172 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/exocet/exocet_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/exocet/shot_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

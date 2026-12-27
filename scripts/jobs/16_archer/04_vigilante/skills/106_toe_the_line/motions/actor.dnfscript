@@ -1,0 +1,1059 @@
+namespace extension
+
+motion "character/archer/animation/vigilantebuff.ani" schema 1 {
+    source "character/archer/animation/vigilantebuff.ani"
+    source-sha256 "13cd2fe7e38f79158ca7b2368d1f45e8bf2980f329c4e5ea58bcccbb026118d0"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 194
+        offset -248px -320px
+        damagebox -18 -5 0 25 10 76
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 195
+        offset -248px -320px
+        damagebox -18 -5 0 25 10 76
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 196
+        offset -248px -320px
+        damagebox -18 -5 0 25 10 76
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 197
+        offset -248px -320px
+        damagebox -18 -5 0 25 10 76
+    }
+}
+
+motion "character/archer/animation/vigilantedashattack_body.ani" schema 1 {
+    source "character/archer/animation/vigilantedashattack_body.ani"
+    source-sha256 "606f5d70b8e2f2a6d5f64b4eed6ab0b607041690a895cf2551f49786c3dbe660"
+    frame 0 {
+        time 43ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 71
+        offset -248px -320px
+        damagebox -4 -5 0 22 10 66
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 43ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 72
+        offset -248px -320px
+        damagebox -4 -5 0 20 10 66
+    }
+    frame 2 {
+        time 43ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 73
+        offset -248px -320px
+        damagebox 0 -5 0 20 10 66
+    }
+    frame 3 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 74
+        offset -248px -320px
+        damagebox 5 -5 0 36 10 62
+        event "play sound" "R_VIGILANTE_F_EBOW_DASHATK"
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 75
+        offset -248px -320px
+        hitbox -71 -20 12 208 40 87
+        damagebox 12 -5 0 29 10 62
+    }
+    frame 5 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 76
+        offset -248px -320px
+        hitbox -71 -20 12 208 40 87
+        damagebox 10 -5 0 31 10 66
+    }
+    frame 6 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 77
+        offset -248px -320px
+        hitbox -71 -20 12 208 40 87
+        damagebox 10 -5 0 31 10 66
+    }
+    frame 7 {
+        time 64ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -248px -320px
+        damagebox 10 -5 0 31 10 66
+    }
+    frame 8 {
+        time 52ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -248px -320px
+        damagebox 10 -5 0 31 10 66
+    }
+    frame 9 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -248px -320px
+        damagebox 10 -5 0 31 10 66
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/onboundaryline/vigilante/onboundarylinedashattack_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/onboundaryline/vigilante/onboundarylinedashattack_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/onboundaryline/vigilante/onboundarylinedashattack_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/onboundaryline/vigilante/onboundarylinedashattack_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/vigilantejumpattack1.ani" schema 1 {
+    source "character/archer/animation/vigilantejumpattack1.ani"
+    source-sha256 "5bd9286bd2193d328e04d94e8d0cf73f8cd60ef72c56b17d7805fe795eaf0881"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 216
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 218
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+        event "play sound" "R_VIGILANTE_F_EBOW_01"
+        event "offset" "create jump attack front effect" 25 0 70
+        event "offset" "create jump attack back effect" 25 0 70
+        event "offset" "create Vigilante Arrow" 25 0 70
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+    }
+}
+
+motion "character/archer/animation/vigilantejumpattack2.ani" schema 1 {
+    source "character/archer/animation/vigilantejumpattack2.ani"
+    source-sha256 "59ff98f2d6ceb407f3debfb2c45156af0e2faab506fcf0bf8157324ab3197ac1"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 218
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+        event "play sound" "R_VIGILANTE_F_EBOW_01"
+        event "offset" "create jump attack front effect" 25 0 70
+        event "offset" "create jump attack back effect" 25 0 70
+        event "offset" "create Vigilante Arrow" 36 0 63
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -8 -5 16 23 10 67
+    }
+}
+
+motion "character/archer/animation/vigilantejumpattack5.ani" schema 1 {
+    source "character/archer/animation/vigilantejumpattack5.ani"
+    source-sha256 "11c7832527cbaebb6b9ef87d0586daf25dd514fd464c5bfcd398a69349cba1bb"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 79
+        offset -248px -320px
+        damagebox -2 -5 30 23 10 57
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 80
+        offset -248px -320px
+        damagebox -4 -5 24 25 10 63
+        event "offset" "create jump attack front effect" 36 0 63
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 80
+        offset -248px -320px
+        damagebox -4 -5 24 25 10 63
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -248px -320px
+        damagebox -4 -5 24 25 10 63
+        event "play sound" "R_VIGILANTE_F_EBOW_02"
+        event "play sound" "R_VIGILANTE_F_VO_JUMP_ATK"
+        event "offset" "create jump attack back effect" 34 0 69
+        event "offset" "create long bow Vigilante Arrow" 36 0 71
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -248px -320px
+        damagebox -4 -5 24 25 10 63
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -248px -320px
+        damagebox -8 -5 30 27 10 59
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 84
+        offset -248px -320px
+        damagebox -12 -5 42 25 10 47
+    }
+}
+
+motion "character/archer/animation/vigilantemonsteraerialjump.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsteraerialjump.ani"
+    source-sha256 "38e4f7607bb16cef7b2d088281017ee98f66070a421e011f65ee74cc78b607c3"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 57
+        offset -400px -436px
+        damagebox -34 -5 9 80 10 38
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 700ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 58
+        offset -392px -365px
+        rotation -0.1047197rad
+        damagebox -50 -5 24 58 10 55
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 59
+        offset -400px -365px
+        damagebox -38 -5 42 78 10 38
+    }
+    frame 3 {
+        time 12000ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 60
+        offset -400px -436px
+        damagebox -18 -5 42 51 10 63
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 61
+        offset -400px -436px
+        damagebox -30 -5 29 63 10 47
+        event "offset" "create landing effect" 6 0 6
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 62
+        offset -400px -436px
+        damagebox -35 -5 9 75 10 38
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -35 -5 9 75 10 38
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterbackstep.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterbackstep.ani"
+    source-sha256 "a0de6525cff146ebd998ef01ca4f89fe199f6bc29499406c9501d7e1077519cc"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+        event "offset" "enable preinput" -24 0 9
+        event "offset" "enable cancel" 28 0 -22
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 125
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 125
+        offset -400px -394px
+        damagebox -34 -5 10 65 10 74
+    }
+    frame 6 {
+        time 5ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 61
+        offset -400px -436px
+        damagebox -30 -5 29 63 10 47
+    }
+    frame 7 {
+        time 3ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 62
+        offset -400px -436px
+        damagebox -35 -5 9 75 10 47
+        event "offset" "create landing effect" 0 0 0
+    }
+    frame 8 {
+        time 2ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -35 -5 9 80 10 50
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterbuff.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterbuff.ani"
+    source-sha256 "333218cf348cedcfc8079b9310b384d529ae877318eb76ecc0482f7a5048efc1"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 103
+        offset -400px -436px
+        damagebox -41 -5 0 81 10 51
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 104
+        offset -400px -436px
+        damagebox -41 -5 0 81 10 51
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 105
+        offset -400px -436px
+        damagebox -41 -5 0 81 10 51
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 106
+        offset -400px -436px
+        damagebox -41 -5 0 81 10 51
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 107
+        offset -400px -436px
+        damagebox -41 -5 0 81 10 51
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdamage1.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdamage1.ani"
+    source-sha256 "fbecfc6090ebd25625704ff1e1070ca352b98053bdfdd718dff0f80cd4c11f7f"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 64
+        offset -400px -436px
+        damagebox -47 -5 0 80 10 44
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_DMG"
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdamage2.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdamage2.ani"
+    source-sha256 "ee1cbc273e4f816e9d0e9a02b24011048c7bbf8d239684d56a484e2833719551"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 65
+        offset -400px -436px
+        damagebox -47 -5 0 80 10 44
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_DMG"
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdash.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdash.ani"
+    source-sha256 "780dbc58afe353ccf3522f9bec9c50313c72256f5a78de857b4de48ddc28fd73"
+    frame 0 {
+        time 145ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 46
+        offset -400px -436px
+        damagebox -31 -5 0 80 10 50
+        event "loop"
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 47
+        offset -400px -436px
+        damagebox -31 -5 14 80 10 52
+    }
+    frame 2 {
+        time 145ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 48
+        offset -400px -436px
+        damagebox -31 -5 0 80 10 64
+    }
+    frame 3 {
+        time 145ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 49
+        offset -400px -436px
+        damagebox -31 -5 0 74 10 63
+    }
+    frame 4 {
+        time 145ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 50
+        offset -400px -436px
+        damagebox -31 -5 0 74 10 63
+    }
+    frame 5 {
+        time 145ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 51
+        offset -400px -436px
+        damagebox -31 -5 0 74 10 63
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdashattack.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdashattack.ani"
+    source-sha256 "88d948148d3c3adc47dd892c77bc24e1fe3203d1caa4c61887704a9daf1010e1"
+    frame 0 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 34
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+        event "offset" "enable preinput" -81 0 54
+        event "offset" "enable cancel" 0 0 0
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 35
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 36
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 37
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 38
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 39
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -64 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 300ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -400px -436px
+        hitbox -62 -27 7 143 54 107
+        damagebox -51 -5 34 90 10 30
+        event "damage type" "NORMAL"
+        event "play sound" "R_VIGILANTE_F_MONSTERFORM_DASH"
+        event "offset" "start Monster Dash Attack" 0 0 0
+        event "offset" "create Vigilante Monster Dash Attack front Effect" 0 0 0
+        event "offset" "create Vigilante Monster Dash Attack back Effect" 0 0 0
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -48 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -48 -5 0 83 10 50
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdashstop.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdashstop.ani"
+    source-sha256 "64c40f0501ed4540b3a66c2b53dc34f7b3570424bfe468820beb969681ba81c4"
+    frame 0 {
+        time 150ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -62 -5 0 78 10 47
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -62 -5 0 78 10 47
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterdown.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterdown.ani"
+    source-sha256 "62572676a51b93d4906f2df8f2383dca1e879c6ee9e3e54bdaaab5a51fef2be6"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 66
+        offset -400px -436px
+        rotation -0.5235987rad
+        damagebox -17 -5 26 54 10 69
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 67
+        offset -400px -436px
+        rotation -1.047197rad
+        damagebox 18 -5 22 54 10 69
+    }
+    frame 2 {
+        time 12000ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 68
+        offset -400px -436px
+        damagebox -51 -5 0 80 10 43
+    }
+    frame 3 {
+        time 1000ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 69
+        offset -400px -436px
+        damagebox -46 -5 0 80 10 33
+    }
+    frame 4 {
+        time 500ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 70
+        offset -400px -436px
+        damagebox -53 -5 0 80 10 33
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterjump.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterjump.ani"
+    source-sha256 "38e4f7607bb16cef7b2d088281017ee98f66070a421e011f65ee74cc78b607c3"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 57
+        offset -400px -436px
+        damagebox -34 -5 9 80 10 38
+        event "offset" "enable preinput" 0 0 0
+    }
+    frame 1 {
+        time 700ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 58
+        offset -392px -365px
+        rotation -0.1047197rad
+        damagebox -50 -5 24 58 10 55
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 59
+        offset -400px -365px
+        damagebox -38 -5 42 78 10 38
+    }
+    frame 3 {
+        time 12000ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 60
+        offset -400px -436px
+        damagebox -18 -5 42 51 10 63
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 61
+        offset -400px -436px
+        damagebox -30 -5 29 63 10 47
+        event "offset" "create landing effect" 6 0 6
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 62
+        offset -400px -436px
+        damagebox -35 -5 9 75 10 38
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -35 -5 9 75 10 38
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterjumpattack_body.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterjumpattack_body.ani"
+    source-sha256 "6eaf3415b02b174996b7187180ea3e6fbf86563d3d0dc2f368ee04867b4f949f"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 171
+        offset -400px -365px
+        damagebox -56 -5 9 63 10 59
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 173
+        offset -400px -365px
+        damagebox -56 -5 9 58 10 64
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 174
+        offset -400px -365px
+        hitbox -56 -15 -61 177 30 167
+        damagebox -56 -5 9 75 10 53
+        event "play sound" "R_VIGILANTE_F_MONSTERFORM_CLAW"
+        event "offset" "jump attack hit effect" 15 0 -72
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 175
+        offset -400px -365px
+        hitbox -56 -15 -61 177 30 167
+        damagebox -56 -5 9 75 10 53
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 176
+        offset -400px -365px
+        hitbox -56 -15 -61 177 30 167
+        damagebox -56 -5 9 75 10 53
+        event "play sound" "R_VIGILANTE_F_MONSTERFORM_CLAW"
+        event "offset" "reset hit target" 49 0 -8
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 177
+        offset -400px -365px
+        hitbox -56 -15 -61 177 30 167
+        damagebox -56 -5 9 75 10 53
+    }
+}
+
+motion "character/archer/animation/vigilantemonstermove.ani" schema 1 {
+    source "character/archer/animation/vigilantemonstermove.ani"
+    source-sha256 "49a899af484bb410ea2e1ace194deff127a79d42814ad0ef9c85785915b1d016"
+    frame 0 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 40
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+        event "loop"
+    }
+    frame 1 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 41
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+    }
+    frame 2 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 42
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+    }
+    frame 3 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 43
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+    }
+    frame 4 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 44
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+    }
+    frame 5 {
+        time 170ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 45
+        offset -400px -436px
+        damagebox -42 -5 0 84 10 53
+    }
+}
+
+motion "character/archer/animation/vigilantemonsteroverturn.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsteroverturn.ani"
+    source-sha256 "b686b5bfcf1cdd84d7308d21086dc98f6065b312c22624cbe0b2273543601c7b"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 65
+        offset -400px -407px
+        scale -1 -1
+        rotation -5.235987rad
+        damagebox -15 -5 -72 46 10 119
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_DMG"
+        event "operation" 1
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterrest.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterrest.ani"
+    source-sha256 "072f07caf71fc3f8ce7c90b9cfb340530811edcf49e2310c51591c8e78fef08b"
+    frame 0 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 0
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+        event "loop"
+    }
+    frame 1 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 1
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+    }
+    frame 2 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 2
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+    }
+    frame 3 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 3
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+    }
+    frame 4 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 4
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+    }
+    frame 5 {
+        time 190ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 5
+        offset -400px -436px
+        damagebox -44 -5 0 80 10 62
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterrestlong_1.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterrestlong_1.ani"
+    source-sha256 "bc20be296eb3fea334c740d26171636b46db32a42bfaf27611dde1d36bcd23d5"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 6
+        offset -400px -436px
+        damagebox -40 -5 0 68 10 55
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 7
+        offset -400px -436px
+        damagebox -40 -5 0 68 10 55
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 8
+        offset -400px -436px
+        damagebox -40 -5 0 68 10 55
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 9
+        offset -400px -436px
+        damagebox -40 -5 0 68 10 55
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 10
+        offset -400px -436px
+        damagebox -40 -5 0 68 10 38
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 11
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 12
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 13
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 14
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 15
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 16
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 17
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 12 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 18
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 13 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 19
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 20
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 21
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 16 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 22
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 17 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 23
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 18 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 24
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 19 {
+        time 150ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 25
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 20 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 26
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 21 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 27
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+    frame 22 {
+        time 100ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 28
+        offset -400px -436px
+        damagebox -40 -5 0 80 10 30
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterrestlong_2.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterrestlong_2.ani"
+    source-sha256 "afb5f1cfb9adc7f1625eb4e73b2106596091ba60d874432ba2b0cceaa3e6cb02"
+    frame 0 {
+        time 300ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 28
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+        event "loop"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 29
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 30
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 31
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 32
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 33
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+    frame 6 {
+        time 1400ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 28
+        offset -400px -436px
+        damagebox -39 -5 0 80 10 30
+    }
+}
+
+motion "character/archer/animation/vigilantemonstersit.ani" schema 1 {
+    source "character/archer/animation/vigilantemonstersit.ani"
+    source-sha256 "ae47a8555830c9de3aeb0eeb129cc9cea49a4594c266437c4b84412ebe6a3c6d"
+    frame 0 {
+        time 150ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 62
+        offset -400px -436px
+        damagebox -44 -5 0 76 10 42
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterstay.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterstay.ani"
+    source-sha256 "77d0d51372587e2f5689d197d23c46250ad60b173b31b3ce952fb7632248f05f"
+    frame 0 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 34
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+        event "loop"
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 35
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 36
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+    }
+    frame 3 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 37
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 38
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+    }
+    frame 5 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 39
+        offset -400px -436px
+        damagebox -44 -5 0 78 10 54
+    }
+}
+
+motion "character/archer/animation/vigilantemonsterwakeup.ani" schema 1 {
+    source "character/archer/animation/vigilantemonsterwakeup.ani"
+    source-sha256 "8d68d45e51758414e39395208514a4376870b4a91df6ae8191c6e4284d4d25c2"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 71
+        offset -400px -436px
+        damagebox -49 -5 0 80 10 42
+        event "loop"
+    }
+}

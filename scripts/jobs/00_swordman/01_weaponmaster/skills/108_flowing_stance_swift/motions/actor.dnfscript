@@ -1,0 +1,224 @@
+namespace legacy
+
+motion "character/swordman/animation/flowmindtwoattack1.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwoattack1.ani"
+    source-sha256 "ed31e6673f70912abd97cb2ea0684ddf087d7813c5b3bdff9c8c3a92473b7579"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 71
+        offset -243px -331px
+        hitbox -52 -23 -21 165 46 160
+        damagebox -15 -5 28 39 10 69
+        event "play sound" "R_SM_JUMP_ATK"
+        event "play sound" "FLOW_MIND_TWO"
+        event "offset" "CreateStateOfInvisibleSwordObject" 0 0 0
+        event "offset" "FlowMindLinkedUsePreInputEnable" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 72
+        offset -243px -331px
+        hitbox -52 -23 -21 165 46 160
+        damagebox -14 -5 29 40 10 66
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 73
+        offset -243px -331px
+        hitbox -52 -23 -21 165 46 160
+        damagebox -14 -5 29 40 10 66
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 74
+        offset -243px -331px
+        hitbox -52 -23 -21 165 46 160
+        damagebox -14 -5 29 40 10 66
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 74
+        offset -243px -331px
+        damagebox -14 -5 29 40 10 66
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 74
+        offset -243px -331px
+        damagebox -14 -5 29 40 10 66
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 74
+        offset -243px -331px
+        damagebox -14 -5 29 40 10 66
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/flowmindtwo/attack1_normal.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/flowmindtwo/attack1_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/flowmindtwoattack2.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwoattack2.ani"
+    source-sha256 "e1607214372064788fb34b96215b2f6ae6bdfc99c3e2d0912c0383e50d09cca3"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 114
+        offset -220px -333px
+        hitbox -13 -23 -17 170 46 110
+        damagebox 8 -5 -3 61 10 69
+        event "play sound" "R_SM_JUMP_ATK"
+        event "play sound" "FLOW_MIND_TWO"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 74 0 47
+        event "offset" "CreateStateOfInvisibleSwordObject" 0 0 0
+        event "offset" "FlowMindLinkedUsePreInputEnable" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -220px -333px
+        hitbox -13 -23 -17 170 46 110
+        damagebox 4 -5 -3 56 10 71
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -220px -333px
+        hitbox -13 -23 -17 170 46 110
+        damagebox 4 -5 -3 56 10 71
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -220px -333px
+        damagebox 4 -5 -3 56 10 71
+        event "set flag" 65534
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -220px -333px
+        damagebox 4 -5 -3 56 10 71
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -220px -333px
+        damagebox 4 -5 -3 56 10 71
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/flowmindtwo/attack2_dodge1.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/flowmindtwo/attack2_dodge2.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/flowmindtwojump.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwojump.ani"
+    source-sha256 "c1e922e155a642f6f44da83090940538acbcf8fdce11b4265bcdd64967912fb4"
+    frame 0 {
+        time 100ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 62
+        offset -236px -333px
+        damagebox -9 -5 6 34 10 112
+        event "play sound" "TFJUMP"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        damagebox -17 -5 36 44 10 76
+        event "play sound" "SM_JUMP"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        damagebox -17 -5 36 44 10 76
+    }
+}
+
+motion "character/swordman/animation/flowmindtwojumpwait.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwojumpwait.ani"
+    source-sha256 "992e7be8ffdec03e85f52c3b659b1d2c917117e1f27639f8144013f32908e312"
+    frame 0 {
+        time 100ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        damagebox -17 -5 36 44 10 76
+    }
+}
+
+motion "character/swordman/animation/flowmindtwolanding.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwolanding.ani"
+    source-sha256 "b4595e9b010ee96333c8315dd6acb54c1e79a4ec3282fcbe07af1c3b0f536ed9"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 63
+        offset -236px -333px
+        damagebox -21 -5 28 53 10 78
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 64
+        offset -236px -333px
+        damagebox -22 -5 34 54 10 75
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 65
+        offset -236px -333px
+        damagebox -10 -5 10 40 10 104
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 66
+        offset -236px -333px
+        damagebox -9 -5 5 36 10 110
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 67
+        offset -236px -333px
+        damagebox -9 -5 5 36 10 110
+    }
+}
+
+motion "character/swordman/animation/flowmindtwosit.ani" schema 1 {
+    source "character/swordman/animation/flowmindtwosit.ani"
+    source-sha256 "f69866d698b0d3056bd191e1a311738e749314c20ce299f25a63744d7cd80076"
+    frame 0 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 84
+        offset -232px -333px
+        damagebox -27 -5 -5 55 10 72
+        event "offset" "EnableFlowMindOne" 0 0 0
+        event "offset" "EnableFlowMindThree" 0 0 0
+        event "offset" "FlowMindLinkedUsePreInputExecute" 0 0 0
+        event "offset" "EnableMometarySlash" 0 0 0
+    }
+}

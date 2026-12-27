@@ -1,0 +1,59 @@
+namespace extension
+
+motion "passiveobject/character/gunblader/animation/basicattack/bullet_00.[pvp].ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/bullet_00.[pvp].ani"
+    source-sha256 "85126aed234c92e75ed96e606d354285b13a954f976772b7f0c8724192d8f1c9"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 2
+        offset -46px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -30 -15 -20 60 30 40
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 2
+        offset -46px -38px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -30 -15 -20 60 30 40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/basicattack/hitmanbullet_00.[pvp].ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/hitmanbullet_00.[pvp].ani"
+    source-sha256 "23848a9097d95192db59789e6eafff6dfcb9a82d333850d533c15ec47caf9be1"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Effect/SuddenStrike/Bullet.img" 0
+        offset -27px -1px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -30 -15 -20 60 30 40
+    }
+}

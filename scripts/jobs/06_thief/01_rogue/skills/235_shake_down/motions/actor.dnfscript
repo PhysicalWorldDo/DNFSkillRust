@@ -1,0 +1,84 @@
+namespace extension
+
+motion "character/thief/animation/accellinksb_body.ani" schema 1 {
+    source "character/thief/animation/accellinksb_body.ani"
+    source-sha256 "8958e581f2c4ab3c6f91fce93b6969b99f7647da19d9210b49e1fb0ce3b7083b"
+    frame 0 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -265px -345px
+        damagebox -5 -5 14 46 10 94
+        event "play sound" "TF_ACCEL_LINKS"
+        event "play sound" "ACCEL_LINKS_CAST"
+        event "skill cutscene" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -272px -333px
+        damagebox -14 -5 27 46 10 121
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -209px -237px
+        rotation 1.570796rad
+        damagebox -11 -5 43 46 10 46
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 48
+        offset -260px -282px
+        rotation -0.3490658rad
+        damagebox -9 -5 11 46 10 82
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -238px -294px
+        damagebox -14 -5 -9 46 10 100
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 50
+        offset -238px -294px
+        damagebox -14 -5 -9 46 10 100
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 50
+        offset -238px -294px
+        damagebox -14 -5 -9 46 10 100
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 50
+        offset -238px -294px
+        damagebox -14 -5 -9 46 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/accellinks/accellinksb_set03.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/accellinks/accellinksb_set02.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/accellinks/accellinksb_set01.ani"
+        kind add
+        layer-id 10003
+    }
+}

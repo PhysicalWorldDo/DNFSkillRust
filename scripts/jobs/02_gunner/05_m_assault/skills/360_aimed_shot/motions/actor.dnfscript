@@ -1,0 +1,216 @@
+namespace extension
+
+motion "character/gunner/animation/aimshootcast_body.ani" schema 1 {
+    source "character/gunner/animation/aimshootcast_body.ani"
+    source-sha256 "fabb6b2116df1fd19fac7303c407679d5199e1010b47df5ab7df9859e361715c"
+    frame 0 {
+        time 104ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 203
+        offset -248px -375px
+        damagebox -14 -5 -3 34 10 127
+        event "play sound" "R_GN_AIM_SHOOT"
+    }
+    frame 1 {
+        time 78ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 204
+        offset -248px -375px
+        hitbox -10 -15 8 88 30 90
+        damagebox -6 -5 -4 39 10 130
+        event "offset" "create cast dust" 35 0 83
+    }
+    frame 2 {
+        time 78ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        hitbox 3 -15 16 97 30 112
+        damagebox -6 -5 -4 39 10 128
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootcast_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/aimshootstart_body.ani" schema 1 {
+    source "character/gunner/animation/aimshootstart_body.ani"
+    source-sha256 "f137b7f00d2c0220a95f6296bfb76b60fee8bb2f5c7c0dad1089fcd8858bf8a2"
+    frame 0 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "play sound" "AIMSHOOT"
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "create shoot" 0 0 20
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 6 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 7 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 8 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 9 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 10 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 11 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 12 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 206
+        offset -248px -375px
+        damagebox -6 -5 -4 37 10 128
+        event "shake" {
+            field "time" 60
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "enableCancel" 0 0 0
+    }
+    frame 13 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 14 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    frame 15 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 205
+        offset -248px -375px
+        damagebox -4 -5 -4 37 10 128
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootstart_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootstart_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootstart_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootstart_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/aimshoot/aimshootstart_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

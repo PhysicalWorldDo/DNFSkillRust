@@ -1,0 +1,83 @@
+namespace extension
+
+motion "character/archer/animation/campfire_body.ani" schema 1 {
+    source "character/archer/animation/campfire_body.ani"
+    source-sha256 "950e68d4730fc0ab2870964cae69c26829373b3cb68e8ae5ebb18e8dda88338e"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 126
+        offset -248px -320px
+        damagebox -44 -5 -3 76 10 88
+        event "play sound" "R_AR_CAMP_FIRE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 126
+        offset -248px -320px
+        damagebox -44 -5 -3 77 10 88
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 128
+        offset -248px -320px
+        damagebox -33 -5 -3 73 10 88
+        event "play sound" "CAMP_FIRE_SWISH"
+        event "offset" "throw campfire" 35 0 66
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 128
+        offset -248px -320px
+        damagebox -35 -5 -3 75 10 88
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -36 -5 -3 74 10 87
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 72 10 87
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 72 10 87
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+        damagebox -34 -5 -3 72 10 87
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/campfire/campfire_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/campfire/campfire_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/campfire/campfire_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

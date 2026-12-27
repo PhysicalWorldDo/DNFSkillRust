@@ -1,0 +1,311 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/bodyhit.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/bodyhit.ani"
+    source-sha256 "b804d714438eff963c7768a42102b3fdbdd6dcc77cec92921426d73d33623e1a"
+    frame 0 {
+        time 300ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_dodge.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_dodge.ani"
+    source-sha256 "c06227bf8a44a9c77ddd0c633de48594c1e2c1d9498b0a2995a0b43ccb7201ef"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 0
+        offset -201px -189px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -96 -20 -26 200 40 90
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 1
+        offset -201px -189px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -96 -20 -26 200 40 90
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 2
+        offset -201px -189px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -96 -20 -26 200 40 90
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 3
+        offset -201px -189px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -96 -20 -26 200 40 90
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 4
+        offset -201px -189px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -96 -20 -26 200 40 90
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_dodge.img" 5
+        offset -201px -189px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atsuplexcyclone/sub_down_d.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atsuplexcyclone/sub_up_d.ani"
+        kind add
+        layer-id 1
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge1.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge2.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge1.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge1.ani"
+    source-sha256 "12c85d09b826ba9422230e38b32a18a9bbd79b54832184766951a1fcaf73b2bc"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        alpha 0.8823529411764706
+        event "rgba" 255 255 255 225
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        alpha 0.39215686274509803
+        event "rgba" 255 255 255 100
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 0
+        offset -204px -186px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge2.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/floor_hit_sub_dodge2.ani"
+    source-sha256 "7bef344104b46df4e00b97721a35f2c746ba7c5141109af3c098208bb6fd0744"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        scale 0.8 0.8
+        alpha 0.8823529411764706
+        event "rgba" 255 255 255 225
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        scale 0.9 0.9
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        scale 0.95 0.95
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        alpha 0.39215686274509803
+        event "rgba" 255 255 255 100
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Effect/ATSuplexCyclone/floor_hit_sub_dodge.img" 1
+        offset -201px -189px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/sub_down_d.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/sub_down_d.ani"
+    source-sha256 "bb8e24b357fb065d1db28d1d4c88486d64ff371544311750cdcfbf5c0b1e68e5"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_down_d.img" 0
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_down_d.img" 1
+        offset -162px -78px
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_down_d.img" 2
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_down_d.img" 2
+        offset -162px -78px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_down_d.img" 2
+        offset -162px -78px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atsuplexcyclone/sub_up_d.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atsuplexcyclone/sub_up_d.ani"
+    source-sha256 "2fec6bfbbf5d507593543ec443a0825668cb8eb7cb0b0c6e7079cd5a65300505"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_up_d.img" 0
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_up_d.img" 1
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_up_d.img" 2
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_up_d.img" 2
+        offset -162px -78px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Effect/SuplexCyclone/04_up_d.img" 2
+        offset -162px -78px
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+}

@@ -1,0 +1,568 @@
+namespace extension
+
+motion "character/mage/atanimation/paradigmdito_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/paradigmdito_cast_body.ani"
+    source-sha256 "29d295830246ba537e89d65b16788476aaccf2104a6aab8cf2c279e7d48ad6d6"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -258px -378px
+        damagebox -26 -5 -4 40 10 102
+        damagebox 14 -5 -4 1 10 2
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MW_PARADIGM_DITO_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -258px -378px
+        damagebox -26 -5 -5 40 10 102
+        damagebox 14 -5 -5 2 10 22
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -258px -378px
+        damagebox -26 -5 -5 40 10 102
+        damagebox 14 -5 -5 2 10 22
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARADIGM_DITO_CONDENSE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/paradigmdito_cast_3.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/paradigmdito_cast_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/paradigmdito_cast_1.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/atanimation/paradigmdito_end_body.ani" schema 1 {
+    source "character/mage/atanimation/paradigmdito_end_body.ani"
+    source-sha256 "eeb93afb758c042988dadf7d245e648ceb50c8a08e8ee6be53f183435481add1"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -258px -381px
+        damagebox -29 -5 19 60 10 60
+        damagebox -29 -5 -4 20 10 23
+        damagebox 11 -5 -1 29 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 480
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 78
+        offset -258px -381px
+        damagebox -4 -5 5 50 10 60
+        damagebox -24 -5 -3 20 10 28
+        damagebox 16 -5 -3 30 10 8
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 79
+        offset -258px -381px
+        damagebox 16 -5 58 28 10 40
+        damagebox -4 -5 18 40 10 40
+        damagebox -24 -5 -3 20 10 21
+        damagebox 16 -5 -2 28 10 20
+        damagebox -4 -5 58 20 10 20
+        damagebox 36 -5 18 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 80
+        offset -258px -381px
+        damagebox 16 -5 55 28 10 40
+        damagebox -4 -5 15 40 10 40
+        damagebox -24 -5 -3 20 10 38
+        damagebox 16 -5 -3 28 10 18
+        damagebox -4 -5 55 20 10 20
+        damagebox 36 -5 15 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 81
+        offset -258px -381px
+        damagebox 16 -5 54 28 10 40
+        damagebox -4 -5 14 40 10 40
+        damagebox -24 -5 -3 20 10 37
+        damagebox 16 -5 -3 28 10 17
+        damagebox -4 -5 54 20 10 20
+        damagebox 36 -5 14 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 81
+        offset -258px -381px
+        damagebox 16 -5 54 28 10 40
+        damagebox -4 -5 14 40 10 40
+        damagebox -24 -5 -3 20 10 37
+        damagebox 16 -5 -3 28 10 17
+        damagebox -4 -5 54 20 10 20
+        damagebox 36 -5 14 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -258px -385px
+        damagebox 14 -5 -2 23 10 21
+        damagebox -26 -5 79 40 10 20
+        damagebox -6 -5 39 20 10 40
+        damagebox -26 -5 -2 20 10 61
+        damagebox 14 -5 19 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MW_PARADIGM_DITO_02"
+        event "offset" "CreateBallExp" 0 0 0
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 156
+        offset -242px -379px
+        damagebox -6 -5 12 40 10 60
+        damagebox -6 -5 72 58 10 20
+        damagebox -26 -5 -5 20 10 37
+        damagebox 34 -5 -5 18 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "ReleaseScroll" 0 0 0
+    }
+    frame 19 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -242px -379px
+        damagebox -6 -5 31 40 10 40
+        damagebox -6 -5 71 58 10 20
+        damagebox -26 -5 -5 20 10 36
+        damagebox 14 -5 11 38 10 20
+        damagebox 34 -5 -5 18 10 16
+        damagebox 34 -5 31 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/atanimation/paradigmdito_equipverend_body.ani" schema 1 {
+    source "character/mage/atanimation/paradigmdito_equipverend_body.ani"
+    source-sha256 "959e6c36f87eb552760e304d5ce9f0c5d3fe04b560963cc38de2ddd26f170664"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        event "flash" {
+            field "in time" 40
+            field "stay time" 160
+            field "out time" 100
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 3
+            field "only me" 1
+            field "only in screen" 1
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -258px -378px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -258px -378px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -258px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/equipver_slash2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/equipver_slash1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/vp/particle.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/vp/particle_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/vp/particle_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atparadigmdito/vp/particle_03.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/mage/atanimation/paradigmdito_loop_body.ani" schema 1 {
+    source "character/mage/atanimation/paradigmdito_loop_body.ani"
+    source-sha256 "a4b223fcb3cb4418a8b7e534322c38f2791b217bf8145fb438f0242c26253a59"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/atanimation/paradigmdito_start_body.ani" schema 1 {
+    source "character/mage/atanimation/paradigmdito_start_body.ani"
+    source-sha256 "bab094ff6b862c5eefeb747feea2b4b7f0ba5235b6a00f8d8a13456e30eb4a50"
+    frame 0 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 71 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 160
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 64ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -258px -378px
+        damagebox -25 -5 -5 40 10 82
+        damagebox -25 -5 77 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}

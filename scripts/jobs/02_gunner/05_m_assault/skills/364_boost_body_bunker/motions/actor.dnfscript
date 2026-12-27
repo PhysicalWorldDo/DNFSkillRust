@@ -1,0 +1,99 @@
+namespace extension
+
+motion "character/gunner/animation/bodybunkercast_00.ani" schema 1 {
+    source "character/gunner/animation/bodybunkercast_00.ani"
+    source-sha256 "29b4bf8ae0632dca0b2f1a9da3db44fbee2b7deb32f6f7f1462b68c2af0a354d"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 199
+        offset -248px -375px
+        damagebox -44 -5 0 44 10 118
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GN_BODY_BUNKER"
+        event "offset" "Add Cast Shield Effect" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 199
+        offset -248px -375px
+        damagebox -44 -5 0 44 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 199
+        offset -248px -375px
+        damagebox -44 -5 0 44 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 199
+        offset -248px -375px
+        damagebox -44 -5 0 44 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 200
+        offset -248px -375px
+        damagebox -28 -5 0 40 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 200
+        offset -248px -375px
+        damagebox -28 -5 0 40 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 200
+        offset -248px -375px
+        damagebox -28 -5 0 40 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/bodybunker/bodybunkercast_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/bodybunkerstart_body.ani" schema 1 {
+    source "character/gunner/animation/bodybunkerstart_body.ani"
+    source-sha256 "cd270c458163cdc12ec7b86579efa191e8fc6c02cb3dd3d50f4ede174dbaca87"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 201
+        offset -248px -375px
+        damagebox -16 -5 -4 46 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BODYBUNKER_SHIELD"
+        event "shake" {
+            field "time" 150
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "enableCancel" 0 0 0
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 201
+        offset -248px -375px
+        damagebox -16 -5 -4 46 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 360ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 201
+        offset -248px -375px
+        damagebox -16 -5 -4 46 10 95
+        event "damage type" "SUPERARMOR"
+    }
+}

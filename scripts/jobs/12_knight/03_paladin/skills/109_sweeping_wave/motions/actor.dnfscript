@@ -1,0 +1,109 @@
+namespace extension
+
+motion "character/knight/animation/weepingwave_attack_body.ani" schema 1 {
+    source "character/knight/animation/weepingwave_attack_body.ani"
+    source-sha256 "c5bdb7ce9241608e8450af4ebc5fdb347991caceb09454bda45a96955713a2f5"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -382px
+        hitbox -160 -75 0 580 150 70
+        damagebox 15 -5 -3 50 10 48
+        event "play sound" "R_KN_WEEPING_WAVE"
+        event "play sound" "WEEPING_WAVE_SMASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -381px
+        hitbox -160 -75 0 580 150 70
+        damagebox 15 -5 -3 50 10 48
+        event "offset" "feather atrraction effect" 6 0 -24
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -382px
+        hitbox -160 -75 0 580 150 70
+        damagebox 15 -5 -3 50 10 48
+        event "offset" "attract pos" 400 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -382px
+        hitbox -160 -75 0 580 150 70
+        damagebox 15 -5 -3 50 10 48
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -249px -382px
+        hitbox -160 -75 0 580 150 70
+        damagebox 15 -5 -3 50 10 48
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -249px -382px
+        damagebox 15 -5 -3 50 10 48
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox 15 -5 -3 50 10 48
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox 15 -5 -3 50 10 48
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/weepingwave/weepingwave_attack1_shine1.ani"
+        kind create-draw-only-object
+        args 130 1 0
+    }
+}
+
+motion "character/knight/animation/weepingwave_charging_body.ani" schema 1 {
+    source "character/knight/animation/weepingwave_charging_body.ani"
+    source-sha256 "cce1843c71002a123fdfeb4210dcf31cdb629edf75810d2f44c0d6f0a09b69c9"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 51
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 53
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -21 -5 -2 30 10 89
+        event "offset" "start paladin charging effect" -50 0 44
+    }
+}

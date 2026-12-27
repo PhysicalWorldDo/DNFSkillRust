@@ -1,0 +1,85 @@
+namespace extension
+
+motion "character/fighter/animation/blockbuster.ani" schema 1 {
+    source "character/fighter/animation/blockbuster.ani"
+    source-sha256 "99975e6a080b122184595c1c42043b6c4cf0527b67dfaa18da2793be121a8fb3"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 77
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 84
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 78
+        offset -248px -380px
+        damagebox -24 -5 0 34 10 80
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 83
+        offset -248px -380px
+        damagebox -13 -5 0 36 10 91
+        event "play sound" "BLOCK_BUSTER_WHOOSH"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 84
+        offset -248px -380px
+        hitbox 8 -15 0 138 30 60
+        damagebox 1 -5 0 51 10 67
+        event "offset" "Cancel Throw Web" 0 0 0
+        event "offset" "Cancel Block Bomb" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 86
+        offset -248px -380px
+        hitbox 8 -15 0 138 30 60
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 87
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 88
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/blockbuster/blockbusterblock1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/blockbuster/blockbusterblock2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/blockbuster/blockbusterline_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/blockbuster/blockbusterline_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

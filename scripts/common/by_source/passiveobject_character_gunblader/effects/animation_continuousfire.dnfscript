@@ -1,0 +1,38 @@
+namespace extension
+
+motion "passiveobject/character/gunblader/animation/continuousfire/bullet_00.[pvp].ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/continuousfire/bullet_00.[pvp].ani"
+    source-sha256 "8e40a1049a7ccf5fe6961eba0d2c82a4e4e876cd3232547cc02b7ce6be7b3458"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 0
+        offset -155px -60px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -30 -15 -20 60 30 40
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/ContinuousFire/bullet.img" 0
+        offset -155px -60px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -30 -15 -20 60 30 40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/continuousfire/bullet_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/continuousfire/bullet_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

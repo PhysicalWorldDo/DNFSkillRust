@@ -1,0 +1,288 @@
+namespace extension
+
+motion "character/priest/animation/atomicchopper_1hit_body.ani" schema 1 {
+    source "character/priest/animation/atomicchopper_1hit_body.ani"
+    source-sha256 "4865a751a96556641e0d7ef1cde6de6da0b00e9f8a9803f28ac66a5542c0e16c"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 194
+        offset -222px -314px
+        hitbox -24 -25 5 186 50 195
+        damagebox 0 -5 -6 53 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ATOMIC_CHOPPER_UPPER"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 195
+        offset -222px -314px
+        hitbox -24 -25 5 186 50 195
+        damagebox 0 -5 -6 53 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 196
+        offset -222px -314px
+        hitbox -24 -25 5 186 50 195
+        damagebox 0 -5 -6 53 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atomicchopper/atomicchopper_1hit_hit.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/priest/animation/atomicchopper_2hit_body.ani" schema 1 {
+    source "character/priest/animation/atomicchopper_2hit_body.ani"
+    source-sha256 "1ea600ded9ea409d53b5f9a5f66f87185f3b8d84baa2a5b06227a6d9116b3028"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 83
+        offset -192px -314px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 84
+        offset -162px -314px
+        hitbox 30 -25 5 245 50 160
+        damagebox 30 -7 46 78 14 38
+        damagebox 12 -7 -1 63 14 48
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_ATOMIC_CHOPPER_02"
+        event "play sound" "ATOMIC_CHOPPER_BLOW"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 320
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 85
+        offset -142px -314px
+        hitbox 30 -25 5 245 50 160
+        damagebox 60 -7 -1 43 14 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 86
+        offset -142px -314px
+        hitbox 30 -25 5 245 50 160
+        damagebox 60 -7 -1 43 14 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -142px -314px
+        damagebox 60 -7 -1 43 14 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atomicchopper/atomicchopper_2hit_hit.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/priest/animation/atomicchopper_ready_body.ani" schema 1 {
+    source "character/priest/animation/atomicchopper_ready_body.ani"
+    source-sha256 "a939252c2a2d688c29d9d9feacd4620538766a883a5aec5ba65e89232117bfaf"
+    frame 0 {
+        time 230ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 192
+        offset -222px -314px
+        damagebox -20 -5 -4 60 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_ATOMIC_CHOPPER_01"
+        event "play sound" "ATOMIC_CHOPPER_DASH"
+    }
+}
+
+motion "character/priest/animation/atomicchoppervp_body.ani" schema 1 {
+    source "character/priest/animation/atomicchoppervp_body.ani"
+    source-sha256 "389fb2ae6f4fb762c4efe67118f3c812044688cee07c7b75de63f2d0bcad83da"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 15
+        offset -242px -314px
+        damagebox -18 -5 -3 49 10 100
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 80
+            field "stay time" 500
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 16
+        offset -242px -314px
+        damagebox -18 -5 -3 49 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 17
+        offset -242px -314px
+        damagebox -18 -5 -3 49 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 103
+        offset -222px -324px
+        damagebox -22 -5 25 49 10 93
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_DDASH_02"
+        event "offset" "create smoke effect" 0 0 0
+        event "offset" "start jump" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 103
+        offset -222px -324px
+        damagebox -22 -5 25 49 10 93
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create coffin effect" 50 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 103
+        offset -222px -324px
+        damagebox -22 -5 25 49 10 93
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 104
+        offset -222px -326px
+        damagebox -22 -5 34 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 105
+        offset -222px -326px
+        damagebox -22 -5 34 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 105
+        offset -222px -326px
+        damagebox -22 -5 34 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 106
+        offset -229px -326px
+        damagebox -18 -5 32 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 106
+        offset -229px -321px
+        damagebox -18 -5 28 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 107
+        offset -232px -310px
+        damagebox -20 -5 -4 58 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PR_VO_ATOMIC_CHOPPER_VP2"
+        event "play sound" "ATOMIC_CHOPPER_START"
+        event "flash" {
+            field "in time" 20
+            field "stay time" 40
+            field "out time" 30
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 250
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "start drop" 0 0 0
+        event "offset" "create passive" 50 0 0
+        event "offset" "move will driver" 50 -10 0
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 108
+        offset -232px -310px
+        damagebox -20 -5 -4 58 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 109
+        offset -232px -310px
+        damagebox -20 -5 -4 58 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 109
+        offset -232px -310px
+        damagebox -20 -5 -4 58 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 109
+        offset -232px -310px
+        damagebox -20 -5 -4 58 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 15
+        offset -242px -314px
+        damagebox -18 -5 -3 49 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 9
+        follow actor
+        clip "character/priest/effect/animation/atomicchopper/vp/atomicchoppervp02body_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

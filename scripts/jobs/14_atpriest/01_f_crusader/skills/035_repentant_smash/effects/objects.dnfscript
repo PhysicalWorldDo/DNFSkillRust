@@ -1,0 +1,116 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/atsaintflash/saintflash_explosion.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atsaintflash/saintflash_explosion.ani"
+    source-sha256 "864f32a31b0c949d0295ef370fa970a82c417f18cc19db4ff532f7916d817918"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 0
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -140 -50 -144 280 100 284
+        event "flash" {
+            field "in time" 80
+            field "stay time" 0
+            field "out time" 0
+            field "max alpha" 25
+            field "rgb" 255 228 196
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 1
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -140 -50 -144 280 100 284
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 2
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -140 -50 -144 280 100 284
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 3
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -140 -50 -144 280 100 284
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 4
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -140 -50 -144 280 100 284
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 5
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 6
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 7
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 8
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Explosion.img" 9
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/atsaintflash/saintflash_glow.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/atsaintflash/saintflash_glow.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atsaintflash/saintflash_glow.ani"
+    source-sha256 "7dca61349738d3fd9e7435b3f5ae6cd5dec8df269e41a18c456593e6af2657b3"
+    frame 0 {
+        time 320ms
+        image "Character/Priest/Effect/ATSaintFlash/Glow.img" 0
+        offset -240px -240px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATSaintFlash/Glow.img" 0
+        offset -240px -240px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}

@@ -1,0 +1,449 @@
+namespace extension
+
+motion "character/fighter/atanimation/randomkickfinish.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickfinish.ani"
+    source-sha256 "fb7544e7a21a3783ed08fdbbee1e51666146967447af4e24307d2ffefe6a6ec5"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -256px -329px
+        damagebox -12 -5 -2 40 10 110
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -290px -329px
+        damagebox 3 -5 0 40 10 110
+        event "set flag" 1
+        event "offset" "move" 21 0 19
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -339px
+        damagebox 2 -5 29 40 10 98
+        event "set flag" 2
+        event "offset" "settingAttackBonusRate" 22 0 41
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -349px
+        hitbox -22 -30 22 184 60 125
+        damagebox -21 -5 64 55 10 69
+        event "play sound" "LIGHTNING_DASH_01"
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -7 -30 50 98 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -12 -30 50 103 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -6 -30 50 97 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 8 -30 50 84 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 22 -30 50 66 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -349px
+        damagebox 0 -5 32 42 10 103
+        event "offset" "attack end" -1 0 -1
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -24 -5 0 40 10 92
+        event "offset" "muscleCancel" 0 0 0
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -23 -5 0 40 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_glow_normal.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_glow_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_up_leg.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/randomkickvp1_finish.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickvp1_finish.ani"
+    source-sha256 "1c680bff2dca112a8f9fb8b7c790ba89c08ee7d64adab2b08009139befead305"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -290px -329px
+        damagebox 3 -5 0 40 10 110
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -339px
+        damagebox 2 -5 29 40 10 98
+        event "play sound" "MF_BDRIVE_FIN"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -349px
+        hitbox -22 -30 22 184 60 125
+        damagebox -21 -5 64 55 10 69
+        event "play sound" "LIGHTNING_DASH_01"
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -7 -30 50 98 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -12 -30 50 103 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -6 -30 50 97 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 8 -30 50 84 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 22 -30 50 66 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -349px
+        damagebox 0 -5 32 42 10 103
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -24 -5 0 40 10 92
+        event "offset" "muscleCancel" 0 0 0
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -23 -5 0 40 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/atrandomkickvpline_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/atrandomkickvpline_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/fighter/atanimation/randomkickvp1_ready.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickvp1_ready.ani"
+    source-sha256 "37165065a92513c4d6f9ac425796e4f857faf2278108b7ab4d6a09d6f4414a11"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -256px -329px
+        damagebox -12 -5 -2 40 10 110
+    }
+}
+
+motion "character/fighter/atanimation/randomkickvp2_finish.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickvp2_finish.ani"
+    source-sha256 "336469bcbcc631a2b016e59937297f09df164fe9be87d451d409854add480c8d"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -290px -329px
+        damagebox 3 -5 0 40 10 110
+        event "offset" "move" 21 0 19
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -339px
+        hitbox -22 -30 22 89 60 125
+        damagebox 2 -5 29 40 10 98
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -349px
+        hitbox -22 -30 22 184 60 125
+        damagebox -21 -5 64 55 10 69
+        event "play sound" "LIGHTNING_DASH_01"
+        event "offset" "Double Open Release" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -7 -30 50 98 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -12 -30 50 103 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox -6 -30 50 97 60 100
+        damagebox -22 -5 75 65 10 65
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 8 -30 50 84 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -290px -359px
+        hitbox 22 -30 50 66 60 100
+        damagebox -20 -5 76 65 10 65
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -290px -349px
+        damagebox 0 -5 32 42 10 103
+        event "offset" "attack end" -1 0 -1
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -24 -5 0 40 10 92
+        event "offset" "muscleCancel" 0 0 0
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -266px -329px
+        damagebox -23 -5 0 40 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargeend_back.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargeend_front.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_glow_normal_vp2.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_glow_dodge_vp2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/random_kick_last_up_leg_vp2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/randomkickvp2_ready.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickvp2_ready.ani"
+    source-sha256 "441d60de9fe67d4097361e3184754da593332e831876d95620d539ba55591bba"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        damagebox -12 -5 -2 40 10 110
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -247px -329px
+        damagebox -13 -5 -2 40 10 110
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        damagebox -12 -5 -2 40 10 110
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -247px -329px
+        damagebox -13 -5 -2 40 10 110
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        damagebox -12 -5 -2 40 10 110
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -247px -329px
+        damagebox -13 -5 -2 40 10 110
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        damagebox -12 -5 -2 40 10 110
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -247px -329px
+        damagebox -13 -5 -2 40 10 110
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -247px -329px
+        damagebox -13 -5 -2 40 10 110
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargeloop_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargeloop_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/randomkickvpchargestart_body.ani" schema 1 {
+    source "character/fighter/atanimation/randomkickvpchargestart_body.ani"
+    source-sha256 "e5ff2c9451bea01fa36b2a9c0b6fe77cf5092e77cb1efd1dd5fbbb9f205d329a"
+    frame 0 {
+        time 240ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargestart_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atrandomkick/vp/randomkickvpchargestart_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

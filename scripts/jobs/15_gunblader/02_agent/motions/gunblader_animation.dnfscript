@@ -1,0 +1,920 @@
+namespace extension
+
+motion "character/gunblader/animation/evasion_body.ani" schema 1 {
+    source "character/gunblader/animation/evasion_body.ani"
+    source-sha256 "d506aab2381ab19d823f0a2f89570b608e3d3d1c79221b4a5cbf159f436d7396"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 134
+        offset -221px -310px
+        alpha 1
+        event "rgba" 68 68 68 255
+        damagebox -33 -5 -3 85 10 100
+        event "play sound" "GB_EVASION"
+        event "play sound" "EVASION_MOVE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -209px -304px
+        rotation -0.1745329rad
+        alpha 1
+        event "rgba" 102 102 102 255
+        damagebox -33 -5 -3 85 10 100
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -258px -310px
+        scale -1 1
+        alpha 1
+        event "rgba" 136 136 136 255
+        damagebox -33 -5 -3 85 10 100
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -260px -310px
+        scale -1 1
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox -33 -5 -3 85 10 100
+        event "offset" "gunFireEnable" 80 0 55
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -260px -310px
+        scale -1 1
+        damagebox -33 -5 -3 85 10 100
+    }
+    frame 5 {
+        time 20ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -260px -310px
+        scale -1 1
+        damagebox -33 -5 -3 85 10 100
+    }
+    frame 6 {
+        time 20ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -260px -310px
+        scale -1 1
+        damagebox -33 -5 -3 85 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/startbackeffect_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasion_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasion_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasion_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasion_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/startfronteffect_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/endfronteffect_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/evasionattack_body.ani" schema 1 {
+    source "character/gunblader/animation/evasionattack_body.ani"
+    source-sha256 "d6818ce93aa029312e4fe9f3e768914220f64adcba085f68d4d206c9d76997ef"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -219px -309px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -219px -309px
+        scale -1 1
+        alpha 1
+        event "rgba" 119 119 119 255
+        event "play sound" "R_CONTINUOUS_FIRE"
+        event "offset" "fire" 41 0 82
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -219px -309px
+        scale -1 1
+        alpha 1
+        event "rgba" 170 170 170 255
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -219px -309px
+        scale -1 1
+        alpha 1
+        event "rgba" 204 204 204 255
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -219px -309px
+        scale -1 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -219px -309px
+        scale -1 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -219px -309px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/attackbackeffect_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasionattack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasionattack_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/evasionattack_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/attackfronteffect_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/evasion/attackshoot_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/fusillade_continuousfirevp_body.ani" schema 1 {
+    source "character/gunblader/animation/fusillade_continuousfirevp_body.ani"
+    source-sha256 "3c9b07771b390b41a0bd92412ecf4c379a2dfbc785ae7e3ec9ef163f08fa29d9"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 135
+        offset -215px -310px
+        damagebox -28 -5 -10 72 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -216px -310px
+        damagebox -20 -5 -7 74 10 88
+        event "damage type" "SUPERARMOR"
+        event "offset" "romanDashCancelByEvasion" 100 0 -46
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -216px -310px
+        damagebox 1 -5 -7 80 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "Shoot01" 97 0 74
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -216px -310px
+        damagebox 1 -5 -7 80 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -216px -310px
+        damagebox 1 -5 -7 80 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "Shoot02" 90 0 74
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -216px -310px
+        damagebox 1 -5 -7 80 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -216px -310px
+        damagebox 10 -5 -7 83 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 130
+        offset -216px -310px
+        damagebox -1 -5 -7 83 10 98
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Shoot03" 98 0 75
+        event "offset" "fireNet" 0 0 0
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -216px -310px
+        damagebox -13 -5 -7 77 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -216px -310px
+        damagebox -13 -5 -7 77 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 150ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -216px -310px
+        damagebox -13 -5 -7 77 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_12.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_13.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_14.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_15.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer15" {
+        order 15
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_16.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer16" {
+        order 16
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_17.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer17" {
+        order 17
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_18.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer18" {
+        order 18
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_19.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer19" {
+        order 19
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_20.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer20" {
+        order 20
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_21.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer21" {
+        order 21
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_22.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer22" {
+        order 22
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_23.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer23" {
+        order 23
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_24.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer24" {
+        order 24
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_25.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer25" {
+        order 25
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_26.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer26" {
+        order 26
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_27.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer27" {
+        order 27
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_28.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer28" {
+        order 28
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_29.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer29" {
+        order 29
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_30.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer30" {
+        order 30
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_31.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer31" {
+        order 31
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_32.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer32" {
+        order 32
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_33.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+    layer "layer33" {
+        order 33
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_34.ani"
+        kind none-effect-add
+        layer-id 10034
+    }
+    layer "layer34" {
+        order 34
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_35.ani"
+        kind none-effect-add
+        layer-id 10035
+    }
+    layer "layer35" {
+        order 35
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_36.ani"
+        kind none-effect-add
+        layer-id 10036
+    }
+    layer "layer36" {
+        order 36
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_37.ani"
+        kind none-effect-add
+        layer-id 10037
+    }
+    layer "layer37" {
+        order 37
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_38.ani"
+        kind none-effect-add
+        layer-id 10038
+    }
+    layer "layer38" {
+        order 38
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_39.ani"
+        kind none-effect-add
+        layer-id 10039
+    }
+    layer "layer39" {
+        order 39
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_40.ani"
+        kind none-effect-add
+        layer-id 10040
+    }
+    layer "layer40" {
+        order 40
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_41.ani"
+        kind none-effect-add
+        layer-id 10041
+    }
+    layer "layer41" {
+        order 41
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_42.ani"
+        kind none-effect-add
+        layer-id 10042
+    }
+    layer "layer42" {
+        order 42
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_43.ani"
+        kind none-effect-add
+        layer-id 10043
+    }
+    layer "layer43" {
+        order 43
+        start-frame 7
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/continuousfirecp_44.ani"
+        kind none-effect-add
+        layer-id 10044
+    }
+}
+
+motion "character/gunblader/animation/fusillade_sigtingshotvp_body.ani" schema 1 {
+    source "character/gunblader/animation/fusillade_sigtingshotvp_body.ani"
+    source-sha256 "a884a6931c12d25eb634f4da0ad00fec538f79bd0507048b239612a80cf0873a"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 92
+        offset -221px -310px
+        damagebox -5 -5 -3 79 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SIGHTING_SHOT_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 93
+        offset -221px -310px
+        damagebox -3 -5 -3 75 10 104
+        event "damage type" "SUPERARMOR"
+        event "offset" "Check Input" 5 0 185
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 94
+        offset -221px -310px
+        damagebox -3 -5 -3 75 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 94
+        offset -221px -310px
+        damagebox -3 -5 -3 75 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 95
+        offset -221px -310px
+        damagebox -9 -5 -3 65 10 119
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_CONTINUOUS_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Shot" 97 0 86
+        event "offset" "romanDashCancelByEvasion" 49 0 -58
+        event "offset" "fireNet" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 96
+        offset -221px -310px
+        damagebox -9 -5 -3 65 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 300ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 97
+        offset -221px -310px
+        damagebox -9 -5 -3 65 10 109
+        event "damage type" "SUPERARMOR"
+        event "offset" "Loop Check" 8 0 159
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_12.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_13.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_14.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_15.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_16.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_17.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_18.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_19.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_20.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_21.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_22.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/fusillade/vp/sigtingshotcp_23.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}

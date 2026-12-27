@@ -1,0 +1,61 @@
+namespace extension
+
+motion "character/mage/animation/blackthorntree_body.ani" schema 1 {
+    source "character/mage/animation/blackthorntree_body.ani"
+    source-sha256 "15c9749f5a8ec3518ce03380669236ba4b0883fccf4d1b4549a2b4c3bb419e21"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -30 -5 6 16 10 72
+        event "play sound" "R_WZ_BLACKTHORNTREE"
+        event "play sound" "KEEPOUT_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -47 -5 6 35 10 72
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -47 -5 6 35 10 72
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 138
+        offset -248px -378px
+        damagebox -23 -5 7 51 10 59
+        event "play sound" "KEEPOUT_01_1"
+        event "offset" "CreateBalckThornTree" 76 0 58
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -23 -5 7 51 10 59
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -23 -5 7 51 10 59
+        event "play sound" "KEEPOUT_DOLL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -23 -5 7 51 10 59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/blackthorntree/blackthorntree_doll.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

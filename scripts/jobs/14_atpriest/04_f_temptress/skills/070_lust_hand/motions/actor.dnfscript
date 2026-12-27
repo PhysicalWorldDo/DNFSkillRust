@@ -1,0 +1,441 @@
+namespace extension
+
+motion "character/priest/atanimation/lusthandatk01_body.ani" schema 1 {
+    source "character/priest/atanimation/lusthandatk01_body.ani"
+    source-sha256 "db0489d6c284424db011841a5179906038750952f88bcb6239bcf60d7659a913"
+    frame 0 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 9
+        offset -250px -290px
+        damagebox -22 -5 20 40 10 80
+        damagebox -42 -5 -4 20 10 44
+        damagebox 18 -5 -4 20 10 24
+        damagebox 18 -5 60 20 10 20
+        damagebox 38 -5 -4 2 10 4
+        event "play sound" "R_PW_LUSTHAND"
+        event "offset" "demonization" 0 0 138
+        event "offset" "AtkAtkSpeed" 0 0 0
+    }
+    frame 1 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 57
+        offset -250px -290px
+        damagebox -36 -5 71 40 10 40
+        damagebox -16 -5 31 40 10 40
+        damagebox -36 -5 11 20 10 20
+        damagebox 4 -5 11 20 10 20
+        damagebox 24 -5 -4 13 10 15
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 58
+        offset -250px -290px
+        damagebox -30 -5 24 40 10 40
+        damagebox -50 -5 84 40 10 20
+        damagebox -50 -5 -4 20 10 28
+        damagebox 10 -5 4 20 10 20
+        damagebox 30 -5 -4 9 10 8
+        damagebox -30 -5 64 20 10 20
+    }
+    frame 3 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -250px -290px
+        damagebox -8 -5 17 40 10 40
+        damagebox -8 -5 57 53 10 20
+        damagebox -48 -5 -3 20 10 20
+        damagebox 12 -5 -3 33 10 20
+        damagebox 32 -5 -4 13 10 1
+        damagebox 32 -5 17 13 10 20
+        damagebox -28 -5 17 20 10 20
+    }
+    frame 4 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DGUARDIAN_CATCH"
+        event "offset" "CreateClaw" 103 0 81
+        event "offset" "demonization complete" 0 0 125
+        event "offset" "ConstConstSpeed" 0 0 0
+    }
+    frame 5 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lustatk01on_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandatk01_body_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lustatk01on_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/lusthandatk01_demon.ani" schema 1 {
+    source "character/priest/atanimation/lusthandatk01_demon.ani"
+    source-sha256 "47271ca00bd7716eaf69d9f7a81d4a3e06d1e60fd5b8b72e9e293f8e5035e737"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 24
+        offset -326px -294px
+        damagebox -33 -5 -5 55 10 106
+        event "play sound" "PW_LUSTHAND_DM_03"
+        event "play sound" "DGUARDIAN_CATCH"
+        event "offset" "CreateClaw" 103 0 81
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 25
+        offset -326px -294px
+        damagebox -33 -5 -5 55 10 106
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 26
+        offset -326px -294px
+        damagebox -33 -5 -5 55 10 106
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 27
+        offset -326px -294px
+        damagebox -33 -5 -5 55 10 106
+    }
+}
+
+motion "character/priest/atanimation/lusthandatk02_body.ani" schema 1 {
+    source "character/priest/atanimation/lusthandatk02_body.ani"
+    source-sha256 "2d76d291c6e89fa63186ce902fe6b6242b3f42fdf0a0153d5341fd422baea92f"
+    frame 0 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 20ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandatk02_body_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/lusthandatk03body_body.ani" schema 1 {
+    source "character/priest/atanimation/lusthandatk03body_body.ani"
+    source-sha256 "ff8efc061b8b1f5ca7cf224d012a74769e5c36ea984fc9a357d64c931b381e35"
+    frame 0 {
+        time 53ms
+        hitbox -57 -30 -16 202 60 146
+        damagebox -25 -5 -2 49 10 112
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LUSTHAND"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 50
+            field "out time" 60
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 53ms
+        hitbox -133 -30 -16 260 60 284
+        damagebox -38 -5 -2 53 10 112
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 44
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+        event "offset" "demonization end" -6 0 125
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 3 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+    }
+    frame 4 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+    }
+    frame 5 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+    }
+    frame 6 {
+        time 53ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -22 -5 23 40 10 80
+        damagebox -42 -5 -6 20 10 29
+        damagebox 18 -5 3 30 10 20
+        damagebox 38 -5 -6 10 10 9
+        damagebox 18 -5 23 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandatk03effa_off_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandatk03body_body_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandatk03effb_off_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/lusthandatk03effa_demon.ani" schema 1 {
+    source "character/priest/atanimation/lusthandatk03effa_demon.ani"
+    source-sha256 "d2cd08c536a363dd5e1b6c0db00d3254be136936a811685ec1c8a1f80b4b8db1"
+    frame 0 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 94
+        offset -258px -294px
+        hitbox -57 -25 -16 202 50 146
+        hitbox -57 -25 -16 202 50 146
+        damagebox -25 -5 -2 49 10 112
+        event "flash" {
+            field "in time" 10
+            field "stay time" 50
+            field "out time" 60
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 4 0 123
+    }
+    frame 1 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 95
+        offset -258px -294px
+        hitbox -133 -25 -16 260 50 284
+        hitbox -133 -25 -16 260 50 284
+        damagebox -38 -5 -2 53 10 112
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 96
+        offset -258px -294px
+        damagebox -41 -5 -2 56 10 112
+        event "play sound" "PW_LUSTHAND_DM_02"
+        event "offset" "cancel demon skill" -92 0 276
+    }
+    frame 3 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -258px -294px
+        damagebox -41 -5 -2 56 10 112
+    }
+    frame 4 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -258px -294px
+        damagebox -41 -5 -2 56 10 112
+    }
+    frame 5 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -258px -294px
+        damagebox -41 -5 -2 56 10 112
+    }
+    frame 6 {
+        time 53ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -258px -294px
+        damagebox -41 -5 -2 56 10 112
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/demonization/lusthandatk03effademon_slash_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/demonization/lusthandatk03effademon_slash_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/demonization/lusthandatk03effademon_slash_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/lusthandend_body.ani" schema 1 {
+    source "character/priest/atanimation/lusthandend_body.ani"
+    source-sha256 "1075aaaf5f3d8523f6f56032e2d78a32e7eab950971224dcdb79202b700f4003"
+    frame 0 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        damagebox -33 -5 -5 55 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 90
+        offset -250px -290px
+        damagebox -7 -5 21 40 10 40
+        damagebox -7 -5 61 52 10 20
+        damagebox -47 -5 1 40 10 20
+        damagebox 33 -5 -4 12 10 45
+        damagebox -47 -5 -4 20 10 5
+        damagebox -27 -5 21 20 10 20
+        event "offset" "demonization end" -3 0 142
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 89
+        offset -250px -290px
+        damagebox -28 -5 51 60 10 40
+        damagebox -8 -5 31 40 10 20
+        damagebox -48 -5 11 40 10 20
+        damagebox 12 -5 -4 20 10 35
+        damagebox -48 -5 -4 20 10 15
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandend_ff_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandend_body_add.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atlusthand/lusthandend_ff_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

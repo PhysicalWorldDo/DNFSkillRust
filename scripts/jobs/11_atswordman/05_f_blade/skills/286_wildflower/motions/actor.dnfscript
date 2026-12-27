@@ -1,0 +1,755 @@
+namespace extension
+
+motion "character/swordman/atanimation/wildflowercast_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowercast_body.ani"
+    source-sha256 "573224296df154f77b6f155e5255f6a712511c8bdeea10f7f3f4057d277f4b76"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 118
+        offset -235px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILDFLOWER_START_GROUNDSTAB"
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 119
+        offset -235px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+        event "offset" "create light effect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowercast_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/atanimation/wildflowerdelaycast_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowerdelaycast_body.ani"
+    source-sha256 "c78fd9691391855e7afd4cf9664bfe0b1c41d95380e38a127bff91590b72a35c"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 118
+        offset -235px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILDFLOWER_START_GROUNDSTAB"
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 119
+        offset -235px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 120
+        offset -235px -382px
+        damagebox -31 -5 -4 71 10 105
+        event "damage type" "SUPERARMOR"
+        event "offset" "create light effect" 0 0 0
+        event "offset" "cast end" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerdelaycast_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/atanimation/wildflowerend_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowerend_body.ani"
+    source-sha256 "d845e05b966b49cfb05bb581d99b78d57b4c48238241f8944c97ebce9363628c"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 118
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILDFLOWER_START_GROUNDSTAB"
+        event "play sound" "RG_SW_WILDFLOWER_02"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 119
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 50
+            field "stay time" 600
+            field "out time" 100
+            field "max alpha" 111
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "create light effect" 0 0 0
+        event "offset" "cast end" 0 0 0
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 120
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 120
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 120
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 120
+        offset -249px -382px
+        damagebox -31 -5 -4 69 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 28
+        offset -243px -380px
+        damagebox -31 -5 -4 59 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -259px -381px
+        damagebox -27 -5 -4 69 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflower_end_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_03.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_05.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/wildflowerendb_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowerendb_body.ani"
+    source-sha256 "639993172ea1e594df21c761a3310fa3606f6e501cab00185b360199a27cecab"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILDFLOWER_SLASH"
+        event "play sound" "WILDFLOWER_FINALCUT"
+        event "play sound" "RG_SW_WILDFLOWER_03"
+        event "play sound" "STRAIGHTSHOT_GROUNDHIT"
+        event "shake" {
+            field "time" 200
+            field "power" 16
+            field "only me" 1
+        }
+        event "offset" "create dust Effect" 0 0 -100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 40
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 66
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -259px -381px
+        hitbox -138 -90 -2 582 180 166
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -259px -381px
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -259px -381px
+        damagebox -27 -5 -4 83 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 49
+        offset -266px -381px
+        rotation -0.01745329rad
+        damagebox -22 -5 -4 49 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_00.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 -4 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflower_endb_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_04.ani"
+        kind no-apply-global-alpha
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_01.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_02.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_30.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_06.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_07.ani"
+        kind no-apply-global-alpha
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_08.ani"
+        kind no-apply-global-alpha
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_09.ani"
+        kind create-draw-only-object
+        args 0 5 0
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_10.ani"
+        kind create-draw-only-object
+        args 0 6 0
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_11.ani"
+        kind create-draw-only-object
+        args 0 7 0
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_12.ani"
+        kind create-draw-only-object
+        args 0 8 0
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_13.ani"
+        kind create-draw-only-object
+        args 0 9 0
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_14.ani"
+        kind create-draw-only-object
+        args 0 10 0
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_15.ani"
+        kind create-draw-only-object
+        args 0 11 0
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_16.ani"
+        kind create-draw-only-object
+        args 0 12 0
+    }
+    layer "layer17" {
+        order 17
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_17.ani"
+        kind create-draw-only-object
+        args 0 13 18
+    }
+    layer "layer18" {
+        order 18
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_18.ani"
+        kind create-draw-only-object
+        args 0 14 18
+    }
+    layer "layer19" {
+        order 19
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_19.ani"
+        kind create-draw-only-object
+        args 0 15 18
+    }
+    layer "layer20" {
+        order 20
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_20.ani"
+        kind create-draw-only-object
+        args 0 16 18
+    }
+    layer "layer21" {
+        order 21
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_21.ani"
+        kind create-draw-only-object
+        args 0 17 18
+    }
+    layer "layer22" {
+        order 22
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_22.ani"
+        kind create-draw-only-object
+        args 0 18 18
+    }
+    layer "layer23" {
+        order 23
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_23.ani"
+        kind create-draw-only-object
+        args 0 19 18
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_24.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 20 0
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_25.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 21 0
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_27.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 24 18
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_28.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 25 18
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/atwildflowervp_29.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 26 18
+    }
+}
+
+motion "character/swordman/atanimation/wildflowerstart2_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowerstart2_body.ani"
+    source-sha256 "f9599ccc07472fff85bd4cf6c6186f21ade11d846cf14cf5d22eba489235ba20"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -230px -381px
+        hitbox -146 -40 -1 450 80 129
+        damagebox -26 -5 -4 68 10 75
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SW_WILDFLOWER_TP"
+        event "play sound" "WILDFLOWER_SLASH"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 300
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -230px -381px
+        hitbox -142 -40 -1 446 80 129
+        damagebox -26 -5 -3 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -230px -381px
+        hitbox -134 -40 -1 438 80 129
+        damagebox -29 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+        event "offset" "create slash attack" 200 0 89
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_09.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_10.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_11.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/swordman/atanimation/wildflowerstart_body.ani" schema 1 {
+    source "character/swordman/atanimation/wildflowerstart_body.ani"
+    source-sha256 "f959ea0e62297699d325a716ff5e0b8c638fa06dce999e4ef627fcfb5aa39579"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -230px -381px
+        hitbox -146 -40 -1 450 80 129
+        damagebox -26 -5 -4 68 10 75
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SW_WILDFLOWER_02"
+        event "play sound" "WILDFLOWER_SLASH"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 700
+            field "out time" 100
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -230px -381px
+        hitbox -142 -40 -1 446 80 129
+        damagebox -26 -5 -3 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -230px -381px
+        hitbox -134 -40 -1 438 80 129
+        damagebox -29 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 400ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -234px -381px
+        damagebox -29 -5 -3 64 10 89
+        event "damage type" "SUPERARMOR"
+        event "offset" "create slash attack" 200 0 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_weaponback.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_07.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_08.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_09.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_10.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwildflower/wildflowerstart_11.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}

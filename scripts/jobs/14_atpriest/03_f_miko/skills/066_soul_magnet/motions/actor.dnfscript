@@ -1,0 +1,331 @@
+namespace extension
+
+motion "character/priest/atanimation/talismanofsoulsteal_cast.ani" schema 1 {
+    source "character/priest/atanimation/talismanofsoulsteal_cast.ani"
+    source-sha256 "78f26d9b2dafad5d160667b7ccf2eae817e9c7567b7f249360c94b26fdcafbf9"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 87
+        offset -250px -290px
+        damagebox -20 -5 -4 52 10 118
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable nocast skill" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -250px -290px
+        damagebox -38 -5 -3 51 10 131
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_TALISMAN_SOULSTEAL"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -250px -290px
+        damagebox -44 -5 -3 65 10 131
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -250px -290px
+        damagebox -44 -5 -3 65 10 131
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TALISMAN_SOULSTEAL_READY"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -250px -290px
+        damagebox -44 -5 -3 65 10 131
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -250px -290px
+        damagebox -44 -5 -3 65 10 131
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 120
+        offset -250px -290px
+        damagebox -41 -5 -4 81 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 121
+        offset -250px -290px
+        hitbox -36 -27 12 132 54 100
+        damagebox -38 -5 -4 80 10 92
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 122
+        offset -250px -290px
+        hitbox -76 -27 0 200 54 147
+        damagebox -58 -5 -4 99 10 90
+        event "damage type" "SUPERARMOR"
+        event "offset" "shoot" 70 0 75
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 123
+        offset -250px -290px
+        hitbox -44 -27 0 186 54 147
+        damagebox -60 -5 -4 85 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 124
+        offset -250px -290px
+        hitbox 84 -27 0 81 54 147
+        damagebox -60 -5 -5 83 10 100
+    }
+    frame 11 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 125
+        offset -250px -290px
+        hitbox 107 -27 0 105 56 147
+        damagebox -60 -5 -5 76 10 101
+        event "play sound" "TALISMAN_SOULSTEAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_10.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_08.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_07.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 8
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 7
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/cast_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/talismanofsoulstealvp_shot.ani" schema 1 {
+    source "character/priest/atanimation/talismanofsoulstealvp_shot.ani"
+    source-sha256 "982c8d54da93f4b1618cad234b310f6aee0615d914b43eb6e674acac7242c3a4"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 151
+        offset -240px -290px
+        damagebox -13 -5 -3 27 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable nocast skill" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -240px -290px
+        damagebox -13 -5 -3 27 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 152
+        offset -240px -290px
+        damagebox -13 -5 -3 27 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_TALISMAN_SOULSTEAL"
+        event "play sound" "TALISMAN_SOULSTEAL"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 153
+        offset -240px -290px
+        damagebox -13 -5 -3 27 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 154
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 155
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "vp shot" 38 0 12
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 156
+        offset -240px -290px
+        damagebox 1 -5 -2 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_backeff02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_backeff01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_eff05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_eff04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_eff03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_eff02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/attalismanofsoulsteal/talismanofsoulstealvp_shot_eff01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

@@ -1,0 +1,957 @@
+namespace extension
+
+motion "character/gunblader/animation/moonlightrequiem_blade01body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_blade01body.ani"
+    source-sha256 "0e793e26bd421a6f71b8b1ff3fe3ce234c86e62dcd88c4936672d5fe13f30ca4"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -214px -310px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -237px -311px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -340px -310px
+        scale -1 1
+        hitbox -165 -36 -56 324 72 325
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -340px -310px
+        scale -1 1
+        hitbox -165 -36 -56 324 72 325
+        event "offset" "usable next attack" -81 0 -40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade01effect_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_blade02body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_blade02body.ani"
+    source-sha256 "43d1e595a1ea7dbfdbbe645ef17a84ffc5cb1448813cdaccb16f257a164fd050"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 176
+        offset -221px -310px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 177
+        offset -221px -310px
+        hitbox -236 -36 -22 377 72 237
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 178
+        offset -221px -310px
+        hitbox -236 -36 -22 377 72 237
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+        event "offset" "usable next attack" -89 0 -64
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 179
+        offset -221px -310px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade02effect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_blade03body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_blade03body.ani"
+    source-sha256 "3e3005b034ae5be3a61c74a81ce6710638861aea28c89fcbdd071191385f8d8c"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 45
+        offset -236px -275px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -312px -310px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 103
+        offset -282px -310px
+        scale -1 1
+        hitbox -91 -36 -9 327 72 144
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -282px -310px
+        scale -1 1
+        hitbox -91 -36 -9 327 72 144
+        event "offset" "usable next attack" 50 0 -49
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 105
+        offset -282px -310px
+        scale -1 1
+        hitbox -79 -36 -9 331 72 138
+    }
+    frame 5 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -282px -310px
+        scale -1 1
+        hitbox -117 -32 -9 220 62 144
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade03dust.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade03effect_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_blade04body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_blade04body.ani"
+    source-sha256 "28be086aaf2b7eba0d58b2a73a1ac04ba9e29c00f5a487c1b3fdf5b9a5bb9779"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -179px -306px
+        event "play sound" "GB_MOONLIGHT_REQUIEM"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -179px -306px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -179px -306px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -179px -306px
+        hitbox -25 -36 -1 354 72 144
+        event "play sound" "MOONLIGHT_REQUIEM_FINAL_ATTACK"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 200
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 90
+        offset -179px -306px
+        hitbox -25 -36 -1 354 72 144
+        event "offset" "usable next attack" 55 0 -60
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+        event "offset" "Stack End" 0 0 0
+    }
+    frame 5 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -179px -306px
+        hitbox -25 -36 -1 354 72 144
+    }
+    frame 6 {
+        time 200ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -179px -306px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade04dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/blade04effect_00.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_gun01body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_gun01body.ani"
+    source-sha256 "8fcbbb2afa9aff3ae60d18716fd512231d1a57a16a31e4a34a81e7c54effe108"
+    frame 0 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -221px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -221px -310px
+        hitbox -11 -29 -6 265 59 154
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -221px -310px
+        event "offset" "usable next attack" 41 0 -59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun01effect_00.ani"
+        kind create-draw-only-object
+        args 110 1 75
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_gun02body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_gun02body.ani"
+    source-sha256 "d7cc8e29c7aa3017a07484bd3c77617ee653791c93e7327c8248fe28304e292e"
+    frame 0 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 93
+        offset -223px -305px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 95
+        offset -223px -305px
+        hitbox -11 -29 -6 265 59 154
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 96
+        offset -223px -305px
+        hitbox -11 -29 -6 265 59 154
+        event "offset" "usable next attack" 42 0 -50
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 97
+        offset -223px -305px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun02effect_00.ani"
+        kind create-draw-only-object
+        args 110 1 80
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_gun03body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_gun03body.ani"
+    source-sha256 "999fc4966ee68600944010b522d76b3a0c606fcad28ef8227e24b0a92884b148"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 151
+        offset -221px -310px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 152
+        offset -221px -310px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 153
+        offset -221px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "offset" "usable next attack" 73 0 -52
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun03effect_00.ani"
+        kind create-draw-only-object
+        args 110 1 60
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_gun04body_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_gun04body_body.ani"
+    source-sha256 "7df4d6dff8f07b5b4e34215de528442b2f207433b0d345f4a3cdeb8eef3f532e"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -210px -310px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -207px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 138
+        offset -207px -310px
+        hitbox -11 -29 -6 265 59 154
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 139
+        offset -207px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "offset" "usable next attack" 30 0 -51
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun04body_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun04effect_00.ani"
+        kind create-draw-only-object
+        args 120 1 60
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_gun05body_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_gun05body_body.ani"
+    source-sha256 "64f6226d71c17c1ac85df59468b909c2e6129b3f22d797d704a7a7d65bfd0524"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 127
+        offset -211px -310px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 128
+        offset -211px -310px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 130
+        offset -211px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_FIRE"
+        event "shake" {
+            field "time" 80
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -211px -310px
+        hitbox -11 -29 -6 265 59 154
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -211px -310px
+        hitbox -11 -29 -6 265 59 154
+        event "offset" "usable next attack" 59 0 -57
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -211px -310px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun05body_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/gun05effect_00.ani"
+        kind create-draw-only-object
+        args 110 1 50
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiem_holding_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiem_holding_body.ani"
+    source-sha256 "85896b848ceab7f69f19c6329fbb4f6a1467403bc82da179000eea4cb198a2a9"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 127
+        offset -221px -310px
+        damagebox -6 -5 -6 74 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -221px -310px
+        damagebox 11 -5 -6 74 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 130
+        offset -221px -310px
+        hitbox -33 -30 -2 203 60 166
+        damagebox -6 -5 -6 78 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_SWING"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -221px -310px
+        hitbox -68 -30 -2 232 60 139
+        damagebox -16 -5 -8 78 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -221px -310px
+        hitbox -68 -30 -2 230 60 139
+        damagebox -16 -5 -8 78 10 96
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable next attack" -81 0 -40
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox -16 -5 -8 78 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox -16 -5 -8 78 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/holding_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/holding_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiemvp_finishbody.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiemvp_finishbody.ani"
+    source-sha256 "2b664505a2fe117c08f3e313c88163204d535fd379cc204ab8ed0f3dec59cf99"
+    frame 0 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -204px -306px
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 150
+            field "stay time" 270
+            field "out time" 50
+            field "max alpha" 220
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -217px -300px
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 182
+        offset -215px -311px
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 182
+        offset -214px -317px
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 144ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 102
+        offset -302px -348px
+        scale -1 1
+        rotation 0.1745329rad
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -226px -313px
+        scale -1 1
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 117
+        offset -185px -279px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 117
+        offset -185px -279px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 103
+        offset -320px -317px
+        scale -1 1
+        hitbox -350 -125 -50 750 250 250
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "GB_MOONLIGHT_REQUIEM"
+        event "play sound" "MOONLIGHT_REQUIEM_FINAL_ATTACK"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 0
+            field "out time" 30
+            field "max alpha" 200
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "createFinishEffect" 0 2 0
+    }
+    frame 9 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -320px -317px
+        scale -1 1
+        hitbox -350 -125 -50 750 250 250
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 105
+        offset -320px -317px
+        scale -1 1
+        hitbox -350 -125 -50 750 250 250
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "offset" "romanDashCancelByEvasion" 0 0 0
+    }
+    frame 11 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -320px -317px
+        scale -1 1
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 12 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -320px -317px
+        scale -1 1
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 13 {
+        time 168ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -320px -317px
+        scale -1 1
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/vp/moonlightrequiemcp_00_finish.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/vp/moonlightrequiemcp_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/vp/moonlightrequiemcpdust01_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 8
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/vp/moonlightrequiemcpdust02_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightrequiemvp_startbody.ani" schema 1 {
+    source "character/gunblader/animation/moonlightrequiemvp_startbody.ani"
+    source-sha256 "0be1f84149f7bef69302baa5f1aa518089faa402015e4f508b0d31451fc6433e"
+    frame 0 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 70
+        offset -230px -310px
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 71
+        offset -196px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 96 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+        event "offset" "createSlashEffect" 0 2 0
+    }
+    frame 2 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 72
+        offset -196px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 48 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -196px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 47 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 63
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 19 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_SWDA"
+    }
+    frame 5 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 64
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 18 -5 -3 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 65
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -2 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 66
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -2 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+    }
+    frame 8 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 48 -5 -6 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 58
+        offset -221px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -17 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 59
+        offset -221px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -17 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_SWDA"
+    }
+    frame 11 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 176
+        offset -197px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 12 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 177
+        offset -197px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 13 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 178
+        offset -197px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+    }
+    frame 14 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 122
+        offset -220px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 15 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 123
+        offset -220px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 16 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 125
+        offset -225px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_SWDA"
+    }
+    frame 17 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 126
+        offset -225px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 18 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 63
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 22 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 19 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 64
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 19 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+    }
+    frame 20 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 65
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -2 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 21 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 66
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox -2 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 22 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 68
+        offset -206px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 6 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_SWDA"
+    }
+    frame 23 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 80
+        offset -225px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 24 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 82
+        offset -290px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    frame 25 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -290px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+    }
+    frame 26 {
+        time 65ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -290px -310px
+        hitbox -125 -46 -41 390 93 243
+        damagebox 16 -5 -5 41 10 120
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightrequiem/vp/moonlightrequiemcp_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

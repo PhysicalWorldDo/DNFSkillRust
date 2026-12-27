@@ -1,0 +1,328 @@
+namespace extension
+
+motion "character/gunblader/animation/dead6attacka_body.ani" schema 1 {
+    source "character/gunblader/animation/dead6attacka_body.ani"
+    source-sha256 "9925191e38845d68ff231ba28fa15a98f8677e9e6b183ad095f96b7fe9314f70"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 80
+        offset -226px -314px
+        damagebox 5 -5 -3 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "create cancel effect" 28 1 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -226px -314px
+        damagebox 51 -5 -3 50 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 82
+        offset -226px -314px
+        hitbox -15 -30 -7 282 60 230
+        damagebox 78 -5 -3 50 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DEAD6_SWORD"
+        event "play sound" "GB_DEAD6"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -226px -314px
+        hitbox -15 -30 -7 282 60 230
+        damagebox 61 -5 -3 50 10 138
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 136ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 83
+        offset -226px -314px
+        hitbox -15 -30 -7 282 60 230
+        damagebox 61 -5 -3 50 10 138
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 68ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 84
+        offset -226px -314px
+        damagebox 61 -5 -3 50 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/attacka01_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/attacka02_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/dead6attackbend_body.ani" schema 1 {
+    source "character/gunblader/animation/dead6attackbend_body.ani"
+    source-sha256 "b767adb26735b35d2d87b96710985f5ab15e228a29158a6c15331151725857f2"
+    frame 0 {
+        time 48ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -216px -316px
+        event "play sound" "DEAD6_SMG_END"
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+    }
+    frame 1 {
+        time 64ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -216px -316px
+    }
+    frame 2 {
+        time 64ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -216px -316px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbend_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/dead6attackbloop_body.ani" schema 1 {
+    source "character/gunblader/animation/dead6attackbloop_body.ani"
+    source-sha256 "272e6af44530d9a09fa9cf815cc2c97f6e45b5788c93861e7cc418170c071b2a"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -217px -316px
+        event "shake" {
+            field "time" 320
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "fire" 125 0 84
+        event "play sound" "R_DEAD6_SMG"
+        event "offset" "createRoland" 91 0 174
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -219px -316px
+        alpha 1
+        event "rgba" 136 136 136 255
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -217px -316px
+        event "offset" "fire" 125 0 84
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -219px -316px
+        alpha 1
+        event "rgba" 136 136 136 255
+    }
+    frame 4 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -217px -316px
+        event "offset" "fire" 125 0 84
+    }
+    frame 5 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -219px -316px
+        alpha 1
+        event "rgba" 136 136 136 255
+    }
+    frame 6 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -217px -316px
+        event "offset" "fire" 125 0 84
+    }
+    frame 7 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -219px -316px
+        alpha 1
+        event "rgba" 136 136 136 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_smg.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunblader/animation/dead6attackbstart_body.ani" schema 1 {
+    source "character/gunblader/animation/dead6attackbstart_body.ani"
+    source-sha256 "c81e9f207ed8f65b4379e1edb14c9b2d4ef01a16857d2b7a3912b01704b0beec"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -168px -315px
+        damagebox 52 -5 -2 50 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -168px -315px
+        damagebox 43 -5 -2 50 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 135
+        offset -218px -316px
+        damagebox -24 -5 -2 50 10 94
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -218px -316px
+        damagebox -15 -5 -1 50 10 87
+    }
+    frame 4 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -217px -316px
+        damagebox 3 -5 -1 50 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6attackbloop_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/dead6grabcannon_body.ani" schema 1 {
+    source "character/gunblader/animation/dead6grabcannon_body.ani"
+    source-sha256 "905abc19d8987d0851a23dd98d88168441d2c1155c09e60bb45f4dfd62028dab"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 175
+        offset -138px -317px
+        rotation -0.06981315rad
+        damagebox 64 -5 0 50 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 63
+        offset -146px -312px
+        damagebox 66 -5 -3 50 10 104
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_BILLDRILL_SWORD1"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 64
+        offset -146px -312px
+        hitbox -153 -30 0 445 60 181
+        damagebox 66 -5 -3 50 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable tactical offensive" 0 0 0
+    }
+    frame 3 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 104
+        offset -291px -313px
+        hitbox -153 -30 0 445 60 181
+        damagebox -32 -5 -9 50 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 105
+        offset -292px -313px
+        hitbox -153 -30 0 445 60 181
+        damagebox -31 -5 -9 50 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 106
+        offset -292px -313px
+        damagebox -30 -5 -9 50 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6grabcannondust_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6grabcannonhit_00.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dead6/dead6grabcannonslash_00.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}

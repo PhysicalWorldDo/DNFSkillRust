@@ -1,0 +1,179 @@
+namespace extension
+
+motion "character/demoniclancer/animation/buffalofalladd_body.ani" schema 1 {
+    source "character/demoniclancer/animation/buffalofalladd_body.ani"
+    source-sha256 "ffbc698ae2a7632e3368fc8e001ab931a90ac05193f8502d0296bbd39aa83a88"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -322px -331px
+        damagebox -103 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -167px -186px
+        scale -1 1
+        rotation 1.570796rad
+        damagebox 36 -5 -107 44 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_BUFFALO_FALL_02"
+        event "offset" "move to downattack" 0 1 0
+        event "offset" "assult usable" 67 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 59
+        offset -247px -331px
+        hitbox -53 -22 -2 213 50 145
+        damagebox -31 -5 -4 59 10 83
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 77ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 60
+        offset -247px -331px
+        hitbox -79 -22 -3 270 50 154
+        damagebox -31 -5 -4 60 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BUFFALO_FALL"
+        event "offset" "create Spear" 46 1 27
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -247px -331px
+        hitbox -80 -25 -3 271 50 155
+        damagebox -27 -5 -4 53 10 79
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Spear" 46 1 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -247px -331px
+        hitbox -84 -23 -3 278 50 162
+        damagebox -30 -5 -4 60 10 79
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Spear" 46 1 -27
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -247px -331px
+        hitbox -85 -23 -3 279 50 164
+        damagebox -36 -5 -4 66 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -247px -331px
+        damagebox -33 -5 -4 61 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/buffalofall/buffalofalladd_shockwave.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/buffalofall/buffalofalladd_twist.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/buffalofall/buffalofalladd_atk.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/buffalofalldash_body.ani" schema 1 {
+    source "character/demoniclancer/animation/buffalofalldash_body.ani"
+    source-sha256 "01e5c60cdc19b34f2909dd98b8b87f7d2db2686442939454e440629a31c4c8fa"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 35
+        offset -248px -331px
+        hitbox -194 -25 10 423 50 88
+        damagebox -29 -5 -4 58 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BUFFALO_FALL_RUSH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -331px
+        hitbox -194 -25 10 423 50 88
+        damagebox -16 -5 0 52 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "dashAttackBottom" 25 203 1
+        event "offset" "input Command" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -331px
+        hitbox -194 -25 10 423 50 88
+        damagebox -19 -5 0 55 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -331px
+        hitbox -194 -25 10 423 50 88
+        damagebox -24 -5 0 58 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -248px -331px
+        hitbox -194 -25 10 423 50 88
+        damagebox -22 -5 0 59 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/buffalofall/buffalofall_dashatk.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/buffalofallready_body.ani" schema 1 {
+    source "character/demoniclancer/animation/buffalofallready_body.ani"
+    source-sha256 "1d4752098c91d8f34ca66e0221260503f468fda10e91b083d573ec101447c828"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 25
+        offset -248px -331px
+        damagebox -25 -5 -9 48 10 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 26
+        offset -248px -331px
+        damagebox -21 -5 -10 44 10 108
+        event "play sound" "DL_BUFFALO_FALL_01"
+    }
+}

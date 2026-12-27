@@ -1,0 +1,95 @@
+namespace legacy
+
+motion "character/swordman/animation/lightninggodbody_00.ani" schema 1 {
+    source "character/swordman/animation/lightninggodbody_00.ani"
+    source-sha256 "4ada5de82e1fc8cdaf969d9a94bfcd3cbdcfbe5ef68d9016889916ba5bc6f0fb"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 40
+        offset -232px -333px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 128
+        offset -232px -333px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 129
+        offset -232px -333px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 130
+        offset -232px -333px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 132
+        offset -232px -333px
+        event "play sound" "SM_LIGHTNINGGOD_CAST"
+        event "offset" "Create Lightning God" 0 0 0
+        event "offset" "create Flash Screen" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 133
+        offset -222px -333px
+    }
+    frame 7 {
+        time 20ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 134
+        offset -222px -333px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 134
+        offset -222px -333px
+        event "offset" "start Hold" 0 0 0
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 135
+        offset -222px -333px
+    }
+    frame 10 {
+        time 560ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 136
+        offset -222px -333px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 136
+        offset -222px -333px
+        event "play sound" "SM_LIGHTNINGGOD"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/lightninggod/lightninggodbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/lightninggod/lightninggodbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/lightninggod/lightninggodbody_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,80 @@
+namespace extension
+
+motion "character/thief/effect/animation/summonnicolasdodge.ani" schema 1 {
+    source "character/thief/effect/animation/summonnicolasdodge.ani"
+    source-sha256 "56a167c5f9673493cffb611806d28cc59044f87d480cd7f13dc8970ce40922d3"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasDodge.img" 0
+        offset 18px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasDodge.img" 1
+        offset 18px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasDodge.img" 2
+        offset 18px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasDodge.img" 3
+        offset 18px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Thief/Effect/SummonNicolasDodge.img" 3
+        offset 18px -35px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/thief/effect/animation/summonnicolasnormal.ani" schema 1 {
+    source "character/thief/effect/animation/summonnicolasnormal.ani"
+    source-sha256 "858860ae7a461a517efc96bd8b986838bb498c736de066bc479b5c243b93f922"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasNormal.img" 0
+        offset 18px -35px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasNormal.img" 1
+        offset 18px -35px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasNormal.img" 2
+        offset 18px -35px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/SummonNicolasNormal.img" 3
+        offset 18px -35px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Thief/Effect/SummonNicolasNormal.img" 3
+        offset 18px -35px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/summonnicolasdodge.ani"
+        kind add
+        layer-id -10
+    }
+}

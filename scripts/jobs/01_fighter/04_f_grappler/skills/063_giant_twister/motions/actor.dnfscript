@@ -1,0 +1,195 @@
+namespace extension
+
+motion "character/fighter/animation/typhoonfinishbody_body.ani" schema 1 {
+    source "character/fighter/animation/typhoonfinishbody_body.ani"
+    source-sha256 "cfebc8a285583c4c777003dcfab80051df66d589caacdfaae75ca273e4f51700"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 120
+        offset -255px -380px
+        event "play sound" "FT_TYPHOON_FIN"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 50
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 650ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 119
+        offset -264px -380px
+        event "play sound" "TYPHOON_EXP"
+        event "offset" "Create Finish Attack" 4 0 3
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoonfinishbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoonfinishbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/typhoonjumpeff01_body.ani" schema 1 {
+    source "character/fighter/animation/typhoonjumpeff01_body.ani"
+    source-sha256 "c4944835305048a2284fd29cadf28ec0db545ae53620ed2f467c3d9309b5a707"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 55
+        offset -252px -380px
+        event "play sound" "TYPHOON_SPIN_LOOP_END"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 64
+        offset -245px -380px
+    }
+    frame 2 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 123
+        offset -245px -380px
+        scale -1 1
+        event "play sound" "TYPHOON_JUMP"
+        event "offset" "Jump Start" 6 0 12
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 124
+        offset -258px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoonjumpeff01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoonjumpeff01_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/animation/typhoontornadobody_body.ani" schema 1 {
+    source "character/fighter/animation/typhoontornadobody_body.ani"
+    source-sha256 "c2dd1de03cdcd63cbe75db91cc0d166d9c9d04d5afcf17431cbe415cf1750e9c"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 64
+        offset -241px -380px
+        scale -1 1
+        hitbox -175 -55 0 350 110 400
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 37
+        offset -241px -380px
+        scale -1 1
+        hitbox -175 -55 0 350 110 400
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 55
+        offset -256px -380px
+        hitbox -175 -55 0 350 110 400
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 64
+        offset -245px -380px
+        hitbox -175 -55 0 350 110 400
+    }
+}
+
+motion "character/fighter/animation/typhoontry_body.ani" schema 1 {
+    source "character/fighter/animation/typhoontry_body.ani"
+    source-sha256 "be7ec21b53d56f7a545767ddeffe9a7a12778cca9093c733b9122d2c751c7167"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 75
+        offset -241px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "NORMAL"
+        event "play sound" "FT_GO_TYPHOON"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 75
+        offset -241px -380px
+        damagebox -24 -5 0 34 10 84
+        event "damage type" "NORMAL"
+        event "play sound" "TYPHOON_GRAB"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 97
+        offset -241px -380px
+        hitbox -20 -35 20 140 70 70
+        damagebox 0 -5 0 33 10 81
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoontry_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoontry_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoontry_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoontry_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/typhoon/typhoontry_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

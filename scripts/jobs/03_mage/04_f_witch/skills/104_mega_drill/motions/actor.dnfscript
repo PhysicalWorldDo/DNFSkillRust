@@ -1,0 +1,154 @@
+namespace extension
+
+motion "character/mage/animation/megadrillcasting.ani" schema 1 {
+    source "character/mage/animation/megadrillcasting.ani"
+    source-sha256 "73e1cd34f9a97516eb5222094559188bd8b06208d01e2f14c64e91466e0429c3"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 55
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 97
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 56
+        offset -248px -378px
+        damagebox -6 -5 -1 24 10 51
+        damagebox -43 -5 50 53 10 30
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 57
+        offset -248px -378px
+        damagebox -3 -5 1 18 10 52
+        damagebox -44 -5 52 48 10 21
+    }
+}
+
+motion "character/mage/animation/megadrillgreat.ani" schema 1 {
+    source "character/mage/animation/megadrillgreat.ani"
+    source-sha256 "f19918812f530e0e372aee703ce5bee5bf0ce35870ff7f6b21f97959f8b0b771"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -261px -382px
+        hitbox -10 -30 -5 160 60 86
+        damagebox -31 -15 3 35 30 87
+        event "offset" "SkillUIUXRepeatedlyInput" 50 0 20
+    }
+}
+
+motion "character/mage/animation/megadrillsuccess.ani" schema 1 {
+    source "character/mage/animation/megadrillsuccess.ani"
+    source-sha256 "d8ee11403a1ac52ca8f9c58fd7433487bdedc0f694755018cdcf5d9a5276e34f"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -261px -382px
+        hitbox -10 -25 -5 140 50 77
+        damagebox -29 -15 2 31 30 88
+        event "offset" "SkillUIUXRepeatedlyInput" 28 0 33
+    }
+}
+
+motion "character/mage/animation/megadrillthrow.ani" schema 1 {
+    source "character/mage/animation/megadrillthrow.ani"
+    source-sha256 "8271d0ceecc35136995b5ed027cf0bc5289864c470b751aa546ed0ad8646b514"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        damagebox -21 -5 18 45 10 61
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 59
+        offset -248px -378px
+        damagebox -28 -5 21 47 10 62
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 60
+        offset -248px -378px
+        damagebox -28 -5 17 46 10 62
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 61
+        offset -248px -378px
+        damagebox -31 -5 19 47 10 61
+    }
+}
+
+motion "character/mage/animation/megadrillvp_great_body.ani" schema 1 {
+    source "character/mage/animation/megadrillvp_great_body.ani"
+    source-sha256 "b365dc47fa6cbd4fead6a058c662cb40e0f6ed222e2cbe429b92fc42ec5f6eb0"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -261px -383px
+        hitbox -10 -30 -4 160 60 86
+        damagebox -31 -15 4 35 30 87
+        event "offset" "SkillUIUXRepeatedlyInput" 50 0 21
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/megadrill/vp_great.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/megadrillvp_loopcast_body.ani" schema 1 {
+    source "character/mage/animation/megadrillvp_loopcast_body.ani"
+    source-sha256 "c5ef509f50ab0363f38976dfbb1e7bb8243c5d155f4fbdaca3ec231ee446b748"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -261px -382px
+        damagebox -24 -5 -2 24 10 85
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -261px -382px
+        damagebox -31 -5 -1 27 10 85
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -261px -382px
+        damagebox -31 -5 -1 28 10 83
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/megadrill/vp_loopcast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/megadrillvp_success_body.ani" schema 1 {
+    source "character/mage/animation/megadrillvp_success_body.ani"
+    source-sha256 "d8ee11403a1ac52ca8f9c58fd7433487bdedc0f694755018cdcf5d9a5276e34f"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -261px -382px
+        hitbox -10 -25 -5 140 50 77
+        damagebox -29 -15 2 31 30 88
+        event "offset" "SkillUIUXRepeatedlyInput" 28 0 33
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/megadrill/vp_success.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,45 @@
+namespace extension
+
+sound "FG_GXSTARDUST_A_1" schema 1 {
+  voice "sounds/char/gunner_f/fg_gxstardust_a_1.ogg"
+}
+
+sound "FG_GXSTARDUST_A_2" schema 1 {
+  voice "sounds/char/gunner_f/fg_gxstardust_a_2.ogg"
+}
+
+sound "FG_GXSTARDUST_B_1" schema 1 {
+  voice "sounds/char/gunner_f/fg_gxstardust_b_1.ogg"
+}
+
+sound "FG_GXSTARDUST_B_2_01" schema 1 {
+  voice "sounds/char/gunner_f/fg_gxstardust_b_2_01.ogg"
+}
+
+sound "GXSTARDUST_1_START" schema 1 {
+  file "sounds/char/gunner_f/effect/gxstardust_1_start.ogg"
+}
+
+sound "RG_FG_GXSTARDUST_01_A" schema 1 {
+  program "RG_FG_GXSTARDUST_01_A"
+  choice "FG_GXSTARDUST_A_1" 50
+  choice null 50
+}
+
+sound "RG_FG_GXSTARDUST_01_B" schema 1 {
+  program "RG_FG_GXSTARDUST_01_A"
+  choice null 50
+  choice "FG_GXSTARDUST_B_1" 50
+}
+
+sound "RG_FG_GXSTARDUST_02_A" schema 1 {
+  program "RG_FG_GXSTARDUST_01_A"
+  choice "FG_GXSTARDUST_A_2" 50
+  choice null 50
+}
+
+sound "RG_FG_GXSTARDUST_02_B" schema 1 {
+  program "RG_FG_GXSTARDUST_01_A"
+  choice null 50
+  choice "FG_GXSTARDUST_B_2_01" 50
+}

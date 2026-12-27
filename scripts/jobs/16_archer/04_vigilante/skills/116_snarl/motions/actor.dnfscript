@@ -1,0 +1,59 @@
+namespace extension
+
+motion "character/archer/animation/hiss_body.ani" schema 1 {
+    source "character/archer/animation/hiss_body.ani"
+    source-sha256 "24d34f6e9e2d3b7889ecb35984fcafe7e389b5258ca85c5e2dc418a7ecede5df"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 211
+        offset -248px -320px
+        damagebox -16 -5 9 33 10 60
+        event "play sound" "R_VIGILANTE_F_VO_HISS"
+    }
+    frame 1 {
+        time 550ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -26 -5 8 49 10 26
+        event "play sound" "VIGILANTE_F_HISS"
+        event "offset" "apply buff" 0 0 0
+    }
+    frame 2 {
+        time 67ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        damagebox -24 -5 8 47 10 26
+    }
+    frame 3 {
+        time 87ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -25 -5 8 48 10 30
+    }
+}
+
+motion "character/archer/animation/hissmonster_monsterbody.ani" schema 1 {
+    source "character/archer/animation/hissmonster_monsterbody.ani"
+    source-sha256 "b69f0f56edae5ac783ff688d696a9012ef2abe79cddfc14152eacc8f2d7f514d"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -390px -436px
+        damagebox -50 -5 0 81 10 54
+        event "offset" "apply buff" 0 0 0
+    }
+    frame 1 {
+        time 600ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -390px -436px
+        damagebox -50 -5 0 81 10 50
+        event "play sound" "VIGILANTE_F_HISS"
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_HISS"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -390px -436px
+        damagebox -50 -5 0 81 10 52
+    }
+}

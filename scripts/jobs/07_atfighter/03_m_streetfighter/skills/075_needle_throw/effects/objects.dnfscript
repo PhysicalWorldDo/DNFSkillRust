@@ -1,0 +1,726 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddensting.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddensting.ani"
+    source-sha256 "116865c30425ff7108c3023800c931e41c2900ee98e6545a74d2e30138c523e9"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 0
+        offset -97px -16px
+        hitbox -120 -25 -19 140 50 40
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 1
+        offset -97px -16px
+        hitbox -120 -25 -19 140 50 40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/athiddenstingdodge.ani"
+        kind add
+        layer-id 3
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingattack.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingattack.ani"
+    source-sha256 "73a550d368a83f8307acb40a3f445ea02a839cf1c928b3c04bb186fdc579923d"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 0
+        offset -97px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 1
+        offset -97px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 300ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 2
+        offset -97px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 2
+        offset -97px -16px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingattackeffect.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingattackeffect.ani"
+    source-sha256 "386d60263ec5b3ac1799c1219d80187633bcf90be88c0035862f40496de8c080"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 0
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 1
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 2
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 3
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/athiddenstingring.ani"
+        kind add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/athiddenstingblood.ani"
+        kind add
+        layer-id -10002
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingattackeffectnoblood.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingattackeffectnoblood.ani"
+    source-sha256 "386d60263ec5b3ac1799c1219d80187633bcf90be88c0035862f40496de8c080"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 0
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 1
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 2
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDamgeDodgeOver.img" 3
+        offset -44px -33px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/athiddenstingring.ani"
+        kind add
+        layer-id -10005
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingblood.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingblood.ani"
+    source-sha256 "56f0df48bc5db7ba8ccedf5c08d3dda9f365c578099be0acfd0a9f7a0098ed24"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 0
+        offset -61px -30px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 1
+        offset -61px -30px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 2
+        offset -61px -30px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 3
+        offset -60px -30px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 4
+        offset -60px -30px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleBlood.img" 5
+        offset -61px -30px
+    }
+    frame 6 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingdodge.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingdodge.ani"
+    source-sha256 "f506505f6ed35512564b05bb052e87332a034996d409a00f610a0243ed2d9e2f"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 0
+        offset -97px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -26 -10 -14 40 20 29
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleDodge.img" 1
+        offset -97px -16px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -26 -10 -14 40 20 29
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingring.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingring.ani"
+    source-sha256 "67ebf13b5da9e3da7374174020f607467c9b61175359fd0612689002030306b2"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleRing.img" 0
+        offset -6px -29px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleRing.img" 0
+        offset -6px -29px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleRing.img" 1
+        offset -6px -29px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATHiddenSting/NeedleRing.img" 2
+        offset -6px -29px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/athiddenstingshdow.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/athiddenstingshdow.ani"
+    source-sha256 "95dbf9c092fd6abb5a40cc81eb3eefe76ac9731eb3c69abd3e9c12b6d82c3e79"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 0
+        offset -97px -16px
+        hitbox -26 -25 -74 40 50 179
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle.img" 1
+        offset -97px -16px
+        hitbox -26 -25 -74 40 50 179
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/eightniddleattack/front_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/eightniddleattack/front_01.ani"
+    source-sha256 "841f6ab4ee6f37b28e9765415457d152eb201d2d959a8e045392bdda6afd739e"
+    frame 0 {
+        time 60ms
+        hitbox -101 -20 -80 140 40 180
+    }
+    frame 1 {
+        time 60ms
+        hitbox -10 -25 -80 100 50 180
+    }
+    frame 2 {
+        time 60ms
+        hitbox 40 -40 -80 100 60 180
+    }
+    frame 3 {
+        time 60ms
+        hitbox 90 -40 -80 100 80 180
+    }
+    frame 4 {
+        time 60ms
+        hitbox 140 -50 -80 100 100 180
+    }
+    frame 5 {
+        time 60ms
+        hitbox 190 -60 -80 100 120 180
+    }
+    frame 6 {
+        time 60ms
+        hitbox 240 -70 -80 100 140 180
+    }
+    frame 7 {
+        time 60ms
+        hitbox 290 -80 -80 100 160 180
+    }
+    frame 8 {
+        time 60ms
+        hitbox 340 -90 -80 100 180 180
+    }
+    frame 9 {
+        time 60ms
+        hitbox 390 -90 -80 100 180 180
+    }
+    frame 10 {
+        time 60ms
+        hitbox 440 -100 -80 100 200 180
+    }
+    frame 11 {
+        time 60ms
+        hitbox 490 -100 -80 60 200 180
+    }
+    frame 12 {
+        time 60ms
+    }
+    frame 13 {
+        time 60ms
+    }
+    frame 14 {
+        time 60ms
+    }
+    frame 15 {
+        time 60ms
+    }
+    frame 16 {
+        time 60ms
+    }
+    frame 17 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_00.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_00.ani"
+    source-sha256 "5e9d4fe90b7ee839535742f3c5cd2e41b810c8cf9b0120b632dd028a583acdca"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 0
+        offset -97px -16px
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 1
+        offset -97px -16px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 0
+        offset -97px -16px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 1
+        offset -97px -16px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 0
+        offset -97px -16px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 1
+        offset -97px -16px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 0
+        offset -97px -16px
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd02.img" 1
+        offset -97px -16px
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_01.ani"
+    source-sha256 "e91f445a92e6cb756a0761eb7e9a271dc5cafed3c06873b0e858320c23b80889"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 0
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 1
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 0
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 1
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 0
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 1
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 0
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd01.img" 1
+        offset -115px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -29 -25 -79 40 50 179
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/lightningniddle/niddle_02.ani"
+    source-sha256 "2f6cf833415ddddf3b512a6e6997fc62aac568e22743b148946ddb897478cebd"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 0
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 1
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 2
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 3
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 4
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 5
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 6
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd00.img" 7
+        offset -162px -78px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/test_needle_3nd_oneback.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/test_needle_3nd_oneback.ani"
+    source-sha256 "a4e9809903b4ae433f05c6b1b435c2d9bf0e6677f3e99cadf6642189fd82e9d3"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 0
+        offset -151px -27px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 1
+        offset -151px -27px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 2
+        offset -151px -27px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 3
+        offset -151px -27px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 4
+        offset -151px -27px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 5
+        offset -151px -27px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 6
+        offset -151px -27px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 7
+        offset -151px -27px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 8
+        offset -151px -27px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 9
+        offset -151px -27px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 10
+        offset -151px -27px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 11
+        offset -151px -27px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 12
+        offset -151px -27px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 13
+        offset -151px -27px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 14
+        offset -151px -27px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 15
+        offset -151px -27px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 16
+        offset -151px -27px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneBack.img" 17
+        offset -151px -27px
+    }
+}
+
+motion "passiveobject/character/fighter/animation/athiddensting/test_needle_3nd_onefront.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/athiddensting/test_needle_3nd_onefront.ani"
+    source-sha256 "10f9296f445784fdc02808b1c6e6914cfff92577461a0fbdce65456cac8c9a4c"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 0
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 1
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 2
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 3
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 4
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 5
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 6
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 7
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 8
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 9
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 10
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 11
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 12
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 13
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 14
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 15
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 16
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Fighter/Effect/ATHiddenSting/Needle_3nd_OneFront.img" 17
+        offset -151px -26px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/athiddensting/test_needle_3nd_oneback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/atruinrainhiddenstingattackbox.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/atruinrainhiddenstingattackbox.ani"
+    source-sha256 "c651466f49c63aac9c5576a2d85ca1d0b64dbdbef706f39d297fff798d3bb934"
+    frame 0 {
+        time 235ms
+        hitbox -220 -75 -30 440 150 450
+    }
+}

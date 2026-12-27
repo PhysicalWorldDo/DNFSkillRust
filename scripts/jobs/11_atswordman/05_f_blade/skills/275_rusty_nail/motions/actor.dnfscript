@@ -1,0 +1,278 @@
+namespace extension
+
+motion "character/swordman/atanimation/105lvequipmentrustnail_body.ani" schema 1 {
+    source "character/swordman/atanimation/105lvequipmentrustnail_body.ani"
+    source-sha256 "29ce6dda44b9aed65c6dad35c0f78260a1d7fb4d6bd0c8691dd8a390260beca1"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 229
+        offset -332px -375px
+        rotation -0.785398rad
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RUSTYNAIL_KICK"
+        event "play sound" "R_SW_RUSTYNAIL_02"
+        event "offset" "FirstAttack" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 230
+        offset -332px -375px
+        rotation -0.7853982rad
+        hitbox -80 -30 -20 262 60 166
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 50
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 231
+        offset -332px -375px
+        rotation -0.7853982rad
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 40
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 41
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/atanimation/rustnailattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/rustnailattack_body.ani"
+    source-sha256 "8f78a92772db000ef3e9db08fab6fafa70d76491341210ce3c93e44eb25198cc"
+    frame 0 {
+        time 32ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -271px -409px
+    }
+    frame 1 {
+        time 32ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 228
+        offset -321px -376px
+        rotation -0.785398rad
+        event "play sound" "RUSTYNAIL_KICK"
+        event "play sound" "R_SW_RUSTYNAIL_02"
+        event "offset" "FirstAttack" 0 0 0
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 229
+        offset -315px -373px
+        rotation -0.8726646rad
+        hitbox -40 -30 0 190 60 166
+        event "shake" {
+            field "time" 50
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 230
+        offset -315px -373px
+        rotation -0.8726646rad
+        hitbox -46 -30 0 196 60 166
+    }
+    frame 4 {
+        time 32ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 231
+        offset -312px -377px
+        rotation -0.8726646rad
+    }
+    frame 5 {
+        time 32ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 210
+        offset -290px -403px
+        rotation -0.4712385rad
+    }
+    frame 6 {
+        time 32ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -245px -394px
+        event "play sound" "RUSTYNAIL_SWORD"
+        event "offset" "SecondAttack" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 85
+        offset -249px -382px
+        hitbox -12 -30 0 262 60 166
+        event "shake" {
+            field "time" 200
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "DrawBottomEffect" 0 0 0
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 86
+        offset -249px -382px
+        hitbox -12 -30 0 262 60 163
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 87
+        offset -249px -382px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 87
+        offset -249px -382px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustnailattack_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustnailattack_02.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustnailattack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustnailattack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustnailattack_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/rustynaildash_body.ani" schema 1 {
+    source "character/swordman/atanimation/rustynaildash_body.ani"
+    source-sha256 "b7e88c9b8fbeadd5e15917f15395032f2f8d46ad296f13022b4df368cdb28a25"
+    frame 0 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 32
+        offset -249px -382px
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustynaildash_00.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustynaildash_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/rustynailready_body.ani" schema 1 {
+    source "character/swordman/atanimation/rustynailready_body.ani"
+    source-sha256 "3d3f5727e81d497e3c475094c845ec256bdd364dbd4cdc90ee3a8350615435f9"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/atanimation/rustynailstart_body.ani" schema 1 {
+    source "character/swordman/atanimation/rustynailstart_body.ani"
+    source-sha256 "e3261e4de5760e546773e5a8753932658460bb5a3b121d7659c1f35891fd34d3"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -382px
+        damagebox -25 -5 29 34 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RUSTYNAIL_WIRE_THROW"
+        event "play sound" "R_SW_RUSTYNAIL_01"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 43
+        offset -249px -382px
+        damagebox -35 -5 32 47 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 44
+        offset -249px -382px
+        damagebox -40 -5 28 59 10 111
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "MakeWire" 19 0 132
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 44
+        offset -249px -382px
+        damagebox -40 -5 28 59 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 31
+        offset -249px -382px
+        event "offset" "SetWirePos" 14 0 54
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustynailstart_00.ani"
+        kind none-effect-add
+        layer-id 1967
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrustynail/rustynailstart_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

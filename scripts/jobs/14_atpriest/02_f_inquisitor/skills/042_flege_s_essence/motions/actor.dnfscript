@@ -1,0 +1,55 @@
+namespace extension
+
+motion "character/priest/atanimation/essenceofphlege_body.ani" schema 1 {
+    source "character/priest/atanimation/essenceofphlege_body.ani"
+    source-sha256 "2139b9815e72f4b52207ad5992a07d106f80e5047e23cdc1fcdee59d388fee75"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -20 -5 -4 44 10 108
+        event "play sound" "PW_ESSENCE_PHLEGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -25 -5 -5 48 10 110
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -29 -5 -4 43 10 114
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -17 -5 -4 51 10 110
+        event "offset" "throw bottle" 56 0 95
+        event "play sound" "ESSENCE_PHLEGE_READY"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -19 -5 -4 48 10 109
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atessenceofphlege/essenceofphlege_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atessenceofphlege/essenceofphlege_01.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}

@@ -1,0 +1,60 @@
+namespace extension
+
+motion "character/gunner/effect/animation/seismicwave/casting/casting_body.ani" schema 1 {
+    source "character/gunner/effect/animation/seismicwave/casting/casting_body.ani"
+    source-sha256 "0804f14a98608aabb022672dcdeca929838e518f70499bb4441ef6b54dc6503e"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/effect/animation/seismicwave/casting/castingfinish.ani" schema 1 {
+    source "character/gunner/effect/animation/seismicwave/casting/castingfinish.ani"
+    source-sha256 "d8c0d51c9a4f53d6da7a98492cfc2dc546129a8c6391fceb8b1d8e6a9d7bf2a3"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 197
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_castingb.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_castinga.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seismicwave/casting/casting_glow.ani"
+        kind add
+        layer-id 10003
+    }
+}

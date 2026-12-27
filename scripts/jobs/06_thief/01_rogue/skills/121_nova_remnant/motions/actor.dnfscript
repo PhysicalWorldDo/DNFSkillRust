@@ -1,0 +1,352 @@
+namespace extension
+
+motion "character/thief/animation/novaremnant_casting_body.ani" schema 1 {
+    source "character/thief/animation/novaremnant_casting_body.ani"
+    source-sha256 "15593d44a8cac5860909e568151c6736ec639aca66b90d0d5ad2d2cfd016cef7"
+    frame 0 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        event "play sound" "TF_NOVA_REMNANT_01"
+    }
+    frame 1 {
+        time 56ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 2 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 42
+        offset -238px -327px
+    }
+    frame 3 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        event "play sound" "NOVA_REMNANT_DASH"
+    }
+    frame 4 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 5 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 6 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 7 {
+        time 56ms
+        hitbox -52 -15 -33 180 30 142
+        event "offset" "dash" -1 0 4
+    }
+    frame 8 {
+        time 56ms
+        hitbox -52 -15 -33 180 30 142
+    }
+    frame 9 {
+        time 56ms
+        hitbox -52 -15 -33 180 30 142
+    }
+    frame 10 {
+        time 56ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_casting_dust.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_casting_body_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_casting_dash_dodge.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_casting_dash_floor.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/novaremnant_finish_body.ani" schema 1 {
+    source "character/thief/animation/novaremnant_finish_body.ani"
+    source-sha256 "44ce8d57f59114712b4e777a2f9553c835b2836451d4eb20385aba41925911e7"
+    frame 0 {
+        time 432ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        scale -1 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 72ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        scale -1 1
+        event "set flag" 2000
+    }
+    frame 2 {
+        time 72ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        scale -1 1
+    }
+    frame 3 {
+        time 72ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        scale -1 1
+    }
+}
+
+motion "character/thief/animation/novaremnant_hitend_body.ani" schema 1 {
+    source "character/thief/animation/novaremnant_hitend_body.ani"
+    source-sha256 "38be866ce21cdbdc4b768e12628a43703afdf5d315653a2ef14d2c1f9e54f254"
+    frame 0 {
+        time 96ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        scale -1 1
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "play sound" "NOVA_REMNANT_HITEND"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -208px -281px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "offset" "HitEndStartHold" -49 0 152
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -233px -275px
+        scale -1 1
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 86
+        offset -238px -327px
+        event "set flag" 4000
+    }
+    frame 5 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        event "offset" "HitEndHold" 49 0 25
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -238px -327px
+        event "offset" "HitEndExp" 52 0 30
+    }
+    frame 7 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+    }
+    frame 8 {
+        time 144ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+    }
+    frame 9 {
+        time 64ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_dust_back_normal1.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_dust_back_normal2.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_linkedblastup.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_dust_front_normal1.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_dust_front_normal2.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_hitend_he_spin_eff.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/novaremnant_jump_body.ani" schema 1 {
+    source "character/thief/animation/novaremnant_jump_body.ani"
+    source-sha256 "a563542c67b69492d848f7dd5b7d84f344229fa549f33b0d633efa0c6ae784bd"
+    frame 0 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "play sound" "TF_NOVA_REMNANT_02"
+    }
+    frame 1 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+    }
+    frame 2 {
+        time 36ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        event "offset" "jumpDust" 21 0 8
+    }
+    frame 3 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -212px -311px
+        rotation -0.1745329rad
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "NOVA_REMNANT_ASCEND"
+        event "offset" "jump1" 1 0 9
+    }
+    frame 4 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -212px -311px
+        rotation -0.1745329rad
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "skill cutscene" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnant_jump_line.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/novaremnantjumpcasting_03.ani" schema 1 {
+    source "character/thief/animation/novaremnantjumpcasting_03.ani"
+    source-sha256 "15ee481e172facb801810b99bc8ebe1c9fc224817421e2f3ad128230715e674c"
+    frame 0 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -238px -327px
+    }
+    frame 1 {
+        time 42ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -238px -327px
+    }
+    frame 2 {
+        time 56ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -179px -246px
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 112ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -299px
+    }
+    frame 4 {
+        time 70ms
+        hitbox -60 -15 8 180 30 142
+        event "offset" "dash" -1 0 9
+    }
+    frame 5 {
+        time 70ms
+        hitbox -60 -15 8 180 30 142
+    }
+    frame 6 {
+        time 28ms
+        hitbox -60 -15 8 180 30 142
+    }
+    frame 7 {
+        time 112ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnantjumpcasting_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/novaremnant/novaremnantjumpcasting_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

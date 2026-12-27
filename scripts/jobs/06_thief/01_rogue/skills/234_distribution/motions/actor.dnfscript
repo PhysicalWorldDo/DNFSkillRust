@@ -1,0 +1,564 @@
+namespace extension
+
+motion "character/thief/animation/distribution_attacka_body.ani" schema 1 {
+    source "character/thief/animation/distribution_attacka_body.ani"
+    source-sha256 "d88afdaf3e11e1cd7ea5d648034f05f1ceafa0b034d0864e9979de360a893c72"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "OVERDRIVE_CAST"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 300
+            field "out time" 300
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TF_DISTRIBUTION"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -245px -327px
+        damagebox -5 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -245px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox 7 -5 -5 30 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 6 {
+        time 30ms
+        event "shake" {
+            field "time" 450
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attacka_cast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attacka_illusion.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/distribution_attacka_body_vp1.ani" schema 1 {
+    source "character/thief/animation/distribution_attacka_body_vp1.ani"
+    source-sha256 "63d7fffccf7a8133c75233541a01bf23fb9af6ef267bce750d32078c690d30a6"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "OVERDRIVE_CAST"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 300
+            field "out time" 300
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -245px -327px
+        damagebox -19 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TF_DISTRIBUTION"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -245px -327px
+        damagebox -5 -5 -5 30 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -245px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 6 {
+        time 30ms
+        event "shake" {
+            field "time" 450
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attacka_cast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attacka_illusion.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/distribution_attacka_body_vp1_jump.ani" schema 1 {
+    source "character/thief/animation/distribution_attacka_body_vp1_jump.ani"
+    source-sha256 "0c581a73e37f29d3db0f43f2575d49015978998f3fe2b98c88f4b883e6285772"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -238px -327px
+        damagebox -19 -5 40 65 10 58
+        event "damage type" "SUPERARMOR"
+        event "play sound" "OVERDRIVE_CAST"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 300
+            field "out time" 300
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -238px -327px
+        damagebox -21 -5 48 60 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -179px -246px
+        rotation 1.570796rad
+        damagebox -26 -5 38 59 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TF_DISTRIBUTION"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -299px
+        damagebox -13 -5 22 37 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 4 {
+        time 80ms
+        event "shake" {
+            field "time" 450
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/distribution/vp/distributionjumpdash_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/distribution/vp/distributionjumpdash_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/distribution_attackb_body.ani" schema 1 {
+    source "character/thief/animation/distribution_attackb_body.ani"
+    source-sha256 "092aab6e3f23a165206563d445d79a96eafa8623fdf97c8c1f1ee1d2e784a7e4"
+    frame 0 {
+        time 44ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -77px -312px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 1 {
+        time 44ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -348px -307px
+        scale -1 1
+        damagebox 91 -5 8 30 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -231px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -234px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -236px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -237px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attackb_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attackb_illusion.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/distribution_attackb_body_vp1.ani" schema 1 {
+    source "character/thief/animation/distribution_attackb_body_vp1.ani"
+    source-sha256 "d15f17fb86317aa38669833db566b0fcd9cf1ca09fd4f1e0ad56dac1ea7d61a0"
+    frame 0 {
+        time 44ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -77px -312px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 1 {
+        time 44ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -348px -307px
+        scale -1 1
+        damagebox 91 -5 8 30 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -231px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -234px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -236px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -237px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 66ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 24 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attackb_dust.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attackb_illusion.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/distribution_attackc_body.ani" schema 1 {
+    source "character/thief/animation/distribution_attackc_body.ani"
+    source-sha256 "2bf924f8539240586610c1b0765eb7498f7c53009f32d830bf77d7eb5adbbd24"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 40 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        damagebox 1 -5 -6 40 10 89
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DEMONIC_INFERNO_05"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -244px -327px
+        damagebox 4 -5 -8 50 10 78
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1000
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 480
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 180
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -241px -327px
+        damagebox 10 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -239px -327px
+        damagebox 12 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 12 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 12 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 13 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/distribution/distribution_attackc_illusion.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/distribution_attackc_body_vp1.ani" schema 1 {
+    source "character/thief/animation/distribution_attackc_body_vp1.ani"
+    source-sha256 "ae8519185ce4d38aec7f70797c46eb2b33f8e6f8fa844cceff789c976505e1d8"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "DEMONIC_INFERNO_05"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -244px -327px
+        scale -1 1
+        damagebox -53 -5 -8 50 10 78
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1000
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 480
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 180
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -241px -327px
+        scale -1 1
+        damagebox -67 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -239px -327px
+        scale -1 1
+        damagebox -70 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        scale -1 1
+        damagebox -70 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        scale -1 1
+        damagebox -70 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        scale -1 1
+        damagebox -70 -5 -8 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/distribution/vp/distribution_attackc_illusion.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

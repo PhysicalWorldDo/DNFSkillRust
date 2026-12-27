@@ -1,0 +1,53 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atturnwindmill/reverse/01/00_spin_normal.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atturnwindmill/reverse/01/00_spin_normal.[pvp].ani"
+    source-sha256 "32cf2c2c74c74fe4e5faaa8a9dcedcc87e251f4d4b7a5bbd3aead6c778d478bf"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATTurnWindmill/00_spin_normal.img" 0
+        offset -115px -103px
+        scale -0.75 1
+        hitbox -37 -20 -75 104 40 154
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atturnwindmill/reverse/01/01_spin_dodge.[pvp].ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atturnwindmill/reverse/01/03_line_dodge.[pvp].ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/mage/animation/atturnwindmill/reverse/01/01_spin_dodge.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atturnwindmill/reverse/01/01_spin_dodge.[pvp].ani"
+    source-sha256 "a4da4c81d47bf88c20536de4bee10aa89cc9568512282c47eebf810f1bee83ed"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATTurnWindmill/01_spin_dodge.img" 0
+        offset -110px -101px
+        scale -0.75 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/atturnwindmill/reverse/01/03_line_dodge.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atturnwindmill/reverse/01/03_line_dodge.[pvp].ani"
+    source-sha256 "4f72d33a7643a49f2c6c7e3b89e786dd79126daf12d6e48e1b7ef19bf6850e7e"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATTurnWindmill/03_line_dodge.img" 0
+        offset -187px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

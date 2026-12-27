@@ -1,0 +1,214 @@
+namespace extension
+
+motion "character/demoniclancer/animation/mystflare_afterdelay_body.ani" schema 1 {
+    source "character/demoniclancer/animation/mystflare_afterdelay_body.ani"
+    source-sha256 "3588cbef471c81df2d672a13d244142fa11577fb1baf83eda458f40079600b57"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+    frame 5 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        scale -1 1
+    }
+}
+
+motion "character/demoniclancer/animation/mystflare_att_body.ani" schema 1 {
+    source "character/demoniclancer/animation/mystflare_att_body.ani"
+    source-sha256 "929325da161c28168222badfcddc492f86783d1d41a25999cbfed7c9ac761d5d"
+    frame 0 {
+        time 120ms
+        event "play sound" "MYSTFLARE_WARP"
+        event "play sound" "MYSTFLARE_RUSH"
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 120ms
+    }
+    frame 2 {
+        time 60ms
+        event "offset" "appear" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 25
+        offset -248px -331px
+        scale -1 1
+        damagebox -46 -5 -9 102 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "mirage" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 25
+        offset -248px -331px
+        scale -1 1
+        damagebox -46 -5 -9 102 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 26
+        offset -248px -331px
+        scale -1 1
+        damagebox -49 -5 -10 100 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/mystflare/mystflare_att_body_motion.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/mystflare/mystflare_att_move_eff.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/mystflare_cast_body.ani" schema 1 {
+    source "character/demoniclancer/animation/mystflare_cast_body.ani"
+    source-sha256 "a06d97479e4d92ae830c9f9048d4b1834f4b60a7bbe993425be5cf2ba03e24c9"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -247px -331px
+        damagebox -35 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_MYSTFLARE"
+        event "play sound" "MYSTFLARE_READY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -249px -331px
+        damagebox -37 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -247px -331px
+        damagebox -35 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -249px -331px
+        damagebox -37 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -247px -331px
+        damagebox -35 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -249px -331px
+        damagebox -37 -5 -5 85 10 88
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/mystflare/mystflare_cast_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/mystflarejumpcasting_body.ani" schema 1 {
+    source "character/demoniclancer/animation/mystflarejumpcasting_body.ani"
+    source-sha256 "3570c434c8f2a07631d3296c5d29266bd39b149d30db9df59705a4e8dff41092"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -257px -331px
+        damagebox -44 -5 29 56 10 81
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_MYSTFLARE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -259px -331px
+        damagebox -44 -5 29 56 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -257px -331px
+        damagebox -44 -5 29 56 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -259px -331px
+        damagebox -44 -5 29 56 10 81
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/mystflare/mystflarejumpcasting_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

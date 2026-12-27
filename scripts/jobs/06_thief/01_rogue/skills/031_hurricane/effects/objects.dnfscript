@@ -1,0 +1,634 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/hurricane/dagger/dathhurricanedagger_00.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/dagger/dathhurricanedagger_00.ani"
+    source-sha256 "4da33d0920774741f93015641dcdc3bcf170c72b9a48e060ea9ac6ed46ec3d73"
+    frame 0 {
+        time 200ms
+    }
+    frame 1 {
+        time 100ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 2
+        offset -50px -150px
+        hitbox -25 -50 -30 80 100 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/dagger/dathhurricanedagger_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/dagger/dathhurricanedagger_01.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/dagger/dathhurricanedagger_01.ani"
+    source-sha256 "278e4ccbb8012203489de764409d817bbab46bdbc853bedcd400d489206f0244"
+    frame 0 {
+        time 200ms
+    }
+    frame 1 {
+        time 50ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -69px -150px
+        scale 0.605 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -69px -150px
+        scale 0.605 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/knife_knife.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/knife_knife.ani"
+    source-sha256 "649d5c95f42b2c41fa10e4921f3c152976919d71759ae9475ce807499086cdcf"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 2
+        offset -152px -69px
+        hitbox -25 -50 -30 80 100 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/knife_knifedodg1.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/knife_knifedodge2.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/knife_knifedodg1.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/knife_knifedodg1.ani"
+    source-sha256 "b6feec12412f38eadab76bb07658cf03bcbbf006b4107e1931bc53dd4e809d96"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 0
+        offset -152px -69px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/knife_knifedodge2.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/knife_knifedodge2.ani"
+    source-sha256 "5fe89d5ad1d77572d513da37bfbe4b1858671a70223466f6a8edde64e901932f"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/Hurricane/knife.img" 1
+        offset -152px -69px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_00.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_00.ani"
+    source-sha256 "e0d2cc40ec9168a4a511edbd75815f9e3444e50b8829269cf4c5fd206b962960"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 0
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0
+        event "rgba" 56 132 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 1
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0
+        event "rgba" 56 132 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 2
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0.09803921568627451
+        event "rgba" 56 132 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 3
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0.2
+        event "rgba" 56 132 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 4
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0.2980392156862745
+        event "rgba" 56 132 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 5
+        offset -274px -97px
+        scale -0.56 0.2
+        alpha 0.4
+        event "rgba" 56 132 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_01.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_01.ani"
+    source-sha256 "cfba44a173f95f9f0d84b4809bbe0ec96554396d87dae7b3fdf087c7c3d06110"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 0
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 1
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 2
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 3
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 4
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 5
+        offset -1710px -363px
+        scale 0.8 0.5
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_02.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_02.ani"
+    source-sha256 "b414f81d917f0de53b6d014d506f711eff499be5ea760f973e586b1a2f820055"
+    frame 0 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -1 1
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+        event "operation" 1
+    }
+    frame 1 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -0.8 1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 2 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -0.8 1
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 3 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 4 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 5 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_03.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_03.ani"
+    source-sha256 "bcd8b606d8f4cb05ddcf209a40640aa1f48fe93a68048822babb392a19101b13"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/ATFinalExtremeStrike/MovingNormal.img" 2
+        offset -659px -119px
+        scale 0.24 0.1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "damage type" "NORMAL"
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Effect/ATFinalExtremeStrike/MovingNormal.img" 4
+        offset -766px -119px
+        scale 0.16 0.1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_04.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_04.ani"
+    source-sha256 "09568895a87bdae2c22c78d6e0935a4de745e5d8a3d6a4785529e4491d10ff8a"
+    frame 0 {
+        time 60ms
+        event "play sound" "R_DEATH_HURRICANE_DAGGER_WHOOSH"
+        event "operation" 1
+    }
+    frame 1 {
+        time 180ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 2
+        offset -63px -149px
+        scale -0.8 1
+        hitbox -50 -50 -30 80 100 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/normalhurricanedagger_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_00.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_00.ani"
+    source-sha256 "833759a0d66f30b78bcb67c5ca943cf5e491565c3821131a37015cbbb2fd7703"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 0
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 56 132 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 1
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 56 132 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 2
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0.09803921568627451
+        event "rgba" 56 132 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 3
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0.2
+        event "rgba" 56 132 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 4
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0.2980392156862745
+        event "rgba" 56 132 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/MovingShine_Dodge.img" 5
+        offset -274px -97px
+        scale -0.56 0.2
+        rotation 3.141592rad
+        alpha 0.4
+        event "rgba" 56 132 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_01.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_01.ani"
+    source-sha256 "457cf8c26af0016aba129f901c62955c33e737efe1fe6f747f4e7002e7769af3"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 0
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 1
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 2
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 3
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 4
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Effect/Vanishingillusion/BackSpeedLine_BeforeLN.img" 5
+        offset -1710px -363px
+        scale 0.8 0.5
+        rotation 3.141592rad
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_02.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_02.ani"
+    source-sha256 "a63e61f2d5db4c3c6fdb017c0f232ae2ee590c12102511d6fe81b859364ecdc3"
+    frame 0 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+        event "operation" 1
+    }
+    frame 1 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 2 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 1
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 3 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 4 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+    frame 5 {
+        time 20ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 0
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 223.29 100 100
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_03.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_03.ani"
+    source-sha256 "c252112a2a4054eb6a3acc25ea02169f8f6fb0497a702fe469978c33c8690aed"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Effect/ATFinalExtremeStrike/MovingNormal.img" 2
+        offset -659px -119px
+        scale 0.24 0.1
+        rotation 3.141592rad
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "damage type" "NORMAL"
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Effect/ATFinalExtremeStrike/MovingNormal.img" 4
+        offset -766px -119px
+        scale 0.16 0.1
+        rotation 3.141592rad
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_04.ani" schema 1 {
+    source "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_04.ani"
+    source-sha256 "3ff9747d84fb4f98f2d3eb1f5980d908102216152f80d714221efb9248ec86a9"
+    frame 0 {
+        time 60ms
+        event "play sound" "R_DEATH_HURRICANE_DAGGER_WHOOSH"
+        event "operation" 1
+    }
+    frame 1 {
+        time 180ms
+        image "Character/EquipmentEffect/105Lv_Equipment/Character/Rogue/Dagger.img" 2
+        offset -63px -149px
+        scale -0.8 1
+        rotation 3.141592rad
+        hitbox -30 -50 -30 80 100 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/thief/animation/hurricane/vp/targethurricanedagger_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

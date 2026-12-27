@@ -1,0 +1,60 @@
+namespace extension
+
+motion "character/mage/atanimation/concentrate.ani" schema 1 {
+    source "character/mage/atanimation/concentrate.ani"
+    source-sha256 "36040b834bd1e78ec530613d83faa9d51f057b7f3cacc004fb74fe197d42a761"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 50
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 60
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 61
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 62
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "set flag" 1
+        event "offset" "ThrowConcentrate" 73 1 47
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atconcentrate/02_magicball_normal.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atconcentrate/03_magicball_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+}

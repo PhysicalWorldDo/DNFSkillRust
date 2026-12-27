@@ -1,0 +1,110 @@
+namespace legacy
+
+motion "character/fighter/animation/chaindestruction_kick_talisman.ani" schema 1 {
+    source "character/fighter/animation/chaindestruction_kick_talisman.ani"
+    source-sha256 "b3423787d83400bb46ef1019a0a8a9c168d7230f74676e58e05781ce036c794b"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 93
+        offset -298px -389px
+        scale -1 1
+        rotation -0.785398rad
+        damagebox -58 -5 30 38 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHAIN_DESTRUCTION_TALISMAN"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 130
+        offset -306px -388px
+        damagebox -34 -5 27 37 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 91
+        offset -326px -370px
+        rotation -0.6108651rad
+        damagebox -25 -5 34 46 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "three" 30 0 10
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 114
+        offset -231px -397px
+        rotation 0.4014257rad
+        damagebox -37 -5 47 44 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 94
+        offset -250px -390px
+        rotation 0.3141592rad
+        hitbox -98 -30 -12 268 60 145
+        damagebox -17 -5 47 46 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_FT_VO_CHAIN_DESTRUCTION_02"
+        event "shake" {
+            field "time" 400
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "finish" 26 0 57
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 94
+        offset -250px -390px
+        rotation 0.3141592rad
+        hitbox -98 -30 -12 268 60 145
+        damagebox -18 -5 49 46 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chaindestruction/talisman/chaindestruction02_01_talisman.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/chaindestruction/talisman/chaindestruction02_03_talisman.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chaindestruction/talisman/chaindestruction02_02_talisman.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/chaindestruction_start_talisman.ani" schema 1 {
+    source "character/fighter/animation/chaindestruction_start_talisman.ani"
+    source-sha256 "7116fc6579d56ee12af0982c8eec1c26be2e0d5b88af92650d4e1ee2379094fc"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -248px -380px
+        damagebox -17 -5 0 39 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TIGERSTRIKE_SWISH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/chaindestruction/talisman/chaindestruction_dust_talisman.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

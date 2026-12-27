@@ -1,0 +1,55 @@
+namespace extension
+
+motion "character/gunner/animation/fastknee.ani" schema 1 {
+    source "character/gunner/animation/fastknee.ani"
+    source-sha256 "f6c1f788aa1c234b9dcc2ceacf2a4ca4dd17f54984b405026b63e7da45d85a32"
+    frame 0 {
+        time 125ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 160
+        offset -248px -375px
+        damagebox -13 -5 54 79 10 28
+        damagebox -12 -5 0 40 10 54
+        damagebox -34 -5 2 22 10 28
+        event "play sound" "R_GN_MACH"
+        event "play sound" "MACH_SWING"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 161
+        offset -248px -375px
+        hitbox 0 -25 0 135 50 94
+        hitbox -9 -18 -7 72 36 59
+        hitbox 53 -10 26 33 20 33
+        damagebox 7 -5 5 41 10 110
+        damagebox -38 -5 84 44 10 20
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 162
+        offset -248px -375px
+        hitbox 14 -25 22 130 50 62
+        damagebox 9 -5 5 39 10 108
+        damagebox -22 -5 82 30 10 20
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 163
+        offset -248px -375px
+        damagebox 9 -5 2 47 10 118
+        damagebox -20 -5 78 28 10 20
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 164
+        offset -248px -375px
+        damagebox -28 -5 -2 42 10 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fastknee.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

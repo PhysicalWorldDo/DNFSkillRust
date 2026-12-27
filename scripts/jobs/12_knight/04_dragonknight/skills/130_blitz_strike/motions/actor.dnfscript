@@ -1,0 +1,125 @@
+namespace extension
+
+motion "character/knight/animation/blitzstrikedrop_body.ani" schema 1 {
+    source "character/knight/animation/blitzstrikedrop_body.ani"
+    source-sha256 "8aa1cf925727e4815299e7f5f17e15cef7cff0068ad7c4fd37b1919a9848ddb4"
+    frame 0 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -301px -300px
+        rotation -1.570796rad
+        hitbox -95 -35 15 160 70 107
+        damagebox -65 -5 26 93 10 78
+        event "play sound" "KN_BLITZ_STRIKE"
+        event "play sound" "BLITZ_STRIKE_AIRSMASH"
+        event "offset" "EnableDragonSmash" 36 0 107
+    }
+    frame 1 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -301px -300px
+        rotation -1.570796rad
+        hitbox -95 -35 15 160 70 107
+        damagebox -65 -5 26 93 10 78
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/blitzstrike/blitzstrikedrop_wingtop.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/blitzstrike/blitzstrikedrop_drop2line.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/blitzstrikefinishbody_body.ani" schema 1 {
+    source "character/knight/animation/blitzstrikefinishbody_body.ani"
+    source-sha256 "deeb27d1b0943ec22b4cac06874e7b1fd28cdcdac241e6675b7e5cf7725def66"
+    frame 0 {
+        time 70ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -246px -382px
+        hitbox 0 -35 -1 160 70 100
+        damagebox -17 -5 0 80 10 67
+        event "play sound" "BLITZ_STRIKE"
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "EnableDragonBurst" 57 0 3
+        event "offset" "enable dragonkaiser" 57 0 10
+    }
+    frame 1 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -246px -382px
+        hitbox 0 -35 -1 160 70 100
+        damagebox -17 -5 0 80 10 67
+    }
+    frame 2 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -246px -382px
+        damagebox -17 -5 0 80 10 67
+    }
+    frame 3 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -246px -382px
+        damagebox -17 -5 0 80 10 67
+    }
+    frame 4 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -246px -382px
+        damagebox -17 -5 0 80 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/blitzstrike/blitzstrikefinishbody_wingbottom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/knight/animation/blitzstrikeready_body.ani" schema 1 {
+    source "character/knight/animation/blitzstrikeready_body.ani"
+    source-sha256 "aeb317cc389af8571d640618114962329750432e9d97d627b00af814fad3c238"
+    frame 0 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -248px -360px
+        damagebox -32 -5 10 64 10 82
+    }
+    frame 1 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -250px -363px
+        damagebox -34 -5 13 64 10 82
+    }
+    frame 2 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -251px -368px
+        damagebox -35 -5 18 64 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/blitzstrike/blitzstrikeready_wingbottom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

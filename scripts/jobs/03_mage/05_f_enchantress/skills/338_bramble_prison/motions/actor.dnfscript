@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/mage/animation/mad_thornvineholdstart.ani" schema 1 {
+    source "character/mage/animation/mad_thornvineholdstart.ani"
+    source-sha256 "9de28f7f400c28e9de0c200514b9d63583fe2b6c061d893efc459282050006f8"
+    frame 0 {
+        time 1000ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -21 -5 0 42 10 45
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MARIONETE_MAD_MOTION_LONG_VO"
+        event "offset" "CreateHoldObject" 31 0 27
+    }
+}
+
+motion "character/mage/animation/thornvineholdstart_body.ani" schema 1 {
+    source "character/mage/animation/thornvineholdstart_body.ani"
+    source-sha256 "96666059b85e783b9fa7c49caf190a0cb99c8d67a798ffd5d1560204f6e4246d"
+    frame 0 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -1 -5 -5 24 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THORNVINEHOLD"
+        event "flash" {
+            field "in time" 240
+            field "stay time" 200
+            field "out time" 160
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "CreateHoldObject" 0 0 0
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -1 -5 -5 24 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -1 -5 -5 24 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -1 -5 -5 24 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -1 -5 -5 24 10 51
+        damagebox -5 -5 0 29 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "hold" 43 0 42
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        damagebox -7 -5 14 16 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}

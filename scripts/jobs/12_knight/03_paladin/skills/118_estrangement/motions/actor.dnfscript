@@ -1,0 +1,118 @@
+namespace extension
+
+motion "character/knight/animation/estrangement_att_body.ani" schema 1 {
+    source "character/knight/animation/estrangement_att_body.ani"
+    source-sha256 "a7521c93aecc13d60601d27ca6cbbf36b3c9d8b470f693fcaf70a773ee8ac3f1"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -18 -5 -3 30 10 111
+        event "damage type" "SUPERARMOR"
+        event "offset" "create hammer" 150 1 0
+        event "play sound" "R_KN_ESTRANGEMENT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -23 -5 -3 30 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -23 -5 -3 30 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -17 -5 3 30 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -9 -5 3 38 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ESTRANGEMENT_FALL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -9 -5 -4 45 10 66
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ESTRANGEMENT_EXP"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/estrangement_casting_body.ani" schema 1 {
+    source "character/knight/animation/estrangement_casting_body.ani"
+    source-sha256 "045189fc57477eca69461ab7ea9cbfb97cbd01ab14281e79271a08cf67b201fe"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 170
+        offset -249px -382px
+        damagebox -19 -5 -3 30 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ESTRANGEMENT_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 171
+        offset -249px -382px
+        damagebox -27 -5 -4 25 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 172
+        offset -249px -382px
+        damagebox -28 -5 -4 25 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 173
+        offset -249px -382px
+        damagebox -28 -5 -4 25 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" 0 0 162
+    }
+}

@@ -1,0 +1,154 @@
+namespace extension
+
+motion "character/knight/animation/lethalpuntoattackbody.ani" schema 1 {
+    source "character/knight/animation/lethalpuntoattackbody.ani"
+    source-sha256 "1057dade384cde16b6c568d6f90881a6bffc25ff56013a92a7e785e843296a3b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -247px -382px
+        damagebox -32 -5 -3 63 10 85
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -249px -382px
+        damagebox -23 -5 -3 109 10 77
+        event "offset" "attakcObjectPos" 69 1 49
+        event "play sound" "KN_LITARPUNTO"
+        event "play sound" "LITARPUNTO"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/lethalpunto/lethalpuntoattacksmoke.ani"
+        kind create-draw-only-object
+        args 50 1 0
+    }
+}
+
+motion "character/knight/animation/lethalpuntochargebody.ani" schema 1 {
+    source "character/knight/animation/lethalpuntochargebody.ani"
+    source-sha256 "f78103c589f9ebacbac4dde93850922b8d7500e1a279159e6788abc5a115329c"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/lethalpunto/lethalpuntochargeeffect.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/lethalpuntoreadybody.ani" schema 1 {
+    source "character/knight/animation/lethalpuntoreadybody.ani"
+    source-sha256 "4f2d6940fce68b01e93031448a98638c5cec2da9a4615e460198354261e0561f"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        event "play sound" "LITARPUNTO_CAST"
+        event "offset" "SkillUIUXChargingInput" 34 0 69
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+}

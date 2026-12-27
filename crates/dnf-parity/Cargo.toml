@@ -1,0 +1,25 @@
+[package]
+name = "dnf-parity"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+dnf-assets = { path = "../dnf-assets" }
+dnf-audio = { path = "../dnf-audio" }
+dnf-core = { path = "../dnf-core" }
+dnf-render = { path = "../dnf-render" }
+dnf-runtime = { path = "../dnf-runtime" }
+dnf-script = { path = "../dnf-script" }
+dnf-sim = { path = "../dnf-sim" }
+dnf-skills = { path = "../dnf-skills" }
+serde_json.workspace = true
+sha2.workspace = true
+
+[[bin]]
+name = "dnf-parity"
+path = "src/main.rs"

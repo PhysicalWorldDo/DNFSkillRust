@@ -1,0 +1,490 @@
+namespace extension
+
+motion "character/fighter/atanimation/chainbrakevp02finish.ani" schema 1 {
+    source "character/fighter/atanimation/chainbrakevp02finish.ani"
+    source-sha256 "36260ddf03478c5eda71d02d91f5b865bce19b75f497c6918f60aa3fb05c5449"
+    frame 0 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 67
+        offset -252px -328px
+        scale -1 1
+        event "play sound" "R_MF_CHAINBRAKE_03"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 147
+        offset -252px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 148
+        offset -252px -333px
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 149
+        offset -252px -333px
+    }
+    frame 4 {
+        time 10ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -256px -337px
+        event "shake" {
+            field "time" 460
+            field "power" 35
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -256px -337px
+        event "offset" "nonFinishAttack" 40 1 8
+    }
+    frame 6 {
+        time 300ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 151
+        offset -256px -337px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atchainbrake/vp02/finishnograpbody_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/atanimation/chainbrakevp02finish_dust.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/chainbrakevp02finish_dust.ani" schema 1 {
+    source "character/fighter/atanimation/chainbrakevp02finish_dust.ani"
+    source-sha256 "d7fe3f84685a21b5c730b07eaa9d15ed4646a45270ba7aa21078498fc3cb6266"
+    frame 0 {
+        time 30ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 0
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 1 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 2
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 2 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 6
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 3 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 10
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 4 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 12
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 5 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 14
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 6 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 15
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 7 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 16
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 8 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 17
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 9 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 18
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 10 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 19
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 11 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 20
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 12 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 21
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 13 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 22
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 14 {
+        time 20ms
+        image "Common/CommonEffect2/Smoke/Smoke080.img" 23
+        offset -24px -131px
+        scale -0.4 0.4
+    }
+    frame 15 {
+        time 20ms
+    }
+}
+
+motion "character/fighter/atanimation/chainbrakevp02ready.ani" schema 1 {
+    source "character/fighter/atanimation/chainbrakevp02ready.ani"
+    source-sha256 "2b8fec3fb3da5659939309c0afd71e76a1fa3caf5169b1492a3bca134bd54f70"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -332px
+        damagebox -28 -5 0 59 10 80
+        damagebox -28 -5 -5 20 10 5
+        damagebox 12 -5 -5 19 10 5
+        damagebox -28 -5 80 40 10 20
+        event "play sound" "R_MF_CHAINBRAKE_01"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 400
+            field "out time" 400
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -236px -329px
+        damagebox -25 -5 0 50 10 60
+        damagebox 26 -5 1 30 10 30
+        event "shake" {
+            field "time" 200
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -238px -329px
+        damagebox -27 -5 0 50 10 60
+        damagebox 24 -5 1 30 10 30
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -239px -329px
+        damagebox -28 -5 0 50 10 60
+        damagebox 23 -5 1 30 10 30
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -239px -329px
+        damagebox -28 -5 0 50 10 60
+        damagebox 23 -5 1 30 10 30
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -239px -329px
+        damagebox -28 -5 0 50 10 60
+        damagebox 23 -5 1 30 10 30
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -239px -329px
+        damagebox -28 -5 0 50 10 60
+        damagebox 23 -5 1 30 10 30
+    }
+}
+
+motion "character/fighter/atanimation/finishnograpbody_11.ani" schema 1 {
+    source "character/fighter/atanimation/finishnograpbody_11.ani"
+    source-sha256 "f574aaa7cb8b69cb66d5ef4dbfe66fbfcd8c02b3759ec02ae4f41d03cd50e224"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 67
+        offset -258px -324px
+        scale -1 1
+        event "play sound" "R_MF_CHAINBRAKE_03"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 147
+        offset -246px -329px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 148
+        offset -246px -329px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -246px -329px
+        event "offset" "nonFinishAttack" 0 1 0
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 151
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atchainbrake/finishnograpbody_01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/nncb_charge.ani" schema 1 {
+    source "character/fighter/atanimation/nncb_charge.ani"
+    source-sha256 "7aca40e9cdcaae51f06fb21b57319931f0c0e418a676273a99d271cd4da3b534"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -332px
+        damagebox -28 -5 0 59 10 80
+        damagebox -28 -5 -5 20 10 5
+        damagebox 12 -5 -5 19 10 5
+        damagebox -28 -5 80 40 10 20
+        event "play sound" "R_MF_CHAINBRAKE_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -271px -329px
+        damagebox -60 -5 0 50 10 60
+        damagebox -9 -5 1 30 10 30
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -273px -329px
+        damagebox -62 -5 0 50 10 60
+        damagebox -11 -5 1 30 10 30
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -274px -329px
+        damagebox -63 -5 0 50 10 60
+        damagebox -12 -5 1 30 10 30
+    }
+}
+
+motion "character/fighter/atanimation/nncb_dashend.ani" schema 1 {
+    source "character/fighter/atanimation/nncb_dashend.ani"
+    source-sha256 "d30476942dfc36f5ef70ef5f431dec01e512685a50a3c2d2e85804695a9dca14"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -255px -337px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -255px -337px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 150
+        offset -255px -337px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 151
+        offset -254px -337px
+    }
+}
+
+motion "character/fighter/atanimation/nncb_ready.ani" schema 1 {
+    source "character/fighter/atanimation/nncb_ready.ani"
+    source-sha256 "0409c6f82ee12cc01a4d9e44a6fffe06f6e72739c2d4116b835ed8652abaa1b7"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -246px -332px
+        damagebox -28 -5 0 59 10 80
+        damagebox -28 -5 -5 20 10 5
+        damagebox 12 -5 -5 19 10 5
+        damagebox -28 -5 80 40 10 20
+        event "play sound" "R_MF_CHAINBRAKE_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -271px -329px
+        damagebox -60 -5 0 50 10 60
+        damagebox -9 -5 1 30 10 30
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -273px -329px
+        damagebox -62 -5 0 50 10 60
+        damagebox -11 -5 1 30 10 30
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -274px -329px
+        damagebox -63 -5 0 50 10 60
+        damagebox -12 -5 1 30 10 30
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -253px -329px
+        damagebox -19 -5 56 72 10 40
+        damagebox -19 -5 56 72 10 40
+        damagebox -39 -5 36 80 10 20
+        damagebox -59 -5 16 40 10 20
+        damagebox 1 -5 16 20 10 20
+        damagebox -59 -5 0 20 10 16
+        damagebox -39 -5 56 20 10 20
+    }
+}
+
+motion "character/fighter/atanimation/nndashbody.ani" schema 1 {
+    source "character/fighter/atanimation/nndashbody.ani"
+    source-sha256 "99480e99341235e360297b78639f3ac099210abb0e27ee60b4230c2be54778c6"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -325px -301px
+        rotation -0.6108651rad
+    }
+}
+
+motion "character/fighter/atanimation/nndashbodyee.ani" schema 1 {
+    source "character/fighter/atanimation/nndashbodyee.ani"
+    source-sha256 "20b029bc60b2b4447d90631df4238e37aaa135f10397e44eb3ec493318b5f977"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -325px -301px
+        rotation -0.6108651rad
+        hitbox -56 -15 0 166 50 140
+        event "play sound" "R_CHAINBRAKE_GRAB"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 123
+        offset -325px -301px
+        rotation -0.6108651rad
+        hitbox -56 -15 0 166 50 140
+    }
+}
+
+motion "character/fighter/atanimation/nnfinish_atkbody.ani" schema 1 {
+    source "character/fighter/atanimation/nnfinish_atkbody.ani"
+    source-sha256 "c2cc2d037854662e2fa0ebe5f99d6003223b145ac00d8ebd11df694b401046df"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 125
+        offset -323px -299px
+        hitbox -55 -15 15 139 30 65
+    }
+}
+
+motion "character/fighter/atanimation/nnfinish_ready_bodya.ani" schema 1 {
+    source "character/fighter/atanimation/nnfinish_ready_bodya.ani"
+    source-sha256 "f607d8336a1b0144d28bbe1647140efbe32a702203a3a0bda4987670b11693f4"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 119
+        offset -246px -329px
+        event "play sound" "R_MF_CHAINBRAKE_02"
+        event "play sound" "CHAINBRAKE_PUSH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 117
+        offset -246px -329px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 116
+        offset -246px -329px
+        event "shake" {
+            field "time" 300
+            field "power" 7
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/fighter/atanimation/nnfinish_ready_bodyb.ani" schema 1 {
+    source "character/fighter/atanimation/nnfinish_ready_bodyb.ani"
+    source-sha256 "a61caf04ca4e4d495caa4a466c6ddcd0343216d480f516f21dfffb6697437967"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 21
+        offset -246px -329px
+        scale -1 1
+        event "loop"
+    }
+}
+
+motion "character/fighter/atanimation/nnfinish_ready_bodyc.ani" schema 1 {
+    source "character/fighter/atanimation/nnfinish_ready_bodyc.ani"
+    source-sha256 "a26600bc9c9d7d9b8d0b8abd756ddd14cc4433901e2a33ae99f3dccd4c54ef21"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 69
+        offset -230px -329px
+        event "play sound" "CHAINBRAKE_AIRSMASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 27
+        offset -285px -329px
+        rotation -1.570796rad
+    }
+    frame 2 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 27
+        offset -285px -326px
+        rotation -1.570796rad
+    }
+}

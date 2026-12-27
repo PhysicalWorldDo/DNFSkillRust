@@ -1,0 +1,79 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/overpower/overpower_bottom_01.[pvp].ani" schema 1 {
+    source "passiveobject/character/knight/animation/overpower/overpower_bottom_01.[pvp].ani"
+    source-sha256 "830eb46c054039a8063af665ff115ed9de8c4b22ec1ad58aad5a88b5e5745ff7"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -277px -82px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -26 -50 -22 99 100 45
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -280px -87px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -225 -50 -65 451 100 129
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -280px -88px
+        scale -1.1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -250 -50 -71 497 100 141
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -280px -88px
+        scale 1.15 1.05
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -251 -50 -70 499 100 140
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -280px -88px
+        scale -1.15 1.05
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/OverPower/OverPower01.img" 0
+        offset -280px -88px
+        scale 1.15 1.05
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/overpower/overpower_bottom_03.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/knight/animation/overpower/overpower_bottom_02.ani"
+        kind add
+        layer-id -10001
+    }
+}

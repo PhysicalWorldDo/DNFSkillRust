@@ -1,0 +1,466 @@
+namespace extension
+
+motion "character/gunner/atanimation/zerodistanceattacka_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceattacka_body.ani"
+    source-sha256 "c22bbd0596fb050f40f45b32aa5b89487bc3953a0571f524fb3aeaf7f39c7f55"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 125
+        offset -238px -327px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 179
+        offset -268px -327px
+        scale -1 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 179
+        offset -268px -327px
+        scale -1 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 129
+        offset -239px -327px
+        hitbox -125 -30 0 300 60 150
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_SLASH_02"
+        event "offset" "create attack a effect" -1 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 130
+        offset -238px -327px
+        hitbox -100 -30 0 300 60 150
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 132
+        offset -238px -327px
+        hitbox -100 -30 0 300 60 150
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 131
+        offset -238px -327px
+        hitbox -100 -30 0 300 60 150
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atzerodistance/zerodistanceattacka_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atzerodistance/zerodistanceattacka_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/atanimation/zerodistanceattackb_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceattackb_body.ani"
+    source-sha256 "98a0d3abe22f77ff4a52398c18ccabaa36d8f6867aab0f4bb0c714eca896dbfb"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 37
+        offset -238px -327px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 38
+        offset -238px -327px
+        event "play sound" "R_PARAMEDIC_F_ZERODISTANCE_SHOT"
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create first shoot" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 39
+        offset -238px -327px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 37
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 38
+        offset -238px -327px
+        event "play sound" "R_PARAMEDIC_F_ZERODISTANCE_SHOT"
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create second shoot" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 39
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/zerodistanceattackb_vp_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceattackb_vp_body.ani"
+    source-sha256 "45bd69e5849b88f00fda042fd5b90a78028da0d588c64e66925d88ba39eeb59f"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 37
+        offset -238px -327px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 38
+        offset -238px -327px
+        event "play sound" "R_PARAMEDIC_F_ZERODISTANCE_SHOT"
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create first shoot" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 39
+        offset -238px -327px
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 37
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 38
+        offset -238px -327px
+        event "play sound" "R_PARAMEDIC_F_ZERODISTANCE_SHOT"
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create second shoot" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 39
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/zerodistanceattackc_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceattackc_body.ani"
+    source-sha256 "58973eefc018b9023af2980a40eddc05589729fb36d4d61fbafa502394a5f73c"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 179
+        offset -262px -327px
+        scale -1 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 180
+        offset -238px -327px
+        event "offset" "release hold" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 181
+        offset -238px -327px
+        hitbox -25 -30 0 200 200 145
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_KICK_01"
+        event "offset" "create attack c effect" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 182
+        offset -238px -327px
+        hitbox -85 -30 0 360 60 145
+        event "offset" "create attack c back effect" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 183
+        offset -238px -327px
+        hitbox -128 -50 0 378 100 145
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 184
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/zerodistanceattackd_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceattackd_body.ani"
+    source-sha256 "fa458d0ede2288ae466a44fdd4db2578865884a6c0364502e5f6337931b66f01"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 185
+        offset -268px -327px
+        event "play sound option" "R_PARAMEDIC_F_VO_EXTERMINATION_02" "PLAY_ONLY_ME"
+        event "offset" "start kick move" 0 0 0
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 186
+        offset -268px -327px
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_KICK_02"
+        event "offset" "create attack d effect" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 187
+        offset -268px -327px
+        hitbox -2 -40 -7 216 80 152
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 188
+        offset -268px -327px
+        hitbox -325 -40 0 450 80 150
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 180
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "create attack d back effect" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 189
+        offset -268px -327px
+        hitbox -247 -40 0 325 80 150
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 190
+        offset -268px -327px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 190
+        offset -268px -327px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 191
+        offset -268px -327px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 191
+        offset -268px -327px
+    }
+}
+
+motion "character/gunner/atanimation/zerodistanceend_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistanceend_body.ani"
+    source-sha256 "9e1de02c7e54df288687cbb69d27ce329c9fe0caa40a097026ab92a409e19d8b"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 248
+        offset -238px -327px
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 249
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_SHELL"
+        event "offset" "create end effect" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 250
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 251
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 252
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 252
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 252
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 253
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 254
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 255
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+}
+
+motion "character/gunner/atanimation/zerodistancestart_body.ani" schema 1 {
+    source "character/gunner/atanimation/zerodistancestart_body.ani"
+    source-sha256 "9e8bd2af31788bbe07e764ae8d2e37fd02918f6951d5feacd55bf9a662f5befa"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 172
+        offset -238px -327px
+        damagebox -3 -5 0 25 10 92
+        damagebox 2 -5 92 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_PARAMEDIC_F_VO_ZERODISTANCE" "PLAY_ONLY_ME"
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 173
+        offset -238px -327px
+        damagebox 8 -5 46 22 10 56
+        damagebox -7 -5 0 39 10 46
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 174
+        offset -238px -327px
+        damagebox 4 -5 0 29 10 88
+        damagebox 16 -5 88 16 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 175
+        offset -238px -327px
+        hitbox -51 -40 0 420 80 150
+        damagebox 51 -5 0 21 10 29
+        damagebox 38 -5 49 28 10 20
+        damagebox 16 -5 29 44 10 20
+        damagebox -12 -5 9 31 10 20
+        damagebox -32 -5 0 20 10 9
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARAMEDIC_F_ZERODISTANCE_SLASH_01"
+        event "shake" {
+            field "time" 180
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create start effect" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 176
+        offset -238px -327px
+        hitbox -60 -40 0 420 80 150
+        damagebox 28 -5 25 43 10 40
+        damagebox 62 -5 0 9 10 25
+        damagebox -12 -5 5 40 10 20
+        damagebox -32 -5 0 20 10 5
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 177
+        offset -238px -327px
+        hitbox -61 -40 0 420 80 150
+        damagebox 28 -5 21 41 10 40
+        damagebox 61 -5 0 11 10 21
+        damagebox -24 -5 0 32 10 21
+        damagebox 8 -5 21 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atzerodistance/zerodistancestart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atzerodistance/zerodistancestart_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

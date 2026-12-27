@@ -1,0 +1,142 @@
+namespace extension
+
+motion "character/priest/atanimation/cruxofshapielready_body.ani" schema 1 {
+    source "character/priest/atanimation/cruxofshapielready_body.ani"
+    source-sha256 "89d8ec173494e862adbe6c9dbfe755f26083430a52f390872003b9ac90443581"
+    frame 0 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 4
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 150
+            field "stay time" 1800
+            field "out time" 400
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 5
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CRUXOFSHAPIEL_CAST"
+    }
+    frame 2 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 6
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 7
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 335ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 8
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 8
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 7
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 6
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 5
+        offset -250px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PW_CRUXOFSHAPIEL"
+        event "play sound" "CRUXOFSHAPIEL_SHOT"
+    }
+    frame 9 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 131
+        offset -263px -290px
+        damagebox -7 -5 -4 23 10 112
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateCruxOfShapiel" 0 0 0
+    }
+    frame 10 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 132
+        offset -263px -290px
+        damagebox -9 -5 -2 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 41ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 133
+        offset -263px -290px
+        damagebox -9 -5 -2 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 303ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -263px -290px
+        damagebox -9 -5 -2 23 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 134
+        offset -263px -290px
+        damagebox -9 -5 -2 23 10 112
+        event "damage type" "SUPERARMOR"
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 9
+        follow actor
+        clip "character/priest/effect/animation/atcruxofshapiel/body/cruxofshapielready_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 9
+        follow actor
+        clip "character/priest/effect/animation/atcruxofshapiel/body/cruxofshapielready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcruxofshapiel/body/cruxofshapielready_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

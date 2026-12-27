@@ -1,0 +1,45 @@
+namespace extension
+
+motion "character/fighter/atanimation/shouldertackle.ani" schema 1 {
+    source "character/fighter/atanimation/shouldertackle.ani"
+    source-sha256 "0816ba141b81c2fbbde65d8b15442cea5ca8c2b6cbfa316b88ba07fd92804d59"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 22
+        offset -258px -329px
+        damagebox -33 -5 0 60 10 21
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 1 {
+        time 5000ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 22
+        offset -258px -329px
+        damagebox -33 -5 0 60 10 21
+    }
+}
+
+motion "character/fighter/atanimation/shouldertackleattack.ani" schema 1 {
+    source "character/fighter/atanimation/shouldertackleattack.ani"
+    source-sha256 "828480fd38f4e359455108987a7ae7fd3c2cd0ed56a1092d3883de66e1c0868d"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 49
+        offset -258px -329px
+        hitbox -11 -25 10 81 50 80
+        damagebox -23 -5 0 50 10 75
+        event "play sound" "LIGHTNING_DASH_01"
+    }
+    frame 1 {
+        time 500ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 49
+        offset -258px -329px
+        hitbox -11 -25 10 81 50 80
+        damagebox -23 -5 0 50 10 75
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 49
+        offset -258px -329px
+        damagebox -23 -5 0 50 10 75
+    }
+}

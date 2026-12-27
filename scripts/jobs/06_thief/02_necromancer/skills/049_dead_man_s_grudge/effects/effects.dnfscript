@@ -1,0 +1,51 @@
+namespace extension
+
+motion "character/thief/effect/animation/blameofdead/floordodgestart.ani" schema 1 {
+    source "character/thief/effect/animation/blameofdead/floordodgestart.ani"
+    source-sha256 "53bad0694e2340dd722c56eb25fb391be41cdb66fe9ad5de7268f5bbc80e7bdf"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/BlameOfDead/FloorDodge.img" 0
+        offset -49px -124px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Thief/Effect/BlameOfDead/FloorDodge.img" 1
+        offset -49px -124px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 150ms
+    }
+}
+
+motion "character/thief/effect/animation/blameofdead/floornormalstart.ani" schema 1 {
+    source "character/thief/effect/animation/blameofdead/floornormalstart.ani"
+    source-sha256 "fa9fd66606fdc11f5152da6b718504c7c48f6c5087c15cb5250d3b0e5ea8af4a"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/BlameOfDead/FloorNormal.img" 0
+        offset -49px -124px
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Thief/Effect/BlameOfDead/FloorNormal.img" 1
+        offset -49px -124px
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+    }
+    frame 2 {
+        time 150ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/blameofdead/floordodgestart.ani"
+        kind add
+        layer-id -1
+    }
+}

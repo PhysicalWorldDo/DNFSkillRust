@@ -1,0 +1,260 @@
+namespace extension
+
+motion "character/gunblader/animation/moonlightslashcast_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightslashcast_body.ani"
+    source-sha256 "51f7d515d845f88188d28e2da0e66944d97c4e9b15dc17c5636653bd0625c3dc"
+    frame 0 {
+        time 28ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -225px -315px
+        damagebox -45 -5 1 46 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 28ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -225px -315px
+        damagebox -23 -5 -1 62 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -225px -315px
+        damagebox -10 -5 -1 62 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/castfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightslashhit_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightslashhit_body.ani"
+    source-sha256 "315b7bdf3cb7689062cf406d5e1536f444d881c8bc8efacd8ed59ecc1da8f9bb"
+    frame 0 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        hitbox -114 -35 -2 374 70 156
+        damagebox 5 -5 -9 88 10 86
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "romanDashCancelByEvasion" 70 0 -82
+    }
+    frame 1 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        hitbox -114 -35 -2 374 70 156
+        damagebox 5 -5 -9 88 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -221px -310px
+        hitbox -114 -35 -2 374 70 156
+        damagebox 5 -5 -9 88 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        hitbox -114 -35 -2 374 70 156
+        damagebox 5 -5 -9 88 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move dust" 35 0 -30
+    }
+    frame 4 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        damagebox 5 -5 -9 88 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/dustback_00.ani"
+        kind create-draw-only-object
+        args 0 -10 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_12.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_10.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_09.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_08.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_04.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_03.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashhit_00.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/dustfront_00.ani"
+        kind create-draw-only-object
+        args 0 10 0
+    }
+}
+
+motion "character/gunblader/animation/moonlightslashstart_body.ani" schema 1 {
+    source "character/gunblader/animation/moonlightslashstart_body.ani"
+    source-sha256 "9611d36a9e84a3e5d893277139dd5de8b9504424907b3eab50d1e9f9002a5a5b"
+    frame 0 {
+        time 71ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -225px -315px
+        damagebox 0 -5 -1 86 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_MOONLIGHT_SLASH"
+        event "play sound" "MOONLIGHT_SLASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/startback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashstart_04.ani"
+        kind no-apply-grobal-alpha
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashstart_02.ani"
+        kind no-apply-grobal-alpha
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashstart_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/moonlightslashstart_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/moonlightslash/startfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

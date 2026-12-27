@@ -1,0 +1,515 @@
+namespace extension
+
+motion "character/mage/animation/bellatrix/bellatrixstrenghhandstrikethrow.ani" schema 1 {
+    source "character/mage/animation/bellatrix/bellatrixstrenghhandstrikethrow.ani"
+    source-sha256 "c5d4211f0ba9d201d9b98a74ba2959f1f8b7f8df97b2b7a1901360f0f1c69c98"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl.img" 21
+        offset -250px -349px
+        damagebox -9 -5 13 33 10 93
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl.img" 22
+        offset -250px -349px
+        damagebox 0 -5 13 33 10 111
+        event "shake" {
+            field "time" 150
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "shooting" 56 0 63
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl.img" 23
+        offset -250px -349px
+        damagebox -7 -5 13 33 10 111
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl.img" 24
+        offset -250px -349px
+        damagebox -13 -5 13 33 10 98
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Mage/Effect/Bellatrix/supergirl.img" 25
+        offset -250px -349px
+        damagebox -13 -5 13 33 10 98
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/animation/bellatrix/bellatrixstrenghhandstrikethrowdodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/mage/animation/bellatrix/bellatrixstrenghhandstrikethrowdodge.ani" schema 1 {
+    source "character/mage/animation/bellatrix/bellatrixstrenghhandstrikethrowdodge.ani"
+    source-sha256 "ec741fb4e304d656292df83e37bab039b01798a66cb663b59a01aad914b5ebf2"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl_glow.img" 21
+        offset -250px -349px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl_glow.img" 22
+        offset -250px -349px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl_glow.img" 23
+        offset -250px -349px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/Bellatrix/supergirl_glow.img" 24
+        offset -250px -349px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Mage/Effect/Bellatrix/supergirl_glow.img" 25
+        offset -250px -349px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/animation/bellatrix/bellatrixstrengthhandstrikestarttalisman.ani" schema 1 {
+    source "character/mage/animation/bellatrix/bellatrixstrengthhandstrikestarttalisman.ani"
+    source-sha256 "92db494b3ea948af591fd5240ed42465b81054f5e3fec4ce1624e436c9fc41e5"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/Bellatrix/Add_StrengthHandStrike_BodyEff.img" 0
+        offset -365px -422px
+        damagebox -40 -5 14 59 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/Bellatrix/Add_StrengthHandStrike_BodyEff.img" 0
+        offset -365px -422px
+        damagebox -40 -5 14 59 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 10000ms
+        image "Character/Mage/Effect/Bellatrix/Add_StrengthHandStrike_BodyEff.img" 0
+        offset -365px -422px
+        damagebox -40 -5 14 59 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/loop_back.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/bellatrix/03_strengthhandstrike/addstrengthhandstrike_eff_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/loop_front.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/precencia/strengthhandstrikeshoot.ani" schema 1 {
+    source "character/mage/animation/precencia/strengthhandstrikeshoot.ani"
+    source-sha256 "16182513dc46b69f72681d65ba30ca22fc0d4d32e8fb4f703cd34d71db05cf7e"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -343px -438px
+        rotation -0.2268928rad
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 82
+        offset -343px -438px
+        scale -1 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 83
+        offset -343px -438px
+        scale -1 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 84
+        offset -343px -438px
+        scale -1 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 89
+        offset -343px -438px
+        event "offset" "shooting" 80 0 102
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 90
+        offset -343px -438px
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 90
+        offset -343px -438px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 90
+        offset -343px -438px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 90
+        offset -343px -438px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeshoot_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeshoot_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeshoot_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/precencia/strengthhandstrikestarttalisman.ani" schema 1 {
+    source "character/mage/animation/precencia/strengthhandstrikestarttalisman.ani"
+    source-sha256 "c0bf4f16d73c7b7e880ecf86b5c26c6bbb972b85cb0ba94c9f9c05235c010896"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -343px -438px
+        rotation -0.2268928rad
+        damagebox -33 -5 33 53 10 100
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -343px -438px
+        rotation -0.2268928rad
+        damagebox -33 -5 33 53 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 10000ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 101
+        offset -343px -438px
+        rotation -0.2268928rad
+        damagebox -33 -5 33 53 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/precencia_loop_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeready_talisman_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeready_talisman_04.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/strengthhandstrikeready_talisman_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/precencia/precencia_loop_front.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikeattack_body.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikeattack_body.ani"
+    source-sha256 "77441d2f91b87a02921f4dc3937b3253755160300ac0d48aa191f795e1e90a7c"
+    frame 0 {
+        time 360ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+        hitbox -50 -35 0 150 70 120
+        damagebox 3 -5 10 21 10 56
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/strengthhandstrikeattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/strengthhandstrike/strengthhandstrikeattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikeattack_body_talisman.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikeattack_body_talisman.ani"
+    source-sha256 "74ac891dd646d28b9e17d9b186cc17dd77eca568604842992dc263a82673827d"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAIDP_ATK"
+        event "offset" "shooting" 57 0 61
+        event "shake" {
+            field "time" 150
+            field "power" 10
+            field "only me" 0
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 73
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 73
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 74
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+        event "offset" "NiuCancel" -77 0 30
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 74
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        damagebox 0 -5 14 27 10 50
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        damagebox -10 -5 8 20 10 62
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikeend_body.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikeend_body.ani"
+    source-sha256 "d29d097f30846bf05e16686befa0fa073db87fb7ec51c4ab5516b1c1cafc7bd5"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 83
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+        event "offset" "NiuCancel" -31 0 -5
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 84
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 85
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikeloop_body.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikeloop_body.ani"
+    source-sha256 "0df1c44e44276c8e93cd50e8b2998df9c22877d6e7c1e9528d73b1c628a95226"
+    frame 0 {
+        time 600ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -14 -5 2 21 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRENGTHHANDSTRIKE_CHARGING_LOOP "
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikeready_body.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikeready_body.ani"
+    source-sha256 "f667cbf9e55bdf729fa4a27719de04695460388013024724ae5428f42ae0cb0c"
+    frame 0 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 70
+        offset -248px -378px
+        damagebox -3 -5 10 20 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 71
+        offset -248px -378px
+        damagebox -3 -5 10 20 10 58
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/strengthhandstrikestart_body.ani" schema 1 {
+    source "character/mage/animation/strengthhandstrikestart_body.ani"
+    source-sha256 "b87d367ed2203190084ec2af363719e63785e222005a7e1eac1d54ced1f1ff82"
+    frame 0 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+        damagebox -13 -5 3 19 10 72
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STRENGTHHANDSTRIKE_CHARGING_LOOP_START"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+        damagebox -13 -5 3 19 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 66
+        offset -248px -378px
+        damagebox -13 -5 3 19 10 72
+        event "damage type" "SUPERARMOR"
+    }
+}

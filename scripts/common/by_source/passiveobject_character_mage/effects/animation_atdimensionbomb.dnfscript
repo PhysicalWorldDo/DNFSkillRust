@@ -1,0 +1,359 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a.[pvp].ani"
+    source-sha256 "f8f7fe5cb6bd1a02c79b448718f19ddd78c0db5b10a27bc4bf682c91fdabfd44"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 0
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        event "play sound" "R_KALEIDOSCOPE_BLOW"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 240
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 2
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -103 -38 -99 205 75 210
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 3
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -103 -38 -99 205 75 210
+        event "play sound" "R_KALEIDOSCOPE_BLOW"
+        event "shake" {
+            field "time" 160
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 4
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -53 -38 -145 205 75 210
+        event "set flag" 1
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 5
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -53 -38 -145 205 75 210
+        event "play sound" "R_KALEIDOSCOPE_BLOW"
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 6
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -139 -38 -154 205 75 210
+        event "set flag" 1
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 7
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -139 -38 -154 205 75 210
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 8
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -139 -38 -154 205 75 210
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Effect/ATDimensionBomb/boom2.img" 9
+        offset -203px -203px
+        scale 0.68 0.68
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -139 -38 -153 205 75 210
+    }
+    frame 9 {
+        time 80ms
+    }
+    frame 10 {
+        time 80ms
+    }
+    frame 11 {
+        time 80ms
+    }
+    frame 12 {
+        time 80ms
+    }
+    frame 13 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_back2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_back1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_line.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_2_3.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_2_2.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_2_1.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_2.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_1_3.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_1_2.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_1_1.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 5
+        follow actor
+        clip "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_a_1.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}
+
+motion "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_b_end_back_04.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_b_end_back_04.ani"
+    source-sha256 "a2e84a62866809fb721eedb77c0d81cc6cdadcbb119d1a5d65c8450927e32bed"
+    frame 0 {
+        time 480ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+    }
+    frame 3 {
+        time 80ms
+    }
+    frame 4 {
+        time 80ms
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 2
+        offset -147px -149px
+        scale 1.275 1.275
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 2
+        offset -147px -149px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 1
+        offset -147px -149px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 8 {
+        time 160ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -147px -149px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -147px -149px
+        scale 0.3 0.3
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -147px -149px
+        scale 0.3 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 11 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_b_end_nomal.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atdimensionbomb/dimensionbomb_b_end_nomal.ani"
+    source-sha256 "1903a6112361f96f11a2f5d187cb90fa3304598f610f11e2017b919b3f311c74"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 4
+        offset -148px -149px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 5
+        offset -148px -149px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 6
+        offset -148px -149px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 7
+        offset -148px -149px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 8
+        offset -148px -149px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Loop_Nomal.img" 9
+        offset -148px -149px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 2
+        offset -148px -149px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 1
+        offset -148px -149px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -148px -149px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -147px -149px
+        scale 0.3 0.3
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Mage/Effect/ATDimensionBomb/Start_Base.img" 0
+        offset -147px -149px
+        scale 0.1 0.1
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 11 {
+        time 80ms
+    }
+    frame 12 {
+        time 0ms
+    }
+}

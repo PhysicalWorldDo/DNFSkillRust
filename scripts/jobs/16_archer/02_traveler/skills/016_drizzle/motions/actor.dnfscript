@@ -1,0 +1,246 @@
+namespace extension
+
+motion "character/archer/animation/drizzle_body.ani" schema 1 {
+    source "character/archer/animation/drizzle_body.ani"
+    source-sha256 "fdb047c4603d9caaf235e2342b378c76914f1b46ae1370d8000022bdc4eec201"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 60
+        offset -248px -320px
+        damagebox -35 -5 -3 65 10 83
+        event "play sound" "R_AR_DRIZZLE"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 61
+        offset -248px -320px
+        damagebox -43 -5 -3 72 10 87
+        event "play sound" "DRIZZLE_CAST"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        damagebox -56 -5 -3 84 10 75
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        damagebox -56 -5 -3 84 10 75
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 66
+        offset -248px -320px
+        damagebox -72 -5 -3 98 10 75
+        event "play sound" "DRIZZLE_SHOT"
+        event "shake" {
+            field "time" 100
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "CreateArrow" -6 1 70
+        event "offset" "CreateMistArrow" -6 1 70
+        event "offset" "CreateMistArrow" -6 1 70
+        event "offset" "CreateMistArrow" -6 1 70
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 67
+        offset -248px -320px
+        damagebox -69 -5 -3 95 10 74
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 68
+        offset -248px -320px
+        damagebox -67 -5 -3 93 10 73
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+        damagebox -65 -5 -3 91 10 71
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+        damagebox -65 -5 -3 91 10 71
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 36
+        offset -248px -320px
+        damagebox -20 -5 -3 42 10 59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzle_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzle_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzle_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/drizzlerainmaker_body.ani" schema 1 {
+    source "character/archer/animation/drizzlerainmaker_body.ani"
+    source-sha256 "7bea2b6cf886e547c18654f53738d6327b40eff3d7c04d31db70be2e46bb5beb"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 60
+        offset -248px -320px
+        damagebox -35 -5 -3 65 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_AR_DRIZZLE"
+        event "play sound" "DRIZZLE_CAST"
+        event "flash" {
+            field "in time" 320
+            field "stay time" 460
+            field "out time" 200
+            field "max alpha" 76
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 61
+        offset -248px -320px
+        damagebox -35 -5 -3 65 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        damagebox -58 -5 -3 86 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        damagebox -56 -5 -3 84 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 62
+        offset -248px -320px
+        damagebox -56 -5 -3 84 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 66
+        offset -248px -320px
+        damagebox -48 -5 -3 76 10 75
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_MIST_HEAVY_RAIN_SHOOT"
+        event "shake" {
+            field "time" 220
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "RainMaker Shoot" -28 0 81
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 67
+        offset -248px -320px
+        damagebox -48 -5 -3 76 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 68
+        offset -248px -320px
+        damagebox -72 -5 -3 98 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+        damagebox -72 -5 -3 98 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 69
+        offset -248px -320px
+        damagebox -72 -5 -3 98 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 36
+        offset -248px -320px
+        damagebox -33 -5 -3 64 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzlerainmaker_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzlerainmaker_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzlerainmaker_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/drizzle/drizzlerainmaker_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

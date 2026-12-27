@@ -1,0 +1,693 @@
+namespace extension
+
+motion "character/mage/animation/chaserclusterbodyend_06.ani" schema 1 {
+    source "character/mage/animation/chaserclusterbodyend_06.ani"
+    source-sha256 "6dfc1acce99f8f65f313601a1b16748e3f8c4466e0ce16459a81c40d07f97aaf"
+    frame 0 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -7 -5 0 20 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -9 -5 0 21 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 1000ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -9 -5 0 23 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WZ_CHASER_EXPLOSION"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodyend_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/mage/animation/chaserclusterbodystart_09.ani" schema 1 {
+    source "character/mage/animation/chaserclusterbodystart_09.ani"
+    source-sha256 "29bd19d85e7daf871d20fb838039293e5ded52396f3bd185a4889dfcec49e5aa"
+    frame 0 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 62
+        offset -248px -378px
+        damagebox -7 -5 1 19 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FCHASER_COM"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "damage type" "SUPERARMOR"
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+        damagebox -18 -5 -1 27 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+        damagebox -15 -5 -1 28 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 66
+        offset -248px -378px
+        damagebox -23 -5 0 29 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        damagebox -15 -5 1 24 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 68
+        offset -248px -378px
+        damagebox -18 -5 0 28 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+        damagebox -20 -5 2 36 10 91
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox -9 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 36
+        offset -248px -378px
+        damagebox -13 -5 0 32 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -248px -378px
+        hitbox 1 -50 0 300 100 140
+        damagebox 36 -5 36 40 10 38
+        damagebox 8 -5 1 67 10 34
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHASER_CLUSTER_SWISH"
+        event "play sound" "R_WZ_CHASER_CLUSTER"
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create chaser" 232 0 50
+    }
+    frame 11 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -248px -378px
+        hitbox 1 -50 0 300 100 150
+        damagebox 29 -5 1 37 10 66
+        damagebox -2 -5 16 31 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -248px -378px
+        damagebox 31 -5 0 43 10 67
+        damagebox 1 -5 22 42 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 230ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -248px -378px
+        damagebox 31 -5 -2 39 10 69
+        damagebox 4 -5 18 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodystart_08.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodystart_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/chaserclusterbodystartobj_07.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/chaserclustervpbodystart_09.ani" schema 1 {
+    source "character/mage/animation/chaserclustervpbodystart_09.ani"
+    source-sha256 "d162918854b94ab258cb79cedcb3cd5219225a06ce87dd031df380f5c28a0285"
+    frame 0 {
+        time 36ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -7 -5 1 19 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FCHASER_COM"
+        event "play sound" "WZ_EVOLUTIONCHASER_START"
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -7 -5 1 19 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 36ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -7 -5 1 19 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 36ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -248px -378px
+        damagebox -7 -5 1 19 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 72ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox 1 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox 1 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 96ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 35
+        offset -248px -378px
+        damagebox -9 -5 0 31 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 72ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 36
+        offset -248px -378px
+        damagebox -13 -5 0 32 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "create chaser" 232 0 50
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 38
+        offset -248px -378px
+        damagebox 36 -5 36 40 10 38
+        damagebox 8 -5 1 67 10 34
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHASER_CLUSTER_SWISH"
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -248px -378px
+        damagebox 29 -5 1 37 10 66
+        damagebox -2 -5 16 31 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -248px -378px
+        damagebox 31 -5 0 43 10 67
+        damagebox 1 -5 22 42 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -248px -378px
+        damagebox 31 -5 -2 39 10 69
+        damagebox 4 -5 18 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/vp/chaserclusterbodystart_08.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/vp/chaserclusterbodystart_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/vp/chaserclusterbodystartobj_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/precencia/chasercluster_00.ani" schema 1 {
+    source "character/mage/animation/precencia/chasercluster_00.ani"
+    source-sha256 "5248a12b1d0d5255f84fe2f34247e9a68125c8194e1ffe9972d12bdc0ba48ece"
+    frame 0 {
+        time 134ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 118
+        offset -343px -438px
+        damagebox -23 -5 7 53 10 136
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PRECENCIA_CHASERCLUSTER_CAST"
+    }
+    frame 1 {
+        time 134ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 119
+        offset -343px -438px
+        damagebox -23 -5 7 53 10 136
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 350
+            field "stay time" 150
+            field "out time" 100
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 2 {
+        time 134ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 120
+        offset -343px -438px
+        damagebox -23 -5 7 53 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 134ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 121
+        offset -343px -438px
+        damagebox -23 -5 7 53 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 134ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 122
+        offset -343px -438px
+        damagebox -23 -5 7 53 10 136
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 88ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 16
+        offset -342px -435px
+        hitbox -107 -50 2 350 100 174
+        damagebox -30 -5 11 53 10 132
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create chaser" 73 0 93
+        event "play sound" "WZ_PRECENCIA_CHASERCLUSTER_1"
+    }
+    frame 6 {
+        time 88ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 17
+        offset -342px -435px
+        hitbox -107 -50 2 350 100 174
+        damagebox -30 -5 11 53 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 88ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 18
+        offset -342px -435px
+        hitbox -107 -50 2 350 100 174
+        damagebox -30 -5 11 53 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 88ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 19
+        offset -342px -435px
+        damagebox -30 -5 11 53 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 88ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 20
+        offset -342px -435px
+        damagebox -30 -5 11 53 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_02.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_08.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer8" {
+        order 8
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_09.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer9" {
+        order 9
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_10.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer10" {
+        order 10
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_11.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer11" {
+        order 11
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_12.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer12" {
+        order 12
+        start-frame 5
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chasercluster_13.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/precencia/chasercluster_fire.ani" schema 1 {
+    source "character/mage/animation/precencia/chasercluster_fire.ani"
+    source-sha256 "8f620d396d792b6b405174152c5050200fe7d7939071edfaa726a039038552c3"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 16
+        offset -343px -438px
+        damagebox -31 -5 13 51 10 129
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_PRECENCIA_CHASERCLUSTER_2"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 17
+        offset -343px -438px
+        damagebox -31 -5 13 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 18
+        offset -343px -438px
+        damagebox -31 -5 13 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 19
+        offset -343px -438px
+        damagebox -31 -5 13 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 20
+        offset -343px -438px
+        damagebox -31 -5 13 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 118
+        offset -343px -438px
+        damagebox -23 -5 10 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 250ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 119
+        offset -343px -438px
+        damagebox -23 -5 10 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 250ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 120
+        offset -343px -438px
+        damagebox -23 -5 10 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 250ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 121
+        offset -343px -438px
+        damagebox -23 -5 10 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 250ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 122
+        offset -343px -438px
+        damagebox -23 -5 10 51 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_02.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_09.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_05.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/chasercluster/precencia/chaserclusterfire_04.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}

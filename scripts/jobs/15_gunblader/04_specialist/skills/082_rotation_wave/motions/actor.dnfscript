@@ -1,0 +1,112 @@
+namespace extension
+
+motion "character/gunblader/animation/rotationwave_body.ani" schema 1 {
+    source "character/gunblader/animation/rotationwave_body.ani"
+    source-sha256 "535ce5c520d44d29f8b41022968da2b229a471eca68182b69d2595560eea528b"
+    frame 0 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 56
+        offset -221px -310px
+        damagebox -14 -5 -6 40 10 125
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 57
+        offset -221px -310px
+        damagebox -7 -5 -5 41 10 121
+        event "play sound" "GB_ROTATION_WAVE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 58
+        offset -221px -310px
+        damagebox -4 -5 -5 42 10 128
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 59
+        offset -219px -312px
+        damagebox -6 -5 -4 44 10 125
+        event "offset" "createWaveA" 130 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 60
+        offset -221px -310px
+        damagebox -6 -5 -6 42 10 125
+    }
+    frame 5 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 127
+        offset -223px -310px
+        damagebox 3 -5 -6 55 10 113
+    }
+    frame 6 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -223px -310px
+        damagebox 9 -5 -7 70 10 97
+    }
+    frame 7 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 130
+        offset -223px -310px
+        damagebox 1 -5 -7 68 10 97
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -223px -310px
+        damagebox -13 -5 -7 62 10 94
+        event "offset" "createWaveObject" 119 0 5
+    }
+    frame 9 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -223px -310px
+        damagebox -12 -5 -7 63 10 95
+        event "play sound" "ROTATIONWAVE_WAVE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -223px -310px
+        damagebox -12 -5 -7 64 10 96
+    }
+    frame 11 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -223px -310px
+        damagebox -12 -5 -7 64 10 96
+    }
+    frame 12 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -223px -310px
+        damagebox -12 -5 -7 64 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/rotationwave/rotationwave_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/gunblader/effect/animation/rotationwave/rotationwave_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/gunblader/effect/animation/rotationwave/rotationwave_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

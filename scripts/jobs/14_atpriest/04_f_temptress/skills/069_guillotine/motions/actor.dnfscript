@@ -1,0 +1,579 @@
+namespace extension
+
+motion "character/priest/atanimation/guillotine_grab.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_grab.ani"
+    source-sha256 "9c0715f1db9e0b2f26947d97921480b6abe323aec963e64d5c3e099fe4b842ae"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 96
+        offset -250px -290px
+        scale -1 1
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -94 1 -55
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -342px -213px
+        scale 1 -1
+        rotation 1.570796rad
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -42 0 -60
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 145
+        offset -250px -290px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" 15 0 -10
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 146
+        offset -250px -290px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 147
+        offset -250px -290px
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 148
+        offset -250px -290px
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 96
+        offset -334px -218px
+        scale 1 -1
+        rotation 1.570796rad
+        hitbox -156 -20 -81 308 40 308
+        event "damage type" "NORMAL"
+        event "play sound" "PW_GUILLOTINE_02"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 100
+            field "out time" 20
+            field "max alpha" 51
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Back Jump" 1 0 145
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 97
+        offset -254px -152px
+        scale 1 -1
+        hitbox -156 -20 -81 308 40 308
+        event "damage type" "NORMAL"
+        event "play sound" "DEMONIC_INFERNO_05"
+        event "offset" "cancel scythe skill" 23 0 237
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 98
+        offset -213px -258px
+        scale -1 1
+        rotation 0.8726645rad
+        hitbox -156 -20 -81 308 40 308
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 98
+        offset -257px -285px
+        scale -1 1
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/gatk_effa.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/gatk_effb.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/guillotine_grab_demonization.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_grab_demonization.ani"
+    source-sha256 "ff52e3294747e64e843c2b5108daba62226d061d8572b56c63ea8bdc2c18e96b"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 82
+        offset -263px -294px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -110 1 10
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 83
+        offset -263px -294px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -110 1 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 117
+        offset -315px -240px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -80 0 -35
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 118
+        offset -298px -177px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -56 0 -70
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 119
+        offset -248px -188px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" -1 0 -65
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 120
+        offset -250px -217px
+        event "damage type" "NORMAL"
+        event "offset" "basisPos" 0 0 -60
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 121
+        offset -250px -217px
+        event "damage type" "NORMAL"
+        event "play sound" "BURSTSLASH_JUMP"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 122
+        offset -242px -190px
+        hitbox -145 -30 -86 294 60 294
+        event "damage type" "NORMAL"
+        event "offset" "Back Jump" 1 0 145
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 123
+        offset -244px -194px
+        hitbox -145 -30 -86 294 60 294
+        event "damage type" "NORMAL"
+        event "play sound" "PW_GUILLOTINE_DM_02"
+        event "offset" "cancel demon skill" 26 0 157
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 123
+        offset -244px -194px
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/demonization/gatkdemon_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/demonization/gatkdemon_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/guillotine_ready_body.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_ready_body.ani"
+    source-sha256 "14514c35e3566bcf381d972de07a5f48965adac5e6aa3d5964d84f61a9ae3758"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 57
+        offset -250px -290px
+        damagebox -29 -5 -4 44 10 115
+        event "play sound" "PW_GUILLOTINE_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 58
+        offset -250px -290px
+        damagebox -33 -5 -4 48 10 102
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 58
+        offset -250px -290px
+        damagebox -33 -5 -4 48 10 102
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 59
+        offset -248px -290px
+        damagebox -15 -5 -4 62 10 81
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 63
+        offset -205px -297px
+        damagebox 32 -5 -2 62 10 99
+        event "play sound" "GUILLOTINE_READY"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 158
+        offset -164px -289px
+        hitbox -38 -30 4 260 60 104
+        damagebox 60 -5 -5 83 10 91
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -202px -296px
+        damagebox 15 -5 -5 59 10 109
+        event "offset" "grabStart" 0 0 160
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 62
+        offset -202px -298px
+        damagebox 15 -5 -5 57 10 106
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -44 -5 -6 67 10 89
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -44 -5 -6 65 10 89
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -45 -5 -6 67 10 89
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -43 -5 -6 68 10 89
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -254px -287px
+        damagebox -34 -5 -6 61 10 95
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 46
+        offset -246px -288px
+        damagebox -24 -5 -6 57 10 101
+    }
+}
+
+motion "character/priest/atanimation/guillotine_ready_demonization.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_ready_demonization.ani"
+    source-sha256 "cd3472d706650e2b0e9e45e8adacb39465da247f9b4d8f3afc5b4f8d96e521ae"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 113
+        offset -263px -294px
+        damagebox -45 -5 24 41 10 94
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 114
+        offset -263px -294px
+        damagebox 5 -5 19 41 10 94
+        event "play sound" "PW_GUILLOTINE_DM_01"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 115
+        offset -263px -294px
+        damagebox 27 -5 19 41 10 94
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 116
+        offset -263px -294px
+        hitbox -38 -30 4 260 60 121
+        damagebox 45 -5 30 41 10 94
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 124
+        offset -263px -294px
+        damagebox 8 -5 33 41 10 94
+        event "offset" "grabStart" 116 0 145
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 125
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+        event "play sound" "BURSTSLASH_JUMP"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -4 -5 25 41 10 94
+    }
+}
+
+motion "character/priest/atanimation/guillotine_smash.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_smash.ani"
+    source-sha256 "b66721425a17646fbc57f46f9bb818f954426cbc35ceb6d5c7d2103dfa5ce2af"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 61
+        offset -202px -296px
+        hitbox 15 -30 23 211 60 132
+        damagebox 15 -5 -5 59 10 109
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 62
+        offset -202px -298px
+        damagebox 15 -5 -5 57 10 106
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -47 -5 -6 72 10 89
+        event "play sound" "DEMONIC_INFERNO_05"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -44 -5 -6 66 10 89
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -45 -5 -6 69 10 89
+        event "offset" "cancel scythe skill" -3 0 207
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -288px
+        damagebox -47 -5 -6 68 10 89
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -254px -287px
+        damagebox -35 -5 -6 64 10 95
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 46
+        offset -246px -288px
+        damagebox -23 -5 -6 53 10 101
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/ggcslash_s2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/ggcslash_s1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/priest/atanimation/guillotine_smash_demonization.ani" schema 1 {
+    source "character/priest/atanimation/guillotine_smash_demonization.ani"
+    source-sha256 "16f6105ad186c37e899fdbf1562bd3110c5a4914517807f2306cce5d1108fa4f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 124
+        offset -263px -294px
+        hitbox -86 -30 -61 292 60 294
+        damagebox -7 -5 2 56 10 121
+        event "play sound" "PW_GUILLOTINE_DM_02"
+        event "play sound" "BURSTSLASH_JUMP"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 125
+        offset -263px -294px
+        hitbox -86 -30 -61 292 60 294
+        damagebox -9 -5 -3 50 10 120
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        hitbox -86 -30 -61 292 60 294
+        damagebox -9 -5 -3 50 10 120
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        hitbox -86 -30 -61 292 60 294
+        damagebox -9 -5 -3 50 10 120
+        event "offset" "cancel demon skill" -31 0 218
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -9 -5 -3 50 10 120
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -9 -5 -3 50 10 120
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -9 -5 -3 50 10 120
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 126
+        offset -263px -294px
+        damagebox -9 -5 -3 50 10 120
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/demonization/ggcslashdemon_s2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atguillotine/demonization/ggcslashdemon_s1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/jump.ani" schema 1 {
+    source "character/priest/atanimation/jump.ani"
+    source-sha256 "221608086a2d9ddeacfeba2fe7edea5204c4e94f17a4ab0ee637450def0fc97f"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 46
+        offset -252px -291px
+        damagebox -21 -5 0 49 10 82
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 47
+        offset -252px -291px
+        damagebox -20 -5 -1 42 10 95
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 48
+        offset -252px -291px
+        damagebox -21 -5 21 47 10 79
+    }
+    frame 3 {
+        time 100000ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 49
+        offset -252px -291px
+        damagebox -20 -5 -1 42 10 95
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 48
+        offset -252px -291px
+        damagebox -20 -5 -1 42 10 95
+    }
+    frame 5 {
+        time 10000ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 47
+        offset -252px -291px
+        damagebox -20 -5 -1 42 10 95
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 46
+        offset -252px -291px
+        damagebox -18 -5 0 45 10 79
+    }
+}

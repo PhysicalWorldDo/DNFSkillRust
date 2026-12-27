@@ -1,0 +1,331 @@
+namespace extension
+
+motion "character/swordman/effect/animation/atinhalation/bounds_00glow.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/bounds_00glow.ani"
+    source-sha256 "8662cc871008ce7b2ccc26221e553ff70684a3f9174ed02e39392d20ac666283"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/HurricaneSP/glow.img" 0
+        offset -141px -167px
+        alpha 1
+        event "rgba" 255 120 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/bounds_01bottom.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/bounds_01bottom.ani"
+    source-sha256 "da35d786262613e9d1193601e69040248e436c4f765be45b84899f438c532b9f"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/bottom2.img" 5
+        offset -535px -452px
+        scale 0.9 0.9
+        alpha 1
+        event "rgba" 255 140 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 240ms
+        image "Character/Swordman/Effect/ATBlackMirror/bottom2.img" 5
+        offset -535px -452px
+        scale 0.9 0.9
+        alpha 0.4980392156862745
+        event "rgba" 255 140 0 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Swordman/Effect/ATBlackMirror/bottom2.img" 5
+        offset -535px -452px
+        scale 0.9 0.9
+        alpha 0
+        event "rgba" 255 140 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/bounds_00glow.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_00glowcast.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_00glowcast.ani"
+    source-sha256 "ebcd67dc48c20f0218f151687fa7e339218afdbfdb19e01c60c05b3e52a4138b"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/HurricaneSP/glow.img" 0
+        offset -74px -285px
+        scale 0.65 0.65
+        alpha 1
+        event "rgba" 255 90 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 1
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_00glowgrab.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_00glowgrab.ani"
+    source-sha256 "a93a4e5c4e5399ebdf043aa03d0c472836b12796ff271bf9264bc963a0fa4479"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/Effect/HurricaneSP/glow.img" 0
+        offset -62px -312px
+        scale 0.55 0.55
+        alpha 1
+        event "rgba" 255 90 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Fighter/Effect/HurricaneSP/glow.img" 0
+        offset -62px -312px
+        scale 0.55 0.55
+        alpha 0.4980392156862745
+        event "rgba" 255 90 0 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Fighter/Effect/HurricaneSP/glow.img" 0
+        offset 11px -451px
+        scale 0.3 0.3
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        event "set flag" 2
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_00glowthrow.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_00glowthrow.ani"
+    source-sha256 "7b45191f4aaffc39255619b266b65b8590a893c36d9ffab490698fa63d7152b7"
+    frame 0 {
+        time 80ms
+        event "set flag" 2
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_01handcast.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_01handcast.ani"
+    source-sha256 "6941bfa3b6348e4e170b1db83959e82673ed114fd8f5b674f9f54f5f75e45934"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 0
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 1
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_01handgrab.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_01handgrab.ani"
+    source-sha256 "6251fd514489aec20ba0713f911a7932dd01c6daacc066f5efcf29c15339c3b9"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 1
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 2
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 3
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 3
+        offset -145px -164px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/cast_01handthrow.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/cast_01handthrow.ani"
+    source-sha256 "3ff77b556303afb94165cdfac067b2c4b7bd5fb6c0e666de7218dff125713f09"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 4
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 2
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 5
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 6
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 7
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/hand.img" 8
+        offset -145px -164px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/dust.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/dust.ani"
+    source-sha256 "74acc85c6f8fcf92926c3e202477518d85217963ccfaec149392cfeae1abec48"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 0
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 1
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 2
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 3
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 4
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 5
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 6
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/dust.img" 7
+        offset -74px -204px
+        scale 0.8 0.8
+    }
+    frame 8 {
+        time 80ms
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/mon_00.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/mon_00.ani"
+    source-sha256 "a3a34bff6da42a14f92b46ee04b4c2c7a26fdb7c56b830a70e5ea2f98d1ab329"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/mon.img" 0
+        offset -244px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Swordman/Effect/ATinhalation/mon.img" 0
+        offset -244px -236px
+        scale 0.9 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/mon.img" 0
+        offset -244px -236px
+        scale 0.9 0.9
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atinhalation/mon_01.ani"
+        kind add
+        layer-id -1
+    }
+}
+
+motion "character/swordman/effect/animation/atinhalation/mon_01.ani" schema 1 {
+    source "character/swordman/effect/animation/atinhalation/mon_01.ani"
+    source-sha256 "33c542967911c0ede2fdb76552d62caf5f7fdb1f2f86063a28b752c2adcc5ddb"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/mon.img" 0
+        offset -244px -236px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATinhalation/mon.img" 0
+        offset -244px -236px
+        scale 0.6 0.6
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}

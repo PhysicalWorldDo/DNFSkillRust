@@ -1,0 +1,543 @@
+namespace extension
+
+motion "character/thief/animation/sonicassaultfinish.ani" schema 1 {
+    source "character/thief/animation/sonicassaultfinish.ani"
+    source-sha256 "aa78f141d575d808c20b95caed226cc1f0dab1820bf032e13845bb0252324a9a"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -238px -327px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -238px -327px
+        event "play sound" "LIGHTNING_DASH_FIN"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -201px -200px
+        rotation 1.570796rad
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+        event "offset" "Disable To Input HitEnd Skill" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/finish_strike_normal.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/finish_strike_dodge.ani"
+        kind add
+        layer-id 10011
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/dust_big.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/sonicassaulthitend_body.ani" schema 1 {
+    source "character/thief/animation/sonicassaulthitend_body.ani"
+    source-sha256 "f21d1bf4c410f20a1783c1ab45a9c7f7318b0ad363ce24eafd631610a7bf0661"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -262px -327px
+        event "offset" "hitend start effect" -39 0 37
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -253px -329px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -256px -325px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 148
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 149
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/sahe_kickbnormal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/sahe_kickbdodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/sahe_kickadodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/sonicassaultillusion.ani" schema 1 {
+    source "character/thief/animation/sonicassaultillusion.ani"
+    source-sha256 "2c506343931bdf51288d88fec00e501145cdb770c9778b89fc447a7d879c548e"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -238px -327px
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -238px -327px
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 143
+        offset -238px -327px
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 144
+        offset -238px -327px
+    }
+    frame 12 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 13 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 86
+        offset -238px -327px
+    }
+    frame 14 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+    }
+    frame 15 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 102
+        offset -238px -327px
+    }
+    frame 16 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -238px -327px
+        hitbox 44 -18 -19 103 38 63
+    }
+    frame 17 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+    }
+    frame 18 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultlastrapid.ani" schema 1 {
+    source "character/thief/animation/sonicassaultlastrapid.ani"
+    source-sha256 "8119b991f0c3c1be3c01663696f9c9003d775f0d2b64231d6c979c5698ad44d7"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        event "offset" "addAttack" -8 0 27
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "attack" -8 0 27
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        event "offset" "attack" 33 0 22
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "addAttack" -8 0 27
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        event "offset" "attack" 34 0 43
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "addAttack" -8 0 27
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        event "offset" "attack" 16 0 30
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "addAttack" -8 0 27
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid1.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid1.ani"
+    source-sha256 "af8c07ab0f491a0c33508bebac1c76aa1bdfaac691737fa28629e34eeb663e6b"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 25 0 32
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 14 0 40
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid2.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid2.ani"
+    source-sha256 "427dddb36a967b67f8800115442479dae17e130aa540df86d3b0e72b039efed1"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 32 0 35
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid3.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid3.ani"
+    source-sha256 "4e7cd12b173d643ae22926aaea83f332916f6045bbb56b82376f18f7835da8d5"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -238px -327px
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "R_DOUBLEP_KICK"
+        event "offset" "attack" 25 0 31
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 143
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "R_DOUBLEP_KICK"
+        event "offset" "attack" 51 0 23
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 144
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid4.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid4.ani"
+    source-sha256 "bc43610b985ccf48ddfaa84151ec66d899e2ddd048d2f5dd1af1b72ff61165f5"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 11 0 8
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid5.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid5.ani"
+    source-sha256 "b2cc7e525bdc274ed17570051c450585415c9195ead8a5322208cc3623d49104"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 102
+        offset -238px -327px
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 103
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 45 0 32
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 12 0 6
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/sonicassaultrapid6.ani" schema 1 {
+    source "character/thief/animation/sonicassaultrapid6.ani"
+    source-sha256 "55869b8e37093b2aea412ea82974b89ad15f461f1cc14db65577858288df7760"
+    frame 0 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "DOUBLEP_SWORD"
+        event "offset" "attack" 20 0 42
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -238px -327px
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 150
+        offset -238px -405px
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -238px -395px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "R_DOUBLEP_KICK"
+        event "offset" "attack" -23 0 100
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -385px
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -375px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "R_DOUBLEP_KICK"
+        event "offset" "attack" 21 0 74
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/sonicassault/hit_slash_spin.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/sonicassaulttry.ani" schema 1 {
+    source "character/thief/animation/sonicassaulttry.ani"
+    source-sha256 "27ed95ea3596c05e2e66d108752b952f8aa127a775e933d971dd23892cd4b6cb"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 0 -5 0 32 10 84
+        event "play sound" "DOUBLEP_SWORD"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 0 -5 0 32 10 84
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 0 -5 0 32 10 84
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 0 -5 0 32 10 84
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 0 -5 0 32 10 84
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -238px -327px
+        hitbox -10 -25 5 190 50 105
+        damagebox 20 -5 1 37 10 69
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        hitbox -10 -20 15 190 40 105
+        damagebox 22 -5 -2 46 10 69
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+        damagebox 10 -10 0 58 20 62
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 21 -5 -1 50 10 66
+    }
+}

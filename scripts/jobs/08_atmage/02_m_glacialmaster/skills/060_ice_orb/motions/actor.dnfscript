@@ -1,0 +1,89 @@
+namespace extension
+
+motion "character/mage/atanimation/iceorbex.ani" schema 1 {
+    source "character/mage/atanimation/iceorbex.ani"
+    source-sha256 "3838dfe76b929799ba8adc3519b324e8cf02ae0c25a66ed1ce16c06534aaf428"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound" "ICEPIECE_CAST"
+        event "play sound" "R_MW_ICEORB"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 71
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 72
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 73
+        offset -241px -376px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 74
+        offset -242px -376px
+        damagebox -11 -5 0 24 10 85
+        event "set flag" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -242px -376px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 75
+        offset -242px -376px
+        damagebox -11 -5 0 24 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aticeorbex/floor_back_dodge.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aticeorbex/floor_front_dodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aticeorbex/00_start_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aticeorbex/01_start_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

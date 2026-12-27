@@ -1,0 +1,51 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atbloodwing/bloodwingmove_01.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atbloodwing/bloodwingmove_01.ani"
+    source-sha256 "a67cece5d16e58bcecb1dfb5398ac177eb4364e4da59a7e166bb1f86a40aa050"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Effect/ATBloodwing/wing.img" 8
+        offset -399px -338px
+        scale 0.8 0.8
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -100 -30 5 150 60 115
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Effect/ATBloodwing/wing.img" 9
+        offset -399px -338px
+        scale 0.8 0.8
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -100 -30 5 150 60 115
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atbloodwing/bloodwingmove_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/atbloodwing/bloodwingmove_02.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atbloodwing/bloodwingmove_02.ani"
+    source-sha256 "a48e2686bea6a95a2e20782d10e57686494e162bbda4378557353aa3006e9bb5"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Effect/ATBloodwing/wing.img" 8
+        offset -399px -338px
+        scale 0.8 0.8
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Effect/ATBloodwing/wing.img" 9
+        offset -399px -338px
+        scale 0.8 0.8
+    }
+}

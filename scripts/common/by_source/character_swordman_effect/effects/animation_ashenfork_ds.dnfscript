@@ -1,0 +1,144 @@
+namespace extension
+
+motion "character/swordman/effect/animation/ashenfork_ds/ashenfork_back_normal.ani" schema 1 {
+    source "character/swordman/effect/animation/ashenfork_ds/ashenfork_back_normal.ani"
+    source-sha256 "41a9597f5228b93e3a120442467b961b36f7e55e5a4fdd6c5750ec235733f8d8"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_back_normal.img" 0
+        offset -221px -123px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_back_normal.img" 1
+        offset -221px -123px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_back_normal.img" 2
+        offset -221px -123px
+        alpha 0.7058823529411765
+        event "rgba" 255 255 255 180
+    }
+    frame 3 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_back_normal.img" 3
+        offset -221px -123px
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ashenfork_ds/ashenfork_floor_normal.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ashenfork_ds/ashenfork_front_normal.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ashenfork_ds/ashenfork_light_dodge.ani"
+        kind add
+        layer-id 1
+    }
+}
+
+motion "character/swordman/effect/animation/ashenfork_ds/ashenfork_floor_normal.ani" schema 1 {
+    source "character/swordman/effect/animation/ashenfork_ds/ashenfork_floor_normal.ani"
+    source-sha256 "dab9d1dc55736ce223ca6105b49d33ead65214922bd3f958e9b0a161a74d247d"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_floor_normal.img" 0
+        offset -207px -131px
+        scale 0.7 0.7
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_floor_normal.img" 0
+        offset -206px -130px
+        alpha 0.7294117647058823
+        event "rgba" 254 254 254 186
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_floor_normal.img" 0
+        offset -206px -130px
+        scale 1.1 1.1
+        alpha 0.4627450980392157
+        event "rgba" 254 254 254 118
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_floor_normal.img" 0
+        offset -207px -131px
+        scale 1.13 1.13
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        event "interpolation" 1
+        event "flip type" "HORIZON"
+    }
+}
+
+motion "character/swordman/effect/animation/ashenfork_ds/ashenfork_front_normal.ani" schema 1 {
+    source "character/swordman/effect/animation/ashenfork_ds/ashenfork_front_normal.ani"
+    source-sha256 "14ee5add14179c118fb9613208b0b4ea5a7cfdd34b00bbe64d13676175a5495d"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_front_normal.img" 0
+        offset -212px -134px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_front_normal.img" 1
+        offset -212px -134px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_front_normal.img" 2
+        offset -212px -134px
+        alpha 0.7058823529411765
+        event "rgba" 255 255 255 180
+    }
+    frame 3 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_front_normal.img" 3
+        offset -212px -134px
+    }
+}
+
+motion "character/swordman/effect/animation/ashenfork_ds/ashenfork_light_dodge.ani" schema 1 {
+    source "character/swordman/effect/animation/ashenfork_ds/ashenfork_light_dodge.ani"
+    source-sha256 "575bf21dd2e4219a52ade8b1889be538b1eba9d62fdb7be45cc4de7db80194bc"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_light_dodge.img" 0
+        offset -207px -137px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicSwordsman/Effect/ashenfork/AshenFork_light_dodge.img" 0
+        offset -207px -137px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}

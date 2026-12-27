@@ -1,0 +1,171 @@
+namespace extension
+
+motion "character/gunner/animation/accelationtriggerend_body.ani" schema 1 {
+    source "character/gunner/animation/accelationtriggerend_body.ani"
+    source-sha256 "04d6cae0bf24db910bb0138d4896834a5e6eef0a204dadf71328da9ff75b8826"
+    frame 0 {
+        time 20ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 111
+        offset -243px -308px
+        rotation 3.316125rad
+        alpha 1
+        event "rgba" 69 69 69 255
+        damagebox -92 -5 33 118 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 111
+        offset -247px -315px
+        rotation 3.141592rad
+        alpha 1
+        event "rgba" 192 192 192 255
+        damagebox -78 -5 13 115 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "move" 62 0 -1
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 120
+        offset -298px -322px
+        rotation -1.570796rad
+        damagebox -38 -5 2 59 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 110ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 63
+        offset -247px -375px
+        damagebox -5 -5 -9 48 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "createFinishDust" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 185
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GN_ACCELATION_TRIGGER_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 200
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+            field "shake type" "HORIZONTAL"
+            field "shake cooltime" 0
+            field "shake count" 1
+        }
+        event "offset" "finishAttack" -73 0 90
+        event "offset" "createShootDustFront" 0 1 0
+        event "offset" "createShootDustBottom" 48 0 4
+        event "offset" "set character opposite direction" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 186
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 187
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -248px -375px
+        damagebox -26 -5 -9 48 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/accelationtrigger/accelationtriggerend_light.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/accelationtriggerstart_body.ani" schema 1 {
+    source "character/gunner/animation/accelationtriggerstart_body.ani"
+    source-sha256 "fbbbc3b8f25737c50f5d3a20e431b9bd85766c6238483f3f9b97b75c9257671c"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 69
+        offset -248px -375px
+        damagebox -22 -5 -8 43 10 128
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GN_ACCELATION_TRIGGER_01"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 68
+        offset -248px -375px
+        alpha 1
+        event "rgba" 169 169 169 255
+        damagebox -22 -5 -9 50 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "createStartDust" 60 1 0
+        event "play sound" "ACCELATION_TRIGGER_RUSH"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 63
+        offset -248px -375px
+        alpha 1
+        event "rgba" 84 84 84 255
+        damagebox -9 -5 -9 50 10 92
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 120
+        offset -195px -342px
+        rotation 0.4363322rad
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox 24 -5 -10 59 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "createMoveDustBack" 100 0 70
+    }
+}

@@ -1,0 +1,260 @@
+namespace extension
+
+motion "character/archer/animation/tripleaxela1_body.ani" schema 1 {
+    source "character/archer/animation/tripleaxela1_body.ani"
+    source-sha256 "82baf0995dbab73405534fd83bc223a90736dcbeff5e6015e8e7a1b5dbe08db6"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 25
+        offset -248px -320px
+        damagebox -21 -5 -3 40 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TRIPLE_AXEL_JUMP"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+}
+
+motion "character/archer/animation/tripleaxela2_body.ani" schema 1 {
+    source "character/archer/animation/tripleaxela2_body.ani"
+    source-sha256 "6daaaf123a46d4cf1b301e178d1a7b6842e54d8153009d3e08b8bf1edd19713c"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -242px -260px
+        rotation 0.5235987rad
+        damagebox -20 -5 -45 35 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "JumpBoostEffect" 30 0 -30
+        event "offset" "StarArrowPreInput" 0 0 0
+        event "play sound" "R_AR_TRIPLE_AXEL"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -244px -258px
+        rotation 1.047197rad
+        damagebox -31 -5 -25 69 10 47
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 79
+        offset -251px -260px
+        scale -1 1
+        rotation -2.007128rad
+        damagebox -30 -5 -39 67 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 80
+        offset -252px -255px
+        scale -1 1
+        rotation -2.181661rad
+        damagebox -31 -5 -31 93 10 57
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowEnable" 34 0 -32
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 81
+        offset -252px -255px
+        scale -1 1
+        rotation -2.530727rad
+        damagebox -29 -5 -28 77 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TRIPLE_AXEL_SHOOT"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 1" 14 0 -26
+        event "offset" "mist shot 1" -2 0 -39
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -251px -255px
+        scale -1 1
+        rotation -2.530727rad
+        damagebox -46 -5 -27 93 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/tripleaxel/tripleaxela2_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/tripleaxel/tripleaxela2_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/tripleaxela3_body.ani" schema 1 {
+    source "character/archer/animation/tripleaxela3_body.ani"
+    source-sha256 "eff3117aec31d3df64fafa3c6d1795e09ad039aa5247fd587d4cde3d7005077f"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -254px -251px
+        scale -1 1
+        rotation -2.007128rad
+        damagebox -41 -5 -32 74 10 54
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 19 0 -44
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -258px -243px
+        rotation 0.785398rad
+        damagebox -24 -5 -15 65 10 36
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowEnable" 42 0 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -257px -243px
+        rotation 0.785398rad
+        damagebox -19 -5 -16 58 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 94
+        offset -249px -255px
+        rotation 0.785398rad
+        damagebox -50 -5 -27 111 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TRIPLE_AXEL_SHOOT"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 2" 24 0 -30
+        event "offset" "mist shot 2" 11 0 -46
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 95
+        offset -249px -255px
+        rotation 0.785398rad
+        damagebox -51 -5 -26 111 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/tripleaxel/tripleaxela3_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/tripleaxel/tripleaxela3_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/tripleaxela4_body.ani" schema 1 {
+    source "character/archer/animation/tripleaxela4_body.ani"
+    source-sha256 "c7aaad986acb1e9915c3c4836de8b483770b0352cdf2a9071c169584cc715e86"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 27
+        offset -247px -265px
+        rotation 0.8726645rad
+        damagebox -29 -5 -22 62 10 55
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 1 0 -46
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 85
+        offset -249px -262px
+        rotation 0.6981315rad
+        damagebox -25 -5 -30 76 10 68
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowEnable" 7 0 -48
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 86
+        offset -249px -262px
+        rotation 0.6981315rad
+        damagebox -34 -5 -28 87 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 87
+        offset -249px -262px
+        rotation 0.6981315rad
+        damagebox -49 -5 -23 103 10 59
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TRIPLE_AXEL_SHOOT"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 3" 35 0 -5
+        event "offset" "mist shot 3" 35 0 16
+        event "offset" "SetUpCancel" 7 0 -48
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -249px -262px
+        rotation 0.6981315rad
+        damagebox -51 -5 -28 99 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -249px -262px
+        rotation 0.6981315rad
+        damagebox -45 -5 -23 83 10 58
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 7 0 -48
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/tripleaxel/tripleaxela4_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/tripleaxela5_body.ani" schema 1 {
+    source "character/archer/animation/tripleaxela5_body.ani"
+    source-sha256 "9cb2e0e96e7c856b241cb4f0ea94810de9134f79fab1a0fbf9b61e219ad9c4ae"
+    frame 0 {
+        time 10000ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 29
+        offset -248px -320px
+        damagebox -19 -5 15 31 10 75
+        event "damage type" "SUPERARMOR"
+    }
+}

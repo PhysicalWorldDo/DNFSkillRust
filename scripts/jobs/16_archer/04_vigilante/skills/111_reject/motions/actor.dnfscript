@@ -1,0 +1,177 @@
+namespace extension
+
+motion "character/archer/animation/rejectionhold_body.ani" schema 1 {
+    source "character/archer/animation/rejectionhold_body.ani"
+    source-sha256 "b638c6848996d06b0afbdf254f0e59a65f34508f90a5091cc7bbe20ae02e2281"
+    frame 0 {
+        time 1440ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 120
+        offset -248px -320px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -31 -5 21 64 10 38
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Crystal Effect" 0 0 0
+    }
+}
+
+motion "character/archer/animation/rejectionhold_monsterbody.ani" schema 1 {
+    source "character/archer/animation/rejectionhold_monsterbody.ani"
+    source-sha256 "5a22ccaca39e15788f871f84380dc47b359e7f1cbbde1ff7d4b0afb629bc037a"
+    frame 0 {
+        time 1440ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -400px -365px
+        scale 0.9 0.9
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -31 -5 -17 63 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Crystal Effect" 0 0 40
+    }
+}
+
+motion "character/archer/animation/rejectionholdair_body.ani" schema 1 {
+    source "character/archer/animation/rejectionholdair_body.ani"
+    source-sha256 "65f4ed2b7eee354628395227a9e783989097cc855987d9151b4a64c96e0a0566"
+    frame 0 {
+        time 1440ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 112
+        offset -248px -320px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -32 -5 22 64 10 38
+        event "damage type" "SUPERARMOR"
+        event "offset" "create Crystal Effect" 0 0 50
+    }
+}
+
+motion "character/archer/animation/rejectionstart_body.ani" schema 1 {
+    source "character/archer/animation/rejectionstart_body.ani"
+    source-sha256 "ec28ba34d2ff2cba5f1cafecd920704d56003ca46a1567a1ad71ec5181c05765"
+    frame 0 {
+        time 48ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 114
+        offset -248px -320px
+        damagebox -20 -5 22 36 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_REJECTION_START"
+        event "offset" "create Start Effect" 0 0 50
+        event "offset" "enable preinput" 15 0 -13
+        event "offset" "enable cancel" 62 0 -16
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 115
+        offset -248px -320px
+        damagebox -26 -5 17 36 10 49
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 119
+        offset -248px -320px
+        alpha 0.4980392156862745
+        event "rgba" 0 0 0 127
+        damagebox -26 -5 17 36 10 49
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_REJECTION"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 120
+        offset -248px -320px
+        alpha 0
+        event "rgba" 0 0 0 0
+        damagebox -22 -5 13 36 10 49
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/rejectionstart_monsterbody.ani" schema 1 {
+    source "character/archer/animation/rejectionstart_monsterbody.ani"
+    source-sha256 "f87efd76494797e4ec6285cdef7889c2e746168ef188a2707f04423998fec17c"
+    frame 0 {
+        time 48ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 124
+        offset -400px -365px
+        damagebox -64 -5 37 100 10 44
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_REJECTION_START"
+        event "offset" "create Start Effect" 0 0 35
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 125
+        offset -400px -365px
+        damagebox -31 -5 -17 63 10 53
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_REJECTION"
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -400px -365px
+        alpha 0.4980392156862745
+        event "rgba" 0 0 0 127
+        damagebox -31 -5 -17 63 10 53
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -400px -365px
+        scale 0.9 0.9
+        alpha 0
+        event "rgba" 0 0 0 0
+        damagebox -31 -5 -17 63 10 53
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/rejectionstartair_body.ani" schema 1 {
+    source "character/archer/animation/rejectionstartair_body.ani"
+    source-sha256 "036c98630e3d70014195cff41c8cca923ed6e42343c9665c74f7641dde9e360e"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 109
+        offset -248px -320px
+        damagebox -14 -5 24 25 10 63
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_REJECTION_START"
+        event "offset" "create Start Effect" 0 0 50
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 110
+        offset -248px -320px
+        damagebox -14 -5 24 19 10 63
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 111
+        offset -248px -320px
+        alpha 0.4980392156862745
+        event "rgba" 0 0 0 127
+        damagebox -14 -5 33 19 10 54
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_REJECTION"
+        event "offset" "enable preinput" -55 0 43
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/ac_body%04d.img" 112
+        offset -248px -320px
+        alpha 0
+        event "rgba" 0 0 0 0
+        damagebox -18 -5 44 19 10 43
+        event "damage type" "SUPERARMOR"
+    }
+}

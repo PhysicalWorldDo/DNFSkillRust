@@ -1,0 +1,88 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/spincutter/throw/1_sickle_01_normal_00.[pvp].ani" schema 1 {
+    source "passiveobject/character/priest/animation/spincutter/throw/1_sickle_01_normal_00.[pvp].ani"
+    source-sha256 "3219686f1582393eae23e5954deb9c800e4fc735054a20f3a2633aa37f24ed25"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -106px -170px
+        alpha 0.0392156862745098
+        event "rgba" 255 255 255 10
+        hitbox -84 -20 -12 163 40 151
+        hitbox -180 -20 -4 258 40 111
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -106px -170px
+        alpha 0.11764705882352941
+        event "rgba" 255 255 255 30
+        hitbox -84 -20 -12 163 40 151
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -77px -159px
+        rotation 0.523599rad
+        alpha 0.19607843137254902
+        event "rgba" 255 255 255 50
+        hitbox -84 -20 -12 163 40 151
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -151px -147px
+        rotation -0.785398rad
+        alpha 0.27450980392156865
+        event "rgba" 255 255 255 70
+        hitbox -84 -20 -12 163 40 151
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -106px -169px
+        alpha 0.35294117647058826
+        event "rgba" 255 255 255 90
+        hitbox -84 -20 -12 163 40 151
+        event "offset" "Start Wait Spin" 20 0 7
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -58px -147px
+        rotation 0.872665rad
+        alpha 0.43137254901960786
+        event "rgba" 255 255 255 110
+        hitbox -84 -20 -12 163 40 151
+        event "loop start"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -53px -71px
+        rotation 2.181662rad
+        alpha 0.5098039215686274
+        event "rgba" 255 255 255 130
+        hitbox -84 -20 -12 163 40 151
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/Spincutter/1_sickle_01_normal.img" 0
+        offset -51px -140px
+        rotation 1.047198rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        hitbox -84 -20 -12 163 40 151
+        event "loop end" 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/spincutter/throw/1_sickle_01_normal_01.ani"
+        kind add
+        layer-id 10001
+    }
+}

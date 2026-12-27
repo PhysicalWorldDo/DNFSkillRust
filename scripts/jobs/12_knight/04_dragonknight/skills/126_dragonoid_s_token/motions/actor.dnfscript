@@ -1,0 +1,239 @@
+namespace extension
+
+motion "character/knight/animation/dragonianweapon1_01.ani" schema 1 {
+    source "character/knight/animation/dragonianweapon1_01.ani"
+    source-sha256 "c8651bc3d72b21d561fe894d52d376288c90596cc3cb2196949d41b8a5d4d946"
+    frame 0 {
+        time 25ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -30 -5 -3 53 10 90
+        event "play sound" "R_KN_ATK_DRAGONIAN_01"
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 53
+        offset -249px -382px
+        damagebox -32 -5 -3 55 10 90
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -31 -5 -3 54 10 91
+        event "play sound" "DRAGONIAN_ATTACK_01"
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -31 -5 -3 57 10 89
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 56
+        offset -249px -382px
+        hitbox -26 -18 10 184 36 140
+        damagebox -30 -5 -4 69 10 78
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 57
+        offset -249px -382px
+        hitbox -10 -15 10 151 30 135
+        damagebox -29 -5 -4 68 10 79
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 58
+        offset -249px -382px
+        damagebox -28 -5 -4 67 10 80
+    }
+    frame 7 {
+        time 200ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 59
+        offset -249px -382px
+        damagebox -28 -5 -4 67 10 80
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon1_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/dragonianweapon2_01.ani" schema 1 {
+    source "character/knight/animation/dragonianweapon2_01.ani"
+    source-sha256 "1ee4fb350c35eff460bd32ee056ec827b38fcd7076edec02e285a28bb7ae63bf"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 80
+        offset -249px -382px
+        damagebox -30 -5 -2 71 10 84
+        event "play sound" "R_KN_ATK_DRAGONIAN_02"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -249px -382px
+        hitbox -9 -18 10 233 36 81
+        damagebox -23 -5 -3 109 10 77
+        event "offset" "moveStartFrame" 34 0 124
+        event "play sound" "DRAGONIAN_ATTACK_02"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -249px -382px
+        hitbox 46 -18 10 183 36 80
+        damagebox -24 -5 -3 108 10 75
+    }
+    frame 3 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon2_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon2_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon2_04.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+}
+
+motion "character/knight/animation/dragonianweapon3_01.ani" schema 1 {
+    source "character/knight/animation/dragonianweapon3_01.ani"
+    source-sha256 "4497dfddbae74e044da81a724a43ba6d11d6bead8cf779afb5369cbd6348610f"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -249px -385px
+        damagebox -25 -5 -1 63 10 87
+        event "play sound" "R_KN_ATK_DRAGONIAN_03"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 158
+        offset -249px -385px
+        damagebox -25 -5 -2 63 10 77
+        event "offset" "moveStartFrame" 2 0 117
+        event "play sound" "DRAGONIAN_ATTACK_03"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -249px -385px
+        hitbox -24 -18 1 166 36 140
+        damagebox -28 -5 -2 56 10 85
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -249px -385px
+        hitbox -33 -15 5 175 30 136
+        damagebox -28 -5 -2 56 10 85
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -385px
+        damagebox -26 -5 -2 54 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon3_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon3_02.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweapon3_04.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+}
+
+motion "character/knight/animation/dragonianweaponfall_body.ani" schema 1 {
+    source "character/knight/animation/dragonianweaponfall_body.ani"
+    source-sha256 "e8d3cdb25cbc08fa76505a43e555f210aaf1a394215ccb5f13ceaa3b6d39febb"
+    frame 0 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -359px
+        damagebox -17 -5 8 42 10 79
+        event "play sound" "R_DRAGON_WING"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -357px
+        damagebox -17 -5 6 42 10 79
+    }
+    frame 2 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -358px
+        damagebox -17 -5 7 42 10 79
+    }
+    frame 3 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -360px
+        damagebox -17 -5 9 42 10 79
+    }
+    frame 4 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -361px
+        damagebox -17 -5 10 42 10 79
+    }
+    frame 5 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -360px
+        damagebox -17 -5 9 42 10 79
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonianweapon/dragonianweaponfall_wingbottom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

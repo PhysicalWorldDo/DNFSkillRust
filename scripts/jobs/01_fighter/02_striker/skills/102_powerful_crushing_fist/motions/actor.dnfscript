@@ -1,0 +1,109 @@
+namespace legacy
+
+motion "character/fighter/animation/dashpunchexattack_body.ani" schema 1 {
+    source "character/fighter/animation/dashpunchexattack_body.ani"
+    source-sha256 "74789f5e91bb993ad52ecf93398b256b5aec644a52c983e2ed86f9d5fe9227ac"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        damagebox -14 -5 -2 52 10 86
+        event "play sound" "DASH_PUNCH_EX_WOOSH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox -23 -22 8 118 45 138
+        damagebox -14 -5 -2 52 10 86
+        event "offset" "create sub" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox -23 -22 8 118 45 138
+        damagebox -14 -5 -2 52 10 86
+        event "offset" "create effect" 61 0 68
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox -23 -22 8 118 45 138
+        damagebox -14 -5 -2 52 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+        hitbox -23 -22 8 118 45 138
+        damagebox -14 -5 -2 52 10 86
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 73
+        offset -248px -380px
+        hitbox -23 -22 8 118 45 138
+        damagebox -16 -5 -2 50 10 90
+    }
+}
+
+motion "character/fighter/animation/dashpunchexready_body.ani" schema 1 {
+    source "character/fighter/animation/dashpunchexready_body.ani"
+    source-sha256 "2ba7de7bb58c70ac3f63e85ea2fdd72ea76df852f939400a08114850ac05854d"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+        event "play sound" "FT_VO_DASHPUNCH_EX_01"
+        event "play sound" "DASH_PUNCH_EX_CAST"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+        event "play sound" "FT_KMKANG"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -18 -5 -2 36 10 90
+        event "play sound" "DASH_PUNCH_EX_WHOOSH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/dashpunchex/dashpunchexnewready_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

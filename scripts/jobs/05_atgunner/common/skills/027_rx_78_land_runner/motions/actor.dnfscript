@@ -1,0 +1,86 @@
+namespace extension
+
+motion "monster/character/atgunner/rx78_ani/boom.ani" schema 1 {
+    source "monster/character/atgunner/rx78_ani/boom.ani"
+    source-sha256 "088c8d39389e26ac065ae1cc5ee071bfa4e164be544bfe394bccd535fb1bab14"
+    frame 0 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 6
+        offset -35px -81px
+    }
+    frame 1 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 7
+        offset -35px -81px
+    }
+    frame 2 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 8
+        offset -35px -81px
+    }
+    frame 3 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 9
+        offset -35px -81px
+        event "offset" "moveStop" 0 0 0
+    }
+    frame 4 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 10
+        offset -35px -81px
+    }
+    frame 5 {
+        time 250ms
+        image "Monster/Gunner/RX78/rx78.img" 11
+        offset -35px -81px
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 0ms
+        image "Monster/Gunner/RX78/rx78.img" 11
+        offset -35px -81px
+        scale 1.1 1.1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "monster/character/atgunner/rx78_ani/boomeffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "monster/character/atgunner/rx78_ani/boomeffect.ani" schema 1 {
+    source "monster/character/atgunner/rx78_ani/boomeffect.ani"
+    source-sha256 "ef03d0fcb7f66f7588c994336c727497474a0499b5afb86f3036e4200f8fb8cb"
+    frame 0 {
+        time 160ms
+    }
+    frame 1 {
+        time 40ms
+        image "Monster/Gunner/RX78/rx78.img" 10
+        offset -35px -81px
+        alpha 0.39215686274509803
+        event "rgba" 255 255 255 100
+        event "image property: graphic effect" "MONOCHROME" 255 0 0
+    }
+    frame 2 {
+        time 250ms
+        image "Monster/Gunner/RX78/rx78.img" 11
+        offset -30px -81px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "MONOCHROME" 255 0 0
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 0ms
+        image "Monster/Gunner/RX78/rx78.img" 11
+        offset -27px -81px
+        scale 1.1 1.1
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+        event "image property: graphic effect" "MONOCHROME" 255 0 0
+    }
+}

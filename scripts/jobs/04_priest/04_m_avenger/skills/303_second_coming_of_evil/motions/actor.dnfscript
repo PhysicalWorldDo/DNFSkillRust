@@ -1,0 +1,134 @@
+namespace extension
+
+motion "character/priest/animation/evilreturnend_body.ani" schema 1 {
+    source "character/priest/animation/evilreturnend_body.ani"
+    source-sha256 "080e9f5297181e7f0df6b00efd0fe81d2e9a05dc641a9284ad7cd34cbdb7e2a5"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 51 51 51 255
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 102 102 102 255
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 153 153 153 255
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+        alpha 1
+        event "rgba" 204 204 204 255
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 163
+        offset -222px -314px
+    }
+}
+
+motion "character/priest/animation/evilreturnstart_body.ani" schema 1 {
+    source "character/priest/animation/evilreturnstart_body.ani"
+    source-sha256 "57799de44f62a2fc2af8ebc4fd193325c90463f08e51b3cc18161314a9e29faf"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 118
+        offset -236px -343px
+        event "interpolation" 1
+        event "play sound" "EVIL_RETURN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 118
+        offset -236px -343px
+        alpha 1
+        event "rgba" 127 127 127 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 118
+        offset -236px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 118
+        offset -236px -343px
+        scale 0.9 0.9
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "offset" "Remove Appendage" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilreturn/evilreturnstart_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilreturn/evilreturnstart_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilreturn/evilreturnstart_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/evilreturnwait_body.ani" schema 1 {
+    source "character/priest/animation/evilreturnwait_body.ani"
+    source-sha256 "ff6ee6f39d8eab93029a07dfeaa92120f79a66d29ba9cb19e737060062f84914"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 114
+        offset -239px -343px
+        event "play sound" "PRJUMP"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 115
+        offset -236px -343px
+    }
+}

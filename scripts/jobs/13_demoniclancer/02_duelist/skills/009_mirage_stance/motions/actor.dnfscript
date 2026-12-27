@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/demoniclancer/animation/backsway.ani" schema 1 {
+    source "character/demoniclancer/animation/backsway.ani"
+    source-sha256 "98ceb57bd6c2879ad50d369569871dad07f972f60ff11dad7785d82ab076ba32"
+    frame 0 {
+        time 220ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 181
+        offset -248px -331px
+        damagebox -32 -5 -3 67 10 93
+        event "loop"
+    }
+}
+
+motion "character/demoniclancer/animation/backswaymirage.ani" schema 1 {
+    source "character/demoniclancer/animation/backswaymirage.ani"
+    source-sha256 "75cc4621e1d2fc12a38e5b321b2279ca0634c80c9eb9cafa99c2beaa295eb468"
+    frame 0 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 181
+        offset -248px -331px
+        damagebox -32 -5 -3 67 10 93
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/miragestance/miragebackswayeff.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/rollinvulkanlandingmirage_body.ani" schema 1 {
+    source "character/demoniclancer/animation/rollinvulkanlandingmirage_body.ani"
+    source-sha256 "fe0a25df46af44c66bf0ec9aeedf90b6db76ae64eab94fd0038b9b0cc115f214"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -8 -6 58 15 68
+        event "operation" 1
+    }
+}
+
+motion "character/demoniclancer/animation/stay.ani" schema 1 {
+    source "character/demoniclancer/animation/stay.ani"
+    source-sha256 "692c65e1269e4829131893a574143c769f32e9c131038e54c0ed9b2b6d93c87d"
+    frame 0 {
+        time 800ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 4
+        offset -248px -331px
+        damagebox -32 -5 -3 55 10 105
+        event "loop"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 5
+        offset -248px -331px
+        damagebox -32 -5 -3 55 10 105
+    }
+    frame 2 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 6
+        offset -248px -331px
+        damagebox -32 -5 -3 55 10 105
+    }
+    frame 3 {
+        time 200ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 7
+        offset -248px -331px
+        damagebox -32 -5 -3 55 10 105
+    }
+}

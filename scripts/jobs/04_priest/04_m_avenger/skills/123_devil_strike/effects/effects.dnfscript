@@ -1,0 +1,514 @@
+namespace extension
+
+motion "character/priest/effect/animation/avengerattack/1_attack_rosary_dodge.ani" schema 1 {
+    source "character/priest/effect/animation/avengerattack/1_attack_rosary_dodge.ani"
+    source-sha256 "d9ebcab4a002818419b5007815c80bfee1b2841d748dc1b3e06c76bf1f8235e8"
+    frame 0 {
+        time 20ms
+    }
+    frame 1 {
+        time 20ms
+    }
+    frame 2 {
+        time 20ms
+    }
+    frame 3 {
+        time 40ms
+    }
+    frame 4 {
+        time 80ms
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 0
+        offset -226px -328px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 1
+        offset -227px -329px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 2
+        offset -231px -323px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -228px -324px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -221px -312px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -221px -312px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/avengerattack/1_attack_sickle_dodge.ani" schema 1 {
+    source "character/priest/effect/animation/avengerattack/1_attack_sickle_dodge.ani"
+    source-sha256 "c7ddd37597e36894868010e7b3288ffd8e2a883a3b2c6a0685e592461d7b0675"
+    frame 0 {
+        time 20ms
+    }
+    frame 1 {
+        time 20ms
+    }
+    frame 2 {
+        time 20ms
+    }
+    frame 3 {
+        time 40ms
+    }
+    frame 4 {
+        time 80ms
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 0
+        offset -219px -312px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 1
+        offset -223px -314px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 2
+        offset -225px -311px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -221px -312px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -221px -312px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/1_attack_dodge.img" 3
+        offset -221px -312px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_evilstrike-body.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_evilstrike-body.ani"
+    source-sha256 "c091e1c8cd82eab6ee5eb5f6543d564530051dc89c66d008a8a81d7bde4d0d8e"
+    frame 0 {
+        time 700ms
+        image "Character/Priest/Effect/EvilStrike/EvilStrike-Body.img" 3
+        offset 18px 15px
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-bottom.ani"
+        kind add
+        layer-id -3
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_bar.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_circle.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-gauge.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-effect.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-fire.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-body.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-star.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-change.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_bar.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_bar.ani"
+    source-sha256 "80f57fe73c0fbfe701a6c1f4bdbdcdad8157f447d666013dd04219c34dc3796c"
+    frame 0 {
+        time 700ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Bar.img" 0
+        offset 48px 36px
+        event "loop"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_circle.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_circle.ani"
+    source-sha256 "25f18738792f8d0a09dc7e5a11c57d53cc443500f47c859bebb8fd56949221f6"
+    frame 0 {
+        time 700ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Circle.img" 0
+        offset 33px 29px
+        event "loop"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-bottom.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-bottom.ani"
+    source-sha256 "66cf3962dae6a6b29ad6a420b59304345de7f97d5dc4b188c02362c1f0c9b400"
+    frame 0 {
+        time 700ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 2
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-effect.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-effect.ani"
+    source-sha256 "2c3e1e228fd7c49c0709140678c1834f615de1fffec64857cbd20f9d19f96ada"
+    frame 0 {
+        time 700ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 1
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-fire.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-fire.ani"
+    source-sha256 "59e95f3bbcaff27cd1798f7e12028bc20d84f4be9d02ee95ffe3ee0dd55b68d0"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 0
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 1
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 2
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 3
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 4
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 5
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Fire.img" 6
+        offset 19px -8px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-gauge.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_gauge_max-gauge.ani"
+    source-sha256 "b1bacdf47706f2eb9e114c62b7cfdcd7e7716dc95b1dca2c84cc5d5f2c65eb24"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 0
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 1
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 2
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 3
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 4
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 5
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Gauge.img" 6
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-body.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-body.ani"
+    source-sha256 "24acbf28caef72681360bda92b8b6c3be4a80a6dc98b49437154491c340cccbb"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 4
+        offset 1px 1px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-change.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-change.ani"
+    source-sha256 "e80693301ac77a54c6fbe1637812f1e04dc53c262b1010839b7bf4ce13e5888f"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 3
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 3
+        offset 1px 1px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 3
+        offset 1px 1px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 3
+        offset 1px 1px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 3
+        offset 1px 1px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 100ms
+    }
+}
+
+motion "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-star.ani" schema 1 {
+    source "character/priest/effect/animation/evilstrike/gauge/evilstrike_glow-star.ani"
+    source-sha256 "9c4ca34ff04804830cc7dbf012d4c7d48a95a6a63b9749c26ff23ceeaa47eff0"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.2901960784313726
+        event "rgba" 255 255 255 74
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Effect/EvilStrike/Gauge_Max-Effect.img" 5
+        offset 1px 1px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

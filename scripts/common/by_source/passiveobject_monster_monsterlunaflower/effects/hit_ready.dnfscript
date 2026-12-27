@@ -1,0 +1,45 @@
+namespace extension
+
+motion "passiveobject/monster/monsterlunaflower/spit/hit/ready/summonauxoawakeningspit_damagestartfront.ani" schema 1 {
+    source "passiveobject/monster/monsterlunaflower/spit/hit/ready/summonauxoawakeningspit_damagestartfront.ani"
+    source-sha256 "7859ebe03f037c5619ed44faa2a14d1e632f1a9d067c55bcf446ef24c8af9271"
+    frame 0 {
+        time 80ms
+        image "Monster/MonsterFlower/PL_SpitSikDamageN.img" 11
+        offset -248px -290px
+        scale 0.6 0.6
+    }
+    frame 1 {
+        time 80ms
+        image "Monster/MonsterFlower/PL_SpitSikDamageN.img" 12
+        offset -244px -307px
+        scale 0.8 0.8
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/monster/monsterlunaflower/spit/hit/ready/summonauxoawakeningspit_pl_spitsikdamaged.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/monster/monsterlunaflower/spit/hit/ready/summonauxoawakeningspit_pl_spitsikdamaged.ani" schema 1 {
+    source "passiveobject/monster/monsterlunaflower/spit/hit/ready/summonauxoawakeningspit_pl_spitsikdamaged.ani"
+    source-sha256 "907131ff52dfa49138a657eec0a9edfbe8586339d36813c78f1c38b5356f54c8"
+    frame 0 {
+        time 80ms
+        image "Monster/MonsterFlower/PL_SpitSikDamageD.img" 11
+        offset -248px -290px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Monster/MonsterFlower/PL_SpitSikDamageD.img" 12
+        offset -244px -307px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

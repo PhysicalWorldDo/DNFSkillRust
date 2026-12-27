@@ -1,0 +1,669 @@
+namespace extension
+
+motion "character/knight/animation/participationairready_body.ani" schema 1 {
+    source "character/knight/animation/participationairready_body.ani"
+    source-sha256 "c68b11b935625102463699a2888c66d0e263f474edb6604f8123ca5eb5eb6ce6"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -417px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -420px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -421px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -250px -408px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -259px -396px
+        rotation -0.1745329rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationairready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/participationfinish_body.ani" schema 1 {
+    source "character/knight/animation/participationfinish_body.ani"
+    source-sha256 "2e552df37393fd8ebf1f7176066a50e5d0cd2e8f2c42349e3a7924dfc5234d03"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        hitbox -19 -50 -10 552 100 557
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 240
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 320
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        hitbox -40 -50 -10 785 100 600
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARTICIPATION_SMASH"
+        event "play sound" "R_KN_DRAGONBURST_03_2"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        hitbox -24 -50 -8 816 100 613
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableDragonSmash" 112 0 57
+        event "offset" "EnableDragonBurst" 0 0 0
+        event "offset" "enable dragonkaiser" 112 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox -26 -5 -3 86 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationfinish_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationfinish_07.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/participation/participationfinish_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/participation/participationfinish_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/participationhowlingstartbody01_body.ani" schema 1 {
+    source "character/knight/animation/participationhowlingstartbody01_body.ani"
+    source-sha256 "fab909c15d63527f26e172baa82e081b3fb014d319c36027451dda5ec0360ae4"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 30
+        offset -249px -367px
+        event "shake" {
+            field "time" 100
+            field "power" 6
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 31
+        offset -249px -367px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationhowlingstartbody01_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationhowlingstartbody01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/participationhowlingstartbody02_body.ani" schema 1 {
+    source "character/knight/animation/participationhowlingstartbody02_body.ani"
+    source-sha256 "80099814af4dbdef22593b7dddbc894aa85fed5c4d4c0a331ad115e273b6c834"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -249px -367px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -249px -367px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -249px -367px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationhowlingstartbody02_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationhowlingstartbody02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/participationhowlingstartbody03_body.ani" schema 1 {
+    source "character/knight/animation/participationhowlingstartbody03_body.ani"
+    source-sha256 "77287b184ac282536c41dd618a78905904e0acca0572f17a9124ccd85350eed3"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 104
+        offset -249px -387px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 104
+        offset -249px -352px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationhowlingstartbody03_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/knight/animation/participationslash_body.ani" schema 1 {
+    source "character/knight/animation/participationslash_body.ani"
+    source-sha256 "51f6e085f1d90ad1155382008c840206ab6d7d45937d9b4fa0d3e9e7df0704a2"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 93
+        offset -264px -367px
+        scale -1 1
+        damagebox -65 -5 5 83 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -262px -370px
+        scale -1 1
+        damagebox -32 -5 -15 64 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARTICIPATION_SWISH"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -249px -351px
+        hitbox -322 -50 -260 639 100 601
+        damagebox -47 -5 0 88 10 79
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 80
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -243px -371px
+        hitbox -185 -50 -260 527 100 638
+        damagebox -40 -5 21 59 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -255px -376px
+        hitbox -52 -50 -260 394 100 638
+        damagebox -26 -5 8 38 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -417px
+        damagebox -28 -5 38 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -420px
+        damagebox -28 -5 41 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -250px -421px
+        damagebox -28 -5 42 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -250px -408px
+        damagebox -32 -5 29 60 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -259px -396px
+        rotation -0.1745329rad
+        damagebox -41 -5 17 60 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/participation/participationslash_05.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/participation/participationslash_04.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/participationslash_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/participation/participationslash_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/participation/participationslash_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/participationtalisman_body.ani" schema 1 {
+    source "character/knight/animation/participationtalisman_body.ani"
+    source-sha256 "dd2d94178daf324b2c75dd208ef1a631c888c23c8d31c0ff79a855a9583eede4"
+    frame 0 {
+        time 0ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 93
+        offset -264px -367px
+        scale -1 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -262px -370px
+        scale -1 1
+        hitbox -330 -50 -313 605 100 701
+        event "play sound" "PARTICIPATION_SMASH_TALISMAN"
+        event "play sound" "R_KN_DRAGONBURST_03_2"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -249px -351px
+        hitbox -330 -50 -313 805 100 701
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 80
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -243px -371px
+        hitbox -105 -50 -313 608 100 701
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -255px -376px
+        hitbox -66 -50 -313 566 100 701
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -255px -376px
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -250px -388px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -250px -388px
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -250px -388px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -250px -388px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -250px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 8
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_12.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_13.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_14.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_15.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_16.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_18.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_19.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer15" {
+        order 15
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_20.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer16" {
+        order 16
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_21.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer17" {
+        order 17
+        start-frame 8
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_22.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer18" {
+        order 18
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer19" {
+        order 19
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_09.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer20" {
+        order 20
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_10.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer21" {
+        order 21
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_17.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+    layer "layer22" {
+        order 22
+        start-frame 8
+        follow actor
+        clip "character/knight/effect/animation/participation/talisman/participationtalisman_23.ani"
+        kind create-draw-only-object
+        args 0 5 0
+    }
+}

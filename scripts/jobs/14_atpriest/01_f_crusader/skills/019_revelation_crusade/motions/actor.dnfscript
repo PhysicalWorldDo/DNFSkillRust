@@ -1,0 +1,120 @@
+namespace extension
+
+motion "character/priest/atanimation/crusadedashattack_body.ani" schema 1 {
+    source "character/priest/atanimation/crusadedashattack_body.ani"
+    source-sha256 "9ce5794e417cb7cc0258b9a118a32442c794ed02c1f9e3ef565508a58d636b73"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -252px -291px
+        damagebox -29 -5 -2 37 10 89
+        event "offset" "play attack effect sound" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -252px -291px
+        damagebox -11 -5 -2 37 10 95
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 158
+        offset -252px -291px
+        damagebox -17 -5 2 41 10 86
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 159
+        offset -252px -291px
+        hitbox -110 -25 10 282 50 112
+        damagebox -28 -5 -8 50 10 89
+        event "offset" "holyFlame" -1 0 105
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 160
+        offset -252px -291px
+        hitbox -133 -25 10 305 50 112
+        damagebox -35 -5 -8 58 10 87
+    }
+    frame 5 {
+        time 250ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 161
+        offset -252px -291px
+        damagebox -36 -5 -8 61 10 91
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atcrusade/crusadedashattack_effect2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atcrusade/crusadedashattack_effect1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/crusadejumpattack_body.ani" schema 1 {
+    source "character/priest/atanimation/crusadejumpattack_body.ani"
+    source-sha256 "634a3eda3d8e56360d72f2666a277d0df669c88f1d7a102a5e8e3527afa43551"
+    frame 0 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 94
+        offset -252px -291px
+        damagebox -7 -5 32 35 10 78
+        event "offset" "play attack effect sound" 0 0 0
+    }
+    frame 1 {
+        time 45ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 95
+        offset -252px -291px
+        hitbox 37 -25 46 132 50 163
+        damagebox -20 -5 22 53 10 79
+    }
+    frame 2 {
+        time 45ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 96
+        offset -252px -291px
+        hitbox 37 -25 23 132 50 186
+        damagebox -20 -5 22 53 10 79
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 97
+        offset -252px -291px
+        hitbox 19 -25 70 159 50 136
+        hitbox -124 -25 25 301 50 45
+        hitbox -116 -25 -1 293 50 26
+        hitbox -101 -25 -32 236 50 31
+        hitbox -123 -25 71 142 50 51
+        damagebox -25 -5 -1 47 10 111
+        event "offset" "holyFlame" -1 0 105
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 98
+        offset -252px -291px
+        damagebox -23 -5 24 41 10 87
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 99
+        offset -252px -291px
+        damagebox -20 -5 25 43 10 84
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atcrusade/crusadejumpattack_effect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,379 @@
+namespace extension
+
+motion "character/fighter/atanimation/atdestroyearthskydropattmotion_body.ani" schema 1 {
+    source "character/fighter/atanimation/atdestroyearthskydropattmotion_body.ani"
+    source-sha256 "f11861fb0cfcb3317ad2fe01c00ab83cc4e06e5f93cd6b7b7d9478c9d1f9ca9f"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 24
+        offset -252px -326px
+        event "play sound" "MF_CBOONG_JUMP"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -252px -326px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -220px -303px
+        rotation 0.4363322rad
+        event "play sound" "AJUMP"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -252px -326px
+        event "play sound" "CHAINLANCE_DASH"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 51
+        offset -305px -326px
+        scale -1 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -252px -326px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 21
+        offset -252px -326px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 51
+        offset -252px -326px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 50
+        offset -252px -326px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -252px -326px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 159
+        offset -279px -326px
+        scale -1 1
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 70
+        offset -252px -326px
+        event "play sound" "DRAGONBURST_STONE_EXP"
+        event "play sound" "MF_CBOONG_FIN"
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 69
+        offset -252px -326px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 52
+        offset -299px -326px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattmotion_03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattmotion_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattmotion_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattmotion_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattrock_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropattrock_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/chainhit.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 11
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/bg_line.ani"
+        kind create-draw-only-object
+        args 340 0 0
+    }
+}
+
+motion "character/fighter/atanimation/atdestroyearthskydropstartmotion_body.ani" schema 1 {
+    source "character/fighter/atanimation/atdestroyearthskydropstartmotion_body.ani"
+    source-sha256 "bc902028db895a36d172af7d6aa4739ff4973dfc5b31a9ea16f4e4b7dc704e45"
+    frame 0 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 29
+        offset -252px -326px
+    }
+    frame 1 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 28
+        offset -252px -326px
+        event "play sound" "MF_CBOONG_START"
+    }
+    frame 2 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 101
+        offset -252px -326px
+    }
+    frame 3 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 102
+        offset -252px -326px
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -252px -326px
+        event "play sound" "CBOONG_CHAIN_THROW"
+    }
+    frame 5 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -252px -326px
+    }
+    frame 6 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -252px -326px
+        event "play sound" "ARM_UNDERLAND"
+    }
+    frame 7 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -252px -326px
+    }
+    frame 8 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 122
+        offset -252px -326px
+    }
+    frame 9 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -243px -326px
+    }
+    frame 10 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 71
+        offset -252px -326px
+    }
+    frame 11 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 70
+        offset -252px -326px
+        event "set flag" 1
+    }
+    frame 12 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 69
+        offset -252px -326px
+    }
+    frame 13 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+        event "play sound" "CBOONG_CHAIN_PULL"
+        event "play sound option" "SINI_STONE_UP" "PLAY_MY_GLOBAL"
+        event "set flag" 2
+        event "shake" {
+            field "time" 200
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 14 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 15 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 16 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 17 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -253px -327px
+    }
+    frame 18 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 19 {
+        time 64ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    frame 20 {
+        time 240ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -252px -326px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_10.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_09.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_07.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_06.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_05.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_04.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atdestroyearthskydrop/atdestroyearthskydropstartmotion_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

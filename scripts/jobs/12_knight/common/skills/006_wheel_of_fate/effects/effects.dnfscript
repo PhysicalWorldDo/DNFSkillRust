@@ -1,0 +1,552 @@
+namespace extension
+
+motion "character/knight/effect/animation/wheeloffate/thunderslash_updust.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/thunderslash_updust.ani"
+    source-sha256 "2dbf4f433d9e2eae1335898a03aa70d33572b5049691a2a0efdbfe2a4929e45f"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 0
+        offset -226px -468px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 1
+        offset -236px -468px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 2
+        offset -236px -468px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 3
+        offset -236px -468px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 4
+        offset -236px -468px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Effect/ATThunderSlash/thunderslash_updust.img" 5
+        offset -236px -468px
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_drop_dodge.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_drop_dodge.ani"
+    source-sha256 "ad584ae78a9863325a7d7b5697392bf6f774677b586bad421f5973b10476fd3c"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        rotation 0.5235987rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wheel_drop_normal.ani"
+        kind add
+        layer-id -1
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_drop_normal.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_drop_normal.ani"
+    source-sha256 "9a26aaab7a885140a44cb325e26dca1ac2bd7c21991d1fa05194e748e864286c"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        rotation 0.5235987rad
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_liftup_dodge.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_liftup_dodge.ani"
+    source-sha256 "92a70edf39f36b0a49482bcdb9b032fd333a8a2367786164c28123e19b8056f3"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "play sound" "DESTINY_WHEEL_SPIN"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wheel_liftup_normal.ani"
+        kind add
+        layer-id -1
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_liftup_normal.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_liftup_normal.ani"
+    source-sha256 "8e50be5fb668d0e790c6b3bafc8336d95b5037611d819c16ba75dc8d8799ed82"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_spin_dodge.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_spin_dodge.ani"
+    source-sha256 "dad20b63819767ba0f3ebbda0e28ed4992aed68a026a74eb61d801ee740d6b0d"
+    frame 0 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "set flag" 0
+        event "loop"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -80px
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -95px -80px
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -96px -82px
+        rotation 4.712388rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        rotation 6.283184rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        rotation 7.85398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        rotation 9.424776rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -80px
+        rotation 10.99557rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -95px -80px
+        rotation 12.56637rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -96px -82px
+        rotation 14.13716rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 0
+        offset -92px -83px
+        rotation 15.70796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wheel_spin_normal.ani"
+        kind add
+        layer-id -1
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheel_spin_normal.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheel_spin_normal.ani"
+    source-sha256 "e31a47f928fbeac870dfc2ac463889ba2f56b60b4c956f2233c46e68dac2f066"
+    frame 0 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -80px
+        rotation 1.570796rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -95px -80px
+        rotation 3.141592rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -96px -82px
+        rotation 4.712388rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        rotation 6.283184rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        rotation 7.85398rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        rotation 9.424776rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -80px
+        rotation 10.99557rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -95px -80px
+        rotation 12.56637rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -96px -82px
+        rotation 14.13716rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 200ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_D.img" 1
+        offset -92px -83px
+        rotation 15.70796rad
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheelspin_eff_a.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheelspin_eff_a.ani"
+    source-sha256 "0a6e3d055c89fd323c0ea0da67d16f9d187124279fae07ce6846a6defc30e365"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 0
+        offset -154px -118px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 1
+        offset -154px -118px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 2
+        offset -154px -118px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 3
+        offset -154px -118px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wheelspin_eff_b.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wheelspin_eff_b.ani"
+    source-sha256 "a859bafb59c0de707c58b5479a8301e4abff9399e1002a07cd1d5f0e0982569f"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 0
+        offset -153px -118px
+        scale -1 1
+        rotation 0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 1
+        offset -153px -118px
+        scale -1 1
+        rotation 0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 2
+        offset -153px -118px
+        scale -1 1
+        rotation 0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_C.img" 3
+        offset -153px -118px
+        scale -1 1
+        rotation 0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wofgraba_eff_a.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wofgraba_eff_a.ani"
+    source-sha256 "21b874da8f771618b42091a8b57496c79a9abeb48904c04b896795bef258a352"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 0
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 1
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 2
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 3
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 4
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 5
+        offset -66px -143px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wofgraba_eff_b.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wofgraba_eff_b.ani"
+    source-sha256 "e4f981ca5e48968606b87b84fa7723acef287a48728e5e7f6c38a72ef98a02e9"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wofgrabb_eff_a.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wofgrabb_eff_a.ani"
+    source-sha256 "622c1832331958a7f1e71a7c44b7876201cb42d4b6f4a74b2057fe5d5871f465"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 7
+        offset -115px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 8
+        offset -115px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 9
+        offset -115px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 10
+        offset -115px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_A.img" 11
+        offset -115px -147px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/knight/effect/animation/wheeloffate/wofgrabb_eff_b.ani" schema 1 {
+    source "character/knight/effect/animation/wheeloffate/wofgrabb_eff_b.ani"
+    source-sha256 "a4544b0636472dbd541490b160c3f5642f13a18f170ea53aa2d85c11a3c7f6ff"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_B.img" 0
+        offset -51px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_B.img" 1
+        offset -51px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_B.img" 2
+        offset -51px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_B.img" 3
+        offset -51px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Effect/WheelOfFate/WOF_B.img" 4
+        offset -51px -236px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}

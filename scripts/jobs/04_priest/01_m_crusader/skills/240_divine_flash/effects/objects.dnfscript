@@ -1,0 +1,723 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle1.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle1.ani"
+    source-sha256 "d5aa27e11fd2106046b584d72d1c3f37bb5e2736736f7633f24b2c052fdbfc00"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -90px
+        scale 0.9 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 320ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -85px
+        scale 1 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -75px
+        scale 1.3 1.5
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle2.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle2.ani"
+    source-sha256 "de5068cb9ddc7b5bcc223d880d11395aee387db8fa2fadb462772aa8ef0f35e1"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -69px
+        scale 0.8 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 320ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -65px
+        scale 0.9 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 1
+        offset -186px -60px
+        scale 1.1 1.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_explosion.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_explosion.ani"
+    source-sha256 "5670ae9c5976ae557c00a69207a0c45cefd9dff6aa56ac0f50d3437a7bdb6ae0"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 0
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -176 -50 18 353 100 97
+        hitbox -105 -50 -2 208 100 213
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 1
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -189 -50 18 381 100 97
+        hitbox -105 -50 -2 208 100 213
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 2
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -185 -50 18 369 100 97
+        hitbox -105 -50 -2 208 100 213
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 3
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -189 -50 18 382 100 97
+        hitbox -105 -50 -2 208 100 213
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 4
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -178 -50 18 358 100 84
+        hitbox -105 -50 -2 208 100 213
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 5
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Explosion.img" 6
+        offset -176px -302px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_groundshock.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle2.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_circle1.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_shockwave.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_lay.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_multi_smoke.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_groundshock.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_groundshock.ani"
+    source-sha256 "d1bf32fb5749ff4c1fe7771003661f343d747ffd15689b5b888c7167f1718f6a"
+    frame 0 {
+        time 560ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 2
+        offset -256px -132px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 2
+        offset -256px -132px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_lay.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_lay.ani"
+    source-sha256 "2e9f22d2793142924d3c860cceb612905867603743befcee42525d6c5200d231"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Lay.img" 0
+        offset -203px -249px
+        scale 1.25 1.25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Lay.img" 1
+        offset -203px -249px
+        scale 1.25 1.25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Lay.img" 2
+        offset -203px -249px
+        scale 1.25 1.25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 320ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Lay.img" 3
+        offset -203px -249px
+        scale 1.25 1.25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Lay.img" 3
+        offset -203px -249px
+        scale 1.25 1.25
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_shockwave.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_shockwave.ani"
+    source-sha256 "c6646242b7e1f74b21df6763169e24065eba5034e47333cf2d0da121a8592215"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 0
+        offset -242px -57px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 0
+        offset -242px -57px
+        scale 1.3 1.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_ShockWave.img" 0
+        offset -242px -57px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_multi_smoke.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_multi_smoke.ani"
+    source-sha256 "d5a83b0c7206e88a87648c18fab7b7b95d0259fe78462f4f86a9693e65bdcd5c"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Smoke.img" 0
+        offset -244px -235px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Smoke.img" 1
+        offset -244px -235px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Smoke.img" 2
+        offset -244px -235px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Smoke.img" 3
+        offset -244px -235px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Multi_Smoke.img" 4
+        offset -244px -235px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_explosion.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_explosion.ani"
+    source-sha256 "1354c8a8ed8006dfc97f134fb533fece5a5db58eadcacd2308df32f7a4172b06"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 0
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 1
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 2
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 3
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 4
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 5
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Explosion.img" 6
+        offset -151px -218px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundglow.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundglow.ani"
+    source-sha256 "61305d9804341df9d1a1761515878bedc4791c0e8380f4aeae9d82746a6f9f3d"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 0
+        offset -188px -69px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 0
+        offset -188px -69px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockleft.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockleft.ani"
+    source-sha256 "236ed1bfec67048b1c28baefc0162c1df1c5838325015d34b2ca4c02c1d779fc"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 1
+        offset -159px -71px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 2
+        offset -159px -71px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -159px -71px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -158px -71px
+        scale 1.1 1.1
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -158px -71px
+        scale 1.15 1.15
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockright.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockright.ani"
+    source-sha256 "82084988e220f19ab59fa51772abd0f29f7d43569a987e23d34abb15df4b5a8e"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 1
+        offset -160px -71px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 2
+        offset -160px -71px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -160px -71px
+        scale -1 1
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -159px -71px
+        scale -1.1 1.1
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 3
+        offset -159px -71px
+        scale -1.15 1.15
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundstrike.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundstrike.ani"
+    source-sha256 "7150bf8c48123e831497f8de33d0974545e69f67efbe062e6770431bb965021a"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 4
+        offset -207px -47px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_GroundEffect.img" 4
+        offset -207px -46px
+        scale 1.3 1.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_particle.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_particle.ani"
+    source-sha256 "b163e7f49988e5dca28b17e7af735623fb3c8d53574adff20e3d4b71c1ee08df"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 0
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 1
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 2
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 3
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 4
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 5
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 6
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Particle.img" 7
+        offset -150px -204px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singlea_whirl.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singlea_whirl.ani"
+    source-sha256 "4697eb5bff3fe9c7b0e72274379575add0631125e127061879dcdcfcfc5b0cc0"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 0
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -121 -40 0 248 80 195
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 1
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -121 -40 0 248 80 195
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 2
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -121 -40 0 248 80 195
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 3
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 4
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 5
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 6
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Whirl.img" 7
+        offset -140px -199px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundstrike.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundglow.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockright.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_groundshockleft.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_explosion.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/divineflash/divineflash_singlea_particle.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/priest/animation/divineflash/divineflash_singleb_beam.ani" schema 1 {
+    source "passiveobject/character/priest/animation/divineflash/divineflash_singleb_beam.ani"
+    source-sha256 "432872ae504d8c0844ff17724902b50c75a39f13719d90c6ee41bbf32ceba6d3"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 0
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 1
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 2
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 3
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 4
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 5
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 6
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 7
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 8
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 9
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/DivineFlash/Single_Beam.img" 10
+        offset -67px -300px
+        scale 1 3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

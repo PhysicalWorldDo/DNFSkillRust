@@ -1,0 +1,107 @@
+namespace extension
+
+motion "character/demoniclancer/animation/paratrooper_hit_body.ani" schema 1 {
+    source "character/demoniclancer/animation/paratrooper_hit_body.ani"
+    source-sha256 "004cd63d580af06588aa3e3acb8a11f180066cb7b6828b236cf7ddbfec43a711"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -292px -318px
+        rotation -0.2792526rad
+        damagebox -64 -5 41 80 10 70
+    }
+    frame 1 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 59
+        offset -248px -331px
+        damagebox -33 -5 -4 76 10 83
+        damagebox -71 -5 -4 38 10 23
+        event "shake" {
+            field "time" 100
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "mirage" 0 0 0
+        event "offset" "impactSmashOn" 120 0 122
+    }
+    frame 2 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 60
+        offset -248px -331px
+        damagebox -43 -5 -4 84 10 83
+        damagebox -72 -5 -4 29 10 19
+    }
+    frame 3 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -248px -331px
+        damagebox -52 -5 -4 93 10 79
+        damagebox -72 -5 -4 21 10 15
+    }
+}
+
+motion "character/demoniclancer/animation/paratrooper_ready_body.ani" schema 1 {
+    source "character/demoniclancer/animation/paratrooper_ready_body.ani"
+    source-sha256 "b80da3fea6ab8e851f5ed80a5c6f7784cc63e5f7fe83b41ff5ed6876b3882c43"
+    frame 0 {
+        time 10ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 46
+        offset -248px -331px
+        damagebox -35 -5 29 69 10 81
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 48
+        offset -266px -363px
+        damagebox -55 -5 69 75 10 83
+        event "offset" "assult usable" 39 0 17
+    }
+    frame 2 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 48
+        offset -281px -383px
+        damagebox -70 -5 89 75 10 83
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -296px -408px
+        damagebox -77 -5 76 44 10 123
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -277px -371px
+        damagebox -98 -5 78 111 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/paratrooper/01_ready/paratrooper_ready_dodge01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/paratrooper_shoot_body.ani" schema 1 {
+    source "character/demoniclancer/animation/paratrooper_shoot_body.ani"
+    source-sha256 "a89f4d4a44db75a7edaf71312113eab51c82d4123d8ff5179038347a8aea4559"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -281px -327px
+        rotation -0.2792526rad
+        hitbox -54 -19 -90 236 38 203
+        damagebox -50 -5 46 80 10 70
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/paratrooper/02_shoot/paratrooper_shoot_effect01.ani"
+        kind add
+        layer-id 10001
+    }
+}

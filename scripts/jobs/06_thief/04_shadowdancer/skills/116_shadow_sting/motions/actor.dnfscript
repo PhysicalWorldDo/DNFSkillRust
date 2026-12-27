@@ -1,0 +1,1674 @@
+namespace extension
+
+motion "character/thief/animation/shadowstingbody_attack.ani" schema 1 {
+    source "character/thief/animation/shadowstingbody_attack.ani"
+    source-sha256 "e97d0097aea640418baee06cd3f4aade30e551cc261b70a69cd1a8a165f26b7b"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -36 -5 -8 72 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        hitbox -31 -25 -20 187 50 126
+        damagebox -11 -5 -6 55 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        hitbox -46 -25 -24 214 50 133
+        damagebox 13 -5 -6 65 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+        damagebox -7 -5 -6 68 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -238px -327px
+        damagebox -7 -5 -6 68 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        damagebox -7 -5 -6 68 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -209px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbody_maina.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbody_mainb.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/shadowstingbody_startattack.ani" schema 1 {
+    source "character/thief/animation/shadowstingbody_startattack.ani"
+    source-sha256 "f9689ca023d95a0939e1a8e37e8a6f4906cf643d40908f75b93c3a00484f304b"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        hitbox -21 -25 -1 151 50 104
+        damagebox -1 -5 -4 53 10 100
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        hitbox -21 -25 -1 151 50 104
+        damagebox -15 -5 -6 59 10 104
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        hitbox -21 -25 -1 151 50 104
+        damagebox -15 -5 -6 59 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -15 -5 -6 59 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -15 -5 -6 59 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbody_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/shadowstingbodyfinalattack_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingbodyfinalattack_body.ani"
+    source-sha256 "ad8fbd8d8c50e7cc3d2494083f5beff1c854afa8ca4bf8599461f6a2f9a88c8d"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -238px -327px
+        hitbox -223 -40 -30 383 80 147
+        damagebox 8 -5 30 83 10 40
+        damagebox -32 -5 -8 80 10 38
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        hitbox -173 -40 0 317 80 120
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 15 -5 24 55 10 40
+        damagebox -25 -5 -8 80 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_back2.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_cblooda.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_chitlinea.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_chitlineb.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_cline.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/shadowstingbodyfinalstan_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingbodyfinalstan_body.ani"
+    source-sha256 "2a175a4f68db0440a52eae14234a59e5cbe98c516a6a5d0383267d75ccecf727"
+    frame 0 {
+        time 320ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -209px -327px
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 240
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -209px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+            field "option type" 2
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalstan_glow.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalstan_fast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/shadowstingbodyhideattack_end.ani" schema 1 {
+    source "character/thief/animation/shadowstingbodyhideattack_end.ani"
+    source-sha256 "45c9f6e52b68dc9166eb37cde5462644d9fc92395c5196c3d3e5828bd318cf47"
+    frame 0 {
+        time 500ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 60
+        offset -238px -327px
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+}
+
+motion "character/thief/animation/shadowstingbodyhideattack_first.ani" schema 1 {
+    source "character/thief/animation/shadowstingbodyhideattack_first.ani"
+    source-sha256 "3b05d031e5296f297a3f081c16f5106cfb761b28494108a1f12e5986f31036d6"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -238px -327px
+        hitbox -223 -40 -30 383 80 147
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        hitbox -173 -40 0 317 80 120
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+    }
+    frame 6 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_back2.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_cblooda.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_chitlinea.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_chitlineb.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingbodyfinalattack_cline.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/shadowstingbodyhideattack_wait.ani" schema 1 {
+    source "character/thief/animation/shadowstingbodyhideattack_wait.ani"
+    source-sha256 "45bb07f0c01bc094ea44a57715db9fb1c1b3c4ee901f950bf7089b66c52a5d1c"
+    frame 0 {
+        time 80ms
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack0.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack0.ani"
+    source-sha256 "ce8f94d8d0c8e228c509fb800d37d2aa32873d051f15ecfae9502cd1b2db5351"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -272px -328px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -88 -30 -6 156 80 136
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -272px -328px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -88 -30 -6 156 80 136
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -272px -328px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -88 -30 -6 156 80 136
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -272px -328px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -272px -328px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_00a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_00b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust0.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack1.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack1.ani"
+    source-sha256 "c0b41abf491b4a19643bc9357089bcaa4bf705a25328ee3d623a1dd527820bd1"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -75 -21 -5 196 70 128
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -75 -21 -5 196 70 128
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -75 -21 -5 196 70 128
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_01a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_01b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust1.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack2.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack2.ani"
+    source-sha256 "fbf221bac5128f6fa47f925a959577d7b5ffd092cd0a1536c99f1a08223f0d9b"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -248px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -72 -50 -10 222 70 100
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -252px -325px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -72 -50 -10 222 70 100
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -252px -325px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -72 -50 -10 222 70 100
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -252px -325px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -252px -325px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_02a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_02b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust2.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack3.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack3.ani"
+    source-sha256 "07ad1f936df299842f36d594e79edc8cfc1f013611f3ae9540a70650ffb017bc"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -48 -50 -5 185 80 100
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -48 -50 -5 185 80 100
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -48 -50 -5 185 80 100
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_03a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_03b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack4.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack4.ani"
+    source-sha256 "d4999c7769f5303c914c2c0a8fca24212e3b21c1635e476193b2149d40f8e4cb"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -66 -100 -2 176 90 201
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -66 -100 -2 176 90 201
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -66 -100 -2 176 90 201
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -327px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust4.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_04a.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_04b.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_bighita.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_bighitb.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_circlesmall.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_circle.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_effect02.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_effect01.ani"
+        kind add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_blooda.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_glow2.ani"
+        kind add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_glow1.ani"
+        kind add
+        layer-id 10012
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack5.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack5.ani"
+    source-sha256 "7266714f25326371591a70dc1ec3d54599b5624e17ba99c29885701f64b75f89"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -62 -50 -7 177 80 100
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -62 -50 -7 177 80 100
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -62 -50 -7 177 80 100
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_05a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_05b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_hitparticle.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust5.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/shadowstingshadow_attack6.ani" schema 1 {
+    source "character/thief/animation/shadowstingshadow_attack6.ani"
+    source-sha256 "79cf1b456f62c62b7662a11bbeffb3ca533349d1601cb63a1d57b201b69a0591"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -237px -327px
+        alpha 0.8
+        event "rgba" 74 74 74 204
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        alpha 1
+        event "rgba" 74 74 74 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -273px -323px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -61 -20 -10 145 70 132
+        event "offset" "PlayChainReactionFinishSound" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -273px -323px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -61 -20 -10 145 70 132
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -273px -323px
+        alpha 1
+        event "rgba" 74 74 74 255
+        hitbox -61 -20 -10 145 70 132
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -273px -323px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -273px -323px
+        alpha 0
+        event "rgba" 74 74 74 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_06a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_06b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/shadowstingshadow_shadowdust6.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingvpbackattackbody_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpbackattackbody_body.ani"
+    source-sha256 "04f1ef1b81bcb1ad06e9748c27e36c388c363f2067f6c32f35c5e9781ea9b677"
+    frame 0 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -228px -327px
+        hitbox -112 -30 -8 358 60 170
+        event "play sound" "R_SHADOW_STING_BACK_SWISH"
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        hitbox -112 -30 -8 358 60 170
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        hitbox -112 -30 -8 358 60 170
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        hitbox -112 -30 -8 358 60 170
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        hitbox -112 -30 -8 358 60 170
+    }
+    frame 5 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpbackattackbody_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/thief/animation/shadowstingvpdashattackbody_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpdashattackbody_body.ani"
+    source-sha256 "d61042aa1315b9d21593367248bac481da3e94c70a9e799c04aa105e6001dfc3"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -268px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -71 -30 -8 121 60 80
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -268px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -71 -30 -8 121 60 80
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -71 -30 -8 121 60 80
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -240px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -71 -30 -8 121 60 80
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 2000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -71 -30 -8 121 60 80
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpdashattackbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpdashattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/shadowstingvpfrontattackbody_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpfrontattackbody_body.ani"
+    source-sha256 "bad5984504af611b7918e28f3fbd2dfa096bb94fe4ce808eff54ccf2e47475be"
+    frame 0 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -248px -327px
+        hitbox -92 -30 -8 338 60 170
+        event "play sound" "R_SHADOW_STING_SWISH"
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -248px -327px
+        hitbox -92 -30 -8 338 60 170
+    }
+    frame 2 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -248px -327px
+        hitbox -92 -30 -8 338 60 170
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+        hitbox -92 -30 -8 338 60 170
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+    }
+    frame 5 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -248px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpfrontattackbody_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpfrontattackbody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpfrontattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpfrontattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpfrontattackbody_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/shadowstingvppullattackbody_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvppullattackbody_body.ani"
+    source-sha256 "a67c35fb7c024031345fba47ae4cca773911f9db83bbc99cc8c8122c7e28900d"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -228px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -324px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -409 -30 -10 459 60 142
+        event "offset" "PullTargets" 0 0 0
+        event "play sound" "R_SHADOW_STING_THROW"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -349px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -409 -30 -10 459 60 142
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -352px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -409 -30 -10 459 60 142
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -354px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -409 -30 -10 459 60 142
+    }
+    frame 6 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -354px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 85 85 85 255
+        hitbox -409 -30 -10 459 60 142
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -354px -327px
+        scale -1 1
+        alpha 0
+        event "rgba" 85 85 85 0
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+    }
+    frame 12 {
+        time 60ms
+    }
+    frame 13 {
+        time 60ms
+    }
+    frame 14 {
+        time 60ms
+    }
+    frame 15 {
+        time 60ms
+    }
+    frame 16 {
+        time 60ms
+    }
+    frame 17 {
+        time 60ms
+    }
+    frame 18 {
+        time 40ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvppullattackbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvppullattackbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvppullattackbody_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvppullattackbody_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvppullattackeffect_00.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/thief/animation/shadowstingvpstartbody_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpstartbody_body.ani"
+    source-sha256 "696da46b5957b75a0c6e2b40ff4a7a79c6225fd6b6880e9b63b7dd5a99470657"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        damagebox -12 -5 58 40 10 40
+        damagebox -32 -5 38 40 10 20
+        damagebox -32 -5 -6 20 10 44
+        damagebox 8 -5 -2 20 10 40
+        damagebox 28 -5 -6 11 10 24
+        damagebox -32 -5 58 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "ShootVPShadow" 0 0 0
+        event "play sound" "R_SHADOW_STING_DASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        damagebox -32 -5 18 40 10 80
+        damagebox -32 -5 -6 20 10 24
+        damagebox 8 -5 -2 30 10 20
+        damagebox 28 -5 -6 10 10 4
+        damagebox 8 -5 18 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        damagebox -32 -5 18 40 10 80
+        damagebox -32 -5 -6 20 10 24
+        damagebox 8 -5 -2 30 10 20
+        damagebox 28 -5 -6 10 10 4
+        damagebox 8 -5 18 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        damagebox -32 -5 18 40 10 80
+        damagebox -32 -5 -6 20 10 24
+        damagebox 8 -5 -2 30 10 20
+        damagebox 28 -5 -6 10 10 4
+        damagebox 8 -5 18 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 4 {
+        time 2000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        damagebox -32 -5 18 40 10 80
+        damagebox -32 -5 -6 20 10 24
+        damagebox 8 -5 -2 30 10 20
+        damagebox 28 -5 -6 10 10 4
+        damagebox 8 -5 18 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpstartbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpstartbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/shadowstingvpstartbodyend_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpstartbodyend_body.ani"
+    source-sha256 "c92d5f101047512756d496057f565dd7e2df0811aabd305b7be02ba70ce79dcc"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -248px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox -12 -5 58 40 10 40
+        damagebox -32 -5 38 40 10 20
+        damagebox -32 -5 -6 20 10 44
+        damagebox 8 -5 -2 20 10 40
+        damagebox 28 -5 -6 11 10 24
+        damagebox -32 -5 58 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SHADOW_STING_DISAPPEAR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpstartbodyend_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/shadowstingvpstartbodyshadowend_body.ani" schema 1 {
+    source "character/thief/animation/shadowstingvpstartbodyshadowend_body.ani"
+    source-sha256 "6183a83ac69653d19b0768861b09921aab65189e153967dcff84cb2781b6254f"
+    frame 0 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -248px -327px
+        alpha 0
+        event "rgba" 85 85 85 0
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+    }
+    frame 12 {
+        time 40ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpstartbodyshadowend_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shadowsting/vp/shadowstingvpstartbodyshadowend_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

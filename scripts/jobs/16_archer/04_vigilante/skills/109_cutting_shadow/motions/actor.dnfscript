@@ -1,0 +1,122 @@
+namespace extension
+
+motion "character/archer/animation/cuttingshadowend_monsterbody.ani" schema 1 {
+    source "character/archer/animation/cuttingshadowend_monsterbody.ani"
+    source-sha256 "063c6367128d95a2ca040a6c2a2ba54bdfd2f51b9e424464f9f07c26056d9612"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 55
+        offset -400px -436px
+        scale -1 1
+        damagebox -30 -5 0 57 10 66
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 55
+        offset -400px -436px
+        scale -1 1
+        damagebox -30 -5 0 57 10 66
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 56
+        offset -400px -436px
+        scale -1 1
+        damagebox -30 -5 0 78 10 54
+        event "offset" "hit Attack Success Enemies" 0 0 0
+        event "offset" "enable cancel" 29 0 -41
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 56
+        offset -400px -436px
+        scale -1 1
+        damagebox -30 -5 0 78 10 54
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cuttingshadow/cuttingshadowend_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/cuttingshadowfail_monsterbody.ani" schema 1 {
+    source "character/archer/animation/cuttingshadowfail_monsterbody.ani"
+    source-sha256 "7d43a5ec93e75f477738b2f2d8cd0f670894d697028346dbe12fc3aa95a0072d"
+    frame 0 {
+        time 20ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -474px -436px
+        damagebox -124 -5 34 86 10 29
+        event "offset" "enable cancel" 3 0 -15
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -403px -436px
+        damagebox -62 -5 0 82 10 45
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -399px -436px
+        damagebox -62 -5 0 82 10 45
+    }
+}
+
+motion "character/archer/animation/cuttingshadowmove_monsterbody.ani" schema 1 {
+    source "character/archer/animation/cuttingshadowmove_monsterbody.ani"
+    source-sha256 "bda5b2c52aab5cde2fa78d0912bb2209e6704f4a9a8ff505fc514aff8f22c146"
+    frame 0 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CUTTINGSHADOW"
+        event "offset" "enable preinput" -51 0 34
+    }
+}
+
+motion "character/archer/animation/cuttingshadowstart_monsterbody.ani" schema 1 {
+    source "character/archer/animation/cuttingshadowstart_monsterbody.ani"
+    source-sha256 "7227bd2377689c358eac51b6b55d90d2255e04cfcd87029958e205450023169f"
+    frame 0 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -400px -436px
+        damagebox -62 -5 0 82 10 45
+        event "offset" "create search object" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -62 -5 0 82 10 45
+        event "offset" "create start Effect" 0 0 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -62 -5 0 82 10 45
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -400px -436px
+        damagebox -62 -5 0 82 10 45
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_CUTTING_SHADOW"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cuttingshadow/cuttingshadowstart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

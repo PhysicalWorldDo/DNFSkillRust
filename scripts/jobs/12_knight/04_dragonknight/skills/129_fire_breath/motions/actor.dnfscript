@@ -1,0 +1,62 @@
+namespace extension
+
+motion "character/knight/animation/firebreath_body.ani" schema 1 {
+    source "character/knight/animation/firebreath_body.ani"
+    source-sha256 "3633398ebcba38dca1317239c13cbbff11ec31de96d02ab728d9bb6d21b979a5"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -249px -382px
+        damagebox -25 -5 -4 63 10 87
+        event "play sound" "R_KN_FIRE_BREATH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 158
+        offset -249px -382px
+        damagebox -25 -5 -5 63 10 77
+        event "play sound" "FIRE_BREATH"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 159
+        offset -249px -382px
+        damagebox -27 -5 -5 76 10 77
+        event "offset" "createFireBreath" 60 1 56
+        event "offset" "EnableDragonSmash" 60 0 30
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 160
+        offset -249px -382px
+        damagebox -26 -5 -5 77 10 78
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 161
+        offset -249px -382px
+        damagebox -26 -5 -5 78 10 78
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 162
+        offset -249px -382px
+        damagebox -26 -5 -5 78 10 78
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/firebreath/firebreath_bodyglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/firebreath/firebreath_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

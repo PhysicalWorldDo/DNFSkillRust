@@ -1,0 +1,92 @@
+namespace extension
+
+motion "character/swordman/dsanimation/darkcross1.ani" schema 1 {
+    source "character/swordman/dsanimation/darkcross1.ani"
+    source-sha256 "2d64c13efbbe2c2829b4abd4e71cb652c5074ab6e8f5d5887909210bbee7efc1"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 7
+        offset -232px -333px
+        damagebox 0 -5 0 47 10 87
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 7
+        offset -232px -333px
+        damagebox 0 -5 0 47 10 87
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 8
+        offset -232px -333px
+        hitbox 16 -20 41 138 38 45
+        damagebox -1 -5 0 48 10 87
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 9
+        offset -239px -333px
+        hitbox -70 -10 24 139 41 50
+        damagebox -22 -5 0 45 10 92
+        event "offset" "Cancel DarkKnight Combo" -92 0 44
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 10
+        offset -239px -333px
+        hitbox -129 -10 39 181 41 51
+        damagebox -26 -5 0 47 10 94
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 11
+        offset -239px -333px
+        hitbox -127 -5 43 154 41 37
+        damagebox -26 -5 0 47 10 94
+    }
+}
+
+motion "character/swordman/dsanimation/darkcross2.ani" schema 1 {
+    source "character/swordman/dsanimation/darkcross2.ani"
+    source-sha256 "8e07a7e0304ad8ca1eb9d58108dcfbc17a958a82ff63ac00560006bf2c8d8341"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+        damagebox -4 -5 0 42 10 86
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 119
+        offset -215px -333px
+        hitbox -1 -22 20 103 49 135
+        damagebox -7 -5 0 42 10 102
+        event "set flag" 1
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 120
+        offset -215px -333px
+        damagebox -11 -5 0 40 10 106
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -215px -333px
+        damagebox -11 -5 0 40 10 106
+    }
+    frame 4 {
+        time 230ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -215px -333px
+        damagebox -11 -5 0 40 10 106
+        event "offset" "Create Cross" 54 0 84
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -215px -333px
+        damagebox -11 -5 0 40 10 106
+        event "set flag" 65534
+    }
+}

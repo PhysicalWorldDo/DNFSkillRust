@@ -1,0 +1,339 @@
+namespace extension
+
+motion "character/mage/animation/doubleswing1.ani" schema 1 {
+    source "character/mage/animation/doubleswing1.ani"
+    source-sha256 "974047b6c6bdba99a94af8b189f8164984e508cc30f5cc5a2455ef5f00ab98e6"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 22
+        offset -246px -380px
+        damagebox -9 -5 2 24 10 85
+        event "play sound" "WZ_DOUBLE_SWING_01"
+        event "play sound" "FCHASER_COM"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 23
+        offset -246px -380px
+        damagebox -9 -5 2 24 10 85
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -246px -400px
+        hitbox 3 -25 -12 130 50 207
+        damagebox -9 -5 2 35 10 85
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -246px -400px
+        hitbox 3 -25 -12 130 50 207
+        damagebox -9 -5 2 40 10 85
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -245px -400px
+        hitbox 3 -25 -12 130 50 207
+        damagebox -9 -5 2 40 10 85
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -246px -400px
+        hitbox 3 -25 -12 130 50 207
+        damagebox -9 -5 2 40 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/double_swing1_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/doubleswing2.ani" schema 1 {
+    source "character/mage/animation/doubleswing2.ani"
+    source-sha256 "959e7a93bf407f8150472a1a8f102a3a008fd3e807f0d5510858fb38853a6aef"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 22
+        offset -246px -380px
+        damagebox -21 -5 2 36 10 85
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_DOUBLE_SWING_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -246px -420px
+        damagebox -9 -5 42 49 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -350px -340px
+        rotation -1.570796rad
+        damagebox -15 -5 42 46 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 120
+        offset -246px -420px
+        damagebox -16 -5 35 42 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHASER_FIRE_EXP"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -245px -420px
+        hitbox -1 -25 -12 169 50 221
+        damagebox -9 -5 42 53 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -246px -420px
+        hitbox -1 -25 -12 169 50 221
+        damagebox -9 -5 42 51 10 85
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "offset" "NiuCancel" 60 0 60
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -245px -420px
+        damagebox -9 -5 42 53 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 93
+        offset -246px -420px
+        damagebox -9 -5 42 51 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/double_swing2_spin_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/double_swing2_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/precencia/doubleswing1.ani" schema 1 {
+    source "character/mage/animation/precencia/doubleswing1.ani"
+    source-sha256 "5f99404cb5f6d6a6be637746d6b90e0c43f8468a02ac590ddebc297111917f63"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 34
+        offset -343px -438px
+        damagebox -10 -5 43 65 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 34
+        offset -343px -472px
+        damagebox -10 -5 77 65 10 113
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 35
+        offset -343px -472px
+        damagebox -10 -5 97 65 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 36
+        offset -343px -472px
+        hitbox -61 -30 -1 279 60 361
+        damagebox 5 -5 107 55 10 97
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_PRECENCIA_DOUBLESWING_1"
+        event "play sound" "PRECENCIA_DOUBLESWING_1"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 36
+        offset -343px -472px
+        hitbox -61 -30 -1 279 60 361
+        damagebox 5 -5 107 55 10 97
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 36
+        offset -343px -472px
+        hitbox -61 -30 -1 279 60 361
+        damagebox 5 -5 107 55 10 97
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 36
+        offset -343px -472px
+        damagebox 5 -5 107 55 10 97
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing1_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing1_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing1_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing1_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/precencia/doubleswing2.ani" schema 1 {
+    source "character/mage/animation/precencia/doubleswing2.ani"
+    source-sha256 "545eb51bbbca3f21935248d426abf454093931aac6b02e011eef584d22a122bb"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 38
+        offset -439px -385px
+        rotation -1.047197rad
+        damagebox -49 -5 57 111 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 34
+        offset -335px -454px
+        rotation 0.1745329rad
+        damagebox -32 -5 82 72 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 35
+        offset -344px -454px
+        damagebox -16 -5 74 72 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 92
+        offset -327px -458px
+        hitbox -66 -30 -80 309 60 440
+        damagebox -13 -5 42 63 10 121
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_PRECENCIA_DOUBLESWING_2"
+        event "play sound" "PRECENCIA_DOUBLESWING_2"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 93
+        offset -327px -458px
+        hitbox -66 -30 -80 309 60 440
+        damagebox -13 -5 42 63 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 93
+        offset -327px -458px
+        hitbox -66 -30 -80 309 60 440
+        damagebox -13 -5 42 63 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/Exticion/AwakeBody_battlemage_0000.img" 93
+        offset -327px -458px
+        damagebox -13 -5 42 63 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing2_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing2_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing2_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing2_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/doubleswing/doubleswing2_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

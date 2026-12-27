@@ -1,0 +1,1151 @@
+namespace extension
+
+motion "character/mage/atanimation/finaltempest_finish_body.ani" schema 1 {
+    source "character/mage/atanimation/finaltempest_finish_body.ani"
+    source-sha256 "34bfb65ae2e77bc7bf3d1b2b8c053dda6b3c312291d8a8a0a66f6fff8e1c3464"
+    frame 0 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 99
+        offset -248px -378px
+        hitbox -66 -80 -84 350 160 350
+        event "flash" {
+            field "in time" 0
+            field "stay time" 150
+            field "out time" 500
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 100
+        offset -248px -378px
+        hitbox -66 -80 -84 350 160 350
+    }
+    frame 2 {
+        time 500ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -248px -378px
+        hitbox -66 -80 -84 350 160 350
+    }
+    frame 3 {
+        time 520ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -248px -378px
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -248px -378px
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -248px -378px
+        hitbox -66 -80 -84 350 160 350
+        event "play sound" "VORTEX_EXP"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 0
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 250
+            field "power" 6
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 155
+        offset -248px -378px
+        hitbox -66 -80 -84 350 160 350
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 400
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "ReleaseHold" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_finish_bgeffect.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_finish_fe.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/atanimation/finaltempest_stepa_body.ani" schema 1 {
+    source "character/mage/atanimation/finaltempest_stepa_body.ani"
+    source-sha256 "2127cbf9e8062b47112ff27aabfa6d6749acdf442549197104bf5cab052cbdcb"
+    frame 0 {
+        time 700ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        hitbox -921 -200 -541 1824 400 1255
+        event "flash" {
+            field "in time" 10
+            field "stay time" 700
+            field "out time" 500
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "SONICMOVE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "set flag" 100
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "set flag" 200
+    }
+    frame 10 {
+        time 700ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "offset" "FindAndMove" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind11.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind10.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_particlestone02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_cloud04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_cloud05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind09.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind08.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_particlestone01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind04.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind03.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind07.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_wind05.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dash04.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dash05.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dash01.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dash02.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dash03.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dashsmoke.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_glow.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dashwind03.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_crack.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dashwind01.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepa_dashwind02.ani"
+        kind create-draw-only-cover-object
+        args 0 0 0
+    }
+}
+
+motion "character/mage/atanimation/finaltempest_stepb_dashwind23.ani" schema 1 {
+    source "character/mage/atanimation/finaltempest_stepb_dashwind23.ani"
+    source-sha256 "8a3211d983016de185a6964d70afd6865c1a191311fd9c053ac6d68501b2627d"
+    frame 0 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 1 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 2 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 3 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 4 {
+        time 60ms
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 5 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 7 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 8 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+    }
+    frame 12 {
+        time 60ms
+    }
+    frame 13 {
+        time 60ms
+    }
+    frame 14 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 15 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 16 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 17 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 18 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 19 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 20 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 21 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 22 {
+        time 60ms
+    }
+    frame 23 {
+        time 60ms
+    }
+    frame 24 {
+        time 60ms
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 25 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 26 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 27 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 28 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 29 {
+        time 60ms
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 30 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 31 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 32 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 33 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 34 {
+        time 60ms
+        event "play sound" "R_FINALTEMPEST_MOVE"
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 35 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 36 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 37 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 38 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 39 {
+        time 60ms
+    }
+    frame 40 {
+        time 60ms
+    }
+    frame 41 {
+        time 60ms
+        event "play sound" "R_FINALTEMPEST_MOVE"
+        event "offset" "ResetHitObjectList" 0 0 0
+    }
+    frame 42 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 43 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 44 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+    }
+    frame 45 {
+        time 60ms
+        hitbox -921 -200 -541 1824 400 1255
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 46 {
+        time 60ms
+    }
+    frame 47 {
+        time 60ms
+    }
+    frame 48 {
+        time 60ms
+    }
+    frame 49 {
+        time 60ms
+    }
+    frame 50 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 0
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+        event "play sound" "R_FINALTEMPEST_MOVE"
+    }
+    frame 51 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 1
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 52 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 2
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 53 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 3
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 54 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 4
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 55 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 5
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 56 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 6
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 57 {
+        time 100ms
+        image "Character/Mage/Effect/ATFinalTempest/DashWind06.img" 7
+        offset -802px -297px
+        scale -1 -0.6
+        alpha 0.8
+        event "rgba" 125 125 125 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 58 {
+        time 100ms
+    }
+    frame 59 {
+        time 100ms
+    }
+    frame 60 {
+        time 100ms
+    }
+    frame 61 {
+        time 0ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind18.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind17.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind16.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer3" {
+        order 3
+        start-frame 45
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind14.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer4" {
+        order 4
+        start-frame 14
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind07.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer5" {
+        order 5
+        start-frame 14
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind19.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind04.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind08.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind21.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 24
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind09.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer10" {
+        order 10
+        start-frame 27
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind10.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer11" {
+        order 11
+        start-frame 34
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind11.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer12" {
+        order 12
+        start-frame 18
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind05.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer13" {
+        order 13
+        start-frame 41
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind12.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer14" {
+        order 14
+        start-frame 50
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind15.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_a01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_a02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer17" {
+        order 17
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_a03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer18" {
+        order 18
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer19" {
+        order 19
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer20" {
+        order 20
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b03.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer21" {
+        order 21
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer22" {
+        order 22
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b04.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer23" {
+        order 23
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b06.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer24" {
+        order 24
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b05.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer25" {
+        order 25
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_b07.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer26" {
+        order 26
+        start-frame 14
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_c01.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer27" {
+        order 27
+        start-frame 14
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_c02.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer28" {
+        order 28
+        start-frame 15
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_c03.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer29" {
+        order 29
+        start-frame 18
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_d01.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer30" {
+        order 30
+        start-frame 19
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_d02.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer31" {
+        order 31
+        start-frame 18
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_d03.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer32" {
+        order 32
+        start-frame 24
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_e01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer33" {
+        order 33
+        start-frame 24
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_e02.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer34" {
+        order 34
+        start-frame 25
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_e03.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer35" {
+        order 35
+        start-frame 28
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f01.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer36" {
+        order 36
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f02.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer37" {
+        order 37
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f03.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer38" {
+        order 38
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f04.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer39" {
+        order 39
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f05.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer40" {
+        order 40
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f07.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer41" {
+        order 41
+        start-frame 28
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f06.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer42" {
+        order 42
+        start-frame 30
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_f08.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer43" {
+        order 43
+        start-frame 34
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_g01.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer44" {
+        order 44
+        start-frame 34
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_g02.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer45" {
+        order 45
+        start-frame 35
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_g03.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer46" {
+        order 46
+        start-frame 41
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_h01.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer47" {
+        order 47
+        start-frame 42
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_h02.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+    layer "layer48" {
+        order 48
+        start-frame 41
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_h03.ani"
+        kind none-effect-add
+        layer-id 10034
+    }
+    layer "layer49" {
+        order 49
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind01.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+    layer "layer50" {
+        order 50
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind20.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+    layer "layer51" {
+        order 51
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind02.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+    layer "layer52" {
+        order 52
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind06.ani"
+        kind create-draw-only-cover-object
+        args 0 0 0
+    }
+    layer "layer53" {
+        order 53
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind22.ani"
+        kind create-draw-only-cover-object
+        args 0 0 0
+    }
+    layer "layer54" {
+        order 54
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfinaltempest/finaltempest_stepb_dashwind13.ani"
+        kind create-draw-only-cover-object
+        args 0 0 0
+    }
+}

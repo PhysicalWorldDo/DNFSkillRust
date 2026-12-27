@@ -1,0 +1,178 @@
+namespace extension
+
+motion "character/fighter/animation/legsuplex_body.ani" schema 1 {
+    source "character/fighter/animation/legsuplex_body.ani"
+    source-sha256 "2f1134e9b0c841c98132f322b865798fa8fc465939d337ae62244b5d81070c26"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 49
+        offset -248px -380px
+        event "play sound" "FT_GO_AIRSTEINER"
+        event "play sound" "LEG_SUPLEX_KICK"
+        event "set flag" 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 113
+        offset -274px -331px
+        rotation -1.570796rad
+        event "play sound" "LEG_SUPLEX_SWISH"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 102
+        offset -285px -354px
+        rotation -1.570796rad
+        event "set flag" 2
+    }
+    frame 3 {
+        time 8000ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 102
+        offset -248px -380px
+        event "set flag" 3
+        event "offset" "Apply Speed Line Effect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplex_08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/fighter/animation/legsuplexgrabcannon_body.ani" schema 1 {
+    source "character/fighter/animation/legsuplexgrabcannon_body.ani"
+    source-sha256 "c63ad0eba67906a78680b895a4a1286a99b99a8a94c525fd5396e5939e4a29d1"
+    frame 0 {
+        time 220ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -248px -380px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LEG_SUPLEX_KICK"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -248px -380px
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 115
+        offset -248px -380px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FT_FIN_AIRSTEINER"
+        event "play sound" "LEG_SUPLEX_EXP_GRAB_CANNON"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "Create Grab Cannon" 34 0 0
+        event "offset" "cancelable" 1 0 0
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -248px -380px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplexgrabcannon_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplexgrabcannon_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplexgrabcannon_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/fighter/animation/legsuplextry_body.ani" schema 1 {
+    source "character/fighter/animation/legsuplextry_body.ani"
+    source-sha256 "814d4c1ec7048b647a05278401d28003d52a88b5f8641cd10e3bbb67d9572483"
+    frame 0 {
+        time 560ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body0000.img" 114
+        offset -248px -380px
+        hitbox -45 -25 -20 90 50 107
+        damagebox -26 -5 33 44 10 52
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/legsuplex/legsuplextry_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

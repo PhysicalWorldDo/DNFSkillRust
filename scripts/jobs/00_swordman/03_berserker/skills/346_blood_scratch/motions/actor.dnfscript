@@ -1,0 +1,156 @@
+namespace legacy
+
+motion "character/swordman/animation/bloodscratcha_body.ani" schema 1 {
+    source "character/swordman/animation/bloodscratcha_body.ani"
+    source-sha256 "6f63f36e7ecd8d21c95ede019776e381760cdb56469028b5e2be7ec9895f59a0"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 113
+        offset -232px -333px
+        damagebox -13 -5 -5 58 10 91
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 114
+        offset -232px -333px
+        hitbox -100 -30 0 300 60 200
+        damagebox -7 -5 -5 65 10 71
+        event "play sound" "R_BLOOD_SCRATCH"
+        event "play sound" "SM_BLOOD_SCRATCH_01"
+        event "offset" "Start Attack A" 0 0 0
+        event "offset" "Create Effect A" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -232px -333px
+        hitbox -100 -30 0 300 60 200
+        damagebox -11 -5 -5 59 10 72
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -232px -333px
+        hitbox -100 -30 0 300 60 200
+        damagebox -8 -5 -5 56 10 72
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -232px -333px
+        hitbox -100 -30 0 300 60 200
+        damagebox -7 -5 -5 55 10 72
+        event "offset" "Start Input" 0 0 0
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -232px -333px
+        damagebox -7 -5 -5 55 10 72
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -232px -333px
+        damagebox -8 -5 -5 55 10 73
+        event "offset" "Stop Move" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodscratch/bloodscratcha_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodscratch/bloodscratcha_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/bloodscratchb_body.ani" schema 1 {
+    source "character/swordman/animation/bloodscratchb_body.ani"
+    source-sha256 "5070062f38ecf6d1d808d1ebe1a8c61f123dc014a0960baa5d93c0ec0fa109d1"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 150
+        offset -282px -333px
+        rotation 0.2617993rad
+        damagebox 4 -5 -5 45 10 108
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 150
+        offset -282px -333px
+        rotation 0.2617993rad
+        damagebox 4 -5 -5 45 10 108
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 150
+        offset -282px -333px
+        rotation 0.2617993rad
+        damagebox 4 -5 -5 45 10 108
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 154
+        offset -282px -333px
+        hitbox -100 -50 0 300 100 200
+        damagebox 18 -5 -7 65 10 61
+        event "play sound" "R_BLOOD_SCRATCH"
+        event "play sound" "R_SM_BLOOD_SCRATCH"
+        event "offset" "Start Attack B" 0 0 0
+        event "offset" "Create Effect B" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 155
+        offset -282px -333px
+        hitbox -100 -50 0 300 100 200
+        damagebox 18 -5 -7 67 10 63
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 156
+        offset -282px -333px
+        hitbox -100 -50 0 300 100 200
+        damagebox 18 -5 -7 68 10 63
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 156
+        offset -282px -333px
+        hitbox -100 -50 0 300 100 200
+        damagebox 18 -5 -7 68 10 63
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 156
+        offset -282px -333px
+        damagebox 18 -5 -7 68 10 63
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodscratch/bloodscratchb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/bloodscratch/bloodscratchb_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

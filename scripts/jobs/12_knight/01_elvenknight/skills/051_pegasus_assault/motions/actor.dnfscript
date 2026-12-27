@@ -1,0 +1,559 @@
+namespace extension
+
+motion "character/knight/animation/chargeattack_body.ani" schema 1 {
+    source "character/knight/animation/chargeattack_body.ani"
+    source-sha256 "2f12302da7a8c4d92886768638c24a803e20325afc270d9126fc67cb194fc8c2"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 42
+        offset -257px -373px
+        event "play sound" "KN_PEGASUS_02"
+        event "play sound" "PEGASUS_EXP"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_06.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartc_eff_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/knight/animation/chargeexplotion_body.ani" schema 1 {
+    source "character/knight/animation/chargeexplotion_body.ani"
+    source-sha256 "086df30249bce4e0af68ccc00a7b02dfe394dc2ecf71ab6c3cf9d7174c205517"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 20
+            field "stay time" 220
+            field "out time" 240
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 1000ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/chargejump_body.ani" schema 1 {
+    source "character/knight/animation/chargejump_body.ani"
+    source-sha256 "93fb3a8a42d3e4f30b074b3c527813e3c33bfd1c7eb34082f3d968bf2a86aea3"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 101
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 102
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 104
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -249px -389px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -249px -386px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -249px -385px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transbodyeff_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transbodyeff_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transbodyeff_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transeff_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transeff_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargejump_transbodyeff_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/knight/animation/chargeriding_body.ani" schema 1 {
+    source "character/knight/animation/chargeriding_body.ani"
+    source-sha256 "dcf45c4884eb69f4c456f4b6ebeea981792ef506029e8a52c2f4ad44cac0fc4a"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 20
+        offset -218px -347px
+        event "flash" {
+            field "in time" 160
+            field "stay time" 160
+            field "out time" 400
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 20
+        offset -216px -349px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 20
+        offset -214px -351px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 20
+        offset -213px -352px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 20
+        offset -212px -353px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_04.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_01.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transeff_04.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeriding_transbodyeff_00.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+}
+
+motion "character/knight/animation/chargeridingrotate_body.ani" schema 1 {
+    source "character/knight/animation/chargeridingrotate_body.ani"
+    source-sha256 "578b302d8894cf80e1a8c4b52366870c61bc649162e529f1a0964b4d34512d4b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 21
+        offset -230px -321px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Riding/Riding_b.img" 22
+        offset -229px -323px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_06.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/charge/chargepartb_eff_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/knight/animation/chargeswing_body.ani" schema 1 {
+    source "character/knight/animation/chargeswing_body.ani"
+    source-sha256 "09ad956d24789e7204e7aa13c1a108e5db37b3167578a182cabf4f8ac6d260ce"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 66
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_PEGASUS_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 67
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 69
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 70
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PEGASUS_SWISH"
+        event "offset" "create horizontal wave" 70 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 85
+        offset -293px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 91
+        offset -294px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PEGASUS_STAB"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -251px -382px
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 20
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 98
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 99
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 100
+        offset -249px -382px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_smoke_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_transbodyeff_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_transbodyeff_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_transeff_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_transeff_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/charge/chargeswing_transbodyeff_00.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

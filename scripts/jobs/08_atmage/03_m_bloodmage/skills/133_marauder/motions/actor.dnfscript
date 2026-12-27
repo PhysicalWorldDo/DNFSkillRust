@@ -1,0 +1,399 @@
+namespace extension
+
+motion "character/mage/atanimation/marauderappearfront_body.ani" schema 1 {
+    source "character/mage/atanimation/marauderappearfront_body.ani"
+    source-sha256 "92b93b1831980f596ea44ed2ef86ca172985342e408130ff6c1ca3cd5912341a"
+    frame 0 {
+        time 40ms
+        hitbox -376 -125 0 752 250 428
+        event "play sound" "MARAUDER_DROP"
+    }
+    frame 1 {
+        time 40ms
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 2 {
+        time 40ms
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 3 {
+        time 40ms
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+}
+
+motion "character/mage/atanimation/maraudercharge_body.ani" schema 1 {
+    source "character/mage/atanimation/maraudercharge_body.ani"
+    source-sha256 "a6944392a19979928f038e89dcf194a35b814b88e904633f2837ee6cb912a4ff"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -259px -378px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -259px -378px
+        event "play sound" "MARAUDER_CAST"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 400
+            field "out time" 100
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -259px -378px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -259px -378px
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/atanimation/maraudercharge_body.ani_hitbottom_03.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/atanimation/maraudercharge_body.ani_hitbottom_02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/atanimation/maraudercharge_body.ani_hitbottom_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/mage/atanimation/maraudercharge_body.ani_hitbottom_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/mage/atanimation/maraudercharge_body.ani_hitbottom_00.ani" schema 1 {
+    source "character/mage/atanimation/maraudercharge_body.ani_hitbottom_00.ani"
+    source-sha256 "97dd42050f376976dd8abc12a52c39aeef9000e0b5fc8893f20236233432ba2f"
+    frame 0 {
+        time 180ms
+        image "Common/CommonEffect/Wave/Wave02.img" 1
+        offset -250px -250px
+        scale 1.92 0.5759
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 73ms
+        image "Common/CommonEffect/Wave/Wave02.img" 1
+        offset -250px -250px
+        scale 0.768 0.2304
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    frame 2 {
+        time 0ms
+    }
+}
+
+motion "character/mage/atanimation/maraudercharge_body.ani_hitbottom_01.ani" schema 1 {
+    source "character/mage/atanimation/maraudercharge_body.ani_hitbottom_01.ani"
+    source-sha256 "c6f220ae075f186b3e7c88c9478c794f728ea8a609aad87de61ac6f488eea4a5"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 4
+        offset -287px -97px
+        scale 0.96 0.96
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 54ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 4
+        offset -287px -97px
+        scale 0.384 0.384
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 0ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 4
+        offset -287px -97px
+        scale 0.3072 0.3072
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 0ms
+    }
+}
+
+motion "character/mage/atanimation/maraudercharge_body.ani_hitbottom_02.ani" schema 1 {
+    source "character/mage/atanimation/maraudercharge_body.ani_hitbottom_02.ani"
+    source-sha256 "6f494c19762ed94ae41a2aac7fe47c5694cafa7268289e68dcff35e19fac9fa2"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 1
+        offset -287px -97px
+        scale 0.96 0.96
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 54ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 1
+        offset -287px -97px
+        scale 0.384 0.384
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 0ms
+        image "Character/Mage/Effect/ATMarauder/FloorShock.img" 1
+        offset -287px -97px
+        scale 0.3072 0.3072
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 0ms
+    }
+}
+
+motion "character/mage/atanimation/maraudercharge_body.ani_hitbottom_03.ani" schema 1 {
+    source "character/mage/atanimation/maraudercharge_body.ani_hitbottom_03.ani"
+    source-sha256 "0f5aa1ad97d456c8f4ac3734b07648914b89bd20b8eb63fabef282212fc6b120"
+    frame 0 {
+        time 180ms
+        image "Common/CommonEffect/Wave/Wave06.img" 0
+        offset -250px -250px
+        scale 0.96 0.96
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 73ms
+        image "Common/CommonEffect/Wave/Wave06.img" 0
+        offset -250px -250px
+        scale 0.4608 0.4608
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    frame 2 {
+        time 0ms
+    }
+}
+
+motion "character/mage/atanimation/marauderendattack_body.ani" schema 1 {
+    source "character/mage/atanimation/marauderendattack_body.ani"
+    source-sha256 "8d11728d44e3ee95fb6df10e20eb6e7ee7a36d804c3a888c74d7487c55cd422d"
+    frame 0 {
+        time 20ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+        event "play sound" "MARAUDER_TRANS"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 151
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+        event "play sound" "MW_MARAUDER"
+        event "play sound" "MARAUDER_EXP"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "EnableCancel" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 152
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+        event "set flag" 2
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 153
+        offset -243px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atmarauder/marauderendattack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/atanimation/marauderstart_air_body.ani" schema 1 {
+    source "character/mage/atanimation/marauderstart_air_body.ani"
+    source-sha256 "78a31ea9d231a6f6ad00c62ba351074c80c0e31b5dd0523496b9a704352f56f5"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -251px -384px
+        alpha 1
+        event "rgba" 119 119 119 255
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -250px -384px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+}
+
+motion "character/mage/atanimation/marauderstartmove_body.ani" schema 1 {
+    source "character/mage/atanimation/marauderstartmove_body.ani"
+    source-sha256 "af8cdaba6ea8dd586f506708f5fe00f0e8dceeb783abe8c25079bfa8085ba974"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 68
+        offset -259px -378px
+        event "play sound" "MARAUDER_JUMP"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 69
+        offset -259px -378px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -259px -378px
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 70
+        offset -259px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atmarauder/start/startmovefront_19.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/atanimation/marauderstaystart_body.ani" schema 1 {
+    source "character/mage/atanimation/marauderstaystart_body.ani"
+    source-sha256 "b9dac50b546dee5f75bd05cdfc68c73a0af97086125bc90cc6d18f8a9332697c"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 148
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+        event "play sound" "MARAUDER_DROP"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 149
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 150
+        offset -243px -378px
+        hitbox -376 -125 0 752 250 428
+    }
+}

@@ -1,0 +1,111 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/silverstream/hiteffectball.ani" schema 1 {
+    source "passiveobject/character/thief/animation/silverstream/hiteffectball.ani"
+    source-sha256 "3abd50fa95467d74e9bbefc35ccbdf07e9ca73c9b6a5f9c5986f336760c58be7"
+    frame 0 {
+        time 150ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitBallDodge.img" 0
+        offset -2px -84px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitBallDodge.img" 0
+        offset -2px -84px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitBallDodge.img" 0
+        offset -2px -84px
+        scale 1.1 1.1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/silverstream/hiteffectspark.ani" schema 1 {
+    source "passiveobject/character/thief/animation/silverstream/hiteffectspark.ani"
+    source-sha256 "69cf9657588f1b4a33ffdd12c7c623dbb36142dc63f8e3eaed7fa6f31c027348"
+    frame 0 {
+        time 150ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitSparkDodge.img" 0
+        offset -163px -167px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitSparkDodge.img" 0
+        offset -163px -167px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitSparkDodge.img" 1
+        offset -163px -167px
+        scale 1.1 1.1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitSparkDodge.img" 2
+        offset -163px -167px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitSparkDodge.img" 3
+        offset -163px -167px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/silverstream/hiteffectball.ani"
+        kind add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/silverstream/hiteffectwave.ani"
+        kind add
+        layer-id -10010
+    }
+}
+
+motion "passiveobject/character/thief/animation/silverstream/hiteffectwave.ani" schema 1 {
+    source "passiveobject/character/thief/animation/silverstream/hiteffectwave.ani"
+    source-sha256 "a22283dc351b63d35229cb5028fc52926d0e94d5334ce4efbe89e208403f2007"
+    frame 0 {
+        time 150ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitWaveNormal.img" 0
+        offset -83px -122px
+        scale 1.1 1.1
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitWaveNormal.img" 0
+        offset -83px -122px
+        scale 1.1 1.1
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/SilverStream/IllusionHitWaveNormal.img" 0
+        offset -83px -122px
+        scale 1.1 1.1
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}

@@ -1,0 +1,62 @@
+namespace extension
+
+motion "character/mage/animation/crystalofovermind_summon_body.ani" schema 1 {
+    source "character/mage/animation/crystalofovermind_summon_body.ani"
+    source-sha256 "81a2ab6503ee298899fcf57f4231856d34b8146c0c45294f7fbcc54f49712bd4"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 58
+        offset -248px -378px
+        damagebox -23 -5 33 29 10 47
+        event "offset" "create Crystal" 300 0 60
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 59
+        offset -248px -378px
+        damagebox -30 -5 34 29 10 47
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 60
+        offset -248px -378px
+        damagebox -30 -5 32 29 10 47
+    }
+    frame 3 {
+        time 500ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 61
+        offset -248px -378px
+        damagebox -34 -5 33 29 10 47
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/crystalofovermind/crystalofovermind_summon_body_front.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/mage/animation/crystalofovermind_vp_body.ani" schema 1 {
+    source "character/mage/animation/crystalofovermind_vp_body.ani"
+    source-sha256 "b8034a97cdd2b21579ef88354203d0d0aa22c780538ec4fb362840c6f0d2bdbe"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+}

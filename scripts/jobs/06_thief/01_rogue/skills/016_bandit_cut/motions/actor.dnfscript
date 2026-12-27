@@ -1,0 +1,158 @@
+namespace extension
+
+motion "character/thief/animation/slantcut.ani" schema 1 {
+    source "character/thief/animation/slantcut.ani"
+    source-sha256 "01f5c834cf21de2e6a996f65ab4395f5e485711c62ff7d956e45fb56b3007a07"
+    frame 0 {
+        time 220ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+        damagebox -39 -9 0 43 16 104
+        event "offset" "Enable To Input Hitend Skill" 21 0 25
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 86
+        offset -238px -327px
+        damagebox -2 -5 0 29 10 95
+        event "play sound" "BENDYCUT_SWORD"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        hitbox 0 -20 8 200 40 112
+        damagebox 14 -5 -1 50 10 75
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -238px -327px
+        hitbox 0 -20 8 200 40 112
+        damagebox 23 -5 -1 42 10 80
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+        damagebox 23 -5 -1 40 10 76
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+        damagebox 23 -5 -1 43 10 78
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/slantcut.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/slantcutlbkick.ani" schema 1 {
+    source "character/thief/animation/slantcutlbkick.ani"
+    source-sha256 "1fbdea4d732b8757961a4ba685151a912075fdcac66d3c9fd7aefc1b3a202a5e"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+        damagebox -19 -9 3 43 16 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DOUBLEP_KICK"
+        event "offset" "hitend start effect" -22 0 52
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 142
+        offset -238px -327px
+        damagebox -2 -5 0 52 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 143
+        offset -238px -327px
+        hitbox 0 -20 30 180 40 80
+        damagebox 3 -5 2 50 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 144
+        offset -238px -327px
+        damagebox -5 -10 1 40 20 108
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/slantcutlbkick.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/slantcutlbswing.ani" schema 1 {
+    source "character/thief/animation/slantcutlbswing.ani"
+    source-sha256 "3e547cfcab614654f9c9bb2b8e905dbb2ae8278e6b5b95f32b18dbde08c31f93"
+    frame 0 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 96
+        offset -238px -327px
+        damagebox 0 -5 0 33 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BENDYCUT_SPINSWORD"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -238px -327px
+        damagebox 13 -5 -1 48 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -238px -327px
+        hitbox -40 -25 15 220 50 75
+        damagebox 13 -5 -1 56 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -238px -327px
+        hitbox -40 -25 15 220 50 75
+        damagebox 12 -5 -1 59 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 14 -5 -1 58 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/slantcutlbswingup.ani"
+        kind add
+        layer-id 10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/slantcutlbswingdown.ani"
+        kind add
+        layer-id 10000
+    }
+}

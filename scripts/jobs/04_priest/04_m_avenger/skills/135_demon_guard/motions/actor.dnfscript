@@ -1,0 +1,4291 @@
+namespace extension
+
+motion "character/priest/animation/avengerguard/avengerguardend.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardend.ani"
+    source-sha256 "479fd00846009da081fa9b8d7f86f4dc6de72474b60cafd7d835bcc1b4bc398c"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+        event "play sound" "DEMONBERRIER_LOOP_END"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 110
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendbody_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendbody_02.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbody_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbody_01.ani"
+    source-sha256 "280b9928c741c26fa3a634e18acf83b364bde6202fe652c64e99be35fcb48a09"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 110
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbody_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbody_02.ani"
+    source-sha256 "03cc11af3d87efefb3d7f6c7ff872c81d85c3630c388257ff0f7aa7557b93e92"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 110
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbottom_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbottom_00.ani"
+    source-sha256 "34bcf17c3e753f29540ae81f07efbe39dfcd683126574ce46a621f67830a4205"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 2 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendbottom_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendbottom_02.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendbottom_03.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbottom_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbottom_01.ani"
+    source-sha256 "54e9965a448cee011039e462cde3bfb7099523dc44bfa1456fa9b32c1a01650d"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbottom_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbottom_02.ani"
+    source-sha256 "fb598e217ea43349351455e8b5711690129273b191193f1f23e17a44220be4f9"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendbottom_03.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendbottom_03.ani"
+    source-sha256 "67f8d97f9e55e8a4ffe520aaf5e175f6f85f9ba5f8b587f6c1e48434785119e4"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendfront_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendfront_00.ani"
+    source-sha256 "dc4868932a42ac633d0b2680c8a55c03024b3f72f7741b384d64cb00619b044a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 110
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendfront_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardendfront_02.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendfront_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendfront_01.ani"
+    source-sha256 "56c521cd677ed71fca62d8aa860c4a0a3498002c9d84e3e18a5e96c6d7000410"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 110
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardendfront_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardendfront_02.ani"
+    source-sha256 "dd83e53877f39e2ab47223623d88acb49ad37e1f94d1f926dd84feba828b87c0"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 240ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 2
+        offset -269px -435px
+        scale 0.95 0.95
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 2
+        offset -269px -435px
+        scale 1.05 1.05
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpend.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpend.ani"
+    source-sha256 "4154e5c0cca2f6ca7be9ca131802414cb0297212cd0ce535f27f6c5b7234713b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+        event "play sound" "DEMONBERRIER_LOOP_END"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendbody_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendbody_02.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbody_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbody_01.ani"
+    source-sha256 "f3c10faa7f364614e5e7041aa6ff9fa9ba8ce56217a00d5b448fc784de9ca3d3"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbody_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbody_02.ani"
+    source-sha256 "6e645be948a77f8d7d7174cdf2c4283ba46aa5e08e329cca1326599e4c6e3e24"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbottom_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbottom_00.ani"
+    source-sha256 "34bcf17c3e753f29540ae81f07efbe39dfcd683126574ce46a621f67830a4205"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 2 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendbottom_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendbottom_02.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendbottom_03.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbottom_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbottom_01.ani"
+    source-sha256 "54e9965a448cee011039e462cde3bfb7099523dc44bfa1456fa9b32c1a01650d"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbottom_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbottom_02.ani"
+    source-sha256 "fb598e217ea43349351455e8b5711690129273b191193f1f23e17a44220be4f9"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendbottom_03.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendbottom_03.ani"
+    source-sha256 "67f8d97f9e55e8a4ffe520aaf5e175f6f85f9ba5f8b587f6c1e48434785119e4"
+    frame 0 {
+        time 300ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendfront_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendfront_00.ani"
+    source-sha256 "cb005b3e6f18aacbe195478db4d79147ce0b81781f70f0270dc47acf766aeb27"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendfront_01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/avengerguardjumpendfront_02.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendfront_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendfront_01.ani"
+    source-sha256 "b31f67570d36e67e88026fadd6c6a558b552b3542cc661801e0ed6e65dd1a443"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpendfront_02.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpendfront_02.ani"
+    source-sha256 "c86924cc6921ffe70db58b635227f48e85b8ab12cf16ac412f6bba922cf329bb"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 240ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 2
+        offset -291px -430px
+        scale 0.95 0.95
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerGuard/End_energy.img" 2
+        offset -291px -430px
+        scale 1.05 1.05
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumploop.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumploop.ani"
+    source-sha256 "aaeef04edc10074dd0fe5541aaa2a39c3f681879774462abf6a296a82cada1b1"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+        event "play sound option" "DEMONBERRIER_LOOP" "PLAY_ONLY_THIS_ANIMATION"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_floor_nomal.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_floor_dodge.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_floor_circle_01.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_floor_circle_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_body_light.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_light.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumploop_energy.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardjumpstart.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardjumpstart.ani"
+    source-sha256 "7b44194678761a1e5136d8214dd07bad15f5c9efeb17d1fe1eb6c2cbe0d967ef"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+        event "play sound" "R_PR_DGUARDIAN_GUARD"
+        event "play sound" "DEMONBERRIER_START"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        damagebox -67 -5 -16 55 10 137
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_floor_nomal.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_floor_dodge.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_floor_circle_01.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_floor_circle_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_avenger_black.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_body_light.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_light.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_start_energy.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/jumpstart_chest_light.ani"
+        kind add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardloop.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardloop.ani"
+    source-sha256 "57c0a958397b444807a9aaf8113d81b0ca14cb7c5fd43804b2e66996f81251c2"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+        event "play sound option" "DEMONBERRIER_LOOP" "PLAY_ONLY_THIS_ANIMATION"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_floor_nomal.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_floor_dodge.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_floor_circle_01.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_floor_circle_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_body_light.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_light.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/loop_energy.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/avengerguard/avengerguardstart.ani" schema 1 {
+    source "character/priest/animation/avengerguard/avengerguardstart.ani"
+    source-sha256 "d28545fb0d9cd9fe3ff89907bcb9d051383b0be787685bd7b5131569f0e24e92"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 109
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+        event "play sound" "R_PR_DGUARDIAN_GUARD"
+        event "play sound" "DEMONBERRIER_START"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 110
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        damagebox -44 -5 -9 55 10 158
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/start_floor_nomal.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/start_floor_dodge.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/animation/avengerguard/start_floor_circle_01.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/priest/animation/avengerguard/start_floor_circle_00.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/start_avenger_black.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/start_body_light.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/start_light.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/start_start_energy.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/avengerguard/start_chest_light.ani"
+        kind add
+        layer-id 10005
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_body_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_body_light.ani"
+    source-sha256 "9e5fe879907e6faff0dcb1b8267f936ea0c3207aca84b83ad890ef32c0a2c92c"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_energy.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_energy.ani"
+    source-sha256 "4133a089bb381d008dda6be5366dc782a55c168c5a60ac74fc862d64e8f27982"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_floor_circle_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_floor_circle_00.ani"
+    source-sha256 "541ca361523f7d02f6a0cbea8c3920c6d1c109593094011931f4b5bcec0ecc2f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_floor_circle_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_floor_circle_01.ani"
+    source-sha256 "8ff98c59813ad3c3e6540e284b16fa78da401cd9091cf9a45a61a4f55812e580"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_floor_dodge.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_floor_dodge.ani"
+    source-sha256 "5bb0b8d32fa74ea884c997776bf5c299787f379138cd5cc573939162036e95bf"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -291px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -291px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_floor_nomal.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_floor_nomal.ani"
+    source-sha256 "451824b64e6a0d668e269f10a62d4f6111eaabf1356c053a7a278bfa78499b38"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -291px -430px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -291px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -291px -430px
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -291px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -291px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -291px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumploop_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumploop_light.ani"
+    source-sha256 "695f7a3addc6ebc1bac6a5311d6c02bd48b0e0286e44c5cee3fe218218604eb6"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_avenger_black.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_avenger_black.ani"
+    source-sha256 "57899a64bf7e80dd42b4dbf9a2ee00977e023fb12c328fa1694d27bdca60c24e"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 0 0 0 51
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_body_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_body_light.ani"
+    source-sha256 "d7cdba987c826f5f761b868094ec7b9e0d470ef4556a0e387e3faf1a4ba1545d"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_chest_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_chest_light.ani"
+    source-sha256 "bca129acbcbba309157610d372927a99946ba4428354c1311509f0506f2cc8fe"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 0
+        offset -298px -448px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 1
+        offset -298px -448px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 2
+        offset -298px -448px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 3
+        offset -298px -448px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_floor_circle_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_floor_circle_00.ani"
+    source-sha256 "105ad30bd981f9ed814b7c932257239852cfd2eff6b9ada036808f187b495bcf"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        scale 0.45 0.45
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -291px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_floor_circle_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_floor_circle_01.ani"
+    source-sha256 "00dec55eb023cca65cf497fb6bf209b91ad942ed9dde1550891bdc869bf6b173"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -291px -430px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_floor_dodge.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_floor_dodge.ani"
+    source-sha256 "8bd5fc7fccce6a7212f4552ceeff78f60761225e2c0976c93730e2f5e1234bed"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -291px -430px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -291px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_floor_nomal.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_floor_nomal.ani"
+    source-sha256 "416cea7d654c900d37bcc163eb9293197766844806fc1306d87a1e42b7c94c97"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -291px -430px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -291px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_light.ani"
+    source-sha256 "94d702e124e3ec445e8690b29df0f7caa4809b426ddbf33f8eaa66f2468468dd"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 18
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/jumpstart_start_energy.ani" schema 1 {
+    source "character/priest/animation/avengerguard/jumpstart_start_energy.ani"
+    source-sha256 "87dcd2b8f945431c69032859fb59d130e633aefc19c2b51ac9c8eaa8745f4e85"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 0
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 1
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 2
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 3
+        offset -291px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_body_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_body_light.ani"
+    source-sha256 "16b679377626679505405cbba17e12346abb5ff5412e53321e84455e4c93be46"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_energy.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_energy.ani"
+    source-sha256 "8aafd9ac02d18d90c5862964d9c34b241b790ed77031048c7039f2661efef0a4"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 2
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 3
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 4
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 5
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 6
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 7
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 8
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Energy.img" 9
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_floor_circle_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_floor_circle_00.ani"
+    source-sha256 "1c120abb076dcf166073b85b53aa890542f20f04ca8374f8adcd31fc477bb0a3"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_floor_circle_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_floor_circle_01.ani"
+    source-sha256 "1504fbb813f4575076204aabf69f2960bf1bb705e92cc0393db08bd323bcdb40"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_floor_dodge.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_floor_dodge.ani"
+    source-sha256 "909e7212378ef89ae9b99d5307f8cabbaffd1ddf49f5576f9dc7a21db0a2d828"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 0
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 1
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 2
+        offset -269px -430px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 3
+        offset -269px -430px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_floor_nomal.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_floor_nomal.ani"
+    source-sha256 "2752e411b06f942b99aafc5ea71d18848fb9d152a469fba6d144e75d645a429f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -269px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 18 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 19 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -269px -430px
+    }
+    frame 21 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+    frame 22 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 23 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 24 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 0
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 25 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 1
+        offset -269px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 26 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 2
+        offset -269px -430px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 27 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 3
+        offset -269px -430px
+        alpha 0.8470588235294118
+        event "rgba" 255 255 255 216
+    }
+    frame 28 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 29 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.9490196078431372
+        event "rgba" 255 255 255 242
+    }
+}
+
+motion "character/priest/animation/avengerguard/loop_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/loop_light.ani"
+    source-sha256 "4f9fc1c04f39784fbaa5d3ffed2dc0ab94c588804b679c6eeb2f4d7bbdcdc1fa"
+    frame 0 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 400ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_avenger_black.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_avenger_black.ani"
+    source-sha256 "19f1067fd4aa5d7c5103bc23d894e1d6f1ae44a6d383f2d5b586a5f842e12b79"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 109
+        offset -254px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 110
+        offset -254px -343px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 111
+        offset -254px -343px
+        alpha 0.2
+        event "rgba" 0 0 0 51
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_body_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_body_light.ani"
+    source-sha256 "7b8ea1ef23f8bbc26b53841c2c7765ae54e8efbd0597dd6142dfeadf33802b25"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 109
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 110
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_Body_Dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_chest_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_chest_light.ani"
+    source-sha256 "37e2ea5b6c22fb4c6c343eaa7b04d5e1e9352a0c0e5008aeac9b6f1880c2c313"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 0
+        offset -266px -472px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 1
+        offset -266px -472px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 2
+        offset -266px -472px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/chest_light.img" 3
+        offset -266px -472px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_floor_circle_00.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_floor_circle_00.ani"
+    source-sha256 "a6499eca29b270db2e5cf5ee157652cff2bb7de8da36a21660809af1abaf8ab3"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -289px -401px
+        scale 0.45 0.45
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 0
+        offset -269px -430px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_floor_circle_01.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_floor_circle_01.ani"
+    source-sha256 "bb93bfea520f29832c4e8837839c5ad9639a60a356d5abff091f8ce3723e790b"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_circle.img" 1
+        offset -269px -430px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_floor_dodge.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_floor_dodge.ani"
+    source-sha256 "5b9f49715cd69f15013d36c6bfdc85030287da3ef95b64d0754f137bd5f7bb19"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 4
+        offset -269px -430px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_dodge.img" 5
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_floor_nomal.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_floor_nomal.ani"
+    source-sha256 "b0b4f7002917f662bd5c340bfd06b0891963dbc3d32f9367e2be0313661c4da2"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 4
+        offset -269px -430px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Floor_nomal.img" 5
+        offset -269px -430px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_light.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_light.ani"
+    source-sha256 "141f6fe4b6e0e3f692d17d3fb1533ba883139bef192e34c23ff17ec24173c0f4"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 109
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 110
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 111
+        offset -254px -343px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/avengerguard/start_start_energy.ani" schema 1 {
+    source "character/priest/animation/avengerguard/start_start_energy.ani"
+    source-sha256 "1989cdd5cdfa9696821d50d74ea63917f38397b54946403681503ebaed68bfde"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 0
+        offset -276px -465px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 1
+        offset -278px -466px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 2
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerGuard/Start_energy.img" 3
+        offset -269px -430px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

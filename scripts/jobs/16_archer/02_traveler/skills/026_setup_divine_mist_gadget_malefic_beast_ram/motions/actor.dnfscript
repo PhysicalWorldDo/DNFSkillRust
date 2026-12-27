@@ -1,0 +1,610 @@
+namespace extension
+
+motion "character/archer/animation/setuprageattack_body.ani" schema 1 {
+    source "character/archer/animation/setuprageattack_body.ani"
+    source-sha256 "38527ef2ab8d1d00895e3cee47b6216e4a80706da0989b9e623b453ac98f589f"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 57
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_SET_UP_RAGE_02"
+        event "shake" {
+            field "time" 460
+            field "power" 12
+            field "only me" 1
+        }
+        event "play sound" "SET_UP_RAGE_SHOT"
+        event "offset" "CreateAttackFrontEffect" 0 0 0
+        event "offset" "CreateAttackBackEffect" 0 0 0
+        event "offset" "CreateArrowAttackBox" 0 0 0
+        event "offset" "CreateRageWaveAttackBox" 0 0 0
+        event "offset" "StarArrowEnable" 0 0 0
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+        event "offset" "SetUpOtherSkillCancel" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 58
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 20
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalattack/setuprageattack_08.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/archer/animation/setuprageready_body.ani" schema 1 {
+    source "character/archer/animation/setuprageready_body.ani"
+    source-sha256 "85d48db8a9b67702b705276fecdcabea59a11278e77c8d49ec8632d6a3038ed1"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 119
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_SET_UP_RAGE_01"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 500
+            field "out time" 800
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "CreateReadyFrontEffect" -47 0 46
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 119
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SET_UP_RAGE_CHARGING"
+        event "play sound" "SETUP_ATK_BUFF"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 120
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 121
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 121
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -55 -5 -3 86 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalready/setuprageready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/setupragereadyair_body.ani" schema 1 {
+    source "character/archer/animation/setupragereadyair_body.ani"
+    source-sha256 "5ea1e8faea098e3d1b095b4b7370427ea8538ca467dbf51adc72e8ae0d5b2253"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+        damagebox -6 -5 29 80 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_SET_UP_RAGE_01"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 500
+            field "out time" 800
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+        damagebox -45 -5 28 89 10 98
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SET_UP_RAGE_CHARGING"
+        event "play sound" "SETUP_ATK_BUFF"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "CreateAirCartridgeEffect" 0 0 50
+        event "offset" "TumblingStart" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 104
+        offset -248px -320px
+        damagebox -44 -5 1 74 10 92
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/setupragereadylanding_body.ani" schema 1 {
+    source "character/archer/animation/setupragereadylanding_body.ani"
+    source-sha256 "741187202bff68a31c3b422610110a86bde8905729bc7b78dff15b8403579ca7"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        damagebox -36 -5 -5 68 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -55 -5 -3 86 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalready/setupragereadylanding_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalready/setupragereadylanding_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/normalready/setupragereadylanding_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/setupragetalismanattack_body.ani" schema 1 {
+    source "character/archer/animation/setupragetalismanattack_body.ani"
+    source-sha256 "e57393216ceb9887c7c4f5adad0a438ad8aa168bf21d41fe5d62a8c1582261ca"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 57
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SET_UP_RAGE_SHOT_TALISMAN"
+        event "play sound" "RG_AR_SET_UP_RAGE_02"
+        event "shake" {
+            field "time" 460
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "CreateAttackFrontEffect" 0 0 0
+        event "offset" "CreateAttackBackEffect" 0 0 0
+        event "offset" "CreateArrowAttackBox" 0 0 0
+        event "offset" "CreateRageWaveAttackBox" 0 0 0
+        event "offset" "StarArrowEnable" 0 0 0
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+        event "offset" "SetUpOtherSkillCancel" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 58
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 20
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanattack/setupragetalismanattack_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/archer/animation/setupragetalismanready_body.ani" schema 1 {
+    source "character/archer/animation/setupragetalismanready_body.ani"
+    source-sha256 "85d48db8a9b67702b705276fecdcabea59a11278e77c8d49ec8632d6a3038ed1"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 119
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_SET_UP_RAGE_01"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 500
+            field "out time" 800
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "CreateReadyFrontEffect" -47 0 46
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 119
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SET_UP_RAGE_CHARGING"
+        event "play sound" "SETUP_ATK_BUFF"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 120
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 121
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 121
+        offset -248px -320px
+        damagebox -38 -5 -3 69 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -55 -5 -3 86 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanready_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanready_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/setupragetalismanreadyair_body.ani" schema 1 {
+    source "character/archer/animation/setupragetalismanreadyair_body.ani"
+    source-sha256 "a46fe3db779e2159992543ca57d93b7d2743acd69105a79a90e1234e5ce3f668"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+        damagebox -6 -5 29 80 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_SET_UP_RAGE_01"
+        event "flash" {
+            field "in time" 400
+            field "stay time" 500
+            field "out time" 800
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+        damagebox -45 -5 28 89 10 98
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SET_UP_RAGE_CHARGING"
+        event "play sound" "SETUP_ATK_BUFF"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "CreateAirCartridgeEffect" 0 0 50
+        event "offset" "TumblingStart" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 104
+        offset -248px -320px
+        damagebox -44 -5 1 74 10 92
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/setupragetalismanreadylanding_body.ani" schema 1 {
+    source "character/archer/animation/setupragetalismanreadylanding_body.ani"
+    source-sha256 "90806c5290d724d0932a0a7341b7d979db505d2dfa5e5d815d0de3ea36a09e18"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        damagebox -36 -5 -5 68 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -55 -5 -3 86 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/setuprage/talismanready/setupragetalismanreadylanding_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}

@@ -1,0 +1,53 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/ateffortsphere/effortsphere_rosary.ani" schema 1 {
+    source "passiveobject/character/priest/animation/ateffortsphere/effortsphere_rosary.ani"
+    source-sha256 "b9cfeef830041fb7735fc512d6f48204eba7583e3e14a2fd2a626dccb495b632"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATEffortSphere/Rosary.img" 0
+        offset -72px -72px
+        scale 1.25 1.25
+        hitbox -192 -60 -50 116 120 100
+        hitbox -176 -35 -50 226 70 100
+    }
+    frame 1 {
+        time 800ms
+        image "Character/Priest/Effect/ATEffortSphere/Rosary.img" 0
+        offset -72px -72px
+        scale 1.25 1.25
+        hitbox -50 -35 -50 100 70 100
+        event "interpolation" 1
+        event "loop start"
+    }
+    frame 2 {
+        time 0ms
+        image "Character/Priest/Effect/ATEffortSphere/Rosary.img" 0
+        offset -72px -72px
+        scale 1.25 1.25
+        rotation -6.283184rad
+        hitbox -50 -35 -50 100 70 100
+        event "loop end" 9999
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/ateffortsphere/effortsphere_rosarydodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/ateffortsphere/effortsphere_rosarydodge.ani" schema 1 {
+    source "passiveobject/character/priest/animation/ateffortsphere/effortsphere_rosarydodge.ani"
+    source-sha256 "81b41b4d8194f335ae29d01128109987c922b84ebaf4f39c1a7c0e99aa746fed"
+    frame 0 {
+        time 800ms
+        image "Character/Priest/Effect/ATEffortSphere/Rosary.img" 1
+        offset -72px -72px
+        scale 1.25 1.25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+}

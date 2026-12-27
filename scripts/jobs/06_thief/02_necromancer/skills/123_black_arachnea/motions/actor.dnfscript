@@ -1,0 +1,93 @@
+namespace extension
+
+motion "character/thief/animation/blackarachniacast.ani" schema 1 {
+    source "character/thief/animation/blackarachniacast.ani"
+    source-sha256 "1a0a15644853f365b234ce2065478a8ad99cdb9a37ce7336c65e21cd8a450147"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 27
+        offset -238px -327px
+        damagebox -34 -5 -7 43 10 122
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 28
+        offset -238px -327px
+        damagebox -45 -5 -6 46 10 119
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 29
+        offset -238px -327px
+        damagebox -53 -5 -6 54 10 118
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 30
+        offset -238px -327px
+        damagebox -53 -5 -6 54 10 118
+        event "play sound" "TF_BLACKARACHNIA"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 31
+        offset -238px -327px
+        damagebox -53 -5 -6 52 10 118
+        event "play sound" "NI_BLACKARACHNIA_CAST"
+        event "set flag" 0
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 31
+        offset -238px -327px
+        damagebox -53 -5 -6 46 10 118
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 31
+        offset -238px -327px
+        damagebox -53 -5 -6 56 10 118
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 31
+        offset -238px -327px
+        damagebox -53 -5 -6 49 10 118
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 31
+        offset -238px -327px
+        damagebox -53 -5 -6 46 10 118
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 27
+        offset -238px -327px
+        damagebox -34 -5 -7 43 10 122
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/blackarachnia/cast_normal.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/blackarachnia/cast_etc.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/blackarachnia/cast_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+}

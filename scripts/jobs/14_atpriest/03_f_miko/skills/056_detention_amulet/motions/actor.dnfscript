@@ -1,0 +1,158 @@
+namespace extension
+
+motion "character/priest/atanimation/attalismanofoppression.ani" schema 1 {
+    source "character/priest/atanimation/attalismanofoppression.ani"
+    source-sha256 "6bbf0a756aded2452fb939b59b29b21425b78c6af01f73591745ba0ae52f3106"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -14 -5 -4 32 10 107
+        event "play sound" "R_PW_TALISMAN_OPPRESSION"
+        event "offset" "enable nocast skill" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -23 -5 -4 30 10 110
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+        event "play sound" "TALISMAN_OPPRESSION_READY"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -27 -5 -4 33 10 114
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -6 -5 -4 33 10 114
+        event "offset" "shoot" 40 1 80
+        event "play sound" "TALISMAN_OPPRESSION_THROW"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -15 -5 -4 33 10 114
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -8 -5 -4 27 10 110
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_start_talisman.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_start_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_start_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/atanimation/attalismanofoppression_jump.ani" schema 1 {
+    source "character/priest/atanimation/attalismanofoppression_jump.ani"
+    source-sha256 "816c449d8e8a515dcbe1a41cf227914de35c18fec4a286593698f058504a087f"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 126
+        offset -216px -290px
+        damagebox -5 -5 16 45 10 94
+        event "play sound" "R_PW_TALISMAN_OPPRESSION"
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 127
+        offset -216px -290px
+        damagebox -15 -5 12 43 10 100
+        event "play sound" "TALISMAN_OPPRESSION_READY"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 129
+        offset -216px -290px
+        damagebox -25 -5 1 42 10 96
+        event "offset" "jump shoot" 22 0 54
+        event "play sound" "TALISMAN_OPPRESSION_THROW"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 130
+        offset -216px -290px
+        damagebox -26 -5 10 43 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_jump_talisman.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_jump_fire.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/attalismanofoppression/attalismanofoppression_jump_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

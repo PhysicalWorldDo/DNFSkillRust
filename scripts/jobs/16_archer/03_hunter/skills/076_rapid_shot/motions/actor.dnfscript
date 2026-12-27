@@ -1,0 +1,46 @@
+namespace extension
+
+motion "character/archer/animation/rapidshot_body.ani" schema 1 {
+    source "character/archer/animation/rapidshot_body.ani"
+    source-sha256 "b692776e3d88101cedf634f8b94332028c98dc2d1e0131ec35db6d4cd2ab003a"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 38 10 82
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 81
+        event "play sound" "R_HUNTER_F_RAPID_SHOT"
+        event "offset" "ShootArrow" 60 1 58
+    }
+}
+
+motion "character/archer/animation/rapidshotend_body.ani" schema 1 {
+    source "character/archer/animation/rapidshotend_body.ani"
+    source-sha256 "2fbf3fc4918decf67ca26072c6ac677693bb8a726485707f9bd1cc71bb660edd"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 38 10 82
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 81
+        event "play sound" "R_HUNTER_F_RAPID_SHOT"
+        event "offset" "ShootArrow" 60 1 58
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 81
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+}

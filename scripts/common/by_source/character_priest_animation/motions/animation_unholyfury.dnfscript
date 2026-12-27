@@ -1,0 +1,134 @@
+namespace extension
+
+motion "character/priest/animation/unholyfury/last_body.ani" schema 1 {
+    source "character/priest/animation/unholyfury/last_body.ani"
+    source-sha256 "7063d13600cb90f6d780d8e0872b3497f0eb2756eb063bba3c12e8be4ab476c6"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 34
+        offset -246px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -244px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -202 -75 -155 670 150 588
+        event "flash" {
+            field "in time" 40
+            field "stay time" 100
+            field "out time" 500
+            field "max alpha" 127
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "large_x" 111 0 117
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 36
+        offset -244px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -202 -75 -155 670 150 588
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -244px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -202 -75 -155 670 150 588
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -244px -343px
+        alpha 1
+        event "rgba" 119 119 119 255
+        hitbox -202 -75 -155 670 150 588
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -244px -343px
+        alpha 1
+        event "rgba" 170 170 170 255
+        hitbox -202 -75 -155 670 150 588
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -244px -343px
+        alpha 1
+        event "rgba" 221 221 221 255
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -244px -343px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_glow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_dodge02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_dodge01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_clawx.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_dust03.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_dust02.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/unholyfury/last/last_dust01.ani"
+        kind create-draw-only-object
+        args 0 5 0
+    }
+}

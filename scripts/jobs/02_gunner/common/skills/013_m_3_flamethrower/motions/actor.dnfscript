@@ -1,0 +1,90 @@
+namespace extension
+
+motion "character/gunner/animation/flamethrowerloop_body.ani" schema 1 {
+    source "character/gunner/animation/flamethrowerloop_body.ani"
+    source-sha256 "a311cffc275e2a279e54e0ccb6c6ef74e024f45948c657b3e4c311e4d7a8f287"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 134
+        offset -248px -375px
+        damagebox 8 -5 2 82 10 54
+        damagebox 21 -5 57 39 10 54
+        damagebox 60 -5 67 38 10 19
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 135
+        offset -248px -375px
+        damagebox 8 -5 6 86 10 53
+        damagebox 25 -5 59 38 10 53
+        damagebox 64 -5 67 31 10 17
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/flamethrower/frontrapid2b.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/gunner/animation/flamethrowerstart_body.ani" schema 1 {
+    source "character/gunner/animation/flamethrowerstart_body.ani"
+    source-sha256 "292e1e3b32fde2b2a27a8da2d0bb97060049f60c66a726976edc590235cf7972"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 129
+        offset -248px -375px
+        damagebox 3 -5 63 46 10 42
+        damagebox 10 -5 2 20 10 62
+        damagebox -14 -5 2 24 10 24
+        event "play sound" "GN_FLAMETHROWER"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 130
+        offset -248px -375px
+        damagebox 7 -5 69 34 10 40
+        damagebox 10 -5 4 16 10 66
+        damagebox -22 -5 64 28 10 20
+        damagebox 34 -5 30 20 10 38
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 131
+        offset -248px -375px
+        hitbox -36 -15 87 127 30 135
+        damagebox 9 -5 73 38 10 44
+        damagebox 14 -5 2 20 10 72
+        damagebox 46 -5 70 26 10 20
+        damagebox 66 -5 34 20 10 32
+        damagebox 46 -5 116 20 10 20
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 132
+        offset -248px -375px
+        hitbox 26 -15 43 140 30 56
+        damagebox 25 -5 59 36 10 48
+        damagebox 12 -5 2 72 10 56
+        damagebox 62 -5 68 32 10 14
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 133
+        offset -248px -375px
+        damagebox 13 -5 1 75 10 56
+        damagebox 28 -5 58 41 10 49
+        damagebox 69 -5 63 26 10 21
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/subweapon/flamethrower/frontrapid1b.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

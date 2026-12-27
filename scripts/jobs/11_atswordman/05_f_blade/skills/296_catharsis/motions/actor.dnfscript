@@ -1,0 +1,872 @@
+namespace extension
+
+motion "character/swordman/atanimation/catharsisattack01_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisattack01_body.ani"
+    source-sha256 "443411961c9ec70c52caf2fd01de20044927cce4e2d2bedd0f8935c7d195cd94"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 109
+        offset -281px -379px
+        event "flash" {
+            field "in time" 500
+            field "stay time" 2150
+            field "out time" 200
+            field "max alpha" 200
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "start opsidian cancle reservation" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 227
+        offset -354px -330px
+        rotation -1.570796rad
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 228
+        offset -364px -332px
+        rotation -1.570796rad
+        event "play sound" "RG_SW_CATHARSIS_02"
+        event "play sound" "CATHARSIS_WIRE"
+        event "offset" "start JumpPos" 50 0 80
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack01/catharsisattack01_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack01/catharsisattack01_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/catharsisattack02_blackbody.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisattack02_blackbody.ani"
+    source-sha256 "b4e111490d7f8c68e9f62bf7650bd8df5d6cc4cc56823ab792b66f1bbeab4ee8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 182
+        offset -261px -380px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 183
+        offset -261px -380px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+    }
+}
+
+motion "character/swordman/atanimation/catharsisattack02_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisattack02_body.ani"
+    source-sha256 "b5f0851c1906373226838038203e30d1b3616eb30acd98281b7fb87427e89522"
+    frame 0 {
+        time 56ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 182
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 95 10 61
+        event "damage type" "UNBREAKABLE"
+        event "play sound" "RG_SW_CATHARSIS_03"
+        event "flash" {
+            field "in time" 50
+            field "stay time" 100
+            field "out time" 50
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 18
+            field "only me" 1
+        }
+        event "offset" "remove hold" 0 0 0
+        event "offset" "end opsidian cancle" 0 0 0
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 183
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 94 10 62
+        event "damage type" "UNBREAKABLE"
+        event "offset" "set Tornado Event Timer" 0 0 0
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 3 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "start reservationskill" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 5 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 6 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        hitbox -350 -100 0 670 200 200
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 7 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 8 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 9 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 10 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 11 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 12 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 13 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 14 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_weapon.ani"
+        kind no-apply-global-alpha
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_blackweapon.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/swordman/atanimation/catharsisdashattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisdashattack_body.ani"
+    source-sha256 "2f5432db8e5f679104b1dfb2df623833bd85298cf26c2998354ca0f6c05542d4"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 99
+        offset -304px -372px
+        hitbox -51 -40 0 220 80 150
+        damagebox -51 -5 -3 91 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "dash move" 0 0 0
+        event "play sound" "RG_SW_CATHARSIS_01"
+        event "play sound" "CATHARSIS_DASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -65 -40 0 234 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -65 -40 0 234 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -66 -40 0 235 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -66 -40 0 235 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/swordman/atanimation/catharsisdashattackvp_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisdashattackvp_body.ani"
+    source-sha256 "67b9fd32d298b231c21b42ac751433f8fec9fd33f69344bc216c6a98b2f6d749"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 99
+        offset -304px -372px
+        hitbox -51 -40 0 220 80 150
+        damagebox -51 -5 -3 91 10 84
+        event "damage type" "SUPERARMOR"
+        event "offset" "dash move" 0 0 0
+        event "play sound" "RG_SW_CATHARSIS_01"
+        event "play sound" "CATHARSIS_DASH"
+        event "offset" "start opsidian cancle reservation" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -65 -40 0 234 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -65 -40 0 234 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -66 -40 0 235 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        hitbox -66 -40 0 235 80 150
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 100
+        offset -327px -371px
+        damagebox -65 -5 -4 117 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/dashattack/catharsisdashattack_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/swordman/atanimation/catharsisjumpfly_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisjumpfly_body.ani"
+    source-sha256 "fb8295441eab3310a683ff29455846642ae9f5abc9e7fa3e8756c8f2d599ce11"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 37
+        offset -245px -372px
+        scale -1 1
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "start draw line pos" -16 0 60
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 37
+        offset -245px -372px
+        scale -1 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 38
+        offset -245px -352px
+        scale -1 1
+    }
+    frame 3 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 38
+        offset -245px -352px
+        scale -1 1
+        event "offset" "start draw line pos" -14 0 52
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -245px -352px
+        scale -1 1
+        event "offset" "start draw line pos" 16 0 79
+        event "play sound" "CATHARSIS_SWORD"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -245px -352px
+        scale -1 1
+    }
+}
+
+motion "character/swordman/atanimation/catharsisjumpflydown_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisjumpflydown_body.ani"
+    source-sha256 "524f64e61290fdaad62e51152755f0fc07a6f65cf78c237d877240ec327d0f50"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 32
+        offset -282px -346px
+        scale -1 1
+        rotation -1.012291rad
+        event "offset" "start draw line pos" -4 0 21
+    }
+    frame 1 {
+        time 170ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 32
+        offset -282px -346px
+        scale -1 1
+        rotation -1.012291rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/jumpattack/catharsisjumpflydown_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/catharsisstartjumpdowntalisman_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisstartjumpdowntalisman_body.ani"
+    source-sha256 "cace5c36f111ec7b32cfb97c7e5a1df241ad9df10248449fa18fa0622fab3180"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 32
+        offset -287px -360px
+        event "offset" "start draw line pos" -20 0 28
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 32
+        offset -287px -360px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumpdowntalisman_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/catharsisstartjumpswingtalisman_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisstartjumpswingtalisman_body.ani"
+    source-sha256 "b8f935e5ea2ef458032104c7abeaf704733bcf330bf6cc4a4b7b96b338bf95c0"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 44
+        offset -249px -354px
+        damagebox -40 -5 0 59 10 111
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "start draw line pos" 15 0 105
+        event "offset" "start hold" 0 0 -2
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 44
+        offset -249px -354px
+        damagebox -40 -5 0 59 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 44
+        offset -249px -354px
+        damagebox -40 -5 0 59 10 111
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/atanimation/catharsisstartjumptalisman_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisstartjumptalisman_body.ani"
+    source-sha256 "14df70c598741d700feddc87c495f8266cebb60b9e7cb3e7b36fa9e9ce14741d"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -352px
+        damagebox -25 -5 -1 34 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CATHARSIS_DASH_TALISMAN"
+        event "play sound" "RG_SW_CATHARSIS_01"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 42
+        offset -249px -352px
+        damagebox -25 -5 -1 34 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 43
+        offset -249px -350px
+        damagebox -35 -5 0 47 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_weapon.ani"
+        kind no-apply-global-alpha
+        layer-id 1967
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/talisman/catharsisstartjumptalisman_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/swordman/atanimation/catharsisvpattack02_body.ani" schema 1 {
+    source "character/swordman/atanimation/catharsisvpattack02_body.ani"
+    source-sha256 "2379af64709c993300f6706e51f1f243ceffe51d4ea68820dc723e12d414b76b"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 56ms
+        damagebox -53 -5 -5 95 10 61
+        event "offset" "start reservationskill" 0 0 0
+        event "offset" "end opsidian cancle" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        damagebox -53 -5 -5 94 10 62
+        event "flash" {
+            field "in time" 50
+            field "stay time" 100
+            field "out time" 50
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 18
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 600ms
+        damagebox -53 -5 -5 93 10 62
+        event "offset" "set Tornado Event Timer" 0 0 0
+    }
+    frame 4 {
+        time 400ms
+        damagebox -53 -5 -5 93 10 62
+        event "play sound" "RG_SW_CATHARSIS_03"
+    }
+    frame 5 {
+        time 35ms
+        damagebox -53 -5 -5 93 10 62
+        event "offset" "remove hold" 0 0 0
+    }
+    frame 6 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 36
+        offset -261px -380px
+        event "damage type" "UNBREAKABLE"
+        event "offset" "end move" 0 0 0
+    }
+    frame 7 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 37
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 8 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 38
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 9 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 10 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 11 {
+        time 35ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 12 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 13 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 14 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 15 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 16 {
+        time 17ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 39
+        offset -261px -380px
+        damagebox -53 -5 -5 93 10 62
+        event "damage type" "UNBREAKABLE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atcatharsis/attack02/catharsisattack02_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

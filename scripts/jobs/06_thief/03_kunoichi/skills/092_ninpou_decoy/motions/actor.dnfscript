@@ -1,0 +1,114 @@
+namespace extension
+
+motion "character/thief/animation/migawariattack.ani" schema 1 {
+    source "character/thief/animation/migawariattack.ani"
+    source-sha256 "22ac28af2299efaba34008313bb00a0a955dc9d648b4be38e46df4c10d937960"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -238px -327px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -327px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -327px
+        event "play sound" "MIGAWARI_THROW"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -327px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -327px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/migawari/migawarifinish_eff_c.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/migawarispin.ani" schema 1 {
+    source "character/thief/animation/migawarispin.ani"
+    source-sha256 "2d8dc9af0d08e68f07f23a3665291413d5455376957667298b9549a993d50630"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -238px -327px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -238px -327px
+    }
+}
+
+motion "character/thief/animation/migawaristart.ani" schema 1 {
+    source "character/thief/animation/migawaristart.ani"
+    source-sha256 "ec515d78290e584363375c3eafd9c3b15797442185743d4260051a8415c5270c"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 42
+        offset -238px -327px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        event "set flag" 1
+        event "flash" {
+            field "in time" 40
+            field "stay time" 80
+            field "out time" 240
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+}

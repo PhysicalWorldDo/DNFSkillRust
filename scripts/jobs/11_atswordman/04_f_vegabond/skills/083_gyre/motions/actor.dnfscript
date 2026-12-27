@@ -1,0 +1,331 @@
+namespace extension
+
+motion "character/swordman/atanimation/revolvingswordfinish.ani" schema 1 {
+    source "character/swordman/atanimation/revolvingswordfinish.ani"
+    source-sha256 "b87645574709147f16eb88352c08ba5c04dbb7ee11e2da3e95d64fb62a1a88eb"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 60
+        offset -248px -379px
+        damagebox -15 -5 92 40 10 20
+        damagebox 5 -5 32 20 10 60
+        damagebox -15 -5 -6 20 10 38
+        damagebox 25 -5 -6 20 10 58
+        damagebox 45 -5 -6 3 10 18
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" -3 0 109
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 59
+        offset -248px -379px
+        damagebox -4 -5 17 40 10 40
+        damagebox -24 -5 97 40 10 20
+        damagebox -4 -5 77 40 10 20
+        damagebox -24 -5 -6 20 10 23
+        damagebox 16 -5 -3 28 10 20
+        damagebox 36 -5 -6 8 10 3
+        damagebox -4 -5 57 20 10 20
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 61
+        offset -248px -379px
+        damagebox 5 -5 -4 60 10 40
+        damagebox 45 -5 36 27 10 20
+        damagebox -15 -5 -6 20 10 22
+        event "play sound" "REVOLVING_SWORD_FINISH"
+        event "set flag" 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 62
+        offset -248px -379px
+        hitbox -54 -30 -31 271 60 129
+        damagebox 5 -5 -3 60 10 40
+        damagebox 45 -5 37 26 10 20
+        damagebox -15 -5 -6 20 10 23
+        event "set flag" 6000
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        hitbox -54 -30 -31 271 60 129
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 62
+        offset -248px -379px
+        hitbox -54 -30 -31 271 60 129
+        damagebox 5 -5 -3 60 10 40
+        damagebox 45 -5 37 26 10 20
+        damagebox -15 -5 -6 20 10 23
+        event "offset" "EnableHermitTripleStep" 0 0 0
+        event "offset" "rapid step enable" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 63
+        offset -248px -379px
+        damagebox 4 -5 -2 60 10 40
+        damagebox 44 -5 38 25 10 20
+        damagebox -16 -5 -6 20 10 24
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_finish_d.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_finish_c.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_finish_b.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_finish_a.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/revolvingswordready.ani" schema 1 {
+    source "character/swordman/atanimation/revolvingswordready.ani"
+    source-sha256 "e678dc0bb9d82b0c598889b904b557d9bcd4f5395f801553b687dfa8abc3540e"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 162
+        offset -248px -379px
+        damagebox -22 -5 10 40 10 80
+        damagebox -42 -5 -6 20 10 36
+        damagebox -2 -5 -6 25 10 16
+        damagebox 18 -5 50 5 10 20
+        event "play sound" "SW_REVOLVING_SWORD"
+        event "play sound" "REVOLVING_SWORD_READY"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -248px -379px
+        damagebox -44 -5 29 40 10 40
+        damagebox -44 -5 -6 20 10 35
+        damagebox -4 -5 9 20 10 40
+        damagebox 16 -5 -6 8 10 15
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+        damagebox -44 -5 31 40 10 40
+        damagebox -44 -5 -5 20 10 36
+        damagebox -4 -5 11 20 10 40
+        damagebox 16 -5 -5 8 10 16
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -248px -379px
+        damagebox -27 -5 15 40 10 60
+        damagebox -47 -5 -5 20 10 40
+        damagebox 13 -5 -5 8 10 20
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -248px -379px
+        damagebox -27 -5 15 40 10 60
+        damagebox -47 -5 -5 20 10 40
+        damagebox 13 -5 -5 8 10 20
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -248px -379px
+        damagebox -9 -5 4 40 10 60
+        damagebox -29 -5 -5 20 10 49
+        damagebox 31 -5 -5 10 10 29
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_h.ani"
+        kind add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_g.ani"
+        kind add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_f.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_e.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_d.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_c.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_ready_a.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/swordman/atanimation/revolvingswordspin.ani" schema 1 {
+    source "character/swordman/atanimation/revolvingswordspin.ani"
+    source-sha256 "76c264625ab3a49de112f661b8f70f0108a06680cbe85dd03f1306bda19ccbb1"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 66
+        offset -248px -379px
+        hitbox -54 -30 -63 255 60 245
+        damagebox 32 -5 25 32 10 40
+        damagebox -28 -5 5 80 10 20
+        damagebox -28 -5 -4 20 10 9
+        damagebox 12 -5 -4 40 10 9
+        damagebox 12 -5 25 20 10 20
+        event "play sound" "REVOLVING_SWORD_ROLL"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -248px -379px
+        hitbox -38 -30 -63 214 60 245
+        damagebox 33 -5 26 31 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -248px -379px
+        hitbox -48 -30 -63 244 60 245
+        damagebox 33 -5 27 31 10 40
+        damagebox -27 -5 7 80 10 20
+        damagebox -27 -5 -5 20 10 12
+        damagebox 13 -5 -5 20 10 12
+        damagebox 13 -5 27 20 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -248px -379px
+        hitbox -48 -30 -41 229 60 207
+        damagebox 33 -5 26 34 10 40
+        damagebox -27 -5 6 80 10 20
+        damagebox -27 -5 -4 20 10 10
+        damagebox 13 -5 -4 20 10 10
+        damagebox 13 -5 26 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrevolvingsword/revolvingsword_spin_a.ani"
+        kind add
+        layer-id 10001
+    }
+}

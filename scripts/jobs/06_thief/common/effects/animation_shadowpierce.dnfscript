@@ -1,0 +1,205 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_dodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_dodge.ani"
+    source-sha256 "ae63f39383fc2d9f52ebb1a4bcdf2f69856f2e581b635c6c625e0f3f01468da4"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeAcc.img" 1
+        offset -82px -11px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_knife.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_knife.ani"
+    source-sha256 "eba28f31a004268ec471f83a320ca6b6c3c66b77c30efb5a57b7816de261641c"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 0
+        offset -22px -6px
+        hitbox -89 -22 -34 78 44 48
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 0
+        offset -22px -6px
+        hitbox -87 -22 -34 112 44 48
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_normal.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_normal.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce02_normal.ani"
+    source-sha256 "94354fc471c1b58f6f070c265e7fbb94f99fc2c8733222af286b22bd14b79d7d"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeAcc.img" 0
+        offset -82px -11px
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knife.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knife.ani"
+    source-sha256 "b5a68aaaf2cedb0890ed5200aa435f6da1aadf3a8331c72542b000e1a6fa51b8"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 1
+        offset -44px -6px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 2
+        offset -44px -6px
+    }
+    frame 2 {
+        time 600ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 3
+        offset -44px -6px
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifefinish.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifefinish.ani"
+    source-sha256 "83af91623417a20585ca32b55da96fb5d0f5f52973dcf381783a8a477dfe97ba"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/Knife.img" 3
+        offset -44px -6px
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifeout.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifeout.ani"
+    source-sha256 "08952a675c5b183080ce434758a548328cec8c71686618c203edebd4e0e6fbb2"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOut.img" 0
+        offset -29px -8px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOut.img" 1
+        offset -29px -8px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOut.img" 2
+        offset -29px -8px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOut.img" 3
+        offset -29px -8px
+    }
+    frame 4 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifesmoke.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifeoutglow.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifeoutglow.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifeoutglow.ani"
+    source-sha256 "fc991a101e53158a65d77cd2ca6923987702b1be6d2bf5ed3b5b429c5f806186"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOutGlow.img" 0
+        offset -35px -29px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOutGlow.img" 1
+        offset -35px -29px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeOutGlow.img" 1
+        offset -35px -29px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifesmoke.ani" schema 1 {
+    source "passiveobject/character/thief/animation/shadowpierce/shadowpierce03_knifesmoke.ani"
+    source-sha256 "f5dce677c0ab488cece13c2bfd153430cc5586ebd48ae80d582a6444e571a4e8"
+    frame 0 {
+        time 70ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeSmoke.img" 3
+        offset -16px -22px
+        scale 1 1.2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeSmoke.img" 4
+        offset -16px -22px
+        scale 1 1.3
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeSmoke.img" 5
+        offset -16px -22px
+        scale 1 1.4
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Effect/ShadowPierce/KnifeSmoke.img" 6
+        offset -16px -22px
+        scale 1 1.5
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 6 {
+        time 80ms
+    }
+}

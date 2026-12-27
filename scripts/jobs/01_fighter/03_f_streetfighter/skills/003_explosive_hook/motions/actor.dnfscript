@@ -1,0 +1,139 @@
+namespace extension
+
+motion "character/fighter/animation/grabexplosiongrab.ani" schema 1 {
+    source "character/fighter/animation/grabexplosiongrab.ani"
+    source-sha256 "90fcb49472968150a6da43a3abf1d066d6ed99d5a67e5e85566002b0219ee45e"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 56
+        offset -248px -380px
+        event "play sound" "GRAB_EXPLOSION_SWISH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 58
+        offset -248px -380px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 59
+        offset -248px -380px
+    }
+    frame 3 {
+        time 800ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 60
+        offset -248px -380px
+        event "play sound" "BURN_ATK"
+        event "offset" "EnableInputInstantExp" 0 0 0
+    }
+    frame 4 {
+        time 800ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 60
+        offset -248px -380px
+        event "play sound" "FT_BAST"
+        event "offset" "CreateExplosion" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/grabexplosion/grabexplosiongrab01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/grabexplosion/grabexplosiongrab02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/grabexplosion/grabexplosiongrab03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/fighter/animation/grabexplosiontrygrab.ani" schema 1 {
+    source "character/fighter/animation/grabexplosiontrygrab.ani"
+    source-sha256 "33cfaf9f34a86479aad8eabc084536cd20ba06e255e71c57605a61951a1d3d68"
+    frame 0 {
+        time 150ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 71
+        offset -248px -380px
+        damagebox -20 -5 0 29 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_FT_VO_GRAB_EXPLOSION"
+        event "play sound" "R_CLAWB"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 35
+        offset -248px -380px
+        hitbox -25 -24 11 170 48 80
+        damagebox -2 -5 0 42 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 36
+        offset -248px -380px
+        hitbox -25 -24 11 170 48 80
+        damagebox -4 -5 0 42 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 37
+        offset -248px -380px
+        hitbox -25 -24 11 170 48 80
+        damagebox -4 -5 0 42 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 38
+        offset -248px -380px
+        damagebox -2 -5 0 40 10 65
+        event "offset" "EndGrabCannon" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 39
+        offset -248px -380px
+        damagebox 0 -5 0 34 10 67
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 40
+        offset -248px -380px
+        damagebox -2 -5 0 32 10 71
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 41
+        offset -248px -380px
+        damagebox -4 -5 0 34 10 71
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/grabexplosion/grabexplosionline_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/grabexplosion/grabexplosionline_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

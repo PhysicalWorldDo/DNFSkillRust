@@ -1,0 +1,300 @@
+namespace extension
+
+motion "character/archer/animation/risingmoonattacka_body.ani" schema 1 {
+    source "character/archer/animation/risingmoonattacka_body.ani"
+    source-sha256 "1a2daf786868d29c04fb8e3b1f7a6d96c388d1c54cb547bfd5eae3dc4123ce56"
+    frame 0 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -252px -320px
+        damagebox -19 -5 -3 56 10 78
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 27ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 98
+        offset -236px -320px
+        damagebox -15 -5 8 95 10 66
+        event "interpolation" 1
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "PlayKickSound" 0 0 0
+        event "offset" "start kick" 95 0 10
+        event "offset" "Vigilante Attack Effect" 0 0 0
+        event "offset" "enable preinput" 7 0 -31
+    }
+    frame 2 {
+        time 27ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 99
+        offset -247px -320px
+        damagebox -18 -5 31 84 10 76
+        event "interpolation" 1
+        event "offset" "release hold" 109 0 23
+    }
+    frame 3 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -249px -320px
+        damagebox -7 -5 29 80 10 103
+        event "interpolation" 1
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+        event "offset" "traveler cancel" 0 0 0
+        event "offset" "enable cancel" 7 0 15
+    }
+    frame 4 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 101
+        offset -257px -320px
+        damagebox -52 -5 28 112 10 78
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -262px -320px
+        damagebox -64 -5 28 107 10 83
+    }
+    frame 6 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+        damagebox -45 -5 28 89 10 98
+    }
+    frame 7 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 104
+        offset -248px -320px
+        damagebox -44 -5 1 74 10 92
+    }
+    frame 8 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 105
+        offset -248px -320px
+        damagebox -43 -5 2 71 10 82
+    }
+    frame 9 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "offset" "PlayLandSound" 0 0 0
+        event "offset" "end dust" 45 0 4
+    }
+    frame 10 {
+        time 54ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        damagebox -36 -5 -5 68 10 52
+    }
+}
+
+motion "character/archer/animation/risingmoonattackb_body.ani" schema 1 {
+    source "character/archer/animation/risingmoonattackb_body.ani"
+    source-sha256 "f8e963baf12874a21df6db679b664d325ef5d096e69fea49abeb63bb9926254a"
+    frame 0 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        damagebox -16 -5 -3 55 10 80
+        event "offset" "enable cancel" 7 0 15
+    }
+}
+
+motion "character/archer/animation/risingmoondash_body.ani" schema 1 {
+    source "character/archer/animation/risingmoondash_body.ani"
+    source-sha256 "f138d4c08d6ee182932ee3cf4f3d57b0116752ed7d43f1afa2f6ab3102b56787"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        hitbox -18 -35 -1 100 70 120
+        damagebox -4 -5 23 34 10 48
+        event "play sound" "R_AR_RISING_MOON"
+        event "offset" "PlayDashSound" 0 0 0
+        event "offset" "vigilante dash" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        hitbox -18 -35 -1 100 70 120
+        damagebox -4 -5 23 34 10 48
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        hitbox -18 -35 -1 100 70 120
+        damagebox -4 -5 23 34 10 48
+        event "offset" "enable preinput" 3 0 30
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        hitbox -18 -35 -1 100 70 120
+        damagebox -4 -5 23 34 10 48
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/risingmoon/risingmoondash_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/risingmoonready_body.ani" schema 1 {
+    source "character/archer/animation/risingmoonready_body.ani"
+    source-sha256 "0b731467d78e91149f54bd429483e4b264fea0aefc12b8c4e428172c86b8bb93"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 162
+        offset -248px -320px
+        damagebox -33 -5 -3 67 10 77
+    }
+}
+
+motion "character/archer/animation/vigilanterisingmoonairattacksuccess_body.ani" schema 1 {
+    source "character/archer/animation/vigilanterisingmoonairattacksuccess_body.ani"
+    source-sha256 "ae68af60f285ee36703987c721fb434c304c62dae59ae950afdc34d82e705490"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 226
+        offset -248px -320px
+        damagebox -9 -5 3 30 10 46
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 225
+        offset -248px -320px
+        rotation -0.8203047rad
+        damagebox 0 -5 -11 30 10 46
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 98
+        offset -248px -320px
+        damagebox -10 -5 43 60 10 28
+        event "offset" "PlayKickSound" 0 0 0
+        event "offset" "start kick" 95 0 10
+        event "offset" "Vigilante Attack Effect" 0 0 0
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 99
+        offset -248px -320px
+        damagebox -10 -5 52 60 10 28
+        event "offset" "release hold" 0 0 0
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+        damagebox 1 -5 48 50 10 51
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 101
+        offset -248px -320px
+        damagebox -21 -5 52 70 10 43
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -248px -320px
+        damagebox -30 -5 50 70 10 43
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+        damagebox -30 -5 46 58 10 51
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 104
+        offset -248px -320px
+        damagebox -30 -5 31 50 10 49
+        event "offset" "PlayLandSound" 0 0 0
+        event "offset" "end dust" 45 0 4
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 105
+        offset -248px -320px
+        damagebox -30 -5 27 50 10 49
+    }
+}
+
+motion "character/archer/animation/vigilanterisingmoonairdash_body.ani" schema 1 {
+    source "character/archer/animation/vigilanterisingmoonairdash_body.ani"
+    source-sha256 "60b066b78e02c78b625f899ac75fcf750b1bef687833a949875a5f31d82516d8"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -248px -320px
+        hitbox -29 -25 31 94 50 94
+        damagebox -8 -5 53 43 10 42
+        event "play sound" "R_VIGILANTE_F_VO_RISING_MOON"
+        event "play sound" "VIGILANTE_F_RISING_MOON_DASH"
+        event "offset" "vigilante dash" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -248px -320px
+        hitbox -29 -25 31 94 50 94
+        damagebox -8 -5 53 43 10 42
+    }
+}
+
+motion "character/archer/animation/vigilanterisingmoonairfail_body.ani" schema 1 {
+    source "character/archer/animation/vigilanterisingmoonairfail_body.ani"
+    source-sha256 "54ce390fd97b74e147988036fb5fc592c55ef7de572e400099dc55fb9b88c649"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -248px -320px
+        damagebox -25 -5 47 67 10 35
+    }
+}
+
+motion "character/archer/animation/vigilanterisingmoonairready_body.ani" schema 1 {
+    source "character/archer/animation/vigilanterisingmoonairready_body.ani"
+    source-sha256 "127a4a2c6e8520cb6af1f7bb8c68aa5107c820b5d7ef81d26b1b23f0d5ad0be8"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 88
+        offset -248px -320px
+        damagebox -25 -5 19 51 10 61
+    }
+}
+
+motion "character/archer/animation/vigilanterisingmoondash_body.ani" schema 1 {
+    source "character/archer/animation/vigilanterisingmoondash_body.ani"
+    source-sha256 "5e0f9f75fea037a1bf1eb4f95087a1c6b443c782b5867eb2ed5cdd809fa5f394"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        hitbox -22 -25 -5 75 50 93
+        damagebox -2 -5 0 32 10 68
+        event "interpolation" 1
+        event "play sound" "R_VIGILANTE_F_VO_RISING_MOON"
+        event "play sound" "VIGILANTE_F_RISING_MOON_DASH"
+        event "offset" "vigilante dash" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 16
+        offset -248px -320px
+        hitbox -22 -25 -5 75 50 93
+        damagebox -2 -5 0 32 10 68
+    }
+}

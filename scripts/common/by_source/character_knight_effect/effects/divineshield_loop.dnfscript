@@ -1,0 +1,106 @@
+namespace extension
+
+motion "character/knight/effect/animation/divineshield/loop/divineshieldend_base.ani" schema 1 {
+    source "character/knight/effect/animation/divineshield/loop/divineshieldend_base.ani"
+    source-sha256 "5d893be702968aa03ea6db4e547a49aa1123f1c5935fb3afeea58f1cfafc4a3a"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 8
+        offset -205px -284px
+        alpha 0.6627450980392157
+        event "rgba" 255 255 255 169
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 8
+        offset -205px -284px
+        alpha 0.32941176470588235
+        event "rgba" 255 255 255 84
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 8
+        offset -205px -284px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/loop/divineshieldend_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/divineshield/loop/divineshieldend_charging_loop.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/effect/animation/divineshield/loop/divineshieldend_charging_loop.ani" schema 1 {
+    source "character/knight/effect/animation/divineshield/loop/divineshieldend_charging_loop.ani"
+    source-sha256 "ed08e93acc3a674e5b2ff5396cb7a5085473753f59fc5e4e085d553ca2c9776f"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/WeepingWave/ChargingLoop.img" 0
+        offset -120px -177px
+        alpha 0.6627450980392157
+        event "rgba" 255 255 255 169
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/WeepingWave/ChargingLoop.img" 1
+        offset -120px -177px
+        alpha 0.32941176470588235
+        event "rgba" 255 255 255 84
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/WeepingWave/ChargingLoop.img" 2
+        offset -120px -177px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/divineshield/loop/divineshieldend_dodge.ani" schema 1 {
+    source "character/knight/effect/animation/divineshield/loop/divineshieldend_dodge.ani"
+    source-sha256 "83972966aad59515ea670c5abdeac63ed6d99b4fb2d81f683637a05aee09339c"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 9
+        offset -205px -284px
+        alpha 0.2627450980392157
+        event "rgba" 255 255 255 67
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 9
+        offset -205px -284px
+        alpha 0.12941176470588237
+        event "rgba" 255 255 255 33
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/DivineShield/DodgeShield.img" 9
+        offset -205px -284px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

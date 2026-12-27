@@ -1,0 +1,38 @@
+namespace extension
+
+motion "character/gunblader/effect/animation/fusillade/attackarea.ani" schema 1 {
+    source "character/gunblader/effect/animation/fusillade/attackarea.ani"
+    source-sha256 "26054a6f96311646245c521ebf12584a98b0af55e1d41e964d332bb9ddbdf782"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Effect/CatchTarget/AttackArea.img" 0
+        offset -600px -308px
+        scale -2 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "play sound" "SIGHTING_SHOT_TARGET"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Effect/CatchTarget/AttackArea.img" 1
+        offset -600px -308px
+        scale -2 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/GunBlader/Effect/CatchTarget/AttackArea.img" 2
+        offset -600px -308px
+        scale -2 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Effect/CatchTarget/AttackArea.img" 2
+        offset -600px -308px
+        scale -2 0.6
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

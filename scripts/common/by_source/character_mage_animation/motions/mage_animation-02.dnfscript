@@ -1,0 +1,1941 @@
+namespace extension
+
+motion "character/mage/animation/ultimateskilltry1.ani" schema 1 {
+    source "character/mage/animation/ultimateskilltry1.ani"
+    source-sha256 "b1023a3e3a969dddc05d7c1a0b3ba05db4278a4cb02bff5b6605f27597d1a59e"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 62
+        offset -248px -378px
+        event "play sound" "THEGATE_CAST"
+        event "play sound" "WZ_THEGATE_CAST"
+        event "play sound" "ARADPVP_ULTIMATE_CAST"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 700
+            field "out time" 100
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "arad royal rumble ultimate skill slow effect start" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -248px -378px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 66
+        offset -248px -378px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+        event "set flag" 0
+        event "offset" "arad royal rumble ultimate skill slow effect end" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 68
+        offset -248px -378px
+        event "play sound" "THEGATE_START"
+        event "play sound" "WZ_THEGATE"
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 70
+        offset -248px -378px
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 71
+        offset -248px -378px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+        hitbox 65 -30 -8 300 60 131
+        event "set flag" 1
+        event "flash" {
+            field "in time" 25
+            field "stay time" 50
+            field "out time" 25
+            field "max alpha" 76
+            field "rgb" 138 43 226
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 73
+        offset -248px -378px
+        hitbox 65 -30 -8 300 60 131
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 74
+        offset -248px -378px
+        hitbox 65 -30 -8 300 60 131
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        event "offset" "arad royal rumble check ultimate skill attack success" 0 0 0
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+        event "set flag" 2
+    }
+    layer "layer0" {
+        order 0
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowline.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish03.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer2" {
+        order 2
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish02.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/magiccircle.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer4" {
+        order 4
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_magiccirclenormal.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer5" {
+        order 5
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_hitcircle.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_secondcircle.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle2.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle1.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer9" {
+        order 9
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_star.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer10" {
+        order 10
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_shockwave.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer11" {
+        order 11
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_outercircle.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer12" {
+        order 12
+        start-frame 10
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_maincircle.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_magiccirclenormal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_star.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_secondcircle.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle2.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle1.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_outercircle.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_maincircle.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_particle.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_absorption.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_sign.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+}
+
+motion "character/mage/animation/ultimateskilltry4.ani" schema 1 {
+    source "character/mage/animation/ultimateskilltry4.ani"
+    source-sha256 "3fc099f0c637e6441c059b755c945eb4e64a4bfef69a97e268e37f01554b77fd"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -268px -378px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ARADPVP_ULTIMATE_CAST"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 500
+            field "out time" 100
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "arad royal rumble ultimate skill slow effect start" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -268px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -268px -378px
+        event "damage type" "SUPERARMOR"
+        event "offset" "arad royal rumble ultimate skill slow effect end" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 84
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        hitbox -150 -40 0 300 80 100
+        hitbox -150 -40 0 300 80 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        hitbox -150 -40 0 300 80 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        hitbox -160 -40 0 320 80 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+        event "offset" "arad royal rumble check ultimate skill attack success" 0 0 0
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/body_dust01.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/fail_ground_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/fail_ground_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/fail_ground_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/ultimateskillstartimpacteffect_absorption.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/ultimateskillstartimpacteffect_particle.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/04/ultimateskillstartimpacteffect_sign.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/upperswing.[aos].ani" schema 1 {
+    source "character/mage/animation/upperswing.[aos].ani"
+    source-sha256 "0c50820f48bd4a563c94200fe3c1b25908a35c93e2fb86d0484c81e7fb884267"
+    frame 0 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 96
+        offset -248px -378px
+        damagebox -16 -5 -3 32 10 60
+        damagebox -16 -5 -7 20 10 4
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 114
+        offset -248px -378px
+        damagebox -4 -5 -5 40 10 69
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 115
+        offset -248px -378px
+        damagebox -2 -5 14 35 10 60
+        damagebox -2 -5 -3 20 10 17
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 117
+        offset -248px -378px
+        damagebox 0 -5 66 40 10 20
+        damagebox 0 -5 26 20 10 40
+        damagebox 40 -5 23 11 10 3
+        damagebox 20 -5 26 31 10 20
+        damagebox -40 -5 26 40 10 20
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 118
+        offset -248px -378px
+        damagebox 0 -5 66 40 10 20
+        damagebox 0 -5 26 20 10 40
+        damagebox 40 -5 23 11 10 3
+        damagebox 20 -5 26 31 10 20
+        damagebox -40 -5 26 40 10 20
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 116
+        offset -248px -378px
+        damagebox 9 -5 42 37 10 40
+        damagebox -31 -5 22 60 10 20
+        damagebox 9 -5 6 37 10 16
+        damagebox -11 -5 42 20 10 20
+    }
+    frame 6 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 119
+        offset -248px -378px
+        damagebox -4 -5 34 29 10 40
+        damagebox -24 -5 14 40 10 20
+        damagebox -4 -5 -9 20 10 23
+        damagebox -24 -5 34 20 10 20
+    }
+}
+
+motion "character/mage/animation/upperswing.[pvp].ani" schema 1 {
+    source "character/mage/animation/upperswing.[pvp].ani"
+    source-sha256 "7f2fe2eaee84169cd76f8f716e7b6aea83cf959d3e59aec0f61e97f1df31bef9"
+    frame 0 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 96
+        offset -248px -378px
+        damagebox -14 0 -7 27 5 29
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 114
+        offset -248px -378px
+        damagebox 1 -2 2 27 7 30
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 115
+        offset -248px -378px
+        damagebox -2 -3 -4 23 8 50
+        event "offset" "NiuCancel" 0 0 0
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 117
+        offset -248px -378px
+        hitbox 1 -10 1 104 20 98
+        damagebox 4 -5 48 18 10 37
+        damagebox -12 -5 24 44 10 30
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 118
+        offset -248px -378px
+        hitbox 52 -10 80 48 20 66
+        hitbox 21 -10 1 84 20 103
+        damagebox 0 -5 46 23 10 40
+        damagebox -12 -5 23 44 10 24
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 116
+        offset -248px -378px
+        damagebox 0 -5 6 29 10 72
+    }
+    frame 6 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 119
+        offset -248px -378px
+        damagebox -13 -5 1 26 10 74
+    }
+}
+
+motion "character/mage/animation/victory1.ani" schema 1 {
+    source "character/mage/animation/victory1.ani"
+    source-sha256 "b029f587aebae2cd51a3006103d941781681b7e2cf9f0841405a2b4cdfa3fa29"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "play sound" "WINNER_POSE_WZ_01"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 46
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -247px -363px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -368px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -373px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -383px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -373px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -368px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -363px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 46
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -363px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 16 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -368px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 17 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -373px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 18 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 19 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -383px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 20 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 21 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -393px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 22 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 23 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -383px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 24 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 25 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -373px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 26 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -368px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 27 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -363px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 28 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -246px -380px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 29 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 46
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 30 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 45
+        offset -251px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 31 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 14
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 32 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 33 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 34 {
+        time 800ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+}
+
+motion "character/mage/animation/victory2.ani" schema 1 {
+    source "character/mage/animation/victory2.ani"
+    source-sha256 "16794b78a5109e551785630f14df22e20def1c436ce6fe9ada098e7ad45318bb"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "play sound" "WINNER_POSE_WZ_02"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -222px -368px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -212px -358px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -194px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -194px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 16 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -194px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 17 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -194px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 18 {
+        time 1000ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 34
+        offset -194px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+}
+
+motion "character/mage/animation/victory3.ani" schema 1 {
+    source "character/mage/animation/victory3.ani"
+    source-sha256 "b1e391d49c125db9b3263c62e55b117ed2b4208cf2979811b95543a312cfe828"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "play sound" "WINNER_POSE_WZ_03"
+        event "x move info" 0 0 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 100 0 0
+    }
+    frame 6 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 7 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 8 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 9 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 10 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 11 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 12 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 13 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 14 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 15 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -400px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 16 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 17 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 18 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 19 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 20 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 21 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 22 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 23 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 24 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 25 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 26 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 27 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 0 0 0
+    }
+    frame 28 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 100 0 1
+    }
+    frame 29 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 30 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 31 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 32 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 33 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 34 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 35 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 36 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 37 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 38 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 39 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -400px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 40 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 41 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 42 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 43 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 44 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 45 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 46 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 47 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 48 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 49 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 50 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 51 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 0 0 0
+    }
+    frame 52 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 53 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 100 0 0
+    }
+    frame 54 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 55 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 56 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 57 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 58 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 59 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 60 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 61 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 62 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 63 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -400px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 64 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -398px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 65 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -396px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 66 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -394px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 67 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -392px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 68 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -390px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 69 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -388px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 70 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -386px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 71 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -384px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 72 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -382px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 73 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -380px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 74 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 75 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 76 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "x move info" 0 0 0
+    }
+    frame 77 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 78 {
+        time 800ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+}
+
+motion "character/mage/animation/victory_item1.[pvp].ani" schema 1 {
+    source "character/mage/animation/victory_item1.[pvp].ani"
+    source-sha256 "785d53768ccca8696a44be14d79b23d12bab95442a851c8ea3fc638347a00742"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound option" "WZ_EX_01" "PLAY_ONLY_THIS_ANIMATION"
+    }
+    frame 1 {
+        time 420ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 3 {
+        time 800ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+        event "offset" "CancleAble" -24 0 123
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 12 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 14 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 22
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 15 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 23
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 16 {
+        time 1500ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 25
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+}
+
+motion "character/mage/animation/victory_item1.ani" schema 1 {
+    source "character/mage/animation/victory_item1.ani"
+    source-sha256 "e8609096fabf5be4c4203a0b45b3ac3041e3336ad108f9c56e82bf03b1bef747"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "play sound option" "WZ_EX_01" "PLAY_ONLY_THIS_ANIMATION"
+    }
+    frame 1 {
+        time 420ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+        event "offset" "CancleAble" 14 0 18
+    }
+    frame 3 {
+        time 800ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 12 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        damagebox -8 -5 500 7 10 37
+    }
+    frame 14 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 22
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 15 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 23
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+    frame 16 {
+        time 1500ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 25
+        offset -248px -378px
+        damagebox -11 -5 0 24 10 85
+    }
+}
+
+motion "character/mage/animation/witch_3rd_rest.ani" schema 1 {
+    source "character/mage/animation/witch_3rd_rest.ani"
+    source-sha256 "109a53b1a5e9c48639b1ce95260062d3b36e8049ed81471a824d9a05d0e7a169"
+    frame 0 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+        event "loop"
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 2 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 3 {
+        time 360ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 4 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 6 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 7 {
+        time 360ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 8 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 9 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 10 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 11 {
+        time 360ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 12 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 14 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 15 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 16 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 17 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 18 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 19 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 20 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 21 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 22 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 23 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 24 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 147
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 25 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 26 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 27 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 28 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 29 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 30 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 31 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 32 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 33 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 10
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 34 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 11
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 35 {
+        time 240ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 12
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    frame 36 {
+        time 360ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 13
+        offset -248px -378px
+        damagebox -10 -5 -2 20 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_witch3stone_01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_witch3stone_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light069.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light021_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light021.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_boom029.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_wave094.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light040.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light071.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_light071_01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_twinkle.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_witch3glint.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 13
+        follow actor
+        clip "character/mage/effect/animation/witch_3rd/witch_witch3glint_01.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+}

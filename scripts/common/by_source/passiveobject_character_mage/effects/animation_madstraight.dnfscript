@@ -1,0 +1,157 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/madstraight/hiteffect_00.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/madstraight/hiteffect_00.[pvp].ani"
+    source-sha256 "950471776c3a5340e1b5e15e309aeace5cfafeccc3d19ab0243ae3fd5ba278d7"
+    frame 0 {
+        time 30ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 0.6 0.6
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 210ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.2 1.2
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -250px
+        scale 1.2 1.2
+        alpha 0
+        event "rgba" 255 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/mage/animation/madstraight/hiteffect_01.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/madstraight/hiteffect_01.[pvp].ani"
+    source-sha256 "8cde503fc3d5475d3701b8a982ad9e8e03a56ce36236b622360970366ae2fe66"
+    frame 0 {
+        time 30ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 0
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -72 -30 -78 158 60 164
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 1
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -109 -40 -78 213 80 156
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 2
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -127 -50 -85 248 100 166
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 3
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 4
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 5
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 6
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectA.img" 7
+        offset -161px -103px
+        scale 1.2 1.2
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/mage/animation/madstraight/hiteffect_02.[pvp].ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/madstraight/hiteffect_00.[pvp].ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/madstraight/hiteffect_02.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/madstraight/hiteffect_02.[pvp].ani"
+    source-sha256 "27e0d664c1e777515e0dff5bdb65c53ca04653aeda99cbf7180e7a2e17fc9f56"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectB.img" 0
+        offset -161px -103px
+        scale 1.2 1.2
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectB.img" 1
+        offset -161px -103px
+        scale 1.2 1.2
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectB.img" 2
+        offset -161px -103px
+        scale 1.2 1.2
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/MadStraight/HiteffectB.img" 3
+        offset -161px -103px
+        scale 1.2 1.2
+    }
+    frame 4 {
+        time 60ms
+    }
+}

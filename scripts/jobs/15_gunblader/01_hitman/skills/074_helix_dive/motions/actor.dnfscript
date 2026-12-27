@@ -1,0 +1,732 @@
+namespace extension
+
+motion "character/gunblader/animation/helixdiveend01_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveend01_body.ani"
+    source-sha256 "995710c1b0743e7ea63175afb3604ac4704db686e6ac329648b53472daba7898"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -200px -290px
+        damagebox -23 -5 5 50 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GB_HELIX_DIVE_02"
+        event "offset" "CreateEnd01SlashEffect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 116
+        offset -200px -290px
+        damagebox -4 -5 37 50 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 117
+        offset -200px -290px
+        damagebox 7 -5 44 50 10 94
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunblader/animation/helixdiveend02_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveend02_body.ani"
+    source-sha256 "72587100af8f0057e4635f6d1eadfd0ffb458176517ead9c7364f95436a89e5e"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 118
+        offset -244px -270px
+        damagebox -40 -5 14 50 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateEnd02SlashEffect" 0 0 0
+        event "offset" "CreateEndFloorEffect" 0 0 0
+    }
+    frame 1 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 119
+        offset -260px -310px
+        hitbox -120 -60 -4 500 120 153
+        hitbox 28 -55 148 246 110 100
+        hitbox 4 -50 246 196 100 132
+        hitbox -66 -50 302 100 100 126
+        damagebox -26 -5 -6 50 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELIXDIVE_SMASH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 120
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "CreateEndBackEffect" 0 -1 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 120
+        offset -260px -310px
+        hitbox -82 -60 -4 463 120 153
+        damagebox -25 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateEndBgEffect" 0 0 0
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        hitbox -82 -60 -4 463 120 153
+        damagebox -27 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        hitbox -82 -60 -4 463 120 153
+        damagebox -24 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+    }
+    frame 5 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        damagebox -26 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 180ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        damagebox -27 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunblader/animation/helixdiveend02_vp1_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveend02_vp1_body.ani"
+    source-sha256 "f4aa9d3fce4d5731f482548bd3df26f00583c8cd68a6db8ff910906adcc62aae"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 118
+        offset -244px -270px
+        damagebox -40 -5 14 50 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateEnd02SlashEffect" 0 0 0
+        event "offset" "CreateEndFloorEffect" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 119
+        offset -260px -310px
+        hitbox -120 -70 -4 576 140 440
+        damagebox -26 -5 -6 50 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELIXDIVE_SMASH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 120
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[cover]"
+        }
+        event "shake" {
+            field "time" 400
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "CreateEndBackEffect" 0 -1 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 120
+        offset -260px -310px
+        hitbox -120 -70 -4 576 140 440
+        damagebox -25 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateEndBgEffect" 0 0 0
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        hitbox -120 -70 -4 576 140 440
+        damagebox -27 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        hitbox -120 -70 -4 576 140 440
+        damagebox -24 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+    }
+    frame 5 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        damagebox -26 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 300ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -260px -310px
+        damagebox -27 -5 -6 50 10 81
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunblader/animation/helixdiveendvp_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveendvp_body.ani"
+    source-sha256 "35b19d87847ce8c89239fa3adc9e2360d076cbd49c0b275f85083e8c6f0accea"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -264px -355px
+        rotation -0.6108651rad
+        damagebox -11 -5 110 95 10 47
+        event "damage type" "SUPERARMOR"
+        event "offset" "HelixDiveEnableCancelAfterDelay" 0 0 15
+    }
+    frame 1 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 38
+        offset -220px -338px
+        damagebox -29 -5 41 52 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 38
+        offset -220px -325px
+        damagebox -29 -5 28 52 10 104
+        event "offset" "vp sliding start" 0 0 0
+    }
+    frame 3 {
+        time 160ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 150
+        offset -222px -315px
+        damagebox -20 -5 1 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 160ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 150
+        offset -222px -315px
+        damagebox -20 -5 -3 50 10 72
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunblader/animation/helixdivejump.ani" schema 1 {
+    source "character/gunblader/animation/helixdivejump.ani"
+    source-sha256 "84e3b90ba5d12c7d71a541c9865fa1415bdfb76ca2393b47c27df682447d9ae0"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -196px -307px
+        rotation 0.08726645rad
+        damagebox -17 -5 -10 50 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -235px -310px
+        damagebox -24 -5 -7 50 10 117
+        event "damage type" "SUPERARMOR"
+        event "offset" "vp jump start" 0 0 0
+    }
+    frame 2 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -217px -279px
+        damagebox -26 -5 -6 50 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELIXDIVE_START"
+        event "play sound" "GB_HELIX_DIVE_01"
+        event "offset" "CreateStartDustEffect" 0 0 0
+        event "offset" "CreateStartSlash1Effect" 0 0 0
+    }
+    frame 3 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -209px -300px
+        rotation 0.2617993rad
+        damagebox -27 -5 15 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateStartSlash2Effect" 0 0 0
+    }
+}
+
+motion "character/gunblader/animation/helixdivelandvp1.ani" schema 1 {
+    source "character/gunblader/animation/helixdivelandvp1.ani"
+    source-sha256 "1d86a08db53d309d81ea69ee690e6e87be867910fdce8b780e683ef494d74194"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body0000.img" 87
+        offset -221px -310px
+        damagebox -49 -5 -5 40 10 99
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 160
+            field "stay time" 1000
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body0000.img" 86
+        offset -221px -310px
+        damagebox -49 -5 -5 40 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body0000.img" 86
+        offset -221px -310px
+        damagebox -49 -5 -5 40 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body0000.img" 86
+        offset -221px -310px
+        damagebox -49 -5 -5 40 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body0000.img" 87
+        offset -221px -310px
+        damagebox -49 -5 -5 40 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -196px -307px
+        rotation 0.08726645rad
+        damagebox -17 -5 -10 50 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -235px -310px
+        damagebox -24 -5 -7 50 10 117
+        event "damage type" "SUPERARMOR"
+        event "offset" "vp jump start" 0 0 0
+    }
+    frame 7 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -217px -279px
+        damagebox -26 -5 -6 50 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELIXDIVE_START"
+        event "play sound" "GB_HELIX_DIVE_01"
+        event "offset" "CreateStartDustEffect" 0 0 0
+        event "offset" "CreateStartSlash1Effect" 0 0 0
+    }
+    frame 8 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -209px -300px
+        rotation 0.2617993rad
+        damagebox -27 -5 15 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateStartSlash2Effect" 0 0 0
+    }
+}
+
+motion "character/gunblader/animation/helixdiveloop_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveloop_body.ani"
+    source-sha256 "e7a060e1cab5fae88607c9b995185f86737ea3c9cd1f307d35ff83aa7c8b15be"
+    frame 0 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -221px -310px
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -62 473 80 354
+        damagebox -27 -5 25 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateLoopStaySlash1Effect" 0 0 0
+        event "offset" "CreateLoopStayDustEffect" 0 0 0
+        event "offset" "CreateSlashScratch" 142 0 0
+        event "offset" "CreateHelixDiveGunDummy" 0 0 80
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -221px -310px
+        hitbox -247 -40 -62 473 80 354
+        damagebox -25 -5 25 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateSlashScratch" 142 0 0
+    }
+    frame 2 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 112
+        offset -221px -310px
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -88 473 80 380
+        damagebox -24 -5 22 50 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStayDustEffect" 0 0 0
+        event "offset" "CreateSlashScratch" 142 0 0
+    }
+    frame 3 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 112
+        offset -221px -310px
+        hitbox -247 -40 -88 473 80 380
+        damagebox -24 -5 23 50 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateScratchBParticle" 0 -20 0
+        event "offset" "CreateSlashScratch" 142 0 0
+    }
+    frame 4 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 113
+        offset -221px -310px
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -92 473 80 384
+        damagebox -25 -5 24 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStaySlash2Effect" 0 0 0
+        event "offset" "CreateLoopStayDustEffect" 0 0 0
+        event "offset" "CreateScratchBParticle" 0 -20 0
+    }
+    frame 5 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 113
+        offset -221px -310px
+        hitbox -247 -40 -92 473 80 384
+        damagebox -24 -5 24 50 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -221px -310px
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -92 473 80 384
+        damagebox -24 -5 29 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStayDustEffect" 0 0 0
+        event "offset" "CreateScratchBParticle" 0 20 0
+    }
+    frame 7 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -221px -310px
+        hitbox -247 -40 -92 473 80 384
+        damagebox -25 -5 29 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateScratchBParticle" 0 20 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_01.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/loop/helixdiveloop_00.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}
+
+motion "character/gunblader/animation/helixdiveloopvp_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdiveloopvp_body.ani"
+    source-sha256 "4959e6711bf31db8145520906063dc5dc8c0a8c05fed66f17141e7e6d27ff3c7"
+    frame 0 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -260px -357px
+        rotation -0.6981315rad
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -173 473 80 527
+        damagebox -27 -5 87 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateLoopStaySlash1Effect" 0 0 62
+        event "offset" "CreateLoopStayDustEffect" 0 0 62
+        event "offset" "CreateSlashScratch" 142 0 62
+        event "offset" "CreateHelixDiveGunDummy" 0 0 142
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 111
+        offset -260px -357px
+        rotation -0.6981315rad
+        hitbox -247 -40 -173 473 80 527
+        damagebox -25 -5 87 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateSlashScratch" 142 0 62
+    }
+    frame 2 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 112
+        offset -260px -357px
+        rotation -0.6981315rad
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -173 473 80 527
+        damagebox -24 -5 84 50 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStayDustEffect" 0 0 62
+        event "offset" "CreateSlashScratch" 142 0 62
+    }
+    frame 3 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 112
+        offset -260px -357px
+        rotation -0.6981315rad
+        hitbox -247 -40 -173 473 80 527
+        damagebox -24 -5 85 50 10 110
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateScratchBParticle" 0 -20 62
+        event "offset" "CreateSlashScratch" 142 0 62
+    }
+    frame 4 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 113
+        offset -260px -357px
+        rotation -0.6981315rad
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -173 473 80 527
+        damagebox -25 -5 86 50 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStaySlash2Effect" 0 0 62
+        event "offset" "CreateLoopStayDustEffect" 0 0 62
+        event "offset" "CreateScratchBParticle" 0 -20 62
+    }
+    frame 5 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 113
+        offset -260px -357px
+        rotation -0.6981315rad
+        hitbox -247 -40 -173 473 80 527
+        damagebox -24 -5 86 50 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -260px -357px
+        rotation -0.6981315rad
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -247 -40 -173 473 80 527
+        damagebox -24 -5 91 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateLoopStayDustEffect" 0 0 62
+        event "offset" "CreateScratchBParticle" 0 20 62
+    }
+    frame 7 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -260px -357px
+        rotation -0.6981315rad
+        hitbox -247 -40 -173 473 80 527
+        damagebox -25 -5 91 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateScratchBParticle" 0 20 62
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_01.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/helixdive/vp/helixdiveloop_00.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}
+
+motion "character/gunblader/animation/helixdivestart_body.ani" schema 1 {
+    source "character/gunblader/animation/helixdivestart_body.ani"
+    source-sha256 "b61a28a372f1e73b5f05ecd1932b002045fe4b4fd80f5b5b9f3cf3291cfbe651"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -196px -307px
+        rotation 0.08726645rad
+        damagebox -17 -5 -10 50 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -235px -310px
+        damagebox -24 -5 -7 50 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -217px -279px
+        damagebox -26 -5 -6 50 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELIXDIVE_START"
+        event "offset" "CreateStartDustEffect" 0 0 0
+        event "offset" "CreateStartSlash1Effect" 0 0 0
+        event "offset" "play voice" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 114
+        offset -209px -300px
+        rotation 0.2617993rad
+        damagebox -27 -5 15 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateStartSlash2Effect" 0 0 0
+    }
+}

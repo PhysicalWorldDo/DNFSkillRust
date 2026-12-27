@@ -1,0 +1,331 @@
+namespace extension
+
+motion "character/gunblader/animation/blackseedcastingcharge_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedcastingcharge_body.ani"
+    source-sha256 "e597d6b41e3790b64d2e45e48bb31d66a23198533785bc7c05a6fe6668f01f5e"
+    frame 0 {
+        time 200ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 34 10 131
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/castingballbackcharge_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/castingballbackcharge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/blackseedcastingend_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedcastingend_body.ani"
+    source-sha256 "8cd98a7e69e20dba13ca4510640d7ff23ddbc0ee90cdec9e6180215052028461"
+    frame 0 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -15 -5 -7 33 10 131
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_BLACKSEED_01"
+        event "play sound" "BLACKSEED_THROW"
+    }
+    frame 1 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -15 -5 -7 34 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -16 -5 -7 36 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/casting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/casting_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/casting_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunblader/animation/blackseedcastingstart_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedcastingstart_body.ani"
+    source-sha256 "aba8c4490d2ae5eed45c17dc33924156d17091af130a35d6eb158d83f097414c"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 14
+        offset -221px -310px
+        damagebox -17 -5 -7 37 10 133
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BLACKSEED_CAST"
+    }
+    frame 1 {
+        time 64ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 141
+        offset -221px -310px
+        damagebox -24 -5 -7 35 10 131
+        event "damage type" "SUPERARMOR"
+        event "offset" "casting back effect" 0 -1 0
+        event "offset" "create Core Ball" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/castingballbackstart_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/castingballbackstart_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/blackseedintensioncastingcharge_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedintensioncastingcharge_body.ani"
+    source-sha256 "799a0950bc69dba13dff3bba752678e2d9aaba80373b47e1b4b200f3fe2bfe9a"
+    frame 0 {
+        time 1325ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 142
+        offset -221px -310px
+        damagebox -15 -5 -7 34 10 131
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncastingballbackcharge_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncastingballbackcharge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_03.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_04.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_05.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_06.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_07.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_08.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_09.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/loopcastloop_10.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+}
+
+motion "character/gunblader/animation/blackseedintensioncastingend_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedintensioncastingend_body.ani"
+    source-sha256 "8cd98a7e69e20dba13ca4510640d7ff23ddbc0ee90cdec9e6180215052028461"
+    frame 0 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -15 -5 -7 33 10 131
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_BLACKSEED_01"
+        event "play sound" "BLACKSEED_THROW"
+    }
+    frame 1 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -15 -5 -7 34 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -16 -5 -7 36 10 132
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncasting_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncasting_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunblader/animation/blackseedintensioncastingstart_body.ani" schema 1 {
+    source "character/gunblader/animation/blackseedintensioncastingstart_body.ani"
+    source-sha256 "f86db6f91abb12c041be855a2f95ab91ca40f8a548d6fa573f454d610fcb11a1"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 14
+        offset -221px -310px
+        damagebox -17 -5 -7 37 10 133
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 64ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 141
+        offset -221px -310px
+        damagebox -24 -5 -7 35 10 131
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncastingballbackstart_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncastingballbackstart_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/blackseed/intension/intensioncasting_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

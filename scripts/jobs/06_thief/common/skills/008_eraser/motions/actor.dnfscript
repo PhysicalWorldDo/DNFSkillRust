@@ -1,0 +1,221 @@
+namespace extension
+
+motion "character/thief/animation/cutneckcut.ani" schema 1 {
+    source "character/thief/animation/cutneckcut.ani"
+    source-sha256 "2585a1a7f43ee8217aa066e9462231ef234426753977334c1c19b98336245b63"
+    frame 0 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 121
+        offset -253px -257px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 122
+        offset -253px -257px
+        event "play sound" "R_TF_ERASER_FIN"
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckfinishblood1.ani"
+        kind create-draw-only-object
+        args 0 3 3
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckfinishblood2.ani"
+        kind create-draw-only-object
+        args 0 3 3
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckfinishhit1.ani"
+        kind create-draw-only-object
+        args 0 3 3
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckfinishhit2.ani"
+        kind create-draw-only-object
+        args 0 3 3
+    }
+}
+
+motion "character/thief/animation/cutneckmove.ani" schema 1 {
+    source "character/thief/animation/cutneckmove.ani"
+    source-sha256 "60a0f419b19830422c2be80b3d3f7c273f213b4763f424c8e009b0a785796aed"
+    frame 0 {
+        time 150ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 60
+        offset -238px -327px
+        event "set flag" 1
+    }
+}
+
+motion "character/thief/animation/cutneckpoke1.ani" schema 1 {
+    source "character/thief/animation/cutneckpoke1.ani"
+    source-sha256 "13f2e60830328463e237949c02f17ff85d630d8f39431613b7f0c80e07fb3e8d"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 128
+        offset -253px -257px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 129
+        offset -253px -257px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 130
+        offset -253px -257px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 131
+        offset -253px -257px
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckhit1.ani"
+        kind create-draw-only-object
+        args 0 3 15
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckblood1.ani"
+        kind create-draw-only-object
+        args 0 3 15
+    }
+}
+
+motion "character/thief/animation/cutneckpoke2.ani" schema 1 {
+    source "character/thief/animation/cutneckpoke2.ani"
+    source-sha256 "0db40f1721286972a71129c9b48bbb1ef4b1096acef83a3a0a64916bf7064c2c"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 132
+        offset -253px -257px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 133
+        offset -253px -257px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 134
+        offset -253px -257px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 135
+        offset -253px -257px
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckhit2.ani"
+        kind create-draw-only-object
+        args 0 3 15
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/cutneckblood2.ani"
+        kind create-draw-only-object
+        args 0 3 15
+    }
+}
+
+motion "character/thief/animation/cutnecktry.ani" schema 1 {
+    source "character/thief/animation/cutnecktry.ani"
+    source-sha256 "e352ca279900fda18db36c0463eec0f3fde7f0bb911ad17621f72dae1a3b1ee1"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 162
+        offset -238px -327px
+        hitbox 0 -15 17 120 30 84
+        damagebox 0 -5 0 56 10 95
+        event "play sound" "TF_ERASER"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 163
+        offset -238px -327px
+        hitbox -2 -15 19 122 30 82
+        damagebox 0 -5 -2 47 10 100
+        event "play sound" "SMASHER_CATCH"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 163
+        offset -238px -327px
+        damagebox -2 -5 1 47 10 96
+    }
+}
+
+motion "character/thief/animation/erasergrabcannonbody.ani" schema 1 {
+    source "character/thief/animation/erasergrabcannonbody.ani"
+    source-sha256 "bcdb784c92f489570e2ee0c09f86561e5f7830a03b4dbf1d62c1f94734b6101d"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -243px -336px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -243px -358px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -260px -356px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -272px -355px
+        event "play sound" "ERASERCANNON_GRAB"
+        event "play sound" "R_TF_ERASERCANNON"
+        event "shake" {
+            field "time" 150
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "grab canon attack" 54 0 74
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 111
+        offset -281px -328px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/assassinationskill/as_erasercannon_eff.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

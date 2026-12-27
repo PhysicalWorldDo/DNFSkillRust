@@ -1,0 +1,518 @@
+namespace extension
+
+motion "character/priest/animation/giantswingnewattackbody_body.ani" schema 1 {
+    source "character/priest/animation/giantswingnewattackbody_body.ani"
+    source-sha256 "3817131dc95cdf6f175378d04fd899eb240b3776b48669e305edcfd44363c599"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -222px -314px
+        damagebox -30 -5 -10 40 10 95
+        damagebox 10 -5 -10 4 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_SPIN_FIN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 48
+        offset -222px -314px
+        damagebox -59 -5 6 40 10 80
+        damagebox -19 -5 -9 20 10 35
+        damagebox -19 -5 46 36 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 300
+            field "out time" 240
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 7
+            field "only me" 1
+            field "only in screen" 0
+        }
+        event "offset" "create effect" 35 0 65
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 49
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancleToTheBest7Hit" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 50
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 51
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GAINT_SWING_SWISH_FIN "
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -70 -81 514 130 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingnewattackbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/giantswingnewattackbody_body_vp2.ani" schema 1 {
+    source "character/priest/animation/giantswingnewattackbody_body_vp2.ani"
+    source-sha256 "74b874e3186dec439a021306f9ce2a476a65850d79073ca795b8614643d34637"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -222px -314px
+        damagebox -30 -5 -10 40 10 95
+        damagebox 10 -5 -10 4 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_SPIN_FIN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 48
+        offset -222px -314px
+        damagebox -59 -5 6 40 10 80
+        damagebox -19 -5 -9 20 10 35
+        damagebox -19 -5 46 36 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 300
+            field "out time" 240
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 400
+            field "power" 10
+            field "only me" 1
+            field "only in screen" 0
+        }
+        event "offset" "create effect" 35 0 65
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 49
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GAINT_SWING_SWISH_FIN "
+        event "offset" "cancleToTheBest7Hit" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 50
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 51
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 52
+        offset -222px -314px
+        hitbox -260 -88 -81 568 176 295
+        damagebox -83 -5 9 60 10 80
+        damagebox -103 -5 -11 20 10 60
+        damagebox -43 -5 -11 32 10 20
+        damagebox -43 -5 -12 20 10 1
+        damagebox -23 -5 9 12 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingnewattackbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/giantswingnewready_body.ani" schema 1 {
+    source "character/priest/animation/giantswingnewready_body.ani"
+    source-sha256 "b216c6488dbca7203b6e8a6e603eddba1dc240d2a60648e05bc857ac26d4f4eb"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 40
+        offset -222px -314px
+        damagebox -56 -5 -12 95 10 130
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_SPIN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 41
+        offset -222px -314px
+        damagebox -48 -5 -12 86 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 42
+        offset -222px -314px
+        damagebox -48 -5 -12 86 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 42
+        offset -222px -314px
+        damagebox -48 -5 -12 86 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 42
+        offset -222px -314px
+        damagebox -48 -5 -12 86 10 128
+        event "damage type" "SUPERARMOR"
+        event "offset" "startChargeWeapon" 61 0 76
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 42
+        offset -222px -314px
+        damagebox -48 -5 -12 86 10 128
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/animation/giantswingnewspinbody_body.ani" schema 1 {
+    source "character/priest/animation/giantswingnewspinbody_body.ani"
+    source-sha256 "270e3e7d0a1599d8ef08e3f59d56c7f590dd878398864d152392bdf4b7e7fd4e"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -30 -5 -10 44 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GAINT_SWING_SWISH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 45
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -60 -5 -8 81 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 46
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -33 -5 -7 49 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 47
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -38 -5 -5 72 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingnewspinbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/giantswingnewspinbody_body_vp2.ani" schema 1 {
+    source "character/priest/animation/giantswingnewspinbody_body_vp2.ani"
+    source-sha256 "8ed2a2de8e4ec1a500e82b9fa175fa474c65d3b314bdc173b044eca26fa6d3cc"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -222px -314px
+        hitbox -205 -66 -50 384 154 280
+        damagebox -30 -5 -10 44 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GAINT_SWING_SWISH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 45
+        offset -222px -314px
+        hitbox -205 -66 -50 384 154 280
+        damagebox -60 -5 -8 81 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 46
+        offset -222px -314px
+        hitbox -205 -66 -50 384 154 280
+        damagebox -33 -5 -7 49 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 47
+        offset -222px -314px
+        hitbox -205 -66 -50 384 154 280
+        damagebox -38 -5 -5 72 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingsuzaku/07.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}
+
+motion "character/priest/animation/giantswingnewspinbody_fire.ani" schema 1 {
+    source "character/priest/animation/giantswingnewspinbody_fire.ani"
+    source-sha256 "83c5160782b0c37eed36e5d4ad5e0d18f2696a9500c8a38e2a3b167eee9f3958"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 44
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -30 -5 -10 44 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GAINT_SWING_SWISH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 45
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -60 -5 -8 81 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 46
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -33 -5 -7 49 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 47
+        offset -222px -314px
+        hitbox -175 -50 -50 320 110 230
+        damagebox -38 -5 -5 72 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingnewspineffectfire_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/giantswing/giantswingnewspineffectfire_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

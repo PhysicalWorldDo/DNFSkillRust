@@ -1,0 +1,218 @@
+namespace extension
+
+motion "character/mage/animation/woodsofpuppetcastingmotion_body.ani" schema 1 {
+    source "character/mage/animation/woodsofpuppetcastingmotion_body.ani"
+    source-sha256 "dfb4a77498132375797f9628d0215fa1ef8c060c5e3ca9f2c71b7895b52d63cd"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -257px -384px
+        event "play sound" "R_WZ_WOODSOFPUPPET_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 167
+        offset -257px -384px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 168
+        offset -257px -384px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 169
+        offset -257px -384px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 98
+        offset -257px -384px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 97
+        offset -257px -384px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 170
+        offset -218px -384px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 171
+        offset -218px -384px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 172
+        offset -221px -384px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 172
+        offset -221px -395px
+        event "offset" "StartMadJump" 59 0 -15
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 172
+        offset -221px -400px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 172
+        offset -221px -395px
+        event "play sound" "WOODSOFPUPPET"
+    }
+    frame 12 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -221px -384px
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -221px -384px
+        event "interpolation" 1
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -221px -384px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 15 {
+        time 440ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -221px -384px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "offset" "StartBlackCover" 9 0 -21
+    }
+    layer "layer0" {
+        order 0
+        start-frame 12
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/woodsofpuppetcastingmotion_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/woodsofpuppetcastingmotion_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/woodsofpuppetcastingmotion_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/woodsofpuppetcastingmotion_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 11
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/woodsofpuppetcastingmotion_00.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/mage/animation/woodsofpuppethidewait_body.ani" schema 1 {
+    source "character/mage/animation/woodsofpuppethidewait_body.ani"
+    source-sha256 "89ae9cda0accd432c9c3d3bdbda4f75c79f743f5269f526b194f9821e13d2b83"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/mage/animation/woodsofpuppetjump_body.ani" schema 1 {
+    source "character/mage/animation/woodsofpuppetjump_body.ani"
+    source-sha256 "a6bebc92e4392dca6fe883279b286a68787d484fb0d5f1a3b4298e90aef5d370"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 42
+        offset -199px -281px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 43
+        offset -199px -281px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 44
+        offset -199px -281px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -199px -469px
+    }
+    frame 4 {
+        time 440ms
+        event "offset" "StartBlackCoverMadJump" 5 0 15
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/madjump_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/madjump_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/madjump_02.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/woodsofpuppet/madjump_03.ani"
+        kind create-draw-only-object
+        args 0 -1 -1000
+    }
+}

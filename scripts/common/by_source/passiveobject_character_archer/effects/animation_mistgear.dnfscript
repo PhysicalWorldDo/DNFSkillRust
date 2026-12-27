@@ -1,0 +1,40 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/mistgear/arrow.ani" schema 1 {
+    source "passiveobject/character/archer/animation/mistgear/arrow.ani"
+    source-sha256 "b596175bc3745eaccd81b4d02e679fec2d1832d8f15f7123f0347dd077b936fb"
+    frame 0 {
+        time 80ms
+        image "Character/Archer/Effect/MistGear/arrow.img" 0
+        offset -38px -7px
+        hitbox -30 -15 -30 65 30 60
+    }
+}
+
+motion "passiveobject/character/archer/animation/mistgear/mist_arrow.ani" schema 1 {
+    source "passiveobject/character/archer/animation/mistgear/mist_arrow.ani"
+    source-sha256 "145c9eb98295d28377f3b046ccfe6e19b51278e9ab0b089543abc6b50f188f0d"
+    frame 0 {
+        time 300ms
+        image "Character/Archer/Effect/MistGear/mistarrow.img" 0
+        offset -46px -34px
+    }
+}
+
+motion "passiveobject/character/archer/animation/mistgear/mist_arrow_clipping.ani" schema 1 {
+    source "passiveobject/character/archer/animation/mistgear/mist_arrow_clipping.ani"
+    source-sha256 "78ceeacfbf9299751d6f569658b79994423849011f0006222debfe085656a7df"
+    frame 0 {
+        time 1000ms
+        image "Character/Archer/Effect/MistGear/mistarrow.img" 0
+        offset -46px -34px
+        event "image property: clip" -40 -5 60 12
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Archer/Effect/MistGear/mistarrow.img" 0
+        offset -46px -34px
+        event "image property: clip" -40 -5 60 12
+    }
+}

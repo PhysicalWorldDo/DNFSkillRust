@@ -1,0 +1,145 @@
+namespace extension
+
+motion "character/priest/animation/galesmashnewattackbody_body.ani" schema 1 {
+    source "character/priest/animation/galesmashnewattackbody_body.ani"
+    source-sha256 "e5f2622a6bb36ee448adfff59157c8ef77ac220b9bdb4cafeeee08feeee6070c"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 63
+        offset -222px -314px
+        damagebox 0 -5 3 55 10 80
+        damagebox -20 -5 -8 20 10 31
+        damagebox 40 -5 -8 15 10 11
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancleToTheBest7Hit" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 181
+        offset -222px -314px
+        damagebox 24 -5 11 54 10 80
+        damagebox -16 -5 -7 20 10 18
+        damagebox 44 -5 -7 34 10 18
+        damagebox -16 -5 11 40 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 182
+        offset -222px -314px
+        damagebox 24 -5 12 53 10 80
+        damagebox -16 -5 -7 20 10 19
+        damagebox 44 -5 -7 33 10 19
+        damagebox -16 -5 12 40 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 182
+        offset -222px -314px
+        damagebox 24 -5 12 53 10 80
+        damagebox -16 -5 -7 20 10 19
+        damagebox 44 -5 -7 33 10 19
+        damagebox -16 -5 12 40 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/animation/galesmashnewdash_body.ani" schema 1 {
+    source "character/priest/animation/galesmashnewdash_body.ani"
+    source-sha256 "d65656b0eb1952f08841e96a6b092b86e564c21ef0d995394479cf65c4168c8a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 76
+        offset -209px -305px
+        hitbox -150 -25 0 250 50 130
+        damagebox -6 -5 29 80 10 60
+        damagebox -26 -5 9 60 10 20
+        damagebox -26 -5 -4 20 10 13
+        damagebox 14 -5 -4 20 10 13
+        damagebox 74 -5 49 8 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FIRE_BREATH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 76
+        offset -209px -305px
+        hitbox -150 -25 0 250 50 130
+        damagebox -6 -5 29 80 10 60
+        damagebox -26 -5 9 60 10 20
+        damagebox -26 -5 -4 20 10 13
+        damagebox 14 -5 -4 20 10 13
+        damagebox 74 -5 49 8 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 76
+        offset -209px -305px
+        hitbox -50 -25 0 150 50 130
+        damagebox -6 -5 29 80 10 60
+        damagebox -26 -5 9 60 10 20
+        damagebox -26 -5 -4 20 10 13
+        damagebox 14 -5 -4 20 10 13
+        damagebox 74 -5 49 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 76
+        offset -209px -305px
+        hitbox -50 -25 0 150 50 130
+        damagebox -6 -5 29 80 10 60
+        damagebox -26 -5 9 60 10 20
+        damagebox -26 -5 -4 20 10 13
+        damagebox 14 -5 -4 20 10 13
+        damagebox 74 -5 49 8 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/galesmash/galesmashnewdash_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/galesmash/galesmashnewdash_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/galesmashnewready_body.ani" schema 1 {
+    source "character/priest/animation/galesmashnewready_body.ani"
+    source-sha256 "25f62876e4cbde39d1af46a1ad831bad1d376588990cb8ae1867dbccabce8162"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 75
+        offset -194px -305px
+        damagebox 19 -5 46 54 10 40
+        damagebox -1 -5 -4 40 10 30
+        damagebox 59 -5 26 14 10 20
+        damagebox 19 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PR_MUSSANG_FIN"
+        event "operation" 1
+    }
+}

@@ -1,0 +1,66 @@
+namespace extension
+
+motion "character/knight/animation/cleardemoncast_body.ani" schema 1 {
+    source "character/knight/animation/cleardemoncast_body.ani"
+    source-sha256 "b4d1599c30758a7f55fbfb77cf02952f1615b3f91142074f61397961140b1cd2"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -240px -382px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 150
+        offset -240px -382px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 152
+        offset -240px -382px
+        event "offset" "Unsummon" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 153
+        offset -240px -382px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 154
+        offset -240px -382px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 155
+        offset -240px -382px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 156
+        offset -240px -382px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/cleardemon/cleardemoncast_casteffect01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/cleardemon/cleardemoncast_casteffect00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/cleardemon/casteffect_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

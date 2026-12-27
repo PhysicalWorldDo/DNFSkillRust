@@ -1,0 +1,261 @@
+namespace extension
+
+motion "character/gunblader/animation/beamslash01_body.ani" schema 1 {
+    source "character/gunblader/animation/beamslash01_body.ani"
+    source-sha256 "2174139cf9dd532ed58cac547bf7464beced43e8a199f7c549faf5a1a5a2d6dd"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 65
+        offset -221px -310px
+        damagebox -24 -5 -9 62 10 98
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 67
+        offset -221px -310px
+        damagebox -24 -5 -9 62 10 98
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 67
+        offset -221px -310px
+        damagebox -24 -5 -9 62 10 98
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 67
+        offset -221px -310px
+        damagebox -24 -5 -9 62 10 98
+        event "play sound" "BEAMSLASH_READY"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 68
+        offset -221px -310px
+        damagebox -18 -5 -9 68 10 96
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -221px -310px
+        damagebox -5 -5 -7 70 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash01_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash01_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash01_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash01_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash01_00.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/gunblader/animation/beamslash02_body.ani" schema 1 {
+    source "character/gunblader/animation/beamslash02_body.ani"
+    source-sha256 "19824d1b092e2416597367e1c70dd0df28be39098e9cda2d2307a9c68ea52e36"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -221px -310px
+        damagebox -5 -5 -7 70 10 92
+        event "play sound" "BEAMSLASH_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -221px -310px
+        damagebox -5 -5 -7 70 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash02_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/beamslash03_body.ani" schema 1 {
+    source "character/gunblader/animation/beamslash03_body.ani"
+    source-sha256 "c65323de99eaadf93e0a59965204ab4fc183f64d022485809ac0e47ebb159929"
+    frame 0 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 70
+        offset -221px -310px
+        damagebox 12 -5 -4 52 10 97
+        event "play sound" "R_GB_BEAMSLASH"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 71
+        offset -221px -310px
+        hitbox -69 -35 -3 314 70 154
+        damagebox 0 -5 -6 54 10 97
+        event "offset" "CreateSlashAfterImage" 0 1 0
+        event "offset" "MoveStop" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 72
+        offset -221px -310px
+        hitbox -43 -35 -8 290 70 162
+        damagebox -11 -5 -4 63 10 97
+        event "play sound" "BEAMSLASH_ATTACK"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        hitbox -43 -35 -8 290 70 162
+        damagebox -9 -5 -4 63 10 97
+    }
+    frame 4 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        damagebox -9 -5 -4 60 10 97
+    }
+    frame 5 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        damagebox -6 -5 -4 60 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash03_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash03_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash03_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/beamslash04_body.ani" schema 1 {
+    source "character/gunblader/animation/beamslash04_body.ani"
+    source-sha256 "c65323de99eaadf93e0a59965204ab4fc183f64d022485809ac0e47ebb159929"
+    frame 0 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 70
+        offset -221px -310px
+        damagebox 12 -5 -4 52 10 97
+        event "play sound" "R_GB_BEAMSLASH"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 71
+        offset -221px -310px
+        hitbox -69 -35 -3 314 70 154
+        damagebox 0 -5 -6 54 10 97
+        event "offset" "CreateSlashAfterImage" 0 1 0
+        event "offset" "MoveStop" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 72
+        offset -221px -310px
+        hitbox -43 -35 -8 290 70 162
+        damagebox -11 -5 -4 63 10 97
+        event "play sound" "BEAMSLASH_ATTACK"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        hitbox -43 -35 -8 290 70 162
+        damagebox -9 -5 -4 63 10 97
+    }
+    frame 4 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        damagebox -9 -5 -4 60 10 97
+    }
+    frame 5 {
+        time 70ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -221px -310px
+        damagebox -6 -5 -4 60 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash04_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash04_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/beamslash/beamslash04_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

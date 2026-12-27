@@ -1,0 +1,582 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/summonastr/shockwave_attack_astrac.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/shockwave_attack_astrac.ani"
+    source-sha256 "f2e620536464bb68a8b182bf5ca9266f733ef5e8d305c6d55749d30dc9210c91"
+    frame 0 {
+        time 30ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 8
+        offset -197px -237px
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 9
+        offset -197px -237px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 10
+        offset -197px -237px
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 11
+        offset -197px -237px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 15
+        offset -197px -237px
+        event "offset" "createShockWave" 0 0 32
+        event "play sound" "SUMMON_ASTR_WAVE"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 16
+        offset -197px -237px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 17
+        offset -197px -237px
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 18
+        offset -197px -237px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 19
+        offset -197px -237px
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 1
+        offset -193px -236px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 2
+        offset -194px -237px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 5
+        offset -196px -234px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 6
+        offset -197px -237px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 7
+        offset -197px -237px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/shockwave_ready_backeff.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/shockwave_ready_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/shockwave_ready_backeff.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/shockwave_ready_backeff.ani"
+    source-sha256 "53fde9de5aa773a0dd232012fa147c92995abc7d5306f484368b374b488da7cf"
+    frame 0 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 4
+        offset -221px -247px
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 5
+        offset -221px -247px
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 6
+        offset -221px -247px
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 7
+        offset -221px -247px
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/shockwave_ready_eff.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/shockwave_ready_eff.ani"
+    source-sha256 "650c8851c2b41e32f70fcb495b2b3bf87488e58a47901fd94ed94e76d3e5f536"
+    frame 0 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 0
+        offset -221px -247px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 1
+        offset -221px -247px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 2
+        offset -221px -247px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Knight/Effect/SummonASTR/Shock01.img" 3
+        offset -221px -247px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_astrac_stay.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_astrac_stay.ani"
+    source-sha256 "62016cc6a5676aabcb3f278378b5829812ae2e4fa6c1d423dfb8151891059c9c"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 0
+        offset -197px -237px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 1
+        offset -197px -237px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 2
+        offset -197px -237px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 3
+        offset -197px -237px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 4
+        offset -197px -237px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 5
+        offset -197px -237px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 6
+        offset -197px -237px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 7
+        offset -197px -237px
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_callastrac.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_callastrac.ani"
+    source-sha256 "0f28cf8f45b61d65e5a08d2e28d06c80da936cb94c889bc22f9b48e565c4837c"
+    frame 0 {
+        time 80ms
+        event "play sound" "SUMMON_ASTR"
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+    }
+    frame 3 {
+        time 80ms
+    }
+    frame 4 {
+        time 80ms
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 0
+        offset -197px -237px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 0
+        offset -197px -237px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back02.ani"
+        kind create-draw-only-object
+        args 0 -2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/summonastr_calleff_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/summonastr_calleff_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/knight/animation/summonastr/summonastr_calleff_01.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_calleff_01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_calleff_01.ani"
+    source-sha256 "2837f4c8c966e7d725719cb829e96eac155f7250bcd0fc082c091ad83b44ff3e"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 0
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 1
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 2
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 3
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 4
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 5
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 6
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 7
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 8
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 9
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 10
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon02.img" 11
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_calleff_02.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_calleff_02.ani"
+    source-sha256 "5f7dd4094d3759bfa892a37edb0a27eff31f80f5404debbb42527d64f76d75ea"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 0
+        offset -88px -116px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 0
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 1
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 2
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 3
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 4
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_calleff_03.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_calleff_03.ani"
+    source-sha256 "92ae09051ab564f34ccbb567dd535b8112dda495e66c4e4d8c2adf18368d7e3c"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 5
+        offset -88px -116px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 5
+        offset -88px -116px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 5
+        offset -88px -116px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon01.img" 5
+        offset -88px -116px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back01.ani"
+    source-sha256 "f6a226a5ea5913999f697e4c3b357967d769c3820569cace785ad98a1cc6931a"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 0
+        offset -88px -116px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 0
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 1
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 2
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 3
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 4
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 5
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 6
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 7
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 8
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 9
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 10
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon03.img" 11
+        offset -88px -116px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 50ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back02.ani" schema 1 {
+    source "passiveobject/character/knight/animation/summonastr/summonastr_calleff_back02.ani"
+    source-sha256 "33da0911c14241417e6e9734968a734270ca746f7364b49900c32b3bf9a78e53"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 0
+        offset -88px -116px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 1
+        offset -88px -116px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 2
+        offset -88px -116px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 3
+        offset -88px -116px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 4
+        offset -88px -116px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 5
+        offset -88px -116px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 6
+        offset -88px -116px
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 7
+        offset -88px -116px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 8
+        offset -88px -116px
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Knight/Effect/SummonASTR/Summon04.img" 9
+        offset -88px -116px
+    }
+    frame 10 {
+        time 50ms
+    }
+}

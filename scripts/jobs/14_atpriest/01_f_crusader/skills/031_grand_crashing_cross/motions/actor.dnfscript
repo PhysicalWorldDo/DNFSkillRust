@@ -1,0 +1,165 @@
+namespace extension
+
+motion "character/priest/atanimation/atgrandcrosscrash_ready_body.ani" schema 1 {
+    source "character/priest/atanimation/atgrandcrosscrash_ready_body.ani"
+    source-sha256 "5c54c4acbd93ae26366155f6242145021fa531ae4b32c610b68e759f30113e9b"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 12
+        offset -250px -290px
+        damagebox -22 -5 -3 49 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_GRANDCROSS_01"
+        event "offset" "EffectCorrection" 2 0 81
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 76
+        offset -250px -290px
+        damagebox -12 -5 -3 35 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THUNDERHAMMER"
+        event "offset" "EffectCorrection" -2 0 83
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 77
+        offset -250px -290px
+        damagebox -40 -5 -3 55 10 94
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -31 0 55
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 78
+        offset -250px -290px
+        damagebox -42 -5 -5 56 10 95
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -38 0 55
+        event "offset" "CreatePushObject" 0 0 0
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 78
+        offset -250px -290px
+        damagebox -42 -5 -3 55 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -40 0 53
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 78
+        offset -250px -290px
+        damagebox -43 -5 -3 55 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -41 0 55
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 79
+        offset -250px -290px
+        damagebox -37 -5 -3 56 10 93
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" -33 0 55
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 81
+        offset -250px -290px
+        damagebox 20 -5 -4 27 10 113
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 6 0 92
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 34
+        offset -250px -290px
+        damagebox -5 -5 -5 35 10 120
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 17 0 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atgrandcrosscrash/ready/atgrandcrosscrash_ready_front.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+}
+
+motion "character/priest/atanimation/atgrandcrosscrash_smash_body.ani" schema 1 {
+    source "character/priest/atanimation/atgrandcrosscrash_smash_body.ani"
+    source-sha256 "d2262b07b174c993c265918e8cadc85795712b23a79788a86e05fc1a4c626e38"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 83
+        offset -250px -290px
+        hitbox 76 -60 10 400 120 353
+        damagebox 45 -5 -7 65 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_GRANDCROSS_02"
+        event "play sound" "HOLYSANCTUARY_EXP"
+        event "shake" {
+            field "time" 300
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "CreateScreenEffect" 302 10 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 84
+        offset -250px -290px
+        hitbox 43 -60 10 433 120 353
+        damagebox 45 -5 -7 65 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 85
+        offset -250px -290px
+        damagebox 45 -5 -7 65 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 85
+        offset -250px -290px
+        damagebox 45 -5 -7 65 10 63
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 75 0 5
+        event "offset" "isAbleUseRepentenceSmash" 0 0 0
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 85
+        offset -250px -290px
+        damagebox 45 -5 -7 65 10 63
+        event "damage type" "SUPERARMOR"
+        event "offset" "EffectCorrection" 74 0 5
+        event "offset" "ShineCrossCanceAbleA" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 86
+        offset -250px -290px
+        damagebox 14 -5 -5 31 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 12
+        offset -250px -290px
+        damagebox -10 -5 -3 35 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atgrandcrosscrash/smash/atgrandcrosscrash_smash_back.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}

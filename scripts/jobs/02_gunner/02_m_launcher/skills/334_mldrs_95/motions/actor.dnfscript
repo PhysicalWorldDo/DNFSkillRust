@@ -1,0 +1,153 @@
+namespace extension
+
+motion "character/gunner/animation/mldrs-95_body.ani" schema 1 {
+    source "character/gunner/animation/mldrs-95_body.ani"
+    source-sha256 "17c51ff46c2f477a56ea163d410c4af309a97d5f1518a19825e1f59c30b57f3b"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 0
+        offset -248px -375px
+        damagebox -26 -5 -9 50 10 137
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayFirstSound" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 136
+        offset -248px -375px
+        damagebox -17 -5 -8 68 10 113
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MLDRS_SHOT"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 137
+        offset -248px -375px
+        damagebox -27 -5 1 82 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 138
+        offset -248px -375px
+        damagebox 6 -5 1 83 10 138
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -248px -375px
+        damagebox 7 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 90ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -248px -375px
+        damagebox 7 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 620ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -248px -375px
+        damagebox 7 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 550
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateMissileAShootEffect" 0 10 0
+        event "offset" "CreateMissileA" 430 0 70
+    }
+    frame 7 {
+        time 69ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -248px -375px
+        damagebox 7 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlaySecondSound" 0 0 0
+    }
+    frame 8 {
+        time 240ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -248px -375px
+        damagebox 7 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreatePurgeEffect" 0 0 0
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -247px -375px
+        damagebox 8 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateMissileBShootEffect" 0 0 0
+        event "offset" "CreateMissileB" 114 0 0
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -253px -375px
+        damagebox 2 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "MoveBack" 0 0 0
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -254px -375px
+        damagebox 1 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "StopMove" 0 0 0
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 139
+        offset -254px -375px
+        damagebox 1 -5 -4 97 10 116
+        event "damage type" "SUPERARMOR"
+        event "offset" "ResetCamera" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/mldrs-95/mldrs-95_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/mldrs-95/mldrs-95_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/mldrs-95/mldrs-95_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 9
+        follow actor
+        clip "character/gunner/effect/animation/mldrs-95/mldrs-95_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 9
+        follow actor
+        clip "character/gunner/effect/animation/mldrs-95/mldrs-95_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

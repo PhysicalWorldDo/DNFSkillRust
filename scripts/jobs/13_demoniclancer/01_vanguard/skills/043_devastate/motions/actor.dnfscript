@@ -1,0 +1,716 @@
+namespace extension
+
+motion "character/demoniclancer/animation/devastate_end_add_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_end_add_body.ani"
+    source-sha256 "62746a17abe2bb7b582e8e2940c9763b4183f9e3befa8c47c13e5a40f0259c0e"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 68
+        offset -247px -329px
+        damagebox 3 -5 32 40 10 60
+        damagebox 27 -5 0 18 10 32
+        damagebox -30 -5 0 36 10 32
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 117
+        offset -247px -329px
+        damagebox -6 -5 29 35 10 40
+        damagebox 4 -5 69 60 10 20
+        damagebox 29 -5 0 16 10 50
+        damagebox -36 -5 0 30 10 44
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 118
+        offset -247px -329px
+        hitbox -130 -40 15 378 80 150
+        damagebox -18 -5 17 40 10 40
+        damagebox -32 -5 57 74 10 20
+        damagebox -48 -5 0 15 10 17
+        damagebox 22 -5 0 20 10 25
+        damagebox -38 -5 17 20 10 20
+        event "play sound" "DL_BRANDISH_02"
+        event "play sound" "BRANDISH_02"
+        event "shake" {
+            field "time" 50
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 120
+        offset -247px -329px
+        hitbox -130 -40 15 378 80 150
+        damagebox -2 -5 0 36 10 71
+        damagebox -42 -5 0 20 10 31
+        damagebox -2 -5 71 14 10 30
+        damagebox -42 -5 31 40 10 16
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 121
+        offset -247px -329px
+        damagebox -8 -5 0 40 10 71
+        damagebox -42 -5 0 20 10 31
+        damagebox -5 -5 71 14 10 30
+        damagebox -42 -5 31 34 10 16
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -247px -329px
+        damagebox -8 -5 0 36 10 71
+        damagebox -42 -5 0 20 10 31
+        damagebox -15 -5 71 24 10 30
+        damagebox -42 -5 31 34 10 16
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -247px -329px
+        damagebox -8 -5 0 36 10 71
+        damagebox -42 -5 0 20 10 31
+        damagebox -15 -5 71 24 10 30
+        damagebox -42 -5 31 34 10 16
+    }
+    frame 7 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -247px -329px
+        damagebox -8 -5 0 36 10 71
+        damagebox -42 -5 0 20 10 31
+        damagebox -15 -5 71 24 10 30
+        damagebox -42 -5 31 34 10 16
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_add_slash.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/devastate_end_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_end_body.ani"
+    source-sha256 "d126d383bc80f71f3056998c57a3ff9eb350ec6730673c1e02bf4f4baaac5e16"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 169
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -20 -5 33 38 10 40
+        damagebox 10 -5 -7 15 10 40
+        damagebox -48 -5 73 62 10 20
+        damagebox -40 -5 8 20 10 40
+        damagebox -50 -5 -7 12 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_DEVASTATE_FIN"
+        event "play sound" "DEVASTATE"
+        event "offset" "impactSmashOn" 5 0 171
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 123
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -31 -5 26 64 10 60
+        damagebox 14 -5 -6 15 10 32
+        damagebox -45 -5 6 28 10 20
+        damagebox -54 -5 -6 20 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 124
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -18 -5 27 55 10 40
+        damagebox -3 -5 67 38 10 20
+        damagebox -42 -5 7 36 10 20
+        damagebox 19 -5 7 18 10 20
+        damagebox -51 -5 -6 20 10 13
+        damagebox 14 -5 -6 20 10 13
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -29 -5 55 55 10 40
+        damagebox -14 -5 15 48 10 40
+        damagebox -54 -5 -7 20 10 22
+        damagebox 15 -5 -5 15 10 20
+        damagebox 26 -5 -7 20 10 2
+        damagebox 26 -5 62 23 10 20
+        damagebox -34 -5 15 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 126
+        offset -248px -331px
+        damagebox -35 -5 57 46 10 40
+        damagebox -32 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 200
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 127
+        offset -248px -331px
+        damagebox -34 -5 57 46 10 40
+        damagebox -32 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 140ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_wind.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_red.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/demoniclancer/animation/devastate_end_vp_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_end_vp_body.ani"
+    source-sha256 "0912c2934a586cb5d9da39a6e234f81abc5bf7484d126583fb770ea354f889fb"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 169
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -20 -5 33 38 10 40
+        damagebox 10 -5 -7 15 10 40
+        damagebox -48 -5 73 62 10 20
+        damagebox -40 -5 8 20 10 40
+        damagebox -50 -5 -7 12 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_DEVASTATE_FIN"
+        event "play sound" "DEVASTATE"
+        event "offset" "impactSmashOn" 5 0 171
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 123
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -31 -5 26 64 10 60
+        damagebox 14 -5 -6 15 10 32
+        damagebox -45 -5 6 28 10 20
+        damagebox -54 -5 -6 20 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 124
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -18 -5 27 55 10 40
+        damagebox -3 -5 67 38 10 20
+        damagebox -42 -5 7 36 10 20
+        damagebox 19 -5 7 18 10 20
+        damagebox -51 -5 -6 20 10 13
+        damagebox 14 -5 -6 20 10 13
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -248px -331px
+        hitbox -255 -60 4 512 120 156
+        damagebox -29 -5 55 55 10 40
+        damagebox -14 -5 15 48 10 40
+        damagebox -54 -5 -7 20 10 22
+        damagebox 15 -5 -5 15 10 20
+        damagebox 26 -5 -7 20 10 2
+        damagebox 26 -5 62 23 10 20
+        damagebox -34 -5 15 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 126
+        offset -248px -331px
+        damagebox -35 -5 57 46 10 40
+        damagebox -32 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 200
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 12
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 127
+        offset -248px -331px
+        damagebox -34 -5 57 46 10 40
+        damagebox -32 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 280ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -32 -5 57 46 10 40
+        damagebox -31 -5 17 59 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 15 -5 -7 14 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust03_vp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust02_vp.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_dust01_vp.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_wind_vp.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_end_red_vp.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/demoniclancer/animation/devastate_loop_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_loop_body.ani"
+    source-sha256 "8ea1cf2219f23b343f6cdde4c2deb5b1f4f8cdbf71c0cad98007d22de62a717d"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 169
+        offset -261px -338px
+        rotation 0.08726645rad
+        hitbox -255 -60 4 512 120 156
+        damagebox -23 -5 38 43 10 36
+        damagebox 4 -5 1 15 10 37
+        damagebox -59 -5 74 65 10 22
+        damagebox -51 -5 1 28 10 73
+        event "damage type" "SUPERARMOR"
+        event "offset" "impactSmashOn" 21 0 171
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -13 -5 22 40 10 68
+        damagebox -53 -5 2 40 10 20
+        damagebox 14 -5 2 18 10 20
+        damagebox -53 -5 -7 20 10 9
+        damagebox 7 -5 -7 20 10 9
+        damagebox 27 -5 22 10 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 166
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -15 -5 17 48 10 40
+        damagebox 5 -5 77 12 10 40
+        damagebox -55 -5 -3 30 10 20
+        damagebox 5 -5 -6 20 10 23
+        damagebox -55 -5 -6 20 10 3
+        damagebox -15 -5 57 20 10 40
+        damagebox -35 -5 17 20 10 20
+        damagebox 25 -5 -6 8 10 3
+        event "damage type" "SUPERARMOR"
+        event "set flag" 3
+        event "shake" {
+            field "time" 300
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 167
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -18 -5 70 34 10 40
+        damagebox -14 -5 30 20 10 40
+        damagebox -45 -5 10 34 10 20
+        damagebox 6 -5 10 25 10 40
+        damagebox -54 -5 -6 20 10 16
+        damagebox 6 -5 -6 20 10 16
+        damagebox -24 -5 30 10 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 168
+        offset -257px -334px
+        hitbox -255 -60 4 512 120 156
+        damagebox -30 -5 32 37 10 69
+        damagebox -42 -5 12 30 10 20
+        damagebox 7 -5 -7 20 10 59
+        damagebox -53 -5 -7 20 10 19
+        damagebox 27 -5 -7 5 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_loop_wind.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_loop_red.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/devastate_start_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_start_body.ani"
+    source-sha256 "21c22dad7f406d2ed42bd1017004e854e0282323da8b7cf21d73275e728d09e4"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -253px -340px
+        rotation 0.08726645rad
+        damagebox -23 -5 14 40 10 56
+        damagebox -31 -5 70 60 10 23
+        damagebox 15 -5 4 20 10 10
+        damagebox 17 -5 14 17 10 38
+        damagebox -58 -5 4 35 10 25
+        event "damage type" "SUPERARMOR"
+        event "offset" "impactSmashOn" -108 0 141
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -257px -334px
+        hitbox -140 -60 4 180 120 156
+        damagebox -13 -5 22 40 10 68
+        damagebox -53 -5 2 40 10 20
+        damagebox 11 -5 2 20 10 20
+        damagebox -53 -5 -7 20 10 9
+        damagebox 7 -5 -7 20 10 9
+        damagebox 27 -5 22 10 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 166
+        offset -257px -334px
+        hitbox -140 -60 4 280 120 156
+        damagebox -15 -5 17 40 10 40
+        damagebox 5 -5 77 12 10 28
+        damagebox -51 -5 -3 25 10 20
+        damagebox 15 -5 -3 12 10 20
+        damagebox -15 -5 57 20 10 40
+        damagebox 25 -5 17 8 10 20
+        damagebox -35 -5 17 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 3
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 167
+        offset -257px -334px
+        hitbox -140 -60 4 400 120 156
+        damagebox -18 -5 70 34 10 30
+        damagebox -14 -5 30 20 10 40
+        damagebox -54 -5 10 40 10 20
+        damagebox 6 -5 10 25 10 40
+        damagebox -54 -5 -6 12 10 16
+        damagebox 13 -5 -6 12 10 16
+        damagebox -34 -5 30 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 168
+        offset -257px -334px
+        hitbox -102 -60 4 360 120 156
+        damagebox -29 -5 32 36 10 68
+        damagebox -44 -5 12 30 10 20
+        damagebox 7 -5 -7 20 10 59
+        damagebox -53 -5 -7 20 10 19
+        damagebox 27 -5 -7 5 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_start_wind.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_start_red.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/devastate_start_vp_body.ani" schema 1 {
+    source "character/demoniclancer/animation/devastate_start_vp_body.ani"
+    source-sha256 "7b68b01f8333b5023e7559cd9c77a4e840d9c2d6a7f3eb123a23c2d81a058980"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -253px -340px
+        rotation 0.08726645rad
+        damagebox -23 -5 14 40 10 56
+        damagebox -31 -5 70 60 10 23
+        damagebox 15 -5 4 20 10 10
+        damagebox 17 -5 14 17 10 38
+        damagebox -58 -5 4 35 10 25
+        event "damage type" "SUPERARMOR"
+        event "offset" "impactSmashOn" -108 0 141
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -257px -334px
+        hitbox -140 -60 4 180 120 156
+        damagebox -13 -5 22 40 10 68
+        damagebox -53 -5 2 40 10 20
+        damagebox 11 -5 2 20 10 20
+        damagebox -53 -5 -7 20 10 9
+        damagebox 7 -5 -7 20 10 9
+        damagebox 27 -5 22 10 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 166
+        offset -257px -334px
+        hitbox -140 -60 4 280 120 156
+        damagebox -15 -5 17 40 10 40
+        damagebox 5 -5 77 12 10 28
+        damagebox -51 -5 -3 25 10 20
+        damagebox 15 -5 -3 12 10 20
+        damagebox -15 -5 57 20 10 40
+        damagebox 25 -5 17 8 10 20
+        damagebox -35 -5 17 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 3
+        event "shake" {
+            field "time" 240
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 167
+        offset -257px -334px
+        hitbox -140 -60 4 400 120 156
+        damagebox -18 -5 70 34 10 30
+        damagebox -14 -5 30 20 10 40
+        damagebox -54 -5 10 40 10 20
+        damagebox 6 -5 10 25 10 40
+        damagebox -54 -5 -6 12 10 16
+        damagebox 13 -5 -6 12 10 16
+        damagebox -34 -5 30 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 168
+        offset -257px -334px
+        hitbox -102 -60 4 360 120 156
+        damagebox -29 -5 32 36 10 68
+        damagebox -44 -5 12 30 10 20
+        damagebox 7 -5 -7 20 10 59
+        damagebox -53 -5 -7 20 10 19
+        damagebox 27 -5 -7 5 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_start_wind_vp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/devastate/devastate_start_red_vp.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

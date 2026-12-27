@@ -1,0 +1,463 @@
+namespace extension
+
+motion "character/knight/animation/transcendencebodydown_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodydown_body.ani"
+    source-sha256 "96d358585b152fab9cf76ad0b6fd6167397408b6002a369dacd622765293ddd4"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -402px
+        damagebox -16 -5 38 31 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -8 -5 10 37 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodydown_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodydown_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodydown_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodydown_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/transcendencebodyjump_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodyjump_body.ani"
+    source-sha256 "d29fcac71c7b9d4d200244b8619b9cdf1ce184f42210816336cc4497606a97eb"
+    frame 0 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -249px -382px
+        damagebox -8 -5 24 31 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -382px
+        damagebox -14 -5 49 35 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -382px
+        damagebox -14 -5 49 33 10 63
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodyjump_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/dustback_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/transcendencebodylanding_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodylanding_body.ani"
+    source-sha256 "7a564175af16e330be3c1adb1eee7d7295f4ec6b18b41a0d8b8d58d59c3486e6"
+    frame 0 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        hitbox -155 -150 -100 830 300 475
+        damagebox -11 -5 -4 39 10 53
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 100
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "CreateCrackExplosion" 0 0 0
+        event "offset" "EndScroll" 0 0 0
+        event "play sound" "RG_KN_TRANSCENDENCE_02"
+        event "play sound" "TRANSCENDENCE_SHIELD_DOWN"
+        event "play sound" "R_TRANSCENDENCE_EXP"
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        hitbox -155 -150 -100 830 300 475
+        damagebox -11 -5 -4 39 10 53
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        hitbox -155 -150 -100 830 300 475
+        damagebox -11 -5 -4 39 10 53
+    }
+    frame 3 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        hitbox -155 -150 -100 830 300 475
+        damagebox -11 -5 -4 39 10 53
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodylanding_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodylanding_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodylanding_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/transcendencebodyready_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodyready_body.ani"
+    source-sha256 "c6326624a592fb62339892aaab9ea3dce7ed8b207e193689cb3dbb9aa244d092"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 138
+        offset -249px -382px
+        damagebox -20 -5 -3 30 10 89
+        damagebox -20 -5 -5 29 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartScroll" 0 0 0
+        event "play sound" "TRANSCENDENCE_CAST"
+        event "play sound" "RG_KN_TRANSCENDENCE_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 139
+        offset -249px -382px
+        damagebox -26 -5 -3 30 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -249px -382px
+        damagebox -29 -5 -4 30 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -29 -5 -4 30 10 85
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" -46 0 89
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -29 -5 -4 30 10 85
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/transcendencebodysummon_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodysummon_body.ani"
+    source-sha256 "c2a7b65aae018089e3ad41e9bcdad6d827ff5807f53a546b6c18ee23529311d9"
+    frame 0 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 166
+        offset -249px -382px
+        damagebox -10 -5 -4 34 10 81
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 150
+            field "stay time" 0
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "option type" 2
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 167
+        offset -249px -382px
+        damagebox -10 -5 -4 34 10 81
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TRANSCENDENCE_SHIELD_APPEAR"
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 168
+        offset -249px -382px
+        damagebox -10 -5 -4 34 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 210ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 169
+        offset -249px -382px
+        damagebox -10 -5 -4 34 10 81
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 450
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "option type" 2
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "flash" {
+            field "in time" 0
+            field "stay time" 1800
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -15 -5 -4 30 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 35
+        offset -249px -382px
+        damagebox -15 -5 -4 30 10 81
+        event "damage type" "SUPERARMOR"
+        event "offset" "ChargeSeraphicFeather" 0 0 0
+    }
+}
+
+motion "character/knight/animation/transcendencebodyswing_body.ani" schema 1 {
+    source "character/knight/animation/transcendencebodyswing_body.ani"
+    source-sha256 "ff704fcbb1743c676aa1e696e199f43973e4176ee640761ef13da39f9375accc"
+    frame 0 {
+        time 53ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -249px -382px
+        damagebox -10 -5 37 36 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TRANSCENDENCE_SHIELD_GRAB"
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 53ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -249px -382px
+        damagebox -16 -5 33 36 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 53ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 44
+        offset -249px -382px
+        damagebox -16 -5 33 36 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 53ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -382px
+        damagebox -16 -5 46 31 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 71ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -249px -382px
+        damagebox -14 -5 46 31 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 47
+        offset -249px -382px
+        hitbox -150 -150 -209 760 300 412
+        damagebox -19 -5 55 38 10 57
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TRANSCENDENCE_SHIELD_SHOOT"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 50
+            field "out time" 50
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 350
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "CreateExplosion" 0 0 0
+        event "offset" "SetJumpAttackDamage" 6 0 -42
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 48
+        offset -249px -382px
+        hitbox -150 -150 -209 760 300 412
+        damagebox -18 -5 49 44 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 49
+        offset -249px -382px
+        hitbox -150 -150 -209 760 300 412
+        damagebox -32 -5 55 46 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -249px -382px
+        hitbox -150 -150 -209 760 300 412
+        damagebox -22 -5 50 33 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 104
+        offset -259px -382px
+        hitbox -150 -150 -209 760 300 412
+        damagebox -20 -5 50 33 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 400ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -402px
+        damagebox -16 -5 49 31 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodyswing_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodyswing_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodyswing_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 10
+        follow actor
+        clip "character/knight/effect/animation/transcendence/transcendencebodyswing_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/transcendence/shockwave01bottom_00.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 -1000
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/knight/effect/animation/transcendence/craterbottom_00.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 1 -1000
+    }
+    layer "layer6" {
+        order 6
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/transcendence/slashfront_02.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 2 0
+    }
+}

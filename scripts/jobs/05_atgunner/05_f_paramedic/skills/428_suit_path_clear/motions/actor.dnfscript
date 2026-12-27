@@ -1,0 +1,415 @@
+namespace extension
+
+motion "character/gunner/atanimation/laserbreachingimpact_body.ani" schema 1 {
+    source "character/gunner/atanimation/laserbreachingimpact_body.ani"
+    source-sha256 "a76bf84a4f04898ccf7a95192e0a2746d7a9bef723851d9a2ac26d633a0a0d6f"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 215
+        offset -238px -327px
+        damagebox -33 -5 -1 54 10 55
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 216
+        offset -238px -327px
+        damagebox -33 -5 0 61 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARAMEDIC_F_LASER_BREACHING_EXP"
+        event "shake" {
+            field "time" 250
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "create boom" 0 0 0
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 216
+        offset -238px -327px
+        damagebox -33 -5 -1 57 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 217
+        offset -238px -327px
+        damagebox -20 -5 34 33 10 49
+        damagebox -30 -5 0 55 10 34
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 0
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 99
+        damagebox -7 -5 99 20 10 13
+        event "damage type" "SUPERARMOR"
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreachingbodyimpact_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreachingbodyimpact_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/laserbreachingscratch_body.ani" schema 1 {
+    source "character/gunner/atanimation/laserbreachingscratch_body.ani"
+    source-sha256 "f05fa64d9554883e0d57be5c26396a7fca4fccbbe086047b3eb92e9893138887"
+    frame 0 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 209
+        offset -238px -327px
+        damagebox -10 -5 30 38 10 50
+        damagebox -22 -5 80 22 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PARAMEDIC_F_LASER_BREACHING_SHOT"
+    }
+    frame 1 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 210
+        offset -248px -325px
+        rotation -0.2617993rad
+        damagebox -4 -5 34 26 10 56
+        damagebox 22 -5 18 27 10 38
+        event "damage type" "SUPERARMOR"
+        event "offset" "create laser" 0 0 0
+    }
+    frame 2 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 210
+        offset -238px -327px
+        rotation -0.1745329rad
+        damagebox 5 -5 39 20 10 46
+        damagebox 26 -5 18 34 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 210
+        offset -238px -327px
+        rotation -0.1396263rad
+        damagebox 1 -5 40 26 10 46
+        damagebox 28 -5 22 30 10 38
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 210
+        offset -239px -341px
+        rotation -0.1047197rad
+        damagebox -1 -5 52 28 10 52
+        damagebox 28 -5 40 27 10 38
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 210
+        offset -239px -344px
+        rotation -0.08726644rad
+        damagebox -3 -5 58 24 10 42
+        damagebox 22 -5 41 46 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 211
+        offset -229px -342px
+        rotation 0.08726644rad
+        damagebox -18 -5 57 80 10 42
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 211
+        offset -226px -343px
+        rotation 0.1745329rad
+        damagebox -22 -5 61 92 10 38
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 212
+        offset -238px -341px
+        damagebox -22 -5 58 88 10 34
+        event "damage type" "SUPERARMOR"
+        event "offset" "knockback after shot" 0 0 0
+    }
+    frame 9 {
+        time 66ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 213
+        offset -238px -339px
+        damagebox -16 -5 53 72 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -343px
+        damagebox -15 -5 55 74 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -344px
+        damagebox -13 -5 58 66 10 38
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -345px
+        damagebox -20 -5 55 78 10 44
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -346px
+        damagebox -19 -5 57 78 10 46
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 132ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -346px
+        damagebox -13 -5 59 72 10 46
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 33ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -327px
+        damagebox -15 -5 39 68 10 44
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 22ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 214
+        offset -238px -327px
+        damagebox -16 -5 39 74 10 46
+        event "damage type" "SUPERARMOR"
+        event "offset" "end scroll" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingscratchbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingscratchbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 9
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingscratchbody_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 9
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingscratchbody_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/laserbreachingstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/laserbreachingstart_body.ani"
+    source-sha256 "f7d8164868f50651d1e60645d82d14095d0ed322528c59bb26349312100fc687"
+    frame 0 {
+        time 48ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 202
+        offset -238px -327px
+        damagebox -14 -5 14 28 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_PARAMEDIC_F_VO_LASER_BREACHING" "PLAY_ONLY_ME"
+        event "play sound" "PARAMEDIC_F_LASER_BREACHING_CAST"
+        event "offset" "start scroll" 0 0 0
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 203
+        offset -238px -327px
+        damagebox -16 -5 14 28 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 96ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 204
+        offset -238px -327px
+        damagebox -20 -5 14 30 10 104
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 1000
+            field "out time" 200
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 3 {
+        time 192ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 205
+        offset -238px -327px
+        damagebox -20 -5 14 30 10 100
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 96ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 205
+        offset -238px -327px
+        damagebox -20 -5 10 30 10 100
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 72ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 206
+        offset -238px -327px
+        damagebox -18 -5 0 30 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move" 0 0 0
+    }
+    frame 6 {
+        time 72ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 207
+        offset -238px -327px
+        damagebox -18 -5 8 30 10 90
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 96ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 208
+        offset -238px -327px
+        damagebox -22 -5 12 36 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_10.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atlaserbreaching/body/laserbreacingstartbody_11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}

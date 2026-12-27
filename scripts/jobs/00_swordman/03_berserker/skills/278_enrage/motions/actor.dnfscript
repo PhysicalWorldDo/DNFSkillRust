@@ -1,0 +1,690 @@
+namespace legacy
+
+motion "character/swordman/animation/rageendbody_00.ani" schema 1 {
+    source "character/swordman/animation/rageendbody_00.ani"
+    source-sha256 "d4d94752dabaf91aa380c852bf8b2798635eeaf475cd7945cafe258f223c3783"
+    frame 0 {
+        time 150ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 11
+        offset -232px -333px
+    }
+    frame 1 {
+        time 310ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 12
+        offset -232px -333px
+    }
+    frame 2 {
+        time 21ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 13
+        offset -239px -333px
+    }
+    frame 3 {
+        time 43ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 13
+        offset -239px -333px
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 14
+        offset -239px -333px
+    }
+    frame 5 {
+        time 129ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 15
+        offset -239px -333px
+    }
+    frame 6 {
+        time 388ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 15
+        offset -239px -333px
+    }
+}
+
+motion "character/swordman/animation/rageendbody_02.ani" schema 1 {
+    source "character/swordman/animation/rageendbody_02.ani"
+    source-sha256 "35df0732d20450d077ee38e6565ecedde20575b0b4bf93d93ecef9ea20e640b3"
+    frame 0 {
+        time 150ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 11
+        offset -220px -333px
+    }
+    frame 1 {
+        time 310ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 12
+        offset -220px -333px
+    }
+    frame 2 {
+        time 21ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 13
+        offset -215px -333px
+    }
+    frame 3 {
+        time 43ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 13
+        offset -215px -333px
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 14
+        offset -215px -333px
+    }
+    frame 5 {
+        time 129ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 15
+        offset -215px -333px
+    }
+    frame 6 {
+        time 388ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 15
+        offset -215px -333px
+    }
+}
+
+motion "character/swordman/animation/rageendbody_body.ani" schema 1 {
+    source "character/swordman/animation/rageendbody_body.ani"
+    source-sha256 "c6a97d64d9dc6be8c3d1a9fe751aac8122512a2fc742a43662226e0e12fc7d72"
+    frame 0 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 117
+        offset -220px -333px
+        damagebox -4 -5 0 42 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 310ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+        damagebox -4 -5 0 42 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 21ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 119
+        offset -215px -333px
+        hitbox -80 -45 -4 401 90 269
+        damagebox -7 -5 0 42 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAGE_FINISH"
+        event "play sound" "R_SM_RAGE_03"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "end" 116 0 132
+    }
+    frame 3 {
+        time 43ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 119
+        offset -215px -333px
+        hitbox -80 -45 -4 401 90 269
+        damagebox -7 -5 0 42 10 102
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancelable" 43 0 86
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 120
+        offset -215px -333px
+        hitbox -80 -45 -4 401 90 269
+        damagebox -11 -5 0 40 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 129ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -215px -333px
+        hitbox -80 -45 -4 401 90 269
+        damagebox -11 -5 0 40 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 388ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 121
+        offset -215px -333px
+        damagebox -11 -5 0 40 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageendbody_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageendbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/rageloop01body_00.ani" schema 1 {
+    source "character/swordman/animation/rageloop01body_00.ani"
+    source-sha256 "81891db6f6e0be4b73288171f100470ae517684373a0f33ff7eb7d993b8983ff"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 0
+        offset -240px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 1
+        offset -240px -333px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 2
+        offset -241px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 3
+        offset -232px -333px
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 5
+        offset -221px -332px
+    }
+}
+
+motion "character/swordman/animation/rageloop01body_02.ani" schema 1 {
+    source "character/swordman/animation/rageloop01body_02.ani"
+    source-sha256 "6020a390bf1d57677dbb61bc50c5e5cb5980160322114a07b6f65dec04bf8956"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 0
+        offset -231px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 1
+        offset -236px -333px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 2
+        offset -232px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 3
+        offset -232px -333px
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 4
+        offset -232px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop01body_body.ani" schema 1 {
+    source "character/swordman/animation/rageloop01body_body.ani"
+    source-sha256 "94eb9e977a79a9d06b30960a2814e09266d45e7374d731d98dbeecc29383c556"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 106
+        offset -231px -333px
+        damagebox -12 -5 0 37 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 107
+        offset -231px -333px
+        damagebox -17 -5 0 42 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 108
+        offset -232px -333px
+        damagebox 2 -5 0 49 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAGE_HACK"
+        event "offset" "Loop1" 14 0 112
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 109
+        offset -232px -333px
+        damagebox -17 -5 0 48 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 164
+        offset -232px -333px
+        damagebox -42 -5 0 58 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop01body_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop01body_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/rageloop02body_00.ani" schema 1 {
+    source "character/swordman/animation/rageloop02body_00.ani"
+    source-sha256 "c5c1cb459066fcf70dc06ad2455c2f5644c3afe2bf188578a880299874ee3d24"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 6
+        offset -232px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 7
+        offset -219px -333px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 8
+        offset -221px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 9
+        offset -219px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop02body_02.ani" schema 1 {
+    source "character/swordman/animation/rageloop02body_02.ani"
+    source-sha256 "dcd8ac2964cd8cecf98bceff257b01ca5a2be836ecf4a0d587c5840d59a20cfc"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 6
+        offset -220px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 7
+        offset -172px -332px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 8
+        offset -221px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 9
+        offset -219px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop02body_body.ani" schema 1 {
+    source "character/swordman/animation/rageloop02body_body.ani"
+    source-sha256 "30ec258857698d54fc3f4a99791fc55a99d0e9eae3be700c5447a8758184a9e7"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 112
+        offset -221px -333px
+        damagebox -13 -5 0 51 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 113
+        offset -219px -333px
+        damagebox 0 -5 0 58 10 84
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAGE_HACK"
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 114
+        offset -220px -333px
+        damagebox 4 -5 0 60 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "Loop2" 59 0 85
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -220px -333px
+        damagebox -2 -5 0 58 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop02body_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop02body_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/rageloop03body_00.ani" schema 1 {
+    source "character/swordman/animation/rageloop03body_00.ani"
+    source-sha256 "81891db6f6e0be4b73288171f100470ae517684373a0f33ff7eb7d993b8983ff"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 0
+        offset -240px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 1
+        offset -240px -333px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 2
+        offset -241px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 3
+        offset -232px -333px
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 5
+        offset -221px -332px
+    }
+}
+
+motion "character/swordman/animation/rageloop03body_02.ani" schema 1 {
+    source "character/swordman/animation/rageloop03body_02.ani"
+    source-sha256 "d422717a6eae33952ce4fe28d1afa0b07d343af4ac2749324b7d785311d0b81e"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 0
+        offset -232px -333px
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 1
+        offset -232px -333px
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 2
+        offset -232px -333px
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 3
+        offset -232px -333px
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 4
+        offset -232px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop03body_body.ani" schema 1 {
+    source "character/swordman/animation/rageloop03body_body.ani"
+    source-sha256 "fcd8556950fb52d8fe2d81a8b944246ece2ef5f50b456e6028ecef1b2557b2c9"
+    frame 0 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 106
+        offset -232px -333px
+        damagebox -12 -5 0 37 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 107
+        offset -232px -333px
+        damagebox -17 -5 0 42 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 108
+        offset -232px -333px
+        damagebox 2 -5 0 49 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "Loop3" 36 0 128
+    }
+    frame 3 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 109
+        offset -232px -333px
+        damagebox -17 -5 0 48 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 52ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 164
+        offset -232px -333px
+        damagebox -42 -5 0 58 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop03body_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop03body_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/rageloop04body_00.ani" schema 1 {
+    source "character/swordman/animation/rageloop04body_00.ani"
+    source-sha256 "f61b1f795986856ec283d888449585cbcdd54d4eb670785ddbc823ce72471f4a"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 16
+        offset -217px -333px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 17
+        offset -217px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 18
+        offset -226px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_upper.img" 20
+        offset -226px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop04body_02.ani" schema 1 {
+    source "character/swordman/animation/rageloop04body_02.ani"
+    source-sha256 "d08a2d3dd7c6c7813aaa11fc8a4b5a837e885c8f87ca4767b1720adc882f34c3"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 16
+        offset -239px -333px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 17
+        offset -239px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 18
+        offset -226px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/Frenzy/sword_blood_under.img" 20
+        offset -226px -333px
+    }
+}
+
+motion "character/swordman/animation/rageloop04body_body.ani" schema 1 {
+    source "character/swordman/animation/rageloop04body_body.ani"
+    source-sha256 "258914c4d02470ecc2bc56f2f92fecee6e4557eb8df5cfddcae9618f0897c67a"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        damagebox -11 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "Loop4" -22 0 114
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop04body_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/animation/rageloop04body_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/ragestartbody_body.ani" schema 1 {
+    source "character/swordman/animation/ragestartbody_body.ani"
+    source-sha256 "997fe04de6653fa2882dd5a33d487f9d1858eb690432ff650f9f04174498c8a0"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        damagebox -11 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 123
+        offset -217px -333px
+        damagebox -13 -5 0 42 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RAGE_START"
+        event "play sound" "SM_RAGE_01"
+        event "shake" {
+            field "time" 150
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "start" 74 0 47
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 1ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        damagebox -16 -5 0 71 10 49
+        event "play sound" "R_SM_RAGE_02"
+    }
+}

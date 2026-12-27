@@ -1,0 +1,235 @@
+namespace extension
+
+motion "character/swordman/atanimation/chainslash01_body.ani" schema 1 {
+    source "character/swordman/atanimation/chainslash01_body.ani"
+    source-sha256 "910af0ee18d617c484145652dc599e42cc456e5bcded537cbdfd2d2a5f1845de"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 167
+        offset -249px -382px
+        damagebox -45 -5 34 40 10 40
+        damagebox -45 -5 -2 20 10 36
+        damagebox -5 -5 14 20 10 40
+        damagebox 15 -5 -2 8 10 16
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 159
+        offset -249px -382px
+        hitbox -94 -15 20 250 30 112
+        damagebox -22 -5 14 40 10 60
+        damagebox -22 -5 74 64 10 20
+        damagebox -42 -5 -2 20 10 36
+        damagebox -2 -5 -2 20 10 16
+        event "play sound" "R_SW_3ATK"
+        event "offset" "dash" 2 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 160
+        offset -249px -382px
+        hitbox -90 -15 20 254 30 108
+        damagebox -2 -5 16 29 10 60
+        damagebox -22 -5 76 49 10 20
+        damagebox -42 -5 -2 20 10 38
+        damagebox -2 -5 -2 20 10 18
+        damagebox -22 -5 16 20 10 40
+        event "play sound" "CHAINSLASH_01"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        hitbox -13 -15 23 183 30 120
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+        event "offset" "cancel" 4 0 -3
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        hitbox -11 -15 29 179 30 120
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 161
+        offset -249px -382px
+        damagebox -2 -5 15 29 10 60
+        damagebox -22 -5 75 49 10 20
+        damagebox -42 -5 -2 20 10 37
+        damagebox -2 -5 -2 20 10 17
+        damagebox -22 -5 15 20 10 40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atchainslash/chainslash01_pass.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atchainslash/chainslash01_sword.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/chainslashtp01_body.ani" schema 1 {
+    source "character/swordman/atanimation/chainslashtp01_body.ani"
+    source-sha256 "b5a956c93adfc2c69163c12809da135c82c27fa50cf88ad47896d9c14c192912"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -249px -382px
+        damagebox -10 -5 7 40 10 60
+        damagebox -30 -5 -2 20 10 49
+        damagebox 30 -5 -2 10 10 29
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 66
+        offset -249px -382px
+        hitbox -53 -15 -1 231 30 89
+        damagebox 31 -5 28 32 10 40
+        damagebox -29 -5 8 80 10 20
+        damagebox -29 -5 -1 20 10 9
+        damagebox 11 -5 -1 40 10 9
+        damagebox 11 -5 28 20 10 20
+        event "play sound" "R_SW_3ATK"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -249px -382px
+        hitbox -88 -15 -17 253 30 121
+        damagebox 32 -5 29 31 10 40
+        damagebox -28 -5 9 80 10 20
+        damagebox -28 -5 -1 20 10 10
+        damagebox 12 -5 -1 20 10 10
+        damagebox 12 -5 29 20 10 20
+        event "play sound" "CHAINSLASH_02"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        hitbox -56 -15 -13 223 30 115
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+        event "offset" "cancel" 13 0 6
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        hitbox -11 -15 14 177 30 89
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox 32 -5 30 31 10 40
+        damagebox -28 -5 10 80 10 20
+        damagebox -28 -5 -2 20 10 12
+        damagebox 12 -5 -2 20 10 12
+        damagebox 12 -5 30 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atchainslash/chainslashtp01_pass.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atchainslash/chainslashtp01_sword.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}

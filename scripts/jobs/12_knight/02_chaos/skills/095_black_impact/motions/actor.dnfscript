@@ -1,0 +1,494 @@
+namespace extension
+
+motion "character/knight/animation/dsbody_03.ani" schema 1 {
+    source "character/knight/animation/dsbody_03.ani"
+    source-sha256 "a7c26fd2032bd776bfa4d66309bc12a4f07e2883de63afa6b7b85ef7d0f18c4a"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 8
+        offset -249px -382px
+        event "play sound option" "DARKSHOCK_CAST" "PLAY_MY_GLOBAL"
+        event "play sound" "RG_KN_DARKSHOCK_01"
+        event "flash" {
+            field "in time" 180
+            field "stay time" 100
+            field "out time" 150
+            field "max alpha" 89
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "offset" "Chain Pos" -12 0 69
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -249px -382px
+        event "offset" "Chain Pos" -13 0 71
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 178
+        offset -249px -382px
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "Push Soldier" -1 0 98
+        event "offset" "Chain Pos" -12 0 117
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 179
+        offset -249px -382px
+        event "offset" "Chain Pos" -13 0 117
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -249px -382px
+        event "offset" "Chain Pos" -13 0 115
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -249px -382px
+        event "offset" "Chain Pos" -13 0 115
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+        event "offset" "Chain Pos" -13 0 115
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        event "offset" "Chain Pos" -37 0 115
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        event "offset" "Chain Pos" -30 0 112
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        event "play sound option" "DARKSHOCK_SPOT" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "Smash" 52 0 2
+        event "offset" "Chain Pos" 29 0 60
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        event "offset" "Chain Pos" 29 0 60
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        event "offset" "Chain Pos" 29 0 60
+    }
+    frame 12 {
+        time 180ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        event "offset" "Chain Pos" 29 0 60
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        event "offset" "Chain Pos" 31 0 60
+    }
+    frame 14 {
+        time 140ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        event "offset" "Chain Pos" 31 0 60
+        event "offset" "Create Talisman Exp" 52 0 2
+    }
+    frame 15 {
+        time 280ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        event "play sound" "RG_KN_DARKSHOCK_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 380
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "Add Back Effect" -50 0 0
+        event "offset" "Create Exp" 52 0 2
+        event "offset" "Chain Pos" -35 0 112
+        event "offset" "Remove Chain" 0 0 0
+        event "offset" "Final Attack Cancel" 51 0 99
+    }
+    frame 16 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        event "offset" "Chain Pos" -26 0 112
+    }
+    frame 17 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        event "offset" "Chain Pos" -20 0 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_09.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_10.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_11.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_12.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_13.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_14.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer11" {
+        order 11
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_15.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer12" {
+        order 12
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_16.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_17.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_18.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer15" {
+        order 15
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_19.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_20.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer17" {
+        order 17
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_21.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_22.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer19" {
+        order 19
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_23.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer20" {
+        order 20
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_24.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer21" {
+        order 21
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_25.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer22" {
+        order 22
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_26.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer23" {
+        order 23
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_27.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer24" {
+        order 24
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_28.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+}
+
+motion "character/knight/animation/dsbody_vp_03.ani" schema 1 {
+    source "character/knight/animation/dsbody_vp_03.ani"
+    source-sha256 "8e128eade60159940285465e57883ee8d9fd2cb0aac1d35c646653b388bbbdd4"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 8
+        offset -249px -382px
+        event "play sound option" "DARKSHOCK_CAST" "PLAY_MY_GLOBAL"
+        event "play sound" "RG_KN_DARKSHOCK_01"
+        event "flash" {
+            field "in time" 180
+            field "stay time" 800
+            field "out time" 150
+            field "max alpha" 89
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -249px -382px
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        event "play sound option" "DARKSHOCK_SPOT" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 120
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "Smash" 52 0 2
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+    }
+    frame 8 {
+        time 180ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+    }
+    frame 10 {
+        time 140ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        event "offset" "Create Talisman Exp" 52 0 2
+    }
+    frame 11 {
+        time 280ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        event "play sound" "RG_KN_DARKSHOCK_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 380
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "Add Back Effect" -50 0 0
+        event "offset" "Create Exp" 52 0 2
+        event "offset" "Final Attack Cancel" 51 0 99
+    }
+    frame 12 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_vp_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/darkshockwave/dsbody_vp_08.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

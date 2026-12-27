@@ -1,0 +1,802 @@
+use super::*;
+use egui::{Context, Event, PointerButton, Pos2, RawInput, Rect, pos2, vec2};
+
+struct Harness {
+    context: Context,
+    resources: ResourceLibrary,
+    icons: hud::Icons,
+    game: Practice,
+    book: Book,
+    shortcuts: Shortcuts,
+    size: f32,
+}
+impl Harness {
+    fn new() -> Option<Self> {
+        let root = resource_root();
+        if !have_test_packs(&root) {
+            return None;
+        }
+        let shortcuts = Shortcuts::default();
+        let book = Book::new(shortcuts.bar(shortcuts.last).primary().unwrap());
+        Some(Self {
+            context: Context::default(),
+            resources: test_library(&root),
+            game: Practice::load(&root, BLOOD_SWORD_KEY, 0).unwrap(),
+            icons: Default::default(),
+            book,
+            shortcuts,
+            size: 1.,
+        })
+    }
+    fn frame(&mut self, events: Vec<Event>) -> Change {
+        self.draw(events).0
+    }
+    fn draw(&mut self, events: Vec<Event>) -> (Change, egui::FullOutput) {
+        let rect = Rect::from_min_size(Pos2::ZERO, vec2(1700., 956.) * self.size);
+        let mut result = Change::default();
+        let mut output = self.context.run_ui(
+            RawInput {
+                screen_rect: Some(rect),
+                events,
+                ..Default::default()
+            },
+            |ui| {
+                let mut board = Board::new(ui, rect, &self.resources, &mut self.icons);
+                result = self
+                    .book
+                    .show(&mut board, &mut self.game, &mut self.shortcuts, None);
+            },
+        );
+        output.textures_delta.clear();
+        (result, output)
+    }
+    fn pointer(&mut self, position: Pos2, press: Option<bool>, button: PointerButton) -> Change {
+        let pos = position * self.size;
+        let mut events = vec![Event::PointerMoved(pos)];
+        if let Some(pressed) = press {
+            events.push(Event::PointerButton {
+                pos,
+                button,
+                pressed,
+                modifiers: Default::default(),
+            });
+        }
+        self.frame(events)
+    }
+    fn click(&mut self, at: Pos2, button: PointerButton) -> Change {
+        self.pointer(at, None, button);
+        self.pointer(at, Some(true), button);
+        self.pointer(at, Some(false), button)
+    }
+    fn drag(&mut self, from: Pos2, to: Pos2) -> Change {
+        let left = PointerButton::Primary;
+        self.pointer(from, None, left);
+        self.pointer(from, Some(true), left);
+        self.pointer(from + vec2(16., 7.), None, left);
+        self.pointer(to, None, left);
+        self.pointer(to, Some(false), left)
+    }
+    fn choose(&mut self, query: &str) -> Change {
+        self.click(pos2(460., 80.), PointerButton::Primary);
+        self.frame(vec![]);
+        self.frame(vec![Event::Text(query.into())]);
+        assert_eq!(self.book.picker.as_ref().unwrap().query, query);
+        self.frame(tap(egui::Key::Enter))
+    }
+}
+
+fn tap(key: egui::Key) -> Vec<Event> {
+    [true, false]
+        .map(|pressed| Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: Default::default(),
+        })
+        .to_vec()
+}
+
+fn contains_text(output: &egui::FullOutput, label: &str) -> bool {
+    output.shapes.iter().any(|shape| {
+        matches!(
+            &shape.shape, egui::Shape::Text(t) if t.galley.text().contains(label)
+        )
+    })
+}
+
+#[test]
+fn unbound_skill_shows_its_command_alongside_the_link_and_variant_controls() {
+    let Some(mut h) = Harness::new() else { return };
+    install_cjk_font(&h.context);
+    let key = SkillKey::new(0, 3, 79);
+    let command = commands::label(key).unwrap();
+    let bar = h.shortcuts.bar_mut(key.profession());
+    let slot = bar.index(key).unwrap();
+    assert!(bar.clear(slot));
+    h.book.search = key.to_string();
+    for scale in [1., 960. / 1700.] {
+        h.size = scale;
+        let (change, page) = h.draw(vec![]);
+        assert!(!change.save && !change.enter);
+        assert!(contains_text(&page, "无需配栏"));
+        assert!(contains_text(&page, "Z  血气爆发"));
+        assert!(contains_text(&page, "VP1"));
+        assert!(page.shapes.iter().any(|shape| matches!(&shape.shape,
+            egui::Shape::Text(t) if t.galley.text().contains(&command)
+                && t.pos.x > 1260. * scale
+                && t.pos.y > 222. * scale
+                && t.pos.y + t.galley.size().y < 291. * scale
+        )));
+        assert_eq!(h.shortcuts.bar(key.profession()).index(key), None);
+        assert!(h.game.session.world().active().is_none());
+    }
+}
+
+#[test]
+fn practice_shows_the_selected_command_and_the_hovered_shortcut_command() {
+    let Some(mut h) = Harness::new() else { return };
+    install_cjk_font(&h.context);
+    h.context.global_style_mut(|style| {
+        style.interaction.tooltip_delay = 0.;
+        style.interaction.show_tooltips_only_when_still = false;
+    });
+    let bar = h.shortcuts.bar(BLOOD_SWORD_KEY.profession());
+    let current = hud::command(h.game.selected()).unwrap();
+    let hovered = hud::command(bar.slots[6].unwrap().skill()).unwrap();
+    assert!(hovered.contains("空格"));
+    assert_ne!(current, hovered);
+    let rect = Rect::from_min_size(Pos2::ZERO, vec2(1700., 956.));
+    for _ in 0..5 {
+        let mut out = h.context.run_ui(
+            RawInput {
+                screen_rect: Some(rect),
+                events: vec![Event::PointerMoved(pos2(1030., 850.))],
+                ..Default::default()
+            },
+            |ui| {
+                Board::new(ui, rect, &h.resources, &mut h.icons).live(&mut h.game, bar, None);
+            },
+        );
+        out.textures_delta.clear();
+        assert!(contains_text(&out, &current));
+        assert!(contains_text(&out, "F4  暂停") && contains_text(&out, "F5  重置"));
+        if contains_text(&out, &hovered) {
+            assert_eq!(h.game.selected().key(), BLOOD_SWORD_KEY);
+            assert!(h.game.session.world().active().is_none());
+            return;
+        }
+    }
+    panic!("missing shortcut tooltip for {hovered}");
+}
+
+#[test]
+fn trial_reasons_distinguish_attempts_and_leave_unknown_states_alone() {
+    use serde_json::json;
+    for (state, expected) in [
+        ("no-action", "未见本体施放或代放"),
+        ("needs-longer-window", "完整收招"),
+        ("incomplete-device", "退场"),
+        ("invisible-device", "未见装置动画"),
+        ("incomplete-record", "采样不完整"),
+        ("only-idle", "只观察到待机动画"),
+    ] {
+        assert!(
+            trial_reason(&json!({"trial_state":state}))
+                .unwrap()
+                .contains(expected)
+        );
+    }
+    assert_eq!(trial_reason(&json!({})), None);
+    assert_eq!(trial_reason(&json!({"trial_state":"other"})), None);
+}
+
+#[test]
+fn trial_observations_only_show_recorded_conditions_and_known_gaps() {
+    use serde_json::json;
+    assert_eq!(observation_labels(&json!(null)), (None, vec![]));
+    assert_eq!(
+        observation_labels(&json!({"empty":true,"device":[],"gaps":"attack"})),
+        (None, vec![])
+    );
+    assert_eq!(
+        observation_labels(&json!({"empty":{}})).0,
+        Some("另有独立空场实测")
+    );
+    let (scope, gaps) = observation_labels(&json!({
+        "empty":{}, "device":{},
+        "gaps":["target","visual","unknown","attack","lifetime","summon","visual",null]
+    }));
+    assert_eq!(scope, Some("本体待机，物件施放  ·  另有独立空场实测"));
+    assert_eq!(
+        gaps,
+        ["部分判定", "部分特效", "持续时间", "召唤物外观", "目标归属"]
+    );
+}
+
+#[test]
+fn trial_notes_fit_above_the_buttons_and_identify_observed_devices() {
+    let Some(mut h) = Harness::new() else { return };
+    install_cjk_font(&h.context);
+    let observation = serde_json::json!({
+        "empty":{}, "device":{}, "gaps":["attack","visual","lifetime","summon","target"]
+    });
+    for scale in [1., 960. / 1700.] {
+        let rect = Rect::from_min_size(Pos2::ZERO, vec2(1700., 956.) * scale);
+        let mut out = h.context.run_ui(
+            RawInput {
+                screen_rect: Some(rect),
+                ..Default::default()
+            },
+            |ui| {
+                let board = Board::new(ui, rect, &h.resources, &mut h.icons);
+                operation_notes(
+                    &board,
+                    "按 W 施放。\n等级和形态沿用试玩预设。\n仅统计接触次数，伤害待核。".into(),
+                    1,
+                    None,
+                    &observation,
+                );
+            },
+        );
+        out.textures_delta.clear();
+        let mut labels = Vec::new();
+        for shape in &out.shapes {
+            if let egui::Shape::Text(t) = &shape.shape {
+                let end = t.pos + t.galley.size();
+                assert!(
+                    end.x <= 1550. * scale && end.y < 630. * scale,
+                    "{}",
+                    t.galley.text()
+                );
+                labels.push(t.galley.text());
+            }
+        }
+        assert!(labels.contains(&"部分判定、部分特效、持续时间"));
+        assert!(labels.contains(&"召唤物外观、目标归属"));
+    }
+    for s in six_profession_catalog()
+        .skills()
+        .filter(|s| {
+            s.manifest["observation"]["device"].is_object()
+                && h.game.supports(Binding::default_for(s))
+        })
+        .take(2)
+        .collect::<Vec<_>>()
+    {
+        h.choose(&s.key().to_string());
+        let (_, page) = h.draw(vec![]);
+        assert!(
+            page.shapes.iter().any(|shape| matches!(&shape.shape,
+            egui::Shape::Text(t) if t.galley.text().contains("本体待机，物件施放"))),
+            "{}",
+            s.key()
+        );
+        eprintln!("device label {}", s.key());
+    }
+}
+
+#[test]
+fn long_names_fit_on_cards_and_requirements_are_distinct_from_skill_levels() {
+    let Some(mut h) = Harness::new() else { return };
+    install_cjk_font(&h.context);
+    for scale in [1., 960. / 1700.] {
+        h.size = scale;
+        let longest = six_profession_catalog().professions.iter().filter_map(|p| {
+            p.skills
+                .iter()
+                .filter(|s| !s.is_legacy())
+                .max_by_key(|s| s.name.chars().count())
+        });
+        for s in dnf_skills::catalog::legacy_catalog()
+            .skills()
+            .filter(|s| s.name.chars().count() > 8)
+            .chain(longest)
+        {
+            h.book = Book::new(Binding::default_for(s));
+            h.book.search = s.key().to_string();
+            let (_, output) = h.draw(vec![]);
+            let mut name = false;
+            let mut required = false;
+            let mut level = false;
+            for shape in &output.shapes {
+                let egui::Shape::Text(text) = &shape.shape else {
+                    continue;
+                };
+                let label = text.galley.text();
+                if text.pos.x < 365. * scale && text.pos.y > 190. * scale {
+                    if label == s.name {
+                        assert!(text.galley.size().x <= 163. * scale, "{label}");
+                        name = true;
+                    }
+                    required |= label.contains(&requirement(s));
+                } else {
+                    let shown = s
+                        .learned_level()
+                        .map_or_else(|| "未知".into(), |level| level.to_string());
+                    level |= label.contains(&format!("技能等级 {shown}"));
+                }
+            }
+            assert!(
+                name && required && level,
+                "{} {name} {required} {level}",
+                s.name
+            );
+        }
+    }
+}
+
+#[test]
+fn actual_pointer_drag_from_search_then_swap_and_clear_never_casts() {
+    let Some(mut h) = Harness::new() else { return };
+    let p = BLOOD_SWORD_KEY.profession();
+    for scale in [1., 960. / 1700.] {
+        h.size = scale;
+        h.shortcuts = Shortcuts::default();
+        h.book.search = "月光斩".into();
+        h.frame(vec![]);
+        let q = pos2(670., 850.);
+        let a = pos2(670., 910.);
+        assert!(h.drag(pos2(207., 232.), q).save);
+        assert_eq!(h.shortcuts.bar(p).slots[0].unwrap().key.id, 77);
+        assert!(h.drag(q, a).save);
+        assert_eq!(h.shortcuts.bar(p).slots[7].unwrap().key.id, 77);
+        assert_eq!(h.shortcuts.bar(p).slots[0].unwrap().key.id, 103);
+        assert!(h.click(q, PointerButton::Secondary).save);
+        assert_eq!(h.shortcuts.bar(p).slots[0], None);
+        assert!(h.game.session.world().active().is_none());
+        assert_eq!(h.game.session.world().actor().mp, 10000);
+        h.book.search = "基础精通".into();
+        h.book.kind = CatalogKindFilter::All;
+        assert!(!h.drag(pos2(207., 232.), a).save);
+        assert_eq!(h.shortcuts.bar(p).slots[7].unwrap().key.id, 77);
+    }
+}
+
+#[test]
+fn scroll_to_the_last_skill_and_drag_it_at_minimum_window_size() {
+    let Some(mut h) = Harness::new() else { return };
+    let job = BLOOD_SWORD_KEY.profession();
+    let p = six_profession_catalog()
+        .profession(job.job, job.branch)
+        .unwrap();
+    let mut rows: Vec<_> = p
+        .skills
+        .iter()
+        .filter(|s| s.kind == SkillKind::Active)
+        .collect();
+    rows.sort_by_key(|s| (s.required, s.skill));
+    let last = rows.last().unwrap().key();
+    let point = pos2(230. + 245. * ((rows.len() - 1) % 4) as f32, 665.);
+    h.size = 960. / 1700.;
+    h.frame(vec![]);
+    let cursor = pos2(418., 330.) * h.size;
+    h.frame(vec![Event::PointerMoved(cursor)]);
+    h.frame(vec![Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Page,
+        delta: vec2(0., -3.),
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Unknown,
+        modifiers: Default::default(),
+    }]);
+    for _ in 0..30 {
+        h.frame(vec![]);
+    }
+    let slot = if h.shortcuts.bar(job).index(last) == Some(0) {
+        1
+    } else {
+        0
+    };
+    assert!(h.drag(point, pos2(670. + 60. * slot as f32, 850.)).save);
+    assert_eq!(h.shortcuts.bar(job).slots[slot].unwrap().key, last);
+    assert!(!h.drag(point, pos2(40., 810.)).save);
+    assert_eq!(h.shortcuts.bar(job).slots[slot].unwrap().key, last);
+}
+
+#[test]
+fn variants_search_keys_and_switching_professions_keep_independent_bars() {
+    let Some(mut h) = Harness::new() else { return };
+    let red = BLOOD_SWORD_KEY.profession();
+    let striker = ProfessionKey::new(1, 2);
+    let left = PointerButton::Primary;
+    let keys = |key| {
+        [true, false].map(|pressed| Event::Key {
+            key,
+            physical_key: Some(key),
+            pressed,
+            repeat: false,
+            modifiers: Default::default(),
+        })
+    };
+    let original = h.shortcuts.bar(striker).clone();
+    h.frame(vec![]);
+    assert!(h.click(pos2(1450., 311.), left).save);
+    assert_eq!(h.shortcuts.bar(red).slots[7].unwrap().variant, 1);
+    let before = h.shortcuts.bar(red).clone();
+    h.click(pos2(700., 144.), left);
+    let mut typing = keys(egui::Key::W).to_vec();
+    typing.insert(1, Event::Text("w".into()));
+    assert!(!h.frame(typing).save);
+    assert_eq!(h.book.search, "w");
+    assert_eq!(h.shortcuts.bar(red), &before);
+    h.click(pos2(1093., 146.), left);
+    h.click(pos2(670., 910.), left);
+    assert!(h.frame(keys(egui::Key::Y).to_vec()).save);
+    let bound = h.shortcuts.bar(red).slots[5].unwrap();
+    assert_eq!(bound.key, BLOOD_SWORD_KEY);
+    assert_eq!(bound.variant, 1);
+    let switched = h.choose("1:2");
+    assert!(switched.enter && switched.save && !switched.close);
+    assert_eq!(h.game.selected().key().profession(), striker);
+    assert_eq!(h.shortcuts.last, striker);
+    assert_eq!(h.shortcuts.bar(striker), &original);
+    assert!(h.choose("狂战士").enter);
+    assert_eq!(h.shortcuts.bar(red).slots[5], Some(bound));
+    assert!(h.click(pos2(1450., 880.), left).close);
+    assert!(h.game.session.world().active().is_none());
+}
+
+#[test]
+fn picker_fits_the_full_catalog_and_distinguishes_numeric_and_gender_matches() {
+    let Some(mut h) = Harness::new() else { return };
+    install_cjk_font(&h.context);
+    let catalog = six_profession_catalog();
+    let original = h.shortcuts.clone();
+    h.size = 960. / 1700.;
+    h.click(pos2(460., 80.), PointerButton::Primary);
+    let (_, output) = h.draw(vec![]);
+    let labels: Vec<_> = output
+        .shapes
+        .iter()
+        .filter_map(|shape| {
+            let egui::Shape::Text(text) = &shape.shape else {
+                return None;
+            };
+            Some((text.galley.text(), text.pos, text.galley.size()))
+        })
+        .collect();
+    for p in &catalog.professions {
+        assert_ne!(p.job, 10);
+        let id = format!("{}:{}", p.job, p.branch);
+        let (_, pos, _) = labels
+            .iter()
+            .find(|(s, _, _)| *s == id)
+            .unwrap_or_else(|| panic!("missing {id}"));
+        assert!(
+            pos.y >= 118. * h.size && pos.y < 860. * h.size,
+            "{id} {pos:?}"
+        );
+        let (_, _, size) = labels
+            .iter()
+            .find(|(s, xy, _)| *s == p.name && (xy.y - pos.y).abs() < 5. * h.size && xy.x > pos.x)
+            .unwrap_or_else(|| panic!("{}", p.name));
+        assert!(size.x <= 126. * h.size, "{} {size:?}", p.name);
+    }
+    assert!(h.book.dismiss_picker(&h.context));
+    assert!(!h.book.dismiss_picker(&h.context));
+    assert_eq!(h.shortcuts, original);
+    if catalog.profession(7, 2).is_some() {
+        assert!(!h.choose("散打").enter);
+        assert!(h.book.picker.is_some(), "ambiguous matches must stay open");
+        assert!(h.book.dismiss_picker(&h.context));
+    }
+    assert!(h.choose("女散打").enter);
+    assert_eq!(
+        h.game.selected().key().profession(),
+        ProfessionKey::new(1, 2)
+    );
+    assert!(h.choose("0：3：103").enter);
+    h.frame(vec![]);
+    assert_eq!(h.book.selected.key, BLOOD_SWORD_KEY);
+    assert_eq!(h.book.search, "0:3:103");
+    if catalog.profession(9, 0).is_some() {
+        h.choose("9:0");
+        assert_eq!(h.book.selected.key.profession(), ProfessionKey::new(9, 0));
+    }
+}
+
+#[test]
+fn browsing_a_job_without_trials_never_binds_or_changes_the_live_session() {
+    let Some(mut h) = Harness::new() else { return };
+    let before = h.shortcuts.clone();
+    let original = h.game.selected().key();
+    for p in &six_profession_catalog().professions {
+        let id = ProfessionKey::new(p.job, p.branch);
+        if h.shortcuts.bar(id).primary().is_some() {
+            continue;
+        }
+        let key = p
+            .skills
+            .iter()
+            .find(|s| s.kind == SkillKind::Active)
+            .unwrap_or(&p.skills[0])
+            .key();
+        let change = h.choose(&key.to_string());
+        assert!(!change.enter && !change.save && !change.close);
+        let (f3, page) = h.draw(tap(egui::Key::F3));
+        assert!(!f3.enter && !f3.close && !f3.save);
+        assert!(contains_text(&page, "仅供查阅，无法播放演示"));
+        assert!(!contains_text(&page, "选择键位"));
+        assert!(!h.game.guided);
+        if id == ProfessionKey::new(5, 5) && p.skills.iter().all(|s| s.learned_level().is_none()) {
+            assert!(contains_text(&page, "没有对应预设"));
+            assert!(contains_text(&page, "技能等级 未知"));
+            assert!(contains_text(&page, "试炼职业未切换"));
+            eprintln!("view-only 5:5, F3 kept {original}");
+        }
+        assert_eq!(h.book.selected.key, key);
+        assert!(!h.book.selected.playable());
+        assert!(!h.click(pos2(1450., 656.), PointerButton::Primary).enter);
+        assert!(!h.drag(pos2(207., 232.), pos2(670., 910.)).save);
+        assert!(!h.click(pos2(584., 146.), PointerButton::Primary).save);
+        let (_, output) = h.draw(vec![]);
+        assert!(output.shapes.iter().any(|shape| matches!(&shape.shape,
+            egui::Shape::Text(text) if text.galley.text() == "没有符合条件的技能")));
+        assert_eq!(h.game.selected().key(), original);
+        assert!(h.game.session.world().active().is_none());
+        assert_eq!(h.shortcuts, before);
+        let back = h.click(pos2(1225., 880.), PointerButton::Primary);
+        assert!(!back.enter && !back.save);
+        assert_eq!(h.book.selected.key, original);
+        assert_eq!(h.shortcuts, before);
+    }
+}
+
+#[test]
+fn linked_active_stays_in_the_active_tab_with_demo_buttons_and_no_binding() {
+    let Some(mut h) = Harness::new() else { return };
+    let Some(s) = six_profession_catalog()
+        .skills()
+        .find(|s| s.is_linked_active() && h.game.supports(Binding::default_for(s)))
+    else {
+        return;
+    };
+    let source = shortcuts::demo_source(s, 0).unwrap();
+    let job = s.key().profession();
+    let binding = Binding::default_for(s);
+    h.choose(&s.key().to_string());
+    assert_eq!(h.game.selected().key().profession(), job);
+    assert!(shortcuts::standalone(h.game.selected()));
+    assert_eq!(h.book.selected, binding);
+    assert!(matches!(h.book.kind, CatalogKindFilter::Active));
+    let before = h.shortcuts.clone();
+    for scale in [1., 960. / 1700.] {
+        h.size = scale;
+        let (_, page) = h.draw(vec![]);
+        for label in [
+            "联动演练",
+            "手动演练",
+            "播放演示",
+            &source.name,
+            "不能单独施放",
+        ] {
+            assert!(contains_text(&page, label), "{} {label}", s.key());
+        }
+        let details = page
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::Shape::Text(t) if t.galley.text().contains("伤害待核") => Some(t),
+                _ => None,
+            })
+            .unwrap();
+        assert!(
+            details
+                .galley
+                .text()
+                .replace('\n', "")
+                .contains(&s.controls().notes[0])
+        );
+        assert!(details.pos.y + details.galley.size().y < 630. * scale);
+        assert!(!contains_text(&page, "选择键位"));
+        assert!(!contains_text(&page, "无需配栏"));
+        assert!(hud::command(s).is_none());
+        assert!(!h.frame(tap(egui::Key::Q)).save);
+        assert!(!h.drag(pos2(207., 232.), pos2(670., 850.)).save);
+        assert_eq!(h.shortcuts, before);
+    }
+    let manual = h.click(pos2(1230., 657.), PointerButton::Primary);
+    assert!(manual.enter && manual.close && !h.game.guided);
+    assert_eq!(h.game.selected().key(), s.key());
+    assert!(h.game.session.world().active().is_none());
+    let demo = h.click(pos2(1450., 657.), PointerButton::Primary);
+    assert!(demo.enter && demo.close && h.game.guided);
+    assert_eq!(h.game.selected().key(), s.key());
+    assert_eq!(h.shortcuts, before);
+    eprintln!("linked skill page {} via {}", s.key(), source.key());
+}
+
+#[test]
+fn invalid_variant_and_foreign_shortcut_leave_the_current_profession_untouched() {
+    let Some(mut h) = Harness::new() else { return };
+    let original = h.game.selected().key();
+    let foreign = h.shortcuts.bar(ProfessionKey::new(1, 2));
+    assert!(h.game.enter(original, u32::MAX, true).is_err());
+    assert!(h.game.press(foreign, 7, practice::Trigger::Mouse).is_err());
+    assert_eq!(h.game.selected().key(), original);
+    assert!(!h.game.guided);
+    assert!(h.game.session.world().active().is_none());
+}
+
+#[test]
+fn observed_trial_and_catalog_only_skill_have_distinct_actions_and_damage_labels() {
+    let Some(mut h) = Harness::new() else { return };
+    let key = SkillKey::new(1, 1, 12);
+    if !h.game.supports(Binding { key, variant: 0 }) {
+        return;
+    }
+    install_cjk_font(&h.context);
+    h.size = 960. / 1700.;
+    let text = |output: &egui::FullOutput| {
+        output
+            .shapes
+            .iter()
+            .filter_map(|shape| {
+                let egui::Shape::Text(text) = &shape.shape else {
+                    return None;
+                };
+                Some(text.galley.text())
+            })
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    assert!(h.choose(&key.to_string()).enter);
+    for size in [1., 960. / 1700.] {
+        h.size = size;
+        let (_, page) = h.draw(vec![]);
+        let active = text(&page);
+        assert!(active.contains("播放演示"), "{active}");
+        let note = page
+            .shapes
+            .iter()
+            .find_map(|shape| {
+                let egui::Shape::Text(t) = &shape.shape else {
+                    return None;
+                };
+                t.galley.text().contains("伤害待核").then_some(&t.galley)
+            })
+            .unwrap();
+        assert_eq!(
+            note.rows.len(),
+            note.text().lines().count(),
+            "{}",
+            note.text()
+        );
+        assert!(note.size().y < 174. * size);
+        if let Some(i) = h.shortcuts.bar(key.profession()).index(key) {
+            assert!(
+                note.text()
+                    .starts_with(&format!("按 {} 施放。", KEYS[i].name()))
+            );
+        }
+    }
+    let bar = h.shortcuts.bar(key.profession());
+    let rect = Rect::from_min_size(Pos2::ZERO, vec2(1700., 956.) * h.size);
+    let mut output = h.context.run_ui(
+        RawInput {
+            screen_rect: Some(rect),
+            ..Default::default()
+        },
+        |ui| {
+            Board::new(ui, rect, &h.resources, &mut h.icons).live(&mut h.game, bar, None);
+        },
+    );
+    output.textures_delta.clear();
+    let hud = text(&output);
+    assert!(
+        hud.contains("0 次接触") && hud.contains("伤害待核"),
+        "{hud}"
+    );
+    assert!(!hud.contains("扣血") && !hud.contains("X 普攻"));
+    let Some(locked) = six_profession_catalog()
+        .profession(1, 1)
+        .unwrap()
+        .skills
+        .iter()
+        .find(|s| s.kind == SkillKind::Active && !Binding::default_for(s).playable())
+    else {
+        return;
+    };
+    h.choose(&locked.key().to_string());
+    let blocked = text(&h.draw(vec![]).1);
+    assert!(
+        blocked.contains("仅供查阅") && !blocked.contains("播放演示"),
+        "{blocked}"
+    );
+    assert_eq!(h.game.selected().key().profession(), key.profession());
+}
+
+#[test]
+fn catalog_tooltip_preserves_unknown_levels_and_does_not_invent_a_legacy_digest() {
+    let catalog = six_profession_catalog();
+    let Some(p) = catalog.profession(5, 5) else {
+        return;
+    };
+    let Some(s) = p.skills.iter().find(|s| s.learned_level().is_none()) else {
+        return;
+    };
+    let context = Context::default();
+    let mut output = context.run_ui(RawInput::default(), |ui| catalog_details(ui, s));
+    output.textures_delta.clear();
+    let labels = output
+        .shapes
+        .iter()
+        .filter_map(|shape| {
+            let egui::Shape::Text(text) = &shape.shape else {
+                return None;
+            };
+            Some(text.galley.text())
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    assert!(labels.contains("等级 未知"), "{labels}");
+    assert!(labels.contains(s.source()), "{labels}");
+    assert!(!labels.contains("manifest 摘要"));
+}
+
+#[test]
+fn searching_one_job_and_clicking_its_row_switches_without_a_cast() {
+    let Some(mut h) = Harness::new() else { return };
+    let left = PointerButton::Primary;
+    h.click(pos2(460., 80.), left);
+    h.frame(vec![]);
+    h.frame(vec![Event::Text("1:2".into())]);
+    let change = h.click(pos2(430., 145.), left);
+    assert!(change.enter && change.save && !change.close);
+    assert!(h.book.picker.is_none());
+    assert_eq!(
+        h.game.selected().key().profession(),
+        ProfessionKey::new(1, 2)
+    );
+    assert!(h.game.session.world().active().is_none());
+}
+
+#[test]
+fn click_to_place_and_reset_require_explicit_choices() {
+    let Some(mut h) = Harness::new() else { return };
+    let left = PointerButton::Primary;
+    let bar = Bar::preset(BLOOD_SWORD_KEY.profession());
+    h.frame(vec![]);
+    h.click(pos2(210., 231.), left);
+    let chosen = h.book.selected;
+    h.click(pos2(1239., 655.), left);
+    assert!(h.click(pos2(670., 910.), left).save);
+    assert_eq!(h.shortcuts.bar(bar.profession).slots[7], Some(chosen));
+    assert!(!h.click(pos2(1230., 880.), left).save);
+    assert_eq!(h.shortcuts.bar(bar.profession).slots[7], Some(chosen));
+    assert!(h.click(pos2(1230., 880.), left).save);
+    assert_eq!(h.shortcuts.bar(bar.profession), &bar);
+}
+
+#[test]
+fn drag_into_a_custom_combo_move_and_remove_members_then_equip_it() {
+    let Some(mut h) = Harness::new() else { return };
+    let job = BLOOD_SWORD_KEY.profession();
+    let left = PointerButton::Primary;
+    let first = pos2(1200., 404.);
+    let second = pos2(1300., 404.);
+    h.book.search = "技能连招".into();
+    h.frame(vec![]);
+    assert_eq!(h.book.selected.key.id, 452);
+    h.click(pos2(1240., 311.), left);
+    assert!(h.book.search.is_empty());
+    h.book.search = "月光斩".into();
+    h.frame(vec![]);
+    assert!(h.drag(pos2(214., 225.), first).save);
+    assert_eq!(h.shortcuts.bar(job).chain, [77, 5, 20, 65]);
+    assert!(h.drag(first, second).save);
+    assert_eq!(h.shortcuts.bar(job).chain, [5, 77, 20, 65]);
+    assert!(h.click(first, PointerButton::Secondary).save);
+    assert_eq!(h.shortcuts.bar(job).chain, [77, 20, 65]);
+    h.click(pos2(1230., 650.), left);
+    assert!(h.click(pos2(670., 850.), left).save);
+    assert_eq!(h.shortcuts.bar(job).slots[0].unwrap().key.id, 452);
+    h.game
+        .press(
+            h.shortcuts.bar(job),
+            0,
+            practice::Trigger::Key(egui::Key::Q),
+        )
+        .unwrap();
+    assert_eq!(h.game.session.world().active().unwrap().skill(), 77);
+}

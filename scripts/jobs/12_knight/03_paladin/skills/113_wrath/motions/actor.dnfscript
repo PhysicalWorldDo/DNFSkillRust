@@ -1,0 +1,99 @@
+namespace extension
+
+motion "character/knight/animation/wrath_att_body.ani" schema 1 {
+    source "character/knight/animation/wrath_att_body.ani"
+    source-sha256 "701b60b911c8013d027b3df15d95429de1091c2b013620d419f9d490fc0767d4"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 92
+        offset -249px -382px
+        damagebox -5 -5 1 30 10 101
+        event "play sound" "R_KN_WRATH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 86
+        offset -249px -382px
+        damagebox 8 -5 -3 20 10 110
+        event "play sound" "WRATH_WHOOSH"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 94
+        offset -249px -367px
+        damagebox -1 -5 0 40 10 89
+        event "play sound" "WRATH_SMASH"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 95
+        offset -249px -382px
+        hitbox 0 -40 0 243 80 166
+        damagebox 16 -5 -3 50 10 66
+        event "shake" {
+            field "time" 400
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "create explosion" 144 0 1
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 96
+        offset -249px -382px
+        hitbox 0 -40 0 243 80 166
+        damagebox 14 -5 -3 47 10 68
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 97
+        offset -249px -382px
+        damagebox 12 -5 -3 48 10 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/wrath/wrath_att_slash.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/wrath_casting_body.ani" schema 1 {
+    source "character/knight/animation/wrath_casting_body.ani"
+    source-sha256 "b5ae1f2a669bc24ecac9b73b4ecefe139f7c8d68623c531d38d9ffba2702857b"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 75
+        offset -249px -382px
+        damagebox -21 -5 -4 30 10 89
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 76
+        offset -249px -382px
+        damagebox -33 -5 -2 60 10 66
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 77
+        offset -249px -382px
+        damagebox -33 -5 -2 60 10 67
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -249px -382px
+        damagebox -33 -5 -2 60 10 68
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -249px -382px
+        damagebox -33 -5 -2 60 10 68
+        event "offset" "start paladin charging effect" -92 0 52
+    }
+}

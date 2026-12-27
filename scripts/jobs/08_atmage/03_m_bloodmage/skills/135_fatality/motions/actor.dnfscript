@@ -1,0 +1,288 @@
+namespace extension
+
+motion "character/mage/atanimation/fatality_attack_body.ani" schema 1 {
+    source "character/mage/atanimation/fatality_attack_body.ani"
+    source-sha256 "75f80897136018e6f42a94c08e5b58c6d9f45bf0907da85f9f3026abf19e5d46"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -246px -378px
+        damagebox -26 -5 -2 45 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 98
+        offset -248px -378px
+        damagebox -13 -5 -6 67 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 99
+        offset -245px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 100
+        offset -244px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 100
+        offset -243px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -243px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -243px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 101
+        offset -243px -378px
+        hitbox -32 -50 -5 233 100 105
+        damagebox -7 -5 -6 65 10 79
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_attack_attackhand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_attack_handglow.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/fatality_finish_body.ani" schema 1 {
+    source "character/mage/atanimation/fatality_finish_body.ani"
+    source-sha256 "d228d9d20407513e029d6f8f7d540d7e4bf4b1c3b41faf489580fafb2dd3f3de"
+    frame 0 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+        hitbox -50 -100 0 300 200 200
+        event "play sound" "FATALITY_REMOVE"
+        event "play sound" "FATALITY_EXP_S"
+        event "offset" "PlayFinishVoice" 0 0 0
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+        hitbox -50 -100 0 300 200 200
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 160
+            field "max alpha" 255
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[cover]"
+            field "only me"
+        }
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+        hitbox -50 -100 0 300 200 200
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+        hitbox -50 -100 0 300 200 200
+    }
+    frame 4 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+    }
+    frame 5 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+    }
+    frame 6 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+        event "offset" "FadeOutBlackBody" 0 0 0
+    }
+    frame 7 {
+        time 69ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+    }
+    frame 8 {
+        time 55ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 93
+        offset -248px -378px
+    }
+    frame 9 {
+        time 55ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+    }
+    frame 10 {
+        time 55ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+    }
+    frame 11 {
+        time 55ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+    }
+    frame 12 {
+        time 55ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 90
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_finish_heart.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_finish_grab.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/fatality_start_body.ani" schema 1 {
+    source "character/mage/atanimation/fatality_start_body.ani"
+    source-sha256 "1f0d458084e3b770d7f6d6b45a7193512adc82d717e4fb87ff57f9bd7903b1b9"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 90
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayStartVoice" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FATALITY_READY"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 91
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 92
+        offset -248px -378px
+        damagebox -23 -5 -2 45 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_start_forcebehind.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfatality/fatality_start_forcefront.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

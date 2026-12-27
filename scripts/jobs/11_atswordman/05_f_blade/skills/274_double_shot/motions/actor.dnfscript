@@ -1,0 +1,80 @@
+namespace extension
+
+motion "character/swordman/atanimation/doubleshot_body.ani" schema 1 {
+    source "character/swordman/atanimation/doubleshot_body.ani"
+    source-sha256 "e2c8d4db8f2699c41779900f39275f92312fa3aebaede8d3d942bbfb7c8b90aa"
+    frame 0 {
+        time 42ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 78
+        offset -254px -382px
+        hitbox -105 -30 0 303 60 179
+        damagebox -14 -5 -3 70 10 109
+        event "play sound" "DOUBLESHOT"
+        event "play sound" "R_SW_DOUBLESHOT"
+        event "offset" "attack" -1 0 4
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 42ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 79
+        offset -254px -382px
+        hitbox -100 -30 0 298 60 175
+        damagebox -14 -5 -4 70 10 109
+    }
+    frame 2 {
+        time 212ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -254px -382px
+        hitbox -88 -30 0 272 60 175
+        damagebox -15 -5 -4 71 10 108
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+    frame 3 {
+        time 42ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -254px -382px
+        damagebox -15 -5 -4 71 10 108
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdoubleshot/doubleshot_00.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/atanimation/doubleshot_body_charging.ani" schema 1 {
+    source "character/swordman/atanimation/doubleshot_body_charging.ani"
+    source-sha256 "46c56c3a70b6c2e83ffea4629937e6f11a3c83d10891d0f88322f082b5b0c6ef"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -221px -382px
+        damagebox -16 -5 -2 64 10 89
+        event "offset" "start opsidian cancle" 2 0 -9
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -221px -382px
+        damagebox -16 -5 -2 64 10 89
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -221px -382px
+        damagebox -16 -5 -2 64 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atdoubleshot/doubleshot_00_charging.ani"
+        kind no-apply-global-alpha
+        layer-id -10001
+    }
+}

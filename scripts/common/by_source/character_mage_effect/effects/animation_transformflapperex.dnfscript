@@ -1,0 +1,696 @@
+namespace extension
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_01.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_01.ani"
+    source-sha256 "95e39bf782210b7a6f6d718046dca8557c7beb2ef655b2ec2435123dab635d2a"
+    frame 0 {
+        time 70ms
+    }
+    frame 1 {
+        time 150ms
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/EffectDodge.img" 0
+        offset -109px -256px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 150ms
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_02.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_02.ani"
+    source-sha256 "448a61b691e0e1523b0885ae6a5180e37d05729859fa8e7c9ea6ea107b725c04"
+    frame 0 {
+        time 24ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 3
+        offset -129px -190px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 23ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 2
+        offset -129px -190px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 23ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 1
+        offset -129px -190px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_03.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_03.ani"
+    source-sha256 "e6058bf10c2d17ca8913e510cee7d69a55beb72fe3e2e8c6a2a391579fb111bb"
+    frame 0 {
+        time 70ms
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 4
+        offset -138px -214px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 5
+        offset -342px -213px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 9
+        offset -311px -287px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 9
+        offset -311px -287px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 50ms
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_jump.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_jump.ani"
+    source-sha256 "930f2fa971303c865370a48378e1865d54a4ef57bd2ea8386dea7b55af970a16"
+    frame 0 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 1
+        offset -129px -190px
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 2
+        offset -138px -214px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 3
+        offset -342px -213px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 6
+        offset -311px -287px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 6
+        offset -311px -287px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 5 {
+        time 50ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_01.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_landd.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_landd.ani"
+    source-sha256 "60fc14dc9f7bc581f3d4eb7360538bd0f5a1e1860a020e1c061697aca58b73ec"
+    frame 0 {
+        time 70ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 70ms
+    }
+    frame 3 {
+        time 70ms
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapper/flyflap_d.img" 0
+        offset -177px -88px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 0
+        offset -150px -175px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 1
+        offset -129px -197px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 2
+        offset -129px -197px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 3
+        offset -129px -197px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 4
+        offset -138px -214px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 5
+        offset -342px -213px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 6
+        offset -328px -267px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 1
+    }
+    frame 12 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 7
+        offset -322px -253px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/UpDodge.img" 8
+        offset -322px -253px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/flyflapex_landn.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/flyflapex_landn.ani"
+    source-sha256 "ab180e04b11dea77f91b1fa1bd16afed6bc69d056bb772c65e8c4b4a4c19e7da"
+    frame 0 {
+        time 70ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 70ms
+    }
+    frame 3 {
+        time 70ms
+    }
+    frame 4 {
+        time 70ms
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 0
+        offset -150px -175px
+    }
+    frame 6 {
+        time 210ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 1
+        offset -129px -197px
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 2
+        offset -138px -214px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 3
+        offset -342px -213px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 4
+        offset -328px -267px
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 5
+        offset -322px -253px
+    }
+    frame 11 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/BottomNormal.img" 5
+        offset -322px -253px
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/headflyflapex_jumpd.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/headflyflapex_jumpd.ani"
+    source-sha256 "6bf063e9b239d9e472c3c178aa7691660b4d0c1c9a41622d4490ca445c29efb4"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 1
+        offset -122px -6px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 2
+        offset -123px -4px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 3
+        offset -122px -2px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 4
+        offset -92px -2px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 5
+        offset -76px -158px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 9
+        offset 0px -24px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/headflyflapex_jumpn.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/headflyflapex_jumpn.ani"
+    source-sha256 "956489145de1b9511109e037111b0a9bb0ac727d197ae8b41160b9856e20df7e"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 2
+        offset -89px 0px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 3
+        offset -71px -157px
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 6
+        offset 0px -22px
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/headflyflapex_landd.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/headflyflapex_landd.ani"
+    source-sha256 "6d9ed71dde60ffcd8efdd19fc353769c904e17e137a63a6c0b3984976d102975"
+    frame 0 {
+        time 280ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 0
+        offset -127px -35px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 1
+        offset -122px -6px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 2
+        offset -123px -4px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 3
+        offset -122px -2px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 4
+        offset -91px -2px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 5
+        offset -76px -158px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 6
+        offset 0px -88px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "set flag" 1
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 7
+        offset -3px -28px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadUpDodge.img" 8
+        offset -2px -28px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/headflyflapex_landn.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/headflyflapex_landn.ani"
+    source-sha256 "13e23727e250445ac25749a8b19c1168ce92fc1fb0370743dfd4b4922c4746b6"
+    frame 0 {
+        time 280ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 0
+        offset -127px -35px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 1
+        offset -119px 0px
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 2
+        offset -89px 0px
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 3
+        offset -71px -157px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 4
+        offset 0px -51px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 5
+        offset 0px -26px
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/HeadBottomNormal.img" 5
+        offset 0px -26px
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/stickflyflapex_jumpd.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/stickflyflapex_jumpd.ani"
+    source-sha256 "de1022c9a676629be64e1758502fe4f07bd725c7e58d02ed23fdfc90bf445041"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 1
+        offset -178px -180px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 2
+        offset -178px -180px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 3
+        offset -178px -180px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 4
+        offset -178px -180px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 5
+        offset -178px -180px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 9
+        offset -163px -186px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_jumpeffect.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/stickflyflapex_jumpn.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/stickflyflapex_jumpn.ani"
+    source-sha256 "d9569d95961f3c0f563e5ff42fb00f610d1e2b4b40803d55ec9cfe93a000ce42"
+    frame 0 {
+        time 150ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 1
+        offset -178px -180px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 2
+        offset -178px -180px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 3
+        offset -178px -180px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 6
+        offset -163px -186px
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/stickflyflapex_landd.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/stickflyflapex_landd.ani"
+    source-sha256 "c3881542c75b12960df68d4f1917324b3a06f844fcdbca12cfd7fb13807fa58d"
+    frame 0 {
+        time 280ms
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapper/Stickflyflap_d.img" 0
+        offset -136px -191px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 0
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 1
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 2
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 3
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 4
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 5
+        offset -174px -185px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 6
+        offset -168px -194px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 7
+        offset -168px -194px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickUpDodge.img" 8
+        offset -168px -194px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_landeffect.ani"
+        kind add
+        layer-id 10
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_landcrack.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/transformflapperex/flyflapex_landcrackdodge.ani"
+        kind create-draw-only-object
+        args 135 5 -1000
+    }
+}
+
+motion "character/mage/effect/animation/transformflapperex/stickflyflapex_landn.ani" schema 1 {
+    source "character/mage/effect/animation/transformflapperex/stickflyflapex_landn.ani"
+    source-sha256 "1b6efa1c557c3ca2560b003882e654a46e6803e54f01d33600ef7053990c4639"
+    frame 0 {
+        time 280ms
+    }
+    frame 1 {
+        time 70ms
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 0
+        offset -174px -185px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 1
+        offset -174px -185px
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 1
+        offset -174px -185px
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 1
+        offset -174px -185px
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 2
+        offset -174px -185px
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 3
+        offset -174px -185px
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 4
+        offset -168px -194px
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 5
+        offset -168px -194px
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Mage/Effect/TransformFlapperEx/StickBottomNormal.img" 5
+        offset -168px -194px
+    }
+}

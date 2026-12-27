@@ -1,0 +1,32 @@
+namespace extension
+
+motion "character/swordman/atanimation/trace_body.ani" schema 1 {
+    source "character/swordman/atanimation/trace_body.ani"
+    source-sha256 "7eabee491c3ab6dc2d2fbf209f779f03246bfd03d2230a4f9b657b9d20dffdd5"
+    frame 0 {
+        time 400ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 144
+        offset -248px -379px
+        damagebox -26 -5 -9 42 10 56
+        event "play sound" "TRACE_ACTIVE"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 400
+            field "out time" 100
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 144
+        offset -248px -379px
+        damagebox -26 -5 -9 42 10 56
+        event "play sound" "R_SW_TRACE"
+        event "offset" "apply buff" 0 0 0
+    }
+}

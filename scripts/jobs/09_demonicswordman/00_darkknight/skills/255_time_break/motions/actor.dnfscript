@@ -1,0 +1,764 @@
+namespace extension
+
+motion "character/swordman/dsanimation/timebreak_attack_body.ani" schema 1 {
+    source "character/swordman/dsanimation/timebreak_attack_body.ani"
+    source-sha256 "8d6344bafdfe496a9ff08e0512061e59213f945dc3426e086bbbc0e065b09577"
+    frame 0 {
+        time 60ms
+        event "play sound" "TIMEBREAK"
+    }
+    frame 1 {
+        time 60ms
+        event "offset" "startAttack" 0 0 -1
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+        event "offset" "addEffect" 0 0 1
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+    }
+    frame 9 {
+        time 60ms
+    }
+    frame 10 {
+        time 60ms
+    }
+    frame 11 {
+        time 60ms
+        event "offset" "addEffect" 0 0 1
+    }
+    frame 12 {
+        time 60ms
+    }
+    frame 13 {
+        time 60ms
+    }
+    frame 14 {
+        time 60ms
+    }
+    frame 15 {
+        time 60ms
+    }
+    frame 16 {
+        time 60ms
+    }
+    frame 17 {
+        time 60ms
+        event "offset" "stopAttack" 1 0 0
+    }
+    frame 18 {
+        time 150ms
+    }
+    frame 19 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -232px -333px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "interpolation" 1
+    }
+    frame 20 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -232px -333px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        event "interpolation" 1
+    }
+    frame 21 {
+        time 0ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -231px -333px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 19
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_sword.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 19
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_hand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_eattackbody.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_eattackbodydodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_eattacknormal.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_eattackdodge.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_dattackbody.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_dattackbodydodge.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_dattacknormal.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_dattackdodge.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_cattackbody.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_cattackbodydodge.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_cattacknormal.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_cattackdodge.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_battackbody.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer15" {
+        order 15
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_battackbodydodge.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer16" {
+        order 16
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_battacknormal.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer17" {
+        order 17
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_battackdodge.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_aattackbody.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_aattackbodydodge.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer20" {
+        order 20
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_aattacknormal.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer21" {
+        order 21
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_aattackdodge.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer22" {
+        order 22
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash15.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer23" {
+        order 23
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash14.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer24" {
+        order 24
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash13.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer25" {
+        order 25
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash12.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer26" {
+        order 26
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash11.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer27" {
+        order 27
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash10.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer28" {
+        order 28
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash09.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer29" {
+        order 29
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash08.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer30" {
+        order 30
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash07.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer31" {
+        order 31
+        start-frame 9
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash06.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer32" {
+        order 32
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash05.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer33" {
+        order 33
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash04.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+    layer "layer34" {
+        order 34
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash03.ani"
+        kind none-effect-add
+        layer-id 10034
+    }
+    layer "layer35" {
+        order 35
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash02.ani"
+        kind none-effect-add
+        layer-id 10035
+    }
+    layer "layer36" {
+        order 36
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slash01.ani"
+        kind none-effect-add
+        layer-id 10036
+    }
+    layer "layer37" {
+        order 37
+        start-frame 10
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slashbig2.ani"
+        kind none-effect-add
+        layer-id 10037
+    }
+    layer "layer38" {
+        order 38
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_slashbig1.ani"
+        kind none-effect-add
+        layer-id 10038
+    }
+    layer "layer39" {
+        order 39
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_shock.ani"
+        kind none-effect-add
+        layer-id 10039
+    }
+    layer "layer40" {
+        order 40
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_ray.ani"
+        kind none-effect-add
+        layer-id 10040
+    }
+    layer "layer41" {
+        order 41
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_mist.ani"
+        kind none-effect-add
+        layer-id 10041
+    }
+    layer "layer42" {
+        order 42
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_glow1.ani"
+        kind none-effect-add
+        layer-id 10042
+    }
+    layer "layer43" {
+        order 43
+        start-frame 9
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_glow2.ani"
+        kind none-effect-add
+        layer-id 10043
+    }
+    layer "layer44" {
+        order 44
+        start-frame 7
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_attack_glow3.ani"
+        kind none-effect-add
+        layer-id 10044
+    }
+}
+
+motion "character/swordman/dsanimation/timebreak_end_body.ani" schema 1 {
+    source "character/swordman/dsanimation/timebreak_end_body.ani"
+    source-sha256 "12362c3d2710f97a1f0a5b19ee0206a12eb6867384964a0f5e5f6ca67b9da950"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -232px -333px
+        event "play sound" "DS_TIMEBREAK_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -232px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 26
+        offset -232px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 21
+        offset -232px -333px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 21
+        offset -232px -333px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+        event "play sound" "TIMEBREAK_EXP"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "releaseHold" 4 0 9
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+        event "offset" "Cancel DarkKnight Combo" -45 0 107
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 118
+        offset -220px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_sword.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_hand.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_manteaubehind.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_manteaufront.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_flash.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_glow.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_addeffect1.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_end_addeffect2.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/swordman/dsanimation/timebreak_ready_body.ani" schema 1 {
+    source "character/swordman/dsanimation/timebreak_ready_body.ani"
+    source-sha256 "95b8e40f780a06c2994a5267718b384017d684b2e7aa9f1b9ff9d4bf1fd2bdea"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        event "play sound" "DS_TIMEBREAK_01"
+        event "play sound" "TIMEBREAK_CAST"
+        event "shake" {
+            field "time" 1020
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        event "skill cutscene" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        event "image property: graphic effect" "MONOCHROME" 72 0 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_manteaubehind.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_force2.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_glow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_manteaufront.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_blackforce.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/timebreak_ds/timebreak_ready_force1.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

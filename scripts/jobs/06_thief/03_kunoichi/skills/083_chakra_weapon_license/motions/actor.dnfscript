@@ -1,0 +1,104 @@
+namespace extension
+
+motion "character/thief/animation/chakraweaponatk03b_body.ani" schema 1 {
+    source "character/thief/animation/chakraweaponatk03b_body.ani"
+    source-sha256 "4618568abf18142591299b4b3ed4a019e5b363142fefb4930e070369ad1e809c"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -237px -313px
+        rotation 0.5235987rad
+        damagebox -5 -5 12 51 10 66
+        event "play sound" "TF_ATK4"
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -215px -298px
+        rotation 1.22173rad
+        damagebox -40 -5 48 67 10 44
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -220px -284px
+        rotation 1.570796rad
+        damagebox -19 -5 44 58 10 50
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -225px -280px
+        rotation 1.919862rad
+        damagebox -14 -5 44 63 10 63
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -227px -285px
+        rotation 2.007128rad
+        damagebox -14 -5 28 53 10 69
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -250px -237px
+        rotation 2.007128rad
+        hitbox 64 -22 -30 100 45 100
+        damagebox 28 -5 25 90 10 61
+        event "play sound" "KUNAI_03"
+        event "offset" "normal attack shoot" 43 0 9
+        event "offset" "CheckBackDumblingShoot" 0 0 0
+    }
+    frame 6 {
+        time 55ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -241px -217px
+        scale -1 -1
+        damagebox -58 -5 11 97 10 43
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -259px -227px
+        scale -1 -1
+        rotation 0.5235987rad
+        damagebox -42 -5 7 97 10 39
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -261px -327px
+        damagebox -23 -5 -10 57 10 50
+        event "play sound" "JUMP_END"
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -261px -327px
+        damagebox -23 -5 -10 57 10 50
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -261px -327px
+        damagebox -23 -5 -10 57 10 50
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -261px -327px
+        damagebox -23 -5 -10 57 10 50
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/chakraweapon/chakraweaponatk03b_eff_a.ani"
+        kind create-draw-only-object
+        args -15 1 -35
+    }
+}

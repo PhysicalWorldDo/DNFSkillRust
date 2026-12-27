@@ -1,0 +1,92 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/lastlight/front_00.[aos].ani" schema 1 {
+    source "passiveobject/character/knight/animation/lastlight/front_00.[aos].ani"
+    source-sha256 "09f0df7f1f23b741e6c327e583f6273137e3c3dc800c50d70933d3a07ac3edac"
+    frame 0 {
+        time 120ms
+        hitbox -450 -150 0 900 300 1000
+        event "play sound" "LASTLIGHT_EXP"
+        event "shake" {
+            field "time" 600
+            field "power" 40
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/LastLight/End/FDust.img" 9
+        offset -928px -469px
+        scale -0.7338 0.4492
+        hitbox -450 -150 0 900 300 1000
+        event "interpolation" 1
+        event "offset" "createEffect" -1 0 228
+    }
+    frame 2 {
+        time 140ms
+        image "Character/Knight/Effect/LastLight/End/FDust.img" 9
+        offset -985px -494px
+        scale -0.9172 0.5616
+        hitbox -450 -150 0 900 300 1000
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 800ms
+        image "Character/Knight/Effect/LastLight/End/FDust.img" 9
+        offset -1026px -494px
+        scale -0.9172 0.5616
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        hitbox -450 -150 0 900 300 1000
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 600ms
+        image "Character/Knight/Effect/LastLight/End/FDust.img" 9
+        offset -1045px -494px
+        scale -0.9172 0.5616
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/LastLight/End/FDust.img" 9
+        offset -1055px -494px
+        scale -0.9172 0.5616
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 6 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/lastlight/front_27.ani" schema 1 {
+    source "passiveobject/character/knight/animation/lastlight/front_27.ani"
+    source-sha256 "d4878244b84b49535cfec5373e77076248088cfaa0f364e79965b4e3fb3f1f61"
+    frame 0 {
+        time 120ms
+        image "Character/Knight/Effect/LastLight/End/CrackGlow.img" 0
+        offset -363px -244px
+        scale 2.25 2.25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/LastLight/End/CrackGlow.img" 0
+        offset -370px -245px
+        scale 3.15 3.15
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/LastLight/End/CrackGlow.img" 0
+        offset -371px -245px
+        scale 3.375 3.375
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

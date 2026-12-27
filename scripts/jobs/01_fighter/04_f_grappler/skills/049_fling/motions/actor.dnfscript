@@ -1,0 +1,104 @@
+namespace extension
+
+motion "character/fighter/animation/throwenemy_grabcannon.ani" schema 1 {
+    source "character/fighter/animation/throwenemy_grabcannon.ani"
+    source-sha256 "6b4b8cfac56ff67b85b920ffe5aecaced1387dc487c266262cd152c842ab0537"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 79
+        offset -236px -380px
+        event "shake" {
+            field "time" 250
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "cancelable" 8 0 -2
+        event "offset" "Create Grab Cannon" 89 0 64
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 80
+        offset -236px -380px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 81
+        offset -236px -380px
+    }
+    frame 4 {
+        time 680ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 82
+        offset -236px -380px
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+}
+
+motion "character/fighter/animation/throwenemyhold.ani" schema 1 {
+    source "character/fighter/animation/throwenemyhold.ani"
+    source-sha256 "160854fe23396ced5f27d992e0a341d598be46b28591a9f8f864939e50607e17"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+        damagebox 0 -5 0 33 10 81
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_ENEMY_GRAB"
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+}
+
+motion "character/fighter/animation/throwenemythrow.ani" schema 1 {
+    source "character/fighter/animation/throwenemythrow.ani"
+    source-sha256 "74d47ec2ba303e537282991c329e0dcb9366d0cd584c52dc59b218e39fb176c9"
+    frame 0 {
+        time 88ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 83
+        offset -248px -380px
+    }
+    frame 1 {
+        time 88ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 84
+        offset -248px -380px
+        event "offset" "Throw Enemy" 8 0 80
+    }
+    frame 2 {
+        time 88ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 85
+        offset -248px -380px
+    }
+    frame 3 {
+        time 88ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 86
+        offset -248px -380px
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 4 {
+        time 88ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 87
+        offset -248px -380px
+    }
+    frame 5 {
+        time 275ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 88
+        offset -248px -380px
+    }
+}
+
+motion "character/fighter/animation/trythrowenemy.ani" schema 1 {
+    source "character/fighter/animation/trythrowenemy.ani"
+    source-sha256 "c9f368f8e201f2fe807218b5ecf63a33e881bd4ac9789b9b642c02ac9861cde2"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+        hitbox 10 -25 25 95 50 70
+        damagebox 0 -5 0 33 10 81
+        event "play sound" "FT_HOLD"
+        event "play sound" "SUPLEX_GRAB"
+    }
+}

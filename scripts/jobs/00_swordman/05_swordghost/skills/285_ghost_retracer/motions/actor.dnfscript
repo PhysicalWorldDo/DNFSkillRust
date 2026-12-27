@@ -1,0 +1,70 @@
+namespace legacy
+
+motion "character/swordman/animation/returnspiritmoveend_body.ani" schema 1 {
+    source "character/swordman/animation/returnspiritmoveend_body.ani"
+    source-sha256 "a860d8b0764fe832fca50dc24cf6ed770cf66c90c8c6b42dc988b06b874829e8"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 39
+        offset -237px -333px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 39
+        offset -237px -333px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/returnspiritmove/returnspiritmoveend_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/returnspiritmove/returnspiritmoveend_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/animation/returnspiritmovestart_body.ani" schema 1 {
+    source "character/swordman/animation/returnspiritmovestart_body.ani"
+    source-sha256 "ae4d55baf37e4e3209085daeec9cd416de01440e6360a4bbfccc3f571afbe102"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 39
+        offset -237px -333px
+        event "interpolation" 1
+        event "play sound" "RETURNSPIRIT_MOVE"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 39
+        offset -237px -333px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/returnspiritmove/returnspiritmovestart_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/returnspiritmove/returnspiritmovestart_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

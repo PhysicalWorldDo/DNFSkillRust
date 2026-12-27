@@ -1,0 +1,1483 @@
+namespace extension
+
+motion "character/mage/animation/broomspinattack.ani" schema 1 {
+    source "character/mage/animation/broomspinattack.ani"
+    source-sha256 "6be0b2324d3cfb833d3df029984f8358f1b5c2d9043bcf9d9e9739c69c17a979"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -249px -332px
+        hitbox -100 -30 -40 200 60 80
+        hitbox -80 -30 -80 160 60 160
+        hitbox -40 -30 -100 80 60 200
+        damagebox -10 -5 -34 50 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_SPIN"
+        event "loop"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -249px -332px
+        rotation 3.141593rad
+        hitbox -100 -30 -40 200 60 80
+        hitbox -80 -30 -80 160 60 160
+        hitbox -40 -30 -100 80 60 200
+        damagebox -39 -5 -27 50 10 60
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/broomspindelay.ani" schema 1 {
+    source "character/mage/animation/broomspindelay.ani"
+    source-sha256 "8bef50153535403b161bbe79973b8c3e8609e2c9856add868e9fe7571795faae"
+    frame 0 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -240px -321px
+        hitbox -50 -20 -50 100 40 100
+        damagebox -30 -5 -30 60 10 60
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -239px -320px
+        rotation -6.283185rad
+        hitbox -50 -20 -50 100 40 100
+        damagebox -30 -5 -30 60 10 60
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/broomspinnewa_body.ani" schema 1 {
+    source "character/mage/animation/broomspinnewa_body.ani"
+    source-sha256 "1612957f4aaca500efd071d6a8b7b287e93d56d55bf42e4c16a4f8f990bf487d"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -239px -378px
+        hitbox -130 -40 -23 231 80 102
+        damagebox -13 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Dust" -111 0 3
+        event "offset" "Start Move" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -239px -378px
+        hitbox -131 -45 -12 221 90 157
+        damagebox -14 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -239px -378px
+        hitbox -101 45 -8 244 90 155
+        damagebox -17 -5 -6 25 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_SPIN"
+        event "offset" "Create Dust" 67 0 11
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewa_04.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewa_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewa_broomb.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewa_brooma.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewa_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/broomspinnewb_body.ani" schema 1 {
+    source "character/mage/animation/broomspinnewb_body.ani"
+    source-sha256 "304e7c192c5a3200091f045fd27087cab4a29b9ba48477c64b62cbb43834b796"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -239px -378px
+        hitbox -133 -45 -8 272 90 156
+        damagebox -13 -5 -6 29 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Dust" -109 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -239px -378px
+        hitbox -135 -45 -9 271 90 154
+        damagebox -14 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -239px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -16 -5 -6 24 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_SPIN"
+        event "offset" "Create Dust" 0 0 18
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -239px -378px
+        hitbox -133 -45 -8 272 90 156
+        damagebox -13 -5 -6 27 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Dust" 127 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -239px -378px
+        hitbox -135 -45 -9 271 90 154
+        damagebox -14 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -239px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -14 -5 -6 24 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_SPIN"
+        event "offset" "Create Dust" 0 0 -18
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewb_broom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/broomspinnewc_body.ani" schema 1 {
+    source "character/mage/animation/broomspinnewc_body.ani"
+    source-sha256 "3617a115e667d6a477e9ebedf7142aebe0a6fe7f0303438e628c5bf326e9c55c"
+    frame 0 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 28
+        offset -252px -378px
+        hitbox 2 -30 20 100 60 57
+        damagebox -23 -5 -2 69 10 75
+        event "damage type" "SUPERARMOR"
+        event "offset" "Jump Move" 0 0 0
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 28
+        offset -250px -380px
+        hitbox 2 -30 20 100 60 57
+        damagebox -20 -5 0 63 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 28
+        offset -248px -381px
+        hitbox 2 -30 20 100 60 57
+        damagebox -16 -5 1 53 10 75
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 20
+            field "out time" 20
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 29
+        offset -248px -378px
+        hitbox 2 -30 20 100 60 57
+        damagebox -16 -5 -1 66 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -29 -5 -5 83 10 46
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Shock Wave" -1 0 55
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -248px -378px
+        damagebox -18 -5 -1 72 10 49
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Check Stand" 9 0 42
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -248px -378px
+        damagebox -15 -5 -4 69 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -248px -378px
+        damagebox -25 -5 -6 81 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 34
+        offset -248px -378px
+        damagebox -26 -5 -9 87 10 28
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewc_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewc_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/broomspinnewready_body.ani" schema 1 {
+    source "character/mage/animation/broomspinnewready_body.ani"
+    source-sha256 "0300c07ca17fa188bd384fb1dead822ae64b773f2d3d2edb7d9971871cc15907"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -29 -5 -7 20 10 89
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LOLLIPOPCRUSH_FLASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -41 -5 -7 35 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -45 -5 -7 38 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewready_broom.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/broomspinnewready_01.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+}
+
+motion "character/mage/animation/broomspinquickstand.ani" schema 1 {
+    source "character/mage/animation/broomspinquickstand.ani"
+    source-sha256 "475bb5e5f4fb8e7263e01e05d80eee9d2ae7e3cfa4e043088a8fa70836faaa25"
+    frame 0 {
+        time 51ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -248px -378px
+    }
+    frame 1 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -250px -379px
+    }
+    frame 2 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -279px -396px
+        rotation -0.6108651rad
+    }
+    frame 3 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -312px -383px
+        rotation -1.396263rad
+    }
+    frame 4 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -315px -339px
+        rotation -2.094395rad
+    }
+    frame 5 {
+        time 19ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -287px -316px
+        rotation -2.792526rad
+    }
+    frame 6 {
+        time 38ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 86
+        offset -248px -378px
+    }
+    frame 7 {
+        time 38ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 84
+        offset -248px -378px
+        event "offset" "Use Input Skill" 50 0 38
+    }
+}
+
+motion "character/mage/animation/broomspinready.ani" schema 1 {
+    source "character/mage/animation/broomspinready.ani"
+    source-sha256 "a8c70abf10088ea0dac2dd536d40aaf2333d637863c795e7d87206a1953822f4"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -248px -378px
+        damagebox -28 -5 7 36 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 90
+        offset -248px -378px
+        damagebox -36 -5 21 43 10 62
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/broomspintumble.ani" schema 1 {
+    source "character/mage/animation/broomspintumble.ani"
+    source-sha256 "13def9c91770e0d6dc6abc888161a29f73ead0eefe9c277c88433e9acac71b69"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -23 -5 -1 71 10 14
+        damagebox -40 -5 7 30 10 30
+        event "damage type" "SUPERARMOR"
+        event "offset" "Check Stand" 51 0 38
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -248px -378px
+        damagebox -22 -5 0 71 10 15
+        damagebox -25 -5 16 42 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -248px -378px
+        damagebox 1 -5 3 45 10 12
+        damagebox -26 -5 13 45 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -248px -378px
+        damagebox -27 -5 0 71 10 12
+        damagebox -36 -5 12 28 10 26
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 34
+        offset -248px -378px
+        damagebox -44 -5 0 81 10 10
+    }
+}
+
+motion "character/mage/animation/broomspinvp1_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvp1_body.ani"
+    source-sha256 "d5ae0e270b87a5f95b773e246877698c3e46f2bc7ceab0ee20dc16b9a5da1bb4"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -239px -378px
+        damagebox -13 -5 -6 29 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -239px -378px
+        damagebox -14 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -239px -378px
+        damagebox -16 -5 -6 24 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_SPIN"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -239px -378px
+        damagebox -13 -5 -6 29 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -239px -378px
+        damagebox -14 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 55ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -239px -378px
+        damagebox -5 -5 -1 39 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 5ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 37
+        offset -239px -378px
+        damagebox -5 -5 -1 39 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 20
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 39
+        offset -239px -378px
+        damagebox 38 -5 1 37 10 66
+        damagebox 7 -5 16 31 10 25
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_THROW"
+        event "offset" "Create Big Broom" 71 0 58
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 40
+        offset -239px -378px
+        damagebox 40 -5 0 43 10 67
+        damagebox 10 -5 22 42 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "Use Input Skill" 0 0 0
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 41
+        offset -239px -378px
+        damagebox 40 -5 -2 39 10 69
+        damagebox 13 -5 18 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp1/broomspinvp1_start_body_wind03.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp1/broomspinvp1_start_body_wind.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp1/broomspinvp1_start_body_wind02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp1/broomspinvp1_start_broom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp1/broomspinvp1_smoke.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/broomspinvpacasting_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpacasting_body.ani"
+    source-sha256 "3a4fa74c4b3f18d8969f66456b766e8046460501f16b349140cb1b7cef19192b"
+    frame 0 {
+        time 35ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -10 -5 23 37 10 60
+        damagebox -10 -5 -7 20 10 30
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WZ_VO_BROOM_SPIN_VP2_01"
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -10 -5 23 37 10 60
+        damagebox -10 -5 -7 20 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -12 -5 22 33 10 60
+        damagebox -12 -5 -5 20 10 27
+        damagebox 8 -5 -5 13 10 7
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -12 -5 22 37 10 60
+        damagebox -12 -5 -5 20 10 27
+        damagebox 8 -5 -5 17 10 7
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_FROST_CAST"
+        event "offset" "Create VP Land Cast Effect1" 0 0 0
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -12 -5 22 37 10 60
+        damagebox -12 -5 -5 20 10 27
+        damagebox 8 -5 -5 17 10 7
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -12 -5 22 37 10 60
+        damagebox -12 -5 -5 20 10 27
+        damagebox 8 -5 -5 17 10 7
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 35ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 147
+        offset -248px -378px
+        damagebox -10 -5 23 37 10 60
+        damagebox -10 -5 -7 20 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 173
+        offset -248px -378px
+        damagebox -14 -5 -9 40 10 84
+        damagebox 26 -5 35 8 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create VP Land Cast Effect2" 0 0 0
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+        damagebox -20 -5 4 34 10 60
+        damagebox -20 -5 -9 20 10 13
+        damagebox -20 -5 64 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "Start Move" 0 0 0
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+        damagebox -43 -5 44 60 10 40
+        damagebox -23 -5 4 40 10 40
+        damagebox -23 -5 -9 20 10 13
+        damagebox 17 -5 4 1 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+        damagebox -43 -5 44 60 10 40
+        damagebox -23 -5 4 40 10 40
+        damagebox -23 -5 -9 20 10 13
+        damagebox 17 -5 4 1 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpacasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 9
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpacasting_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpacasting_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 8
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpacasting_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/broomspinvpaend_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpaend_body.ani"
+    source-sha256 "a982e1b480b21f79a71aac0eb33053bc304c34e012ccb4bbdea6960bdf051c22"
+    frame 0 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        damagebox -22 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        damagebox -23 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create VP Land Homunculus" 20 -10 50
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 28
+        offset -240px -378px
+        rotation 0.4886921rad
+        hitbox 2 -30 20 100 60 57
+        damagebox -26 -5 -5 41 10 82
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Create VP Land End Effect" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 29
+        offset -248px -378px
+        hitbox 2 -30 20 100 60 57
+        damagebox -16 -5 -1 66 10 64
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "Jump Move" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 29
+        offset -248px -378px
+        rotation -0.2792526rad
+        hitbox 2 -30 20 100 60 57
+        damagebox -16 -5 -1 66 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_FROST_SPIN_END"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -23 -5 -1 71 10 14
+        damagebox -40 -5 7 30 10 30
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "Create Shock Wave" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -29 -5 -5 83 10 46
+        event "damage type" "SUPERARMOR"
+        event "offset" "Check Stand" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -248px -378px
+        damagebox -25 -5 16 42 10 32
+        damagebox -22 -5 0 71 10 15
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -248px -378px
+        damagebox 1 -5 3 45 10 12
+        damagebox -26 -5 13 45 10 33
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -248px -378px
+        damagebox -36 -5 12 28 10 26
+        damagebox -27 -5 0 71 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 180ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 34
+        offset -248px -378px
+        damagebox -44 -5 0 81 10 10
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaend_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaend_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaend_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/broomspinvpaloop_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpaloop_body.ani"
+    source-sha256 "bcf22208583719fd425ad4cbda95b859d0ca10e95f14ee21ca7f55df8fbfa869"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -23 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -26 -5 -6 25 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -22 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -23 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -26 -5 -6 25 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -22 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -23 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -26 -5 -6 25 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -22 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 43
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -23 -5 -6 29 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 44
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -26 -5 -6 25 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 42
+        offset -248px -378px
+        hitbox -135 -45 -8 274 90 155
+        damagebox -22 -5 -6 28 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaloop_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaloop_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaloop_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/land/broomspinvpaloop_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/broomspinvpbcasting_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpbcasting_body.ani"
+    source-sha256 "bc0686e07a509ca183eeae0c54e9b4907a0f43456a4d0b342efcefbaa6d52461"
+    frame 0 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 120
+        offset -248px -378px
+        damagebox -8 -5 0 30 10 66
+        event "damage type" "SUPERARMOR"
+        event "offset" "Start Move" 0 0 0
+    }
+    frame 1 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 121
+        offset -248px -378px
+        damagebox -10 -5 0 35 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 122
+        offset -248px -378px
+        damagebox -11 -5 30 34 10 54
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 122
+        offset -248px -378px
+        damagebox -11 -5 30 34 10 54
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 123
+        offset -248px -378px
+        damagebox -21 -5 19 66 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_FROST_CAST"
+        event "offset" "Create VP Air Cast Effect" 0 0 0
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 124
+        offset -248px -378px
+        damagebox -24 -5 20 53 10 54
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 91
+        offset -290px -369px
+        scale -1 1
+        rotation -0.6283184rad
+        damagebox -20 -5 20 46 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 28
+        offset -322px -343px
+        scale -1 1
+        rotation -0.9773842rad
+        damagebox 0 -5 43 73 10 27
+        damagebox 44 -5 70 10 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -299px -416px
+        scale -1 1
+        rotation -0.08726644rad
+        damagebox -7 -5 37 71 10 14
+        damagebox 51 -5 51 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 10ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -254px -287px
+        scale -1 1
+        rotation -1.727876rad
+        damagebox -2 -5 6 72 10 28
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbcasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbcasting_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbcasting_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 7
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbcasting_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/broomspinvpbend_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpbend_body.ani"
+    source-sha256 "02cdec3b5e4529aa13b8ee1ed5dea0f3b098150ce7591570cbb01e181983f2c0"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -23 -5 -1 71 10 14
+        damagebox -40 -5 7 30 10 30
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BROOM_FROST_SPIN_END"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 180
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "Stop Move" 0 0 0
+        event "offset" "Check Stand" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -248px -378px
+        damagebox -23 -5 -1 71 10 14
+        damagebox -40 -5 7 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -248px -378px
+        damagebox -22 -5 0 71 10 15
+        damagebox -25 -5 16 42 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -248px -378px
+        damagebox -22 -5 0 71 10 15
+        damagebox -25 -5 16 42 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 33
+        offset -248px -378px
+        damagebox -27 -5 0 71 10 12
+        damagebox -36 -5 12 28 10 26
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 34
+        offset -248px -378px
+        damagebox -44 -5 0 81 10 10
+        damagebox -44 -5 0 81 10 10
+    }
+}
+
+motion "character/mage/animation/broomspinvpbloop_02_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpbloop_02_body.ani"
+    source-sha256 "efb9995edfb2f40a44a8c602fb869fedf1c493b84df7e22affbafc21f90cd3d0"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -279px -407px
+        rotation 0.5235987rad
+        damagebox -83 -5 7 55 10 16
+        damagebox -28 -5 15 24 10 18
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -297px -412px
+        damagebox -67 -5 39 29 10 30
+        damagebox -49 -5 31 41 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 112
+        offset -249px -387px
+        damagebox -7 -5 20 30 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -297px -412px
+        scale -1 1
+        damagebox 37 -5 39 29 10 30
+        damagebox 7 -5 29 41 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -297px -412px
+        scale -1 1
+        damagebox 1 -5 29 71 10 14
+        damagebox 57 -5 43 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -253px -293px
+        scale -1 1
+        rotation -1.466076rad
+        damagebox 20 -5 -4 48 10 12
+        damagebox 5 -5 6 20 10 18
+        damagebox 56 -5 8 12 10 8
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -276px -409px
+        rotation 0.5235987rad
+        damagebox -25 -5 17 24 10 18
+        damagebox -80 -5 9 55 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -297px -412px
+        damagebox -49 -5 31 41 10 18
+        damagebox -67 -5 39 29 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 112
+        offset -249px -387px
+        damagebox -7 -5 20 30 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -297px -412px
+        scale -1 1
+        damagebox 7 -5 29 41 10 18
+        damagebox 37 -5 39 29 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -297px -412px
+        scale -1 1
+        damagebox 1 -5 29 71 10 14
+        damagebox 57 -5 43 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -253px -293px
+        scale -1 1
+        rotation -1.466076rad
+        damagebox 56 -5 8 12 10 8
+        damagebox 20 -5 -4 48 10 12
+        damagebox 5 -5 6 20 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/broomspinvpbloop_body.ani" schema 1 {
+    source "character/mage/animation/broomspinvpbloop_body.ani"
+    source-sha256 "ece5fc95369650d8342eb428a30b3ded3e93fd788023f7512ddbd151d03a513d"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -279px -407px
+        rotation 0.5235987rad
+        hitbox -145 -45 -38 288 90 157
+        damagebox -83 -5 7 55 10 16
+        damagebox -28 -5 15 24 10 18
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -297px -412px
+        hitbox -145 -45 -38 288 90 157
+        damagebox -67 -5 39 29 10 30
+        damagebox -49 -5 31 41 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 112
+        offset -249px -387px
+        hitbox -145 -45 -38 288 90 157
+        damagebox -7 -5 20 30 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -297px -412px
+        scale -1 1
+        hitbox -145 -45 -38 288 90 157
+        damagebox 37 -5 39 29 10 30
+        damagebox 7 -5 29 41 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -297px -412px
+        scale -1 1
+        hitbox -145 -45 -38 288 90 157
+        damagebox 1 -5 29 71 10 14
+        damagebox 57 -5 43 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -253px -293px
+        scale -1 1
+        rotation -1.466076rad
+        hitbox -145 -45 -38 288 90 157
+        damagebox 20 -5 -4 48 10 12
+        damagebox 5 -5 6 20 10 18
+        damagebox 56 -5 8 12 10 8
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -276px -409px
+        rotation 0.5235987rad
+        hitbox -145 -45 -38 288 90 157
+        damagebox -25 -5 17 24 10 18
+        damagebox -80 -5 9 55 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 32
+        offset -297px -412px
+        hitbox -145 -45 -38 288 90 157
+        damagebox -49 -5 31 41 10 18
+        damagebox -67 -5 39 29 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 112
+        offset -249px -387px
+        hitbox -145 -45 -38 288 90 157
+        damagebox -7 -5 20 30 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 31
+        offset -297px -412px
+        scale -1 1
+        hitbox -145 -45 -38 288 90 157
+        damagebox 7 -5 29 41 10 18
+        damagebox 37 -5 39 29 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 30
+        offset -297px -412px
+        scale -1 1
+        hitbox -145 -45 -38 288 90 157
+        damagebox 1 -5 29 71 10 14
+        damagebox 57 -5 43 30 10 30
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 89
+        offset -253px -293px
+        scale -1 1
+        rotation -1.466076rad
+        hitbox -145 -45 -38 288 90 157
+        damagebox 56 -5 8 12 10 8
+        damagebox 20 -5 -4 48 10 12
+        damagebox 5 -5 6 20 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/broomspin/vp/air/broomspinvpbloop_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

@@ -1,0 +1,73 @@
+namespace extension
+
+motion "character/fighter/atanimation/energyfieldattack.ani" schema 1 {
+    source "character/fighter/atanimation/energyfieldattack.ani"
+    source-sha256 "3d75563d781a0d000765bd17e4ba7cfa52fb868ea4bd1fc5f8aafe6253bf3e15"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 88
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 3 {
+        time 460ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyfield/charge_shoot.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyfield/shadow_normal.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/energyfieldcast.ani" schema 1 {
+    source "character/fighter/atanimation/energyfieldcast.ani"
+    source-sha256 "fa29e311858282d9ef83c51a481f19d5749c7251403ea8946b6dfd5b54a68197"
+    frame 0 {
+        time 450ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -25 -5 -1 33 10 112
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyfield/charge_ball.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyfield/charge_body.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,207 @@
+namespace extension
+
+motion "character/mage/atanimation/shikaree_bloodbyss_body.ani" schema 1 {
+    source "character/mage/atanimation/shikaree_bloodbyss_body.ani"
+    source-sha256 "65424fe35a27e0c868660bc2902da16153c11d1f00c50473b8a36e6c6790d1ac"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -251px -379px
+        alpha 1
+        event "rgba" 136 136 136 255
+        damagebox -19 -5 -3 41 10 102
+        event "flash" {
+            field "in time" 160
+            field "stay time" 320
+            field "out time" 200
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -252px -379px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -20 -5 -4 42 10 102
+        event "play sound" "SHIKAREE_READY"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -252px -379px
+        alpha 1
+        event "rgba" 17 17 17 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -252px -379px
+        alpha 1
+        event "rgba" 34 34 34 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -252px -379px
+        alpha 1
+        event "rgba" 102 102 102 255
+        damagebox -20 -5 -4 42 10 102
+        event "play sound" "MW_VO_SOUL_STEEL_VP2_02"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 60
+            field "max alpha" 140
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 15
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "BloodbyssAttack" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -252px -379px
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atshikaree/shikaree_bloodbyss_eff01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/atanimation/shikaree_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/shikaree_cast_body.ani"
+    source-sha256 "a138fdb3ebe6fc46595537cbad188ab80b99bf2a49a19a2dc9482c81bc3ee950"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -251px -379px
+        alpha 1
+        event "rgba" 136 136 136 255
+        damagebox -19 -5 -3 41 10 102
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -252px -379px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -20 -5 -4 42 10 102
+        event "play sound" "MW_SHIKAREE"
+        event "play sound" "SHIKAREE_READY"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -252px -379px
+        alpha 1
+        event "rgba" 17 17 17 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -252px -379px
+        alpha 1
+        event "rgba" 34 34 34 255
+        damagebox -20 -5 -4 42 10 102
+    }
+}
+
+motion "character/mage/atanimation/shikaree_shot_body.ani" schema 1 {
+    source "character/mage/atanimation/shikaree_shot_body.ani"
+    source-sha256 "d568128dcc498ad1e0c0317dcdcad32915f2c400c3e183fe529edfa51557594f"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -252px -379px
+        alpha 1
+        event "rgba" 102 102 102 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -252px -379px
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -252px -379px
+        damagebox -20 -5 -4 42 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atshikaree/shikaree_shot_effect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

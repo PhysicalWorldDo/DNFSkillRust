@@ -1,0 +1,93 @@
+namespace extension
+
+motion "character/demoniclancer/animation/sturm_finish_body.ani" schema 1 {
+    source "character/demoniclancer/animation/sturm_finish_body.ani"
+    source-sha256 "ed31ff2c754608bbacc3db270799904c1fdd02971f7c5ac1edcbc722c12afc88"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 33
+        offset -248px -331px
+        damagebox -56 -5 -5 85 10 103
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 20 0 90
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        damagebox -55 -5 -5 84 10 105
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 34
+        offset -248px -331px
+        damagebox -55 -5 -5 84 10 105
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/sturm/03_finish/sturm_finish_back_spin01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/sturm/03_finish/sturm_finish_front_dust01.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/sturm_ready_body.ani" schema 1 {
+    source "character/demoniclancer/animation/sturm_ready_body.ani"
+    source-sha256 "b68b5c8b9f887d2def43e402af0e87791e0d8c6bef309df63bb68bb072fe1f6c"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 25
+        offset -248px -331px
+        damagebox -44 -5 -9 84 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_STURM"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 20 0 90
+    }
+    frame 1 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 26
+        offset -248px -331px
+        damagebox -45 -5 -10 86 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 27
+        offset -248px -331px
+        damagebox -26 -5 -9 85 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -239px -328px
+        damagebox -45 -5 -10 90 10 102
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop character" 0 0 0
+    }
+    frame 4 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 28
+        offset -248px -331px
+        damagebox -47 -5 -10 93 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "mirage" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/sturm/01_ready/sturm_ready_back_dust01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+}

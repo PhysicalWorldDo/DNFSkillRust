@@ -1,0 +1,601 @@
+namespace extension
+
+motion "character/fighter/atanimation/atcrazymountvpattackbody_body.ani" schema 1 {
+    source "character/fighter/atanimation/atcrazymountvpattackbody_body.ani"
+    source-sha256 "e0118f5028f3367c149c6a7816a6d0ff138212d9c20a9f55327c93e6f7c26dc2"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -335px -275px
+        rotation -1.22173rad
+        event "play sound" "MGROUNDKICK"
+        event "play sound" "CRAZYWHIP_LAND"
+        event "play sound" "MDASH_HIT"
+        event "play sound" "RG_MF_VO_CRAZY_MOUNT_VP2_02"
+        event "flash" {
+            field "in time" 20
+            field "stay time" 150
+            field "out time" 80
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "finishPunch" 27 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -335px -275px
+        rotation -1.22173rad
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -335px -275px
+        rotation -1.22173rad
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -342px -276px
+        rotation -1.483529rad
+        event "shake" {
+            field "time" 420
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "sparkB" 27 1 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -344px -277px
+        rotation -1.570796rad
+        event "offset" "sparkA" 27 1 0
+        event "offset" "sparkB" 27 1 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -344px -277px
+        rotation -1.570796rad
+        event "offset" "sparkA" 27 1 0
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -344px -277px
+        rotation -1.570796rad
+        event "offset" "sparkB" 27 1 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -344px -277px
+        rotation -1.570796rad
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -344px -277px
+        rotation -1.570796rad
+        event "offset" "sparkB" 27 1 0
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 20
+        offset -340px -276px
+        rotation -1.396263rad
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 126
+        offset -344px -252px
+        rotation -1.570796rad
+        event "offset" "stopMove" 2 0 0
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -280px -330px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -280px -330px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 97
+        offset -280px -330px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpattackback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpattackfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/atanimation/atcrazymountvpchain_body.ani" schema 1 {
+    source "character/fighter/atanimation/atcrazymountvpchain_body.ani"
+    source-sha256 "28937f439f8a56d08edee7d2f6c80979be8e0d4975cd702b618d6b379faf59f8"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 53
+        offset -284px -328px
+        damagebox -14 -5 -5 44 10 112
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_MF_VO_CRAZY_MOUNT_VP2_01"
+        event "play sound" "METAL_CHAIN_ATK"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 800
+            field "out time" 400
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 54
+        offset -284px -328px
+        damagebox -8 -5 -7 97 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 55
+        offset -296px -329px
+        hitbox -75 -60 -54 725 120 241
+        damagebox -18 -5 -6 82 10 111
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 18
+        offset -246px -329px
+        hitbox -75 -60 -54 725 120 241
+        damagebox -41 -5 -5 92 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -256px -329px
+        hitbox -75 -60 -54 725 120 241
+        damagebox -49 -5 -8 70 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpchain_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpchain_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpchain_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpchain_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/atcrazymountvpdash_body.ani" schema 1 {
+    source "character/fighter/atanimation/atcrazymountvpdash_body.ani"
+    source-sha256 "b7ef9b7ada8934c9dd70192f7d4640cc652e112de2cdc867fb5cb781a1c0538e"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 21
+        offset -238px -325px
+        hitbox -97 -15 -11 146 30 100
+        event "play sound" "MCVULCAN_READY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 49
+        offset -259px -324px
+        hitbox -97 -15 -11 146 30 100
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 51
+        offset -273px -326px
+        hitbox -45 -15 0 200 30 100
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 51
+        offset -273px -326px
+        hitbox -45 -15 0 200 30 100
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 50
+        offset -262px -326px
+        hitbox -33 -15 2 200 30 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpdashbodya_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpdashbodya_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/atcrazymountvpjumpa_body.ani" schema 1 {
+    source "character/fighter/atanimation/atcrazymountvpjumpa_body.ani"
+    source-sha256 "228a54765194d0216c7c0e8c9b7fffbf1c0667b8131350e06fffc585c0487022"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -363px -315px
+        rotation -0.4188789rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 97
+        offset -213px -357px
+        rotation 0.7155848rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -219px -354px
+        rotation 0.5934119rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -218px -354px
+        rotation 0.5410519rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -217px -354px
+        rotation 0.4886921rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 99
+        offset -223px -350px
+        rotation 0.4363323rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 99
+        offset -222px -350px
+        rotation 0.3839723rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 99
+        offset -221px -351px
+        rotation 0.3316125rad
+        hitbox -75 -15 -25 145 30 140
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpdashbodya_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/atcrazymountvpjumpb_body.ani" schema 1 {
+    source "character/fighter/atanimation/atcrazymountvpjumpb_body.ani"
+    source-sha256 "fc2d90145eaf8403fe4430c524d3dd3f14595c60065846cef3e14594e784462f"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 50
+        offset -293px -327px
+        hitbox -46 -15 1 200 30 100
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 50
+        offset -293px -327px
+        hitbox -46 -15 1 200 30 100
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 50
+        offset -293px -327px
+        hitbox -46 -15 1 200 30 100
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -311px -321px
+        rotation -0.3490658rad
+        hitbox -68 -15 1 200 30 100
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -309px -318px
+        rotation -0.6108651rad
+        hitbox -57 -15 -4 200 30 100
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 19
+        offset -306px -318px
+        rotation -0.785398rad
+        hitbox -52 -15 -1 220 30 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/atcrazymountvpdashbodyb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/crazymountend.ani" schema 1 {
+    source "character/fighter/atanimation/crazymountend.ani"
+    source-sha256 "3322a69655a02510e6c8cea9ab2691241710377b8bcf96ebffe9209eb083aba1"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+        event "play sound" "MVULCAN_READY"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 99
+        offset -246px -329px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+        event "play sound" "HCOMBI_01"
+        event "play sound" "MF_CVOLCAN"
+        event "offset" "finishPunch" 77 1 0
+        event "shake" {
+            field "time" 300
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 15 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 16 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/charge_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/attack_hand_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/attack_floor_dodge.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 -1000
+    }
+}
+
+motion "character/fighter/atanimation/crazymountpunch.ani" schema 1 {
+    source "character/fighter/atanimation/crazymountpunch.ani"
+    source-sha256 "9c44d48ad38f2b6964f8c011556e0b9aad0c1641a57e26ebaaf1943a7ee91c93"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 99
+        offset -246px -329px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+        event "set flag" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 100
+        offset -246px -329px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 97
+        offset -246px -329px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atcrazymount/hit_dodge.ani"
+        kind none-effect-add
+        layer-id 10000
+    }
+}
+
+motion "character/fighter/atanimation/crazymountstart.ani" schema 1 {
+    source "character/fighter/atanimation/crazymountstart.ani"
+    source-sha256 "b0211cab8ee03103d9f9ec0d385a026e4d207a66cf4fc69cd84898b13e46d9fb"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 97
+        offset -246px -329px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 98
+        offset -246px -329px
+    }
+}

@@ -1,0 +1,71 @@
+namespace extension
+
+motion "character/archer/animation/harshhello_body.ani" schema 1 {
+    source "character/archer/animation/harshhello_body.ani"
+    source-sha256 "38e3fcd56747b69a2d9ea0f8c79d694f4c675eae0f3a5486f39a256b5d588bb8"
+    frame 0 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 211
+        offset -248px -320px
+        damagebox -16 -5 0 29 10 63
+        event "play sound" "R_VIGILANTE_F_VO_HARSH_HELLO"
+        event "offset" "enable preinput" -18 0 16
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 212
+        offset -248px -320px
+        damagebox -22 -5 0 37 10 45
+        event "offset" "harshhello shot" 24 0 44
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 213
+        offset -248px -320px
+        damagebox -22 -5 0 37 10 45
+        event "play sound" "VIGILANTE_F_HARSH_HELLO"
+        event "offset" "create effect" 0 0 0
+        event "offset" "enable cancel" 7 0 15
+    }
+    frame 3 {
+        time 144ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 212
+        offset -248px -320px
+        damagebox -22 -5 0 37 10 45
+    }
+}
+
+motion "character/archer/animation/harshhelloair_body.ani" schema 1 {
+    source "character/archer/animation/harshhelloair_body.ani"
+    source-sha256 "ec8a077342a300f6bc357ab8672174f28d532f78a5a32488e53eac97799ed8ae"
+    frame 0 {
+        time 84ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 216
+        offset -248px -320px
+        damagebox -7 -5 27 21 10 57
+        event "play sound" "R_VIGILANTE_F_VO_HARSH_HELLO"
+        event "offset" "enable preinput" -16 0 34
+    }
+    frame 1 {
+        time 84ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -7 -5 27 21 10 57
+        event "offset" "harshhello jump shot" 28 0 64
+    }
+    frame 2 {
+        time 84ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 218
+        offset -248px -320px
+        damagebox -7 -5 27 21 10 57
+        event "play sound" "VIGILANTE_F_HARSH_HELLO"
+        event "offset" "create jump effect" 0 0 0
+        event "offset" "enable cancel" 7 0 15
+    }
+    frame 3 {
+        time 156ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 217
+        offset -248px -320px
+        damagebox -7 -5 27 21 10 57
+    }
+}

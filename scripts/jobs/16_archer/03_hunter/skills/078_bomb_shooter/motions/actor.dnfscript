@@ -1,0 +1,159 @@
+namespace extension
+
+motion "character/archer/animation/bombshooter_body.ani" schema 1 {
+    source "character/archer/animation/bombshooter_body.ani"
+    source-sha256 "fc3824d113a625987ab8bfe33b7ddf6e8feb523517be2ac1a0f2f08eae77827d"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        hitbox -42 -30 -18 58 60 87
+        damagebox -24 -5 -3 36 10 79
+        event "play sound" "R_HUNTER_F_CAST_02"
+        event "offset" "enable finisher cancel by boost gear" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -248px -320px
+        hitbox -14 -30 -6 82 60 79
+        damagebox -16 -5 -3 29 10 86
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        hitbox -16 -30 7 100 60 61
+        damagebox -21 -5 -3 33 10 85
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        hitbox -18 -30 19 100 60 57
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+        event "offset" "disable finisher cancel by boost gear" 0 0 0
+        event "offset" "finisher ready" 0 0 0
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 41 10 85
+        event "play sound" "HUNTER_F_BOMB_SHOOTER_SHOT"
+        event "play sound" "R_HUNTER_F_VO_BOMB_SHOOTER"
+        event "shake" {
+            field "time" 120
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "create bolt" 70 0 60
+        event "offset" "create dust effect" 0 0 0
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 41 10 85
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+        event "offset" "enable finisher pre input" 0 0 0
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 41 10 85
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 171
+        offset -248px -320px
+        damagebox -31 -5 -3 40 10 83
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 171
+        offset -248px -320px
+        damagebox -31 -5 -3 40 10 83
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 82
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -21 -5 -3 32 10 85
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -248px -320px
+        damagebox -15 -5 -3 29 10 86
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/bombshooter/bombshooter_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/bombshooter/bombshooter_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/bombshooter/bombshooter_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/bombshooter/bombshooter_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

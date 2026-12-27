@@ -1,0 +1,37 @@
+namespace extension
+
+motion "character/fighter/animation/punchafterreturn_body.ani" schema 1 {
+    source "character/fighter/animation/punchafterreturn_body.ani"
+    source-sha256 "ed4fc2546a24a2a372c4f4733fd7703a67ba746c3086164c56b8d933b7b45237"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 85
+        offset -248px -380px
+        damagebox 3 -5 0 51 10 59
+        event "play sound" "PUNCH_AFTER_RETURN_WHOOSH"
+        event "play sound" "FT_NECK_SNAP"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 84
+        offset -248px -380px
+        hitbox 13 -20 20 115 40 80
+        damagebox 1 -5 0 51 10 67
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 83
+        offset -248px -380px
+        hitbox 13 -20 20 115 40 80
+        damagebox -13 -5 0 36 10 91
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/punchafterreturn/punchafterreturn_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

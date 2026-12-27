@@ -1,0 +1,152 @@
+namespace extension
+
+motion "character/knight/animation/overpoweraerialmove.ani" schema 1 {
+    source "character/knight/animation/overpoweraerialmove.ani"
+    source-sha256 "b055399363185bb7f595c3c882e729b1516960382a6f1f4d383baeeb3e978e2e"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -380px
+        damagebox -11 -40 13 40 80 40
+        damagebox -31 -40 1 20 80 32
+        damagebox 9 -40 53 20 80 40
+    }
+}
+
+motion "character/knight/animation/overpoweraerialready.ani" schema 1 {
+    source "character/knight/animation/overpoweraerialready.ani"
+    source-sha256 "2093cb6e3beb97bb4f2d6e1e3d5c17b372d4456ff3754da0ba2827ea2f0da05f"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -249px -380px
+        damagebox -13 -40 33 38 80 80
+        damagebox -13 -40 21 20 80 12
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -380px
+        damagebox -27 -40 38 45 80 60
+        damagebox -27 -40 19 20 80 19
+        damagebox -7 -40 98 25 80 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -249px -380px
+        damagebox -20 -40 34 40 80 80
+        damagebox -20 -40 19 20 80 15
+        damagebox 20 -40 54 6 80 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -40 9 40 80 80
+        damagebox -27 -40 1 20 80 8
+        damagebox -27 -40 89 20 80 20
+        damagebox 13 -40 29 1 80 20
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -40 9 40 80 80
+        damagebox -27 -40 1 20 80 8
+        damagebox -27 -40 89 20 80 20
+        damagebox 13 -40 29 1 80 20
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -40 9 40 80 80
+        damagebox -27 -40 1 20 80 8
+        damagebox -27 -40 89 20 80 20
+        damagebox 13 -40 29 1 80 20
+    }
+}
+
+motion "character/knight/animation/overpowerend.ani" schema 1 {
+    source "character/knight/animation/overpowerend.ani"
+    source-sha256 "f0496474c7d612bc007eae13c0b24e3777d27f535f0ceebaf2689208d8cebce3"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -21 -5 -3 58 10 65
+        event "play sound" "KN_OVERPOWER"
+        event "play sound" "OVERPOWER_STRIKE"
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "shockWavePos" 53 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 66
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/overpower/overpower_cast_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/overpower/overpower_cast_03.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/overpowerready.ani" schema 1 {
+    source "character/knight/animation/overpowerready.ani"
+    source-sha256 "c318547e7be3835946313cb622acaeba15ee2d6f4b4eed2fdca0107c1e895ecf"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -26 -5 -3 44 10 111
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -37 -5 -3 48 10 115
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -33 -5 -3 43 10 116
+    }
+}

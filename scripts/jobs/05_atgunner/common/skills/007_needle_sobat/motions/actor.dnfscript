@@ -1,0 +1,44 @@
+namespace extension
+
+motion "character/gunner/atanimation/fastknee.ani" schema 1 {
+    source "character/gunner/atanimation/fastknee.ani"
+    source-sha256 "89c407d64bb77c119eaff0704e75334be18ec55ac7d4adcf51c4a8ab8252a7a4"
+    frame 0 {
+        time 125ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -238px -327px
+        damagebox -3 -5 -1 37 10 100
+        event "play sound" "R_FG_NSOBAT"
+        event "play sound" "MACH_SWING"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 34 0 24
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 109
+        offset -238px -327px
+        hitbox 15 -20 31 147 40 56
+        hitbox 21 -18 -1 77 36 59
+        damagebox 18 -5 3 38 10 105
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 110
+        offset -238px -327px
+        hitbox -7 -18 19 130 36 62
+        damagebox 4 -5 0 31 10 106
+    }
+    frame 3 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -238px -327px
+        damagebox -3 -5 -1 36 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atfastknee.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

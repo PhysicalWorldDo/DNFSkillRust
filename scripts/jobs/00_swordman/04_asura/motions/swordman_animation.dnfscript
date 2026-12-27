@@ -1,0 +1,179 @@
+namespace legacy
+
+motion "character/swordman/animation/grandwavebody.ani" schema 1 {
+    source "character/swordman/animation/grandwavebody.ani"
+    source-sha256 "42a323a65702917c35c3abb9b9f1a301a92404d69e05cb1eb5062283e8d35267"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 75
+        offset -232px -333px
+        damagebox -21 -5 0 36 10 104
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/swordman/animation/grandwavechargingloop_01.ani" schema 1 {
+    source "character/swordman/animation/grandwavechargingloop_01.ani"
+    source-sha256 "7118dc3c4a0aeb142594eecc8b9cb1280e84c3d90c8d82420626b8e296398e3d"
+    frame 0 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 75
+        offset -232px -333px
+        damagebox -21 -5 0 36 10 104
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 75
+        offset -232px -333px
+        damagebox -21 -5 0 36 10 104
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwavechargingloop_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwavechargingloop_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwavechargingloop_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwavechargingloop_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/swordman/animation/grandwaveslash_00.ani" schema 1 {
+    source "character/swordman/animation/grandwaveslash_00.ani"
+    source-sha256 "9f371a1fc60b9c77c5e3dc74df362c642c2cd97f353901dd0acaf02648d7a4c5"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 81
+        offset -232px -333px
+        hitbox 7 -25 -32 161 50 183
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+        event "play sound" "R_GRAND_WAVE_CHARGE_SLASH"
+        event "shake" {
+            field "time" 120
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create Grand Wave" 80 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 82
+        offset -232px -333px
+        hitbox 7 -25 -32 161 50 183
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 83
+        offset -232px -333px
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 83
+        offset -232px -333px
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 83
+        offset -232px -333px
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 83
+        offset -232px -333px
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 83
+        offset -232px -333px
+        damagebox 73 -5 0 58 10 63
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwaveslash_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/grandwave/grandwaveslash_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/waveeyespear.ani" schema 1 {
+    source "character/swordman/animation/waveeyespear.ani"
+    source-sha256 "4bd1ab1a4ae9efaf933a2a3117410b8e9ad4784f2ec58f996642c9cad740c304"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 85
+        offset -232px -333px
+        damagebox -13 -5 0 27 10 107
+        event "play sound" "SM_HOANYOUNG_02"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 86
+        offset -232px -333px
+        damagebox -13 -5 0 27 10 107
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -13 -5 0 27 10 107
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 90
+        offset -232px -333px
+        damagebox -13 -5 0 41 10 107
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 91
+        offset -232px -333px
+        damagebox -13 -5 0 41 10 107
+    }
+}

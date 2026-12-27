@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/gunner/atanimation/paramwindmillend_body.ani" schema 1 {
+    source "character/gunner/atanimation/paramwindmillend_body.ani"
+    source-sha256 "f3d0eb47fa5a36b5d94fe7d476cc4d17a9e5e0d9b732e5da8289b87673d8f245"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 237
+        offset -238px -327px
+        damagebox 4 -5 1 48 10 44
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 238
+        offset -238px -327px
+        damagebox -8 -5 0 32 10 88
+    }
+}
+
+motion "character/gunner/atanimation/paramwindmillloop_body.ani" schema 1 {
+    source "character/gunner/atanimation/paramwindmillloop_body.ani"
+    source-sha256 "67b7e023cd394bbfa33d1d3fb33a2dafaf6ee8243de3f1dc730031b60226b131"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 69
+        offset -238px -327px
+        hitbox -73 -40 1 147 80 56
+        damagebox -3 -5 0 36 10 36
+        damagebox 1 -5 36 12 10 20
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 70
+        offset -238px -327px
+        hitbox -47 -40 21 156 80 57
+        damagebox -22 -5 33 110 10 26
+        damagebox -8 -5 -1 20 10 34
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 71
+        offset -238px -327px
+        hitbox -77 -40 2 154 80 101
+        damagebox -20 -5 29 26 10 80
+        damagebox -2 -5 -8 20 10 37
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 72
+        offset -238px -327px
+        hitbox -96 -40 19 146 80 73
+        damagebox -82 -5 27 102 10 30
+        damagebox -10 -5 1 20 10 26
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atwindmill/windmillloop_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atwindmill/windmillloop_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atwindmill/windmillloop_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atwindmill/windmillloop_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/atanimation/windmillstand.ani" schema 1 {
+    source "character/gunner/atanimation/windmillstand.ani"
+    source-sha256 "4ffa9894c1b44ba068e2bc62a0355d2962b23a8651e73bbfe64953efe49f4c4f"
+    frame 0 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -238px -327px
+        damagebox -74 -5 0 70 10 43
+    }
+}

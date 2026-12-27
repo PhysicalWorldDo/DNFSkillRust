@@ -1,0 +1,2857 @@
+namespace extension
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_body.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_body.ani"
+    source-sha256 "8292ea3f0da950277e75f68169e013759154b73a7af1d4bbf95c2280f94049c5"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 68
+        offset -248px -378px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 69
+        offset -248px -378px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 70
+        offset -248px -378px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 71
+        offset -248px -378px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 72
+        offset -248px -378px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 73
+        offset -248px -378px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 74
+        offset -248px -378px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 75
+        offset -248px -378px
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_hitcircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_hitcircle.ani"
+    source-sha256 "de721bba04d0919e8ad2fb9d009500c239ac9baf549c6e697d294993c5759347"
+    frame 0 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/HitCircle.img" 0
+        offset 49px -301px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 108ms
+        image "Character/Mage/Effect/TheGate/HitCircle.img" 1
+        offset 49px -301px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 28ms
+        image "Character/Mage/Effect/TheGate/HitCircle.img" 1
+        offset 76px -318px
+        scale 0.3 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_magiccirclenormal.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_magiccirclenormal.ani"
+    source-sha256 "ad2bd9dcebbbf2a61126f5de3726887869d9f0877171987b52aa9e6ef029a55d"
+    frame 0 {
+        time 72ms
+        image "Character/Mage/Effect/TheGate/MagicCircleNormal.img" 0
+        offset 130px -335px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 63 10 255 126
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircleNormal.img" 0
+        offset 130px -335px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 63 10 255 126
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_maincircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_maincircle.ani"
+    source-sha256 "a023a9f0b0820493e40716b2945a056124ad5262b071469485f97254a1b5fa58"
+    frame 0 {
+        time 108ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 230px -330px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 230px -330px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_magiccirclenormal.ani"
+        kind add
+        layer-id -4
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_secondcircle.ani"
+        kind add
+        layer-id -3
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle2.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle1.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_star.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_outercircle.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_hitcircle.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_shockwave.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_outercircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_outercircle.ani"
+    source-sha256 "ac75db720f8ad3c25d2bf21ba29720bf4e89c3504375ae1b63cea30455253b89"
+    frame 0 {
+        time 180ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 237px -323px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 237px -323px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_shockwave.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_shockwave.ani"
+    source-sha256 "4f35b55193b4593caf322668444e71b0e3925c346856ddbcd2ce68528f76ee41"
+    frame 0 {
+        time 108ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 6
+        offset 178px -382px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 6
+        offset 178px -382px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_star.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_star.ani"
+    source-sha256 "262e00402fcf0712ad52d9b0eb884bf838f48910fb8d3bc2e4012968be956b44"
+    frame 0 {
+        time 144ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 296px -284px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 296px -284px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle1.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle1.ani"
+    source-sha256 "574b2d7771d87e8b5814518c95c409a1cdd05bc6a4fa9f98d4ef69e3300da56a"
+    frame 0 {
+        time 108ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -333px -449px
+        scale 0.15 0.3
+        rotation -1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -333px -449px
+        scale 0.15 0.3
+        rotation -1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle2.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_quartercircle2.ani"
+    source-sha256 "c9325b54566540c346cb442a00c218a66f00532861a567962fce7eb8056afb89"
+    frame 0 {
+        time 108ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -438px 71px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -438px 71px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_secondcircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_end_start_secondcircle.ani"
+    source-sha256 "65f3a68ef82b775fafc385da49bbcf8f23d8f00c750f6dcaa9221586775408c6"
+    frame 0 {
+        time 144ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset 229px -301px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset 229px -301px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_body.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_body.ani"
+    source-sha256 "14a5b41e1493f26e513f5120495e2a58e3a684e63e3c43ad70d5de098471e953"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 67
+        offset -248px -378px
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_magiccirclenormal.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_magiccirclenormal.ani"
+    source-sha256 "ec59dcabce0c9125d51f7f29c0e6697bfcd720a057c055e0d5c3baa9577cf4db"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/TheGate/MagicCircleNormal.img" 0
+        offset -60px -117px
+        alpha 0.4980392156862745
+        event "rgba" 63 10 255 127
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_maincircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_maincircle.ani"
+    source-sha256 "42f87292dbd7d2661240363cd860c2173188297f976f89c97a475c9d471c4573"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -128px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -128px
+        scale 0.45 0.9
+        rotation -0.5235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -128px
+        scale 0.45 0.9
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -129px
+        scale 0.45 0.9
+        rotation -1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -129px
+        scale 0.45 0.9
+        rotation -2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -129px -129px
+        scale 0.45 0.9
+        rotation -2.617993rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -129px -129px
+        scale 0.45 0.9
+        rotation -3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -129px -129px
+        scale 0.45 0.9
+        rotation -3.665191rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -130px -128px
+        scale 0.45 0.9
+        rotation -4.188789rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -129px -128px
+        scale 0.45 0.9
+        rotation -4.712388rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -129px -128px
+        scale 0.45 0.9
+        rotation -5.235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -128px
+        scale 0.45 0.9
+        rotation -5.759585rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -128px -128px
+        scale 0.45 0.9
+        rotation -6.283184rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_magiccirclenormal.ani"
+        kind add
+        layer-id -4
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_secondcircle.ani"
+        kind add
+        layer-id -3
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle2.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle1.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_star.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_outercircle.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_outercircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_outercircle.ani"
+    source-sha256 "69796c14843f0586fe9f2e96581c6d338f13733c6b1dea1b62a5b4b03a683eac"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -121px -121px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_star.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_star.ani"
+    source-sha256 "7fe4d34a95b77c49d254cce25e13d9670a6cae00dc566f769f0c1c4c9de775e5"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -87px
+        scale 0.45 0.9
+        rotation -0.2617993rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -64px -91px
+        scale 0.45 0.9
+        rotation -0.5235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -67px -96px
+        scale 0.45 0.9
+        rotation -0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -71px -99px
+        scale 0.45 0.9
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -87px
+        scale 0.45 0.9
+        rotation -0.2617993rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -64px -91px
+        scale 0.45 0.9
+        rotation -0.5235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -67px -96px
+        scale 0.45 0.9
+        rotation -0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -71px -99px
+        scale 0.45 0.9
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -87px
+        scale 0.45 0.9
+        rotation -0.2617993rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -64px -91px
+        scale 0.45 0.9
+        rotation -0.5235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -67px -96px
+        scale 0.45 0.9
+        rotation -0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 16 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -71px -99px
+        scale 0.45 0.9
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 17 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -62px -82px
+        scale 0.45 0.9
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle1.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle1.ani"
+    source-sha256 "01eb31f2773ea48c26208adc865b1fbb7226586022d82c582ee7f1535c7e7f68"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -131px -91px
+        scale 0.45 0.9
+        rotation -1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -122px -89px
+        scale 0.45 0.9
+        rotation -1.832595rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -114px -90px
+        scale 0.45 0.9
+        rotation -2.094395rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -106px -92px
+        scale 0.45 0.9
+        rotation -2.356194rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -100px -97px
+        scale 0.45 0.9
+        rotation -2.617993rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -94px -103px
+        scale 0.45 0.9
+        rotation -2.879793rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -91px -110px
+        scale 0.45 0.9
+        rotation -3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -89px -119px
+        scale 0.45 0.9
+        rotation -3.403391rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -90px -127px
+        scale 0.45 0.9
+        rotation -3.665191rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -92px -135px
+        scale 0.45 0.9
+        rotation -3.92699rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -97px -141px
+        scale 0.45 0.9
+        rotation -4.188789rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -103px -147px
+        scale 0.45 0.9
+        rotation -4.450589rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle2.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_quartercircle2.ani"
+    source-sha256 "f695fef38ea7d78291721baf05737761d1cb81516ee98424c19b0f4540c25a0c"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -81px -131px
+        scale 0.45 0.9
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -84px -141px
+        scale 0.45 0.9
+        rotation 2.879793rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -91px -149px
+        scale 0.45 0.9
+        rotation 2.617993rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -99px -156px
+        scale 0.45 0.9
+        rotation 2.356194rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -109px -160px
+        scale 0.45 0.9
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -120px -162px
+        scale 0.45 0.9
+        rotation 1.832595rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -131px -160px
+        scale 0.45 0.9
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -141px -157px
+        scale 0.45 0.9
+        rotation 1.308997rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -149px -150px
+        scale 0.45 0.9
+        rotation 1.047197rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -156px -142px
+        scale 0.45 0.9
+        rotation 0.785398rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -160px -132px
+        scale 0.45 0.9
+        rotation 0.5235987rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -162px -121px
+        scale 0.45 0.9
+        rotation 0.2617993rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_secondcircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_loop_start_secondcircle.ani"
+    source-sha256 "446480aa0de7cb947119f9ec34e1dcd330a400ab8fe03ff85c38cdeb88aa2f74"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -129px -99px
+        scale 0.45 0.9
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -127px -90px
+        scale 0.45 0.9
+        rotation -0.2617993rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -124px -84px
+        scale 0.45 0.9
+        rotation -0.5235987rad
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -120px -76px
+        scale 0.45 0.9
+        rotation -0.785398rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -114px -72px
+        scale 0.45 0.9
+        rotation -1.047197rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -106px -69px
+        scale 0.45 0.9
+        rotation -1.308997rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -99px -69px
+        scale 0.45 0.9
+        rotation -1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -90px -69px
+        scale 0.45 0.9
+        rotation -1.832595rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -84px -72px
+        scale 0.45 0.9
+        rotation -2.094395rad
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -76px -76px
+        scale 0.45 0.9
+        rotation -2.356194rad
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -72px -82px
+        scale 0.45 0.9
+        rotation -2.617993rad
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -69px -90px
+        scale 0.45 0.9
+        rotation -2.879793rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_body.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_body.ani"
+    source-sha256 "aef99e0be682be273d50f0c17a625037f2902aae3b1caf28b62b5ac44a9ccf2d"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 62
+        offset -248px -378px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -248px -378px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 65
+        offset -248px -378px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 66
+        offset -248px -378px
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_magiccirclenormal.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_magiccirclenormal.ani"
+    source-sha256 "56dcd198c68a61d6f3f0f21dac29333550ec6c554f8e5e40645609b2590c1ed7"
+    frame 0 {
+        time 278ms
+        image "Character/Mage/Effect/TheGate/MagicCircleNormal.img" 0
+        offset 125px -337px
+        scale 0.3 0.3
+        alpha 0
+        event "rgba" 63 10 255 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Mage/Effect/TheGate/MagicCircleNormal.img" 0
+        offset 125px -337px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 63 10 255 126
+        event "interpolation" 1
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_maincircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_maincircle.ani"
+    source-sha256 "08eea6d8fcdf009f30c3ab6943c3d43cd1f65bd8975c7d443c37c98cb7124cbc"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 239px -343px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 80px -498px
+        scale 0.15 0.3
+        rotation -0.5235987rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -131px -553px
+        scale 0.15 0.3
+        rotation -1.047197rad
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -344px -496px
+        scale 0.15 0.3
+        rotation -1.570796rad
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -498px -336px
+        scale 0.15 0.3
+        rotation -2.094395rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -554px -122px
+        scale 0.15 0.3
+        rotation -2.617993rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -496px 88px
+        scale 0.15 0.3
+        rotation -3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -336px 241px
+        scale 0.15 0.3
+        rotation -3.665191rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset -123px 297px
+        scale 0.15 0.3
+        rotation -4.188789rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 88px 239px
+        scale 0.15 0.3
+        rotation -4.712388rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 241px 80px
+        scale 0.15 0.3
+        rotation -5.235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 297px -131px
+        scale 0.15 0.3
+        rotation -5.759585rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 1
+        offset 239px -344px
+        scale 0.15 0.3
+        rotation -6.283184rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_magiccirclenormal.ani"
+        kind add
+        layer-id -4
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_secondcircle.ani"
+        kind add
+        layer-id -3
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle2.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle1.ani"
+        kind add
+        layer-id -1
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_star.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_outercircle.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_outercircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_outercircle.ani"
+    source-sha256 "90abcbcfaad32c81a383963e1fa36c3113154b1c21c7ccc080250ab211671291"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset -486px 95px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 2
+        offset 246px -336px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle1.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle1.ani"
+    source-sha256 "8e12c478e0a45677da20dbbd93332230e7bb333becf593913d919520be810464"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -347px -458px
+        scale 0.15 0.3
+        rotation -1.570796rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -425px -385px
+        scale 0.15 0.3
+        rotation -1.832595rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -484px -297px
+        scale 0.15 0.3
+        rotation -2.094395rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -518px -197px
+        scale 0.15 0.3
+        rotation -2.356194rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -525px -90px
+        scale 0.15 0.3
+        rotation -2.617993rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -504px 13px
+        scale 0.15 0.3
+        rotation -2.879793rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -458px 107px
+        scale 0.15 0.3
+        rotation -3.141592rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -385px 185px
+        scale 0.15 0.3
+        rotation -3.403391rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -297px 243px
+        scale 0.15 0.3
+        rotation -3.665191rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -197px 277px
+        scale 0.15 0.3
+        rotation -3.92699rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset -90px 284px
+        scale 0.15 0.3
+        rotation -4.188789rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 3
+        offset 13px 263px
+        scale 0.15 0.3
+        rotation -4.450589rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle2.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_quartercircle2.ani"
+    source-sha256 "d3d67b9752cec7a382dbbc4ae9675e49db36849e83d163d993933255285661ff"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -446px 85px
+        scale 0.15 0.3
+        rotation 3.141592rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -380px 163px
+        scale 0.15 0.3
+        rotation 2.879793rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -298px 222px
+        scale 0.15 0.3
+        rotation 2.617993rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -204px 257px
+        scale 0.15 0.3
+        rotation 2.356194rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -102px 266px
+        scale 0.15 0.3
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset -3px 249px
+        scale 0.15 0.3
+        rotation 1.832595rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 85px 206px
+        scale 0.15 0.3
+        rotation 1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 163px 140px
+        scale 0.15 0.3
+        rotation 1.308997rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 222px 58px
+        scale 0.15 0.3
+        rotation 1.047197rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 257px -34px
+        scale 0.15 0.3
+        rotation 0.785398rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 266px -135px
+        scale 0.15 0.3
+        rotation 0.5235987rad
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 4
+        offset 249px -234px
+        scale 0.15 0.3
+        rotation 0.2617993rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_secondcircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_secondcircle.ani"
+    source-sha256 "9c19c918949b1a50496758410ccb770ca240a7d8bf50069f36b6289d76725974"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset 238px -314px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset 170px -393px
+        scale 0.15 0.3
+        rotation -0.2617993rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset 84px -454px
+        scale 0.15 0.3
+        rotation -0.5235987rad
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -12px -488px
+        scale 0.15 0.3
+        rotation -0.785398rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -118px -497px
+        scale 0.15 0.3
+        rotation -1.047197rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -219px -479px
+        scale 0.15 0.3
+        rotation -1.308997rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -315px -436px
+        scale 0.15 0.3
+        rotation -1.570796rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -393px -365px
+        scale 0.15 0.3
+        rotation -1.832595rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -454px -279px
+        scale 0.15 0.3
+        rotation -2.094395rad
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -488px -181px
+        scale 0.15 0.3
+        rotation -2.356194rad
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -497px -75px
+        scale 0.15 0.3
+        rotation -2.617993rad
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 5
+        offset -479px 26px
+        scale 0.15 0.3
+        rotation -2.879793rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_star.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/cast_start_star.ani"
+    source-sha256 "682576a90e0044cbd7f9cc29e3c046a06a01e8b2d6b38a23d08b405534d2f1a3"
+    frame 0 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 234px -390px
+        scale 0.15 0.3
+        rotation -0.2617993rad
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 143px -461px
+        scale 0.15 0.3
+        rotation -0.5235987rad
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 39px -508px
+        scale 0.15 0.3
+        rotation -0.785398rad
+        alpha 0.2823529411764706
+        event "rgba" 255 255 255 72
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -75px -524px
+        scale 0.15 0.3
+        rotation -1.047197rad
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 234px -390px
+        scale 0.15 0.3
+        rotation -0.2617993rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 143px -461px
+        scale 0.15 0.3
+        rotation -0.5235987rad
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 39px -508px
+        scale 0.15 0.3
+        rotation -0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 10 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -75px -524px
+        scale 0.15 0.3
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 234px -390px
+        scale 0.15 0.3
+        rotation -0.2617993rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 14 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 143px -461px
+        scale 0.15 0.3
+        rotation -0.5235987rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 15 {
+        time 25ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 39px -508px
+        scale 0.15 0.3
+        rotation -0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 16 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset -75px -524px
+        scale 0.15 0.3
+        rotation -1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 17 {
+        time 0ms
+        image "Character/Mage/Effect/TheGate/MagicCircle.img" 7
+        offset 305px -297px
+        scale 0.15 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/magiccircle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/magiccircle.ani"
+    source-sha256 "68b003ac1df0cc11df6184ab103fe5adfa0b92673797a5176efa847b0f396ce9"
+    frame 0 {
+        time 320ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 260ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_crackshockwave.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_crackshockwave.ani"
+    source-sha256 "1e15d3948a105e0b14ca712b8ffe5a13bc70c8a25470159462cf58b8e4657158"
+    frame 0 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 0
+        offset -314px -149px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 0
+        offset -314px -149px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 0
+        offset -314px -149px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 0
+        offset -314px -149px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 0
+        offset -314px -149px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 1
+        offset -274px -145px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 1
+        offset -274px -145px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 1
+        offset -274px -145px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 1
+        offset -274px -145px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 1
+        offset -274px -145px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 2
+        offset -357px -290px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 2
+        offset -357px -290px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 2
+        offset -357px -290px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 2
+        offset -357px -290px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/CrackShockwave.img" 2
+        offset -357px -290px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 120ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowbeam.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowbeam.ani"
+    source-sha256 "51424f4e69a531d5509017aa8f34c5c21d4b5ed7a312aee74fbc1c7e83519d68"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 1
+        offset 515px -338px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 2
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 3
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 4
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 5
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 6
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 7
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 8
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowBeam.img" 9
+        offset 267px -655px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 120ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish01.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish01.ani"
+    source-sha256 "62fa720f7539f9730390b49f30c8e7a550dc124b62692b428f9d6fbbd156570b"
+    frame 0 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowFinish.img" 0
+        offset 282px -514px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowFinish.img" 0
+        offset 282px -514px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowFinish.img" 0
+        offset 282px -514px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowFinish.img" 0
+        offset 282px -514px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowFinish.img" 0
+        offset 282px -514px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 120ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish02.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish02.ani"
+    source-sha256 "2170dbe959159c7eaf10dfe688bb54202e7c64c087d271d67b1a669a4afc5675"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 500ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish03.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowfinish03.ani"
+    source-sha256 "2170dbe959159c7eaf10dfe688bb54202e7c64c087d271d67b1a669a4afc5675"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 500ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowline.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowline.ani"
+    source-sha256 "2170dbe959159c7eaf10dfe688bb54202e7c64c087d271d67b1a669a4afc5675"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ElementalQuake/MagicCircle.img" 1
+        offset 119px -104px
+        scale 0.5 0.4
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 500ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowrainbow.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowrainbow.ani"
+    source-sha256 "a3c9f0f1f920138fb2e25fa2c0216ad60e8fde52529a82bc5c3d2a51db3f6403"
+    frame 0 {
+        time 840ms
+        image "Character/Mage/Effect/ElementalQuake/GlowRainbow.img" 0
+        offset 501px -325px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 100ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowshock.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/quake_glowshock.ani"
+    source-sha256 "4f57daab50b8ec7dea5a0ac7198d7567c67d43df6cb5dd75c0c5a57cf075d78f"
+    frame 0 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 320px -457px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 320px -457px
+        scale 0.3 0.3
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 320px -457px
+        scale 0.3 0.3
+        alpha 0.5490196078431373
+        event "rgba" 255 255 255 140
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 320px -457px
+        scale 0.3 0.3
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 320px -457px
+        scale 0.3 0.3
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 312px -451px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 312px -451px
+        scale 0.3 0.3
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 312px -451px
+        scale 0.3 0.3
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 312px -451px
+        scale 0.3 0.3
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 312px -451px
+        scale 0.3 0.3
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 120ms
+        image "Character/Mage/Effect/ElementalQuake/GlowShock.img" 0
+        offset 315px -439px
+        scale 0.3 0.3
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 120ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_absorption.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_absorption.ani"
+    source-sha256 "86e63ce6d6c6e0da4c6248536ea0fab467475a22be566ca2a83779838661b18c"
+    frame 0 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 0
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 1
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 2
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 3
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 4
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 5
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 6
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 7
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 8
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 9
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_absorption.img" 10
+        offset -538px -469px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 242ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_particle.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_particle.ani"
+    source-sha256 "057f5c7c1d84fbbcaa321b510a75088501b31eb0fcd7011a1a0f083681a9aa8c"
+    frame 0 {
+        time 71ms
+    }
+    frame 1 {
+        time 71ms
+    }
+    frame 2 {
+        time 71ms
+    }
+    frame 3 {
+        time 35ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 0
+        offset 2px -2px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 1
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 2
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 3
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 4
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 5
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 6
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 7
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 8
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 17ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_particle.img" 9
+        offset -534px -488px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 242ms
+    }
+}
+
+motion "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_sign.ani" schema 1 {
+    source "character/mage/effect/animation/aradroyalrumble/ultimateskill/01/ultimateskillstartimpacteffect_sign.ani"
+    source-sha256 "a15e4f075ccdf02c7d3d2657df4b8fcc5180917d84f0df4635ede62f0e75c265"
+    frame 0 {
+        time 71ms
+    }
+    frame 1 {
+        time 71ms
+    }
+    frame 2 {
+        time 71ms
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 0
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 1
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 2
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 3
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 4
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 25ms
+        image "Character/Common/AradRoyalRumble/UltimateSkillStartImpactEffect_sign.img" 5
+        offset -537px -488px
+        alpha 0.6784313725490196
+        event "rgba" 255 255 255 173
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 80ms
+    }
+}

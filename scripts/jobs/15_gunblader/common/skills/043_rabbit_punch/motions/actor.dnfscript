@@ -1,0 +1,131 @@
+namespace extension
+
+motion "character/gunblader/animation/neckbreaking01_body.ani" schema 1 {
+    source "character/gunblader/animation/neckbreaking01_body.ani"
+    source-sha256 "ec848ad8984d6d997026a31421973e2edaba6116e284fe5e01b78b1798a893b5"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 127
+        offset -221px -310px
+        damagebox -13 -5 -6 79 10 111
+        event "play sound" "R_GB_TACTICAL_AGENT"
+        event "offset" "romanDashCancelByEvasion" -12 0 -77
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 128
+        offset -221px -310px
+        damagebox -13 -5 -6 79 10 113
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -221px -310px
+        damagebox 12 -5 -6 74 10 106
+        event "play sound" "R_MOONLIGHT_REQUIEM_GUN_SWING"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        hitbox 6 -25 10 184 50 105
+        damagebox -25 -5 -6 84 10 97
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -221px -310px
+        hitbox -99 -25 10 289 50 105
+        damagebox -17 -5 -5 77 10 93
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -221px -312px
+        damagebox -17 -5 -3 77 10 93
+        event "offset" "HookandPull" 58 0 -1
+    }
+    frame 6 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        damagebox -17 -5 -5 77 10 93
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/neckbreaking/neckbreaking01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/neckbreaking/neckbreaking01_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/neckbreaking02_body.ani" schema 1 {
+    source "character/gunblader/animation/neckbreaking02_body.ani"
+    source-sha256 "9c47edba6f7b5c1164fe61d1ea8ce3c3fe0ff50cd40d53c791215af17ad5e4b6"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 69
+        offset -201px -310px
+        event "play sound" "R_MOONLIGHT_REQUIEM_SWORD"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 71
+        offset -201px -310px
+        hitbox -90 -25 10 301 50 120
+        event "offset" "Push" 120 0 47
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 72
+        offset -201px -310px
+        hitbox -90 -25 10 301 50 131
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 73
+        offset -201px -310px
+        event "offset" "romanDashCancelByEvasion" -12 0 -77
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -201px -310px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -201px -310px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 74
+        offset -201px -310px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/neckbreaking/neckbreaking02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/neckbreaking/neckbreaking02_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

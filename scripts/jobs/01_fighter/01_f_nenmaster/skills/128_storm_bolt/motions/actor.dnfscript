@@ -1,0 +1,59 @@
+namespace extension
+
+motion "character/fighter/animation/thunderrushdashbody_00.ani" schema 1 {
+    source "character/fighter/animation/thunderrushdashbody_00.ani"
+    source-sha256 "e3466cea15c353c2d813167d729d57ef742887e79a5cee65075cd187750f0722"
+    frame 0 {
+        time 160ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -288px -380px
+        hitbox 0 -25 -5 99 50 100
+        damagebox 17 -5 0 48 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 130ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -288px -380px
+        damagebox 17 -5 0 48 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Explosion" 62 0 68
+    }
+    frame 2 {
+        time 170ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -288px -380px
+        damagebox 17 -5 0 48 10 78
+        event "damage type" "SUPERARMOR"
+        event "offset" "Cancel Soaring Light Dragon" 0 0 0
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -288px -380px
+        damagebox 17 -5 0 48 10 78
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/fighter/animation/thunderrushreadybody.ani" schema 1 {
+    source "character/fighter/animation/thunderrushreadybody.ani"
+    source-sha256 "f40821a6846e5bdbc77c3d2f88adf8919791ee3d9b1a166aed783fc75ab16590"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -288px -380px
+        damagebox -18 -5 0 37 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_FT_THUNDERRUSH" "PLAY_MY_GLOBAL"
+        event "play sound option" "THUNDERRUSH_READY" "PLAY_MY_GLOBAL"
+    }
+    frame 1 {
+        time 170ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -288px -380px
+        damagebox -18 -5 0 37 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "Check Input" 0 0 117
+    }
+}

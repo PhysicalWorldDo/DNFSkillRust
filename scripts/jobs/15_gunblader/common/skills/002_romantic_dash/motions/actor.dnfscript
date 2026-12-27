@@ -1,0 +1,137 @@
+namespace extension
+
+motion "character/gunblader/animation/romandashattack_body.ani" schema 1 {
+    source "character/gunblader/animation/romandashattack_body.ani"
+    source-sha256 "6010983535eaf649edc34b805876e0c285a94c9c58c5d83e3fd21087f7632633"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 175
+        offset -221px -310px
+        damagebox -28 -5 -6 56 10 121
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 177
+        offset -221px -310px
+        hitbox -147 -20 -17 276 40 174
+        damagebox -28 -5 -6 73 10 80
+        event "play sound" "ROMANDASH_SLASH"
+        event "offset" "romanDashCancelByEvasion" 101 0 -149
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 178
+        offset -221px -310px
+        hitbox -155 -20 -5 288 40 174
+        damagebox -46 -5 -6 73 10 92
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 179
+        offset -221px -310px
+        hitbox -155 -20 -5 288 40 174
+        damagebox -46 -5 -6 73 10 92
+    }
+    frame 4 {
+        time 180ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 180
+        offset -221px -310px
+        damagebox -46 -5 -6 73 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashattack_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashattack_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashattack_02.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/romandashmove_body.ani" schema 1 {
+    source "character/gunblader/animation/romandashmove_body.ani"
+    source-sha256 "bcdcec6aec45bf1633ec39540ca3be5af96e2e03558bbe5249c281445a92f69c"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 24
+        offset -221px -310px
+        alpha 1
+        event "rgba" 51 51 51 255
+        damagebox -20 -22 3 75 41 88
+        event "play sound" "ROMANDASH_RUSH"
+        event "play sound" "R_GB_ROMANDASH"
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 24
+        offset -221px -310px
+        alpha 1
+        event "rgba" 170 170 170 255
+        damagebox -20 -22 3 75 41 88
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 24
+        offset -221px -310px
+        alpha 1
+        event "rgba" 51 51 51 255
+        damagebox -20 -22 3 75 41 88
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 24
+        offset -221px -310px
+        alpha 1
+        event "rgba" 170 170 170 255
+        damagebox -20 -22 3 75 41 88
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashmove_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashmove_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/romandash/romandashmove_movedust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

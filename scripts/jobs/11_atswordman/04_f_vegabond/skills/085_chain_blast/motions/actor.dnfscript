@@ -1,0 +1,119 @@
+namespace extension
+
+motion "character/swordman/atanimation/rapidstep_body.ani" schema 1 {
+    source "character/swordman/atanimation/rapidstep_body.ani"
+    source-sha256 "ac5dc436ef195fe20b3e5179070b936031235283b8ebcb8362bcea2dbfff73b3"
+    frame 0 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 210
+        offset -249px -382px
+        damagebox 11 -5 -3 47 10 101
+        event "play sound" "SW_GUARD"
+        event "play sound" "RAPID_STEP"
+        event "offset" "CreateExplosion" 0 0 0
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -249px -382px
+        damagebox 10 -5 8 57 10 88
+        event "offset" "CreateExplosion" 1 0 0
+    }
+    frame 2 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 211
+        offset -249px -382px
+        damagebox 10 -5 8 57 10 88
+        event "offset" "CreateExplosion" 2 0 0
+    }
+    frame 3 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 212
+        offset -249px -382px
+        damagebox 7 -5 28 55 10 66
+        event "offset" "CreateExplosion" 3 0 0
+    }
+    frame 4 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 212
+        offset -249px -382px
+        damagebox 7 -5 28 55 10 66
+        event "offset" "CreateExplosion" 4 0 0
+    }
+    frame 5 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 206
+        offset -272px -382px
+        damagebox -16 -5 -1 44 10 86
+        event "offset" "CreateExplosion" 5 0 0
+    }
+    frame 6 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 88
+        offset -272px -382px
+        damagebox -28 -5 -1 86 10 45
+        event "offset" "CreateExplosion" 6 0 0
+    }
+    frame 7 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 88
+        offset -272px -382px
+        damagebox -28 -5 -1 86 10 45
+        event "offset" "CreateExplosion" 7 0 0
+    }
+    frame 8 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 89
+        offset -272px -382px
+        damagebox -28 -5 -2 83 10 49
+        event "offset" "CreateExplosion" 8 0 0
+    }
+    frame 9 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 89
+        offset -272px -382px
+        damagebox -28 -5 -2 83 10 49
+        event "offset" "EnableHermitTripleStep" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 10 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 90
+        offset -272px -382px
+        damagebox -28 -5 -2 84 10 48
+    }
+    frame 11 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 90
+        offset -272px -382px
+        damagebox -28 -5 -2 84 10 48
+    }
+    frame 12 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 207
+        offset -249px -382px
+        damagebox -27 -5 5 71 10 64
+    }
+    frame 13 {
+        time 55ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 208
+        offset -249px -382px
+        damagebox -25 -5 1 69 10 69
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atrapidstep/startdust_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/atrapidstep/enddust_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

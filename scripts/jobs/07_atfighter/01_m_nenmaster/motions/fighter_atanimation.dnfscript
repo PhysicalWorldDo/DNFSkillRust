@@ -1,0 +1,95 @@
+namespace extension
+
+motion "character/fighter/atanimation/energyballcast.ani" schema 1 {
+    source "character/fighter/atanimation/energyballcast.ani"
+    source-sha256 "fa29e311858282d9ef83c51a481f19d5749c7251403ea8946b6dfd5b54a68197"
+    frame 0 {
+        time 450ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 86
+        offset -246px -329px
+        damagebox -25 -5 -1 33 10 112
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyball/cast.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/energyballshoot.ani" schema 1 {
+    source "character/fighter/atanimation/energyballshoot.ani"
+    source-sha256 "bef5476ae14b03cbf6b1e1ebec2549b76d202fbb4913e0647aa4fd12f1734323"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 88
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+        event "offset" "shoot" 89 0 80
+        event "offset" "nenmaster delay cancel" 0 0 0
+    }
+    frame 3 {
+        time 460ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -246px -329px
+        damagebox 0 -5 0 50 10 100
+        event "offset" "nenmaster delay cancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atenergyball/shoot.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/atanimation/spiralnencast.ani" schema 1 {
+    source "character/fighter/atanimation/spiralnencast.ani"
+    source-sha256 "e69fc3cfa74da8e3d941af04128d397faf70ecda9c4707539ebf628ea0807f9f"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 82
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 117
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 83
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 119
+    }
+}
+
+motion "character/fighter/atanimation/spiralnenend.ani" schema 1 {
+    source "character/fighter/atanimation/spiralnenend.ani"
+    source-sha256 "ac7d5941dc2c32c9c7bf11ffcc7a688ca70e10bf5143770978a31df7e50bc9f2"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 84
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 100
+        event "loop"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 85
+        offset -255px -329px
+        damagebox -17 -5 0 36 10 100
+    }
+}

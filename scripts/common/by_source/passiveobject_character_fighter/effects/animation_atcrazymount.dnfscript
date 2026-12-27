@@ -1,0 +1,45 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/atcrazymount/atcrazymount.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atcrazymount/atcrazymount.ani"
+    source-sha256 "ca578f4ce77d5d23587141094bd50311db9eabb0ad45df3ea2a3042e64150273"
+    frame 0 {
+        time 300ms
+        hitbox -60 -15 0 120 30 35
+        hitbox -40 -25 0 80 50 35
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atcrazymount/crazymountdown.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atcrazymount/crazymountdown.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atcrazymount/crazymountdown.ani"
+    source-sha256 "b3044b5bf3fe36c4e441f24e2a02f1c2cf1fa733820b4eb48c3a056f6077a1a5"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/mountDown.img" 0
+        offset -111px -41px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/mountDown.img" 1
+        offset -111px -41px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/mountDown.img" 2
+        offset -111px -41px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}

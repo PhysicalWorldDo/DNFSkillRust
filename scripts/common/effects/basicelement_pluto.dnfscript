@@ -1,0 +1,332 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/catreturn_base.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/catreturn_base.ani"
+    source-sha256 "d7ac6f737a6957c0b3248f02180d1f4833ecaadddac21d0823039d5197862374"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Return.img" 0
+        offset -132px -17px
+        scale 0.625 0.625
+        hitbox -68 -17 -30 84 28 41
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/catreturn_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/catreturn_dodge.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/catreturn_dodge.ani"
+    source-sha256 "5f6e2f73c0c02c0850aa6328ca8ceba8a7a37c18f30d69fd1e29c768dcce5c92"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Return.img" 1
+        offset -115px -21px
+        scale 0.75 0.75
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/catturn_base.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/catturn_base.ani"
+    source-sha256 "947609464b6d2807a13f795f94d6ac4f95a3d07863334ffa43611f5974dbe372"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 0
+        offset -65px -132px
+        scale 0.625 0.625
+        hitbox 37 -14 -2 64 29 62
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 1
+        offset -71px -132px
+        scale 0.625 0.625
+        hitbox 59 -14 -3 59 29 56
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 2
+        offset -71px -132px
+        scale 0.625 0.625
+        hitbox 59 -14 -3 59 29 56
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 3
+        offset -65px -132px
+        scale 0.625 0.625
+        hitbox 37 -14 -3 64 29 62
+        event "offset" "PlutoResetHit" 34 0 -24
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/catturn_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/catturn_dust.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/catturn_dodge.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/catturn_dodge.ani"
+    source-sha256 "ee20e448991f04c7a5e90a6a0dba52cd02b3b72f71eecd9e60e12a0b65419bde"
+    frame 0 {
+        time 50ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 8
+        offset -65px -132px
+        scale 0.625 0.625
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 9
+        offset -71px -132px
+        scale 0.625 0.625
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 10
+        offset -71px -132px
+        scale 0.625 0.625
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 11
+        offset -66px -132px
+        scale 0.625 0.625
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/catturn_dust.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/catturn_dust.ani"
+    source-sha256 "89b25d2af40b67c547002031a86638e5593a683f08914c53c691a837126d2a73"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 4
+        offset -71px -137px
+        scale 0.75 0.75
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 5
+        offset -71px -137px
+        scale 0.75 0.75
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 6
+        offset -71px -137px
+        scale 0.75 0.75
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Turn.img" 7
+        offset -71px -137px
+        scale 0.75 0.75
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/movego_base.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/movego_base.ani"
+    source-sha256 "cb791cda845c17a67c6cd62776600eef92003b3be3c782dc7d5e185e63b5b80a"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 0
+        offset -128px -28px
+        scale 0.625 0.83
+        hitbox -61 -14 -20 110 29 38
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 0
+        offset -128px -28px
+        scale 0.625 0.83
+        hitbox -61 -14 -20 110 29 38
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 0
+        offset -128px -28px
+        scale 0.625 0.83
+        hitbox -61 -14 -20 110 29 38
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 0
+        offset -128px -28px
+        scale 0.625 0.83
+        hitbox -61 -14 -20 110 29 38
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/movego_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/movego_dodge.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/movego_dodge.ani"
+    source-sha256 "6239e784a1cd9264a565d9b3ef84081f5d01c266df010d3f363944220dc2b79a"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 4
+        offset -128px -28px
+        scale 0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 5
+        offset -128px -28px
+        scale 0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 6
+        offset -128px -28px
+        scale 0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 7
+        offset -128px -28px
+        scale 0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/movereturn_base.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/movereturn_base.ani"
+    source-sha256 "ea11c18898a64048b8a36d20914c0a30ddf541bd5121448ac41c488f9bb8c34f"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 0
+        offset -113px -29px
+        scale -0.625 0.83
+        hitbox -58 -14 -19 110 29 50
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 1
+        offset -113px -29px
+        scale -0.625 0.83
+        hitbox -58 -14 -19 110 29 50
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 2
+        offset -113px -29px
+        scale -0.625 0.83
+        hitbox -58 -14 -19 110 29 50
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 3
+        offset -113px -29px
+        scale -0.625 0.83
+        hitbox -58 -14 -19 110 29 50
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/movereturn_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/movereturn_dodge.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/movereturn_dodge.ani"
+    source-sha256 "12fb1313fbd3bc3121d0b7c228dd07e03b0a4e5466239abafded93657b5f1f0a"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 4
+        offset -113px -29px
+        scale -0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 5
+        offset -113px -29px
+        scale -0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 6
+        offset -113px -29px
+        scale -0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Move.img" 7
+        offset -113px -29px
+        scale -0.625 0.83
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/shoot_base.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/shoot_base.ani"
+    source-sha256 "48d48bfc6c1ff9dc5b1ab276d57092c8204d108fd0e1260e750d26e7b8806981"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Shoot.img" 0
+        offset -303px -56px
+        scale 0.7 0.7
+        hitbox -37 -14 -32 71 29 64
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/basicelement/pluto/shoot_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/mage/animation/basicelement/pluto/shoot_dodge.ani" schema 1 {
+    source "passiveobject/character/mage/animation/basicelement/pluto/shoot_dodge.ani"
+    source-sha256 "6f5e117e907df35534a1c0f4e1c1c7b291ed0b9ab8207a9a1c275c8f72ab2068"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/BasicElement/Pluto/Cat_Shoot.img" 1
+        offset -303px -56px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

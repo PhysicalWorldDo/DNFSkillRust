@@ -1,0 +1,272 @@
+namespace extension
+
+motion "character/archer/animation/israfilcasting_body.ani" schema 1 {
+    source "character/archer/animation/israfilcasting_body.ani"
+    source-sha256 "015491e99427054277d31ff7a4ebd5d43075ecab4f3c007a28a06ace59ad0827"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 130
+        offset -234px -320px
+        event "play sound" "CHIMERA_F_ISRAFIL_READY"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 132
+        offset -234px -320px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -234px -320px
+        event "play sound" "RG_CHIMERA_F_VO_ISRAFIL_01"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -234px -320px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -234px -320px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 134
+        offset -234px -320px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 135
+        offset -234px -320px
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -234px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfilcasting_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfilcasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/israfilcubecontrolfront_body.ani" schema 1 {
+    source "character/archer/animation/israfilcubecontrolfront_body.ani"
+    source-sha256 "a866df5f31cf1f1ecebd10537920204291048d0ca6ad546337babe46325fd7d1"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 226
+        offset -248px -320px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 226
+        offset -248px -320px
+        event "offset" "CreateCubeControlBG" 0 0 0
+        event "play sound" "CHIMERA_F_ISRAFIL_CAST_ST"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 226
+        offset -248px -320px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -246px -298px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -246px -298px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -246px -298px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 134
+        offset -234px -320px
+    }
+    frame 7 {
+        time 400ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 135
+        offset -234px -320px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 133
+        offset -234px -320px
+        event "offset" "SuckTarget" 0 0 0
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 187
+        offset -245px -320px
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 188
+        offset -245px -320px
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 142
+        offset -248px -320px
+    }
+    frame 12 {
+        time 700ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 143
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfilcubecontrolfront_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/archer/animation/israfildashattack_body.ani" schema 1 {
+    source "character/archer/animation/israfildashattack_body.ani"
+    source-sha256 "5032df4980decc2cf8d6d745b55f4c7006f2de2ef600485894f77041d04cef82"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -242px -320px
+        hitbox -34 -50 8 156 100 75
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -242px -320px
+        hitbox -34 -50 8 156 100 75
+        event "offset" "StartDash" 0 0 0
+        event "play sound" "CHIMERA_F_ISRAFIL_DASH"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -242px -320px
+        hitbox -34 -50 8 156 100 75
+        event "camera" "Israfil"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 224
+        offset -248px -320px
+        hitbox -34 -50 8 156 100 75
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 225
+        offset -248px -320px
+        hitbox -34 -50 8 156 100 75
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 225
+        offset -248px -320px
+        hitbox -34 -50 8 156 100 75
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 226
+        offset -248px -320px
+        hitbox -34 -50 8 156 100 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfildashattack_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfildashattack_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfildashattack_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/israfil/israfildashattack_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/israfilfinish_body.ani" schema 1 {
+    source "character/archer/animation/israfilfinish_body.ani"
+    source-sha256 "cc42fc0d609de68432e3f905edce96b9b974d24df40bef72c36607fcd19679bf"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 249
+        offset -248px -320px
+        event "offset" "CreateAttackBox" 0 0 0
+        event "play sound" "RG_CHIMERA_F_VO_ISRAFIL_02"
+        event "skill cutscene" 1
+    }
+    frame 1 {
+        time 950ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 245
+        offset -248px -320px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "offset" "CreateFinishBack" 0 0 0
+        event "play sound" "CHIMERA_F_ISRAFIL_EXP_ST"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 245
+        offset -248px -320px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "offset" "CreateFinishFrontB" 0 0 0
+        event "play sound" "CHIMERA_F_ISRAFIL_WING_DISAPPEAR"
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 245
+        offset -248px -320px
+        event "offset" "ReleaseTarget" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 246
+        offset -248px -320px
+    }
+    frame 5 {
+        time 500ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 247
+        offset -248px -320px
+    }
+}

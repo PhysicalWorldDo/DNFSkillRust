@@ -1,0 +1,189 @@
+namespace extension
+
+motion "passiveobject/character/knight/animation/dragonbreath/dragonbreath_astrac.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonbreath/dragonbreath_astrac.ani"
+    source-sha256 "b16d319b11bc6e8671f0f9f3e5635dcb34ab9a488279fca70a4cafcfe43e7660"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 31
+        offset -197px -237px
+        event "play sound" "SUMMON_ASTR_SCREAM"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 32
+        offset -197px -237px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 33
+        offset -197px -237px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 34
+        offset -197px -237px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 35
+        offset -204px -238px
+        event "play sound" "FIRE_BREATH"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 36
+        offset -206px -238px
+        event "offset" "createFireBreath" 15 1 26
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 37
+        offset -208px -237px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 38
+        offset -209px -235px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 39
+        offset -208px -235px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Knight/Effect/Astra/Astra_child.img" 40
+        offset -206px -236px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff01.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff01.ani"
+    source-sha256 "d25236af66c51d459efdc678cb115a5c4a747af3532308db37feee7ba38c2a4a"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 0
+        offset -61px -104px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 0
+        offset -61px -104px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 1
+        offset -61px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 2
+        offset -61px -107px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 3
+        offset -55px -108px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 4
+        offset -56px -108px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 5
+        offset -58px -107px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G02.img" 6
+        offset -60px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff02.ani" schema 1 {
+    source "passiveobject/character/knight/animation/dragonbreath/dragonbreath_eff02.ani"
+    source-sha256 "18fad7aa311d8592c4b1e04693fc064df668c29f16ed28eefb27b789887917d5"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 0
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 1
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 2
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 3
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 4
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 5
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 6
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Effect/DragonBreath/FireBreath_G01.img" 7
+        offset -62px -105px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 80ms
+    }
+}

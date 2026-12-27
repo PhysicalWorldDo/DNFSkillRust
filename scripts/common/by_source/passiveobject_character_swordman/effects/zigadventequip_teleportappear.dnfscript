@@ -1,0 +1,138 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_back_dodge.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_back_dodge.ani"
+    source-sha256 "631f96fe550ec134a903a6e263ef2e5f00f77b4ecb3640b2a565ed907bbe2973"
+    frame 0 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_body.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_body.ani"
+    source-sha256 "8c7ef72fa5d31e04d07919a630bc114642a911aa044bae8137cdf32a58ee07af"
+    frame 0 {
+        time 60ms
+        event "play sound" "ZIEG_CUTTER_IN"
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 3 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 0
+        offset -290px -447px
+    }
+    frame 4 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 0
+        offset -290px -447px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_back_dodge.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_effect.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_dodge.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_dodge.ani"
+    source-sha256 "919b01669e8a563f95106ecb1c4d03107357ed72567697c6b03957a7615c1f3d"
+    frame 0 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 0
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_effect.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/teleportappear/teleport_appear_effect.ani"
+    source-sha256 "39b53a0d07353bd578ce55e2c111443cb6674d6f247d6848fddf1e0fa2412ba0"
+    frame 0 {
+        time 60ms
+        image "Monster/Zig/zig_teleport.img" 2
+        offset -293px -453px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/Zig/zig_teleport.img" 0
+        offset -293px -453px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/Zig/zig_teleport.img" 0
+        offset -293px -453px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Monster/Zig/zig_teleport.img" 0
+        offset -293px -453px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Monster/Zig/zig_teleport.img" 0
+        offset -293px -453px
+        alpha 0.047058823529411764
+        event "rgba" 255 255 255 12
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

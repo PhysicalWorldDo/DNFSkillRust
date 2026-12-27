@@ -1,0 +1,104 @@
+namespace extension
+
+motion "character/gunblader/animation/doublebarrela_body.ani" schema 1 {
+    source "character/gunblader/animation/doublebarrela_body.ani"
+    source-sha256 "48af7bb5674cdd806989ca1ee2d085df60822566311fc3db3c2061320c4b4491"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 151
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+        event "play sound" "DOUBLE_BARREL_SHOT_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 152
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+    }
+    frame 2 {
+        time 20ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 152
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 153
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+        event "shake" {
+            field "time" 100
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "CreateShotgunA" 80 0 62
+        event "offset" "CreateGrowEffectA" 0 0 0
+        event "play sound" "R_GB_DOUBLE_BARREL"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+    }
+    frame 6 {
+        time 20ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 152
+        offset -221px -310px
+        damagebox -25 -5 -12 58 10 78
+    }
+}
+
+motion "character/gunblader/animation/doublebarrelb_body.ani" schema 1 {
+    source "character/gunblader/animation/doublebarrelb_body.ani"
+    source-sha256 "740012c131d62e56e45802d99260b1c78fcf7748d5cfa9546201c36c5b2c2bf2"
+    frame 0 {
+        time 20ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 152
+        offset -221px -310px
+        damagebox -26 -5 -13 62 10 83
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 153
+        offset -221px -310px
+        damagebox -26 -5 -13 62 10 83
+        event "play sound" "DOUBLE_BARREL_SHOT_02"
+        event "shake" {
+            field "time" 100
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "CreateShotgunB" 80 0 62
+        event "offset" "CreateGrowEffectB" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        damagebox -26 -5 -13 62 10 83
+        event "offset" "CancelByRollingMove" 0 0 0
+        event "offset" "CancelByGetOnFire" 0 0 0
+        event "offset" "EnableBurnToSlash" 0 0 0
+        event "offset" "EnableCancelTheNineBarrel" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        damagebox -26 -5 -13 62 10 83
+    }
+    frame 4 {
+        time 150ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 154
+        offset -221px -310px
+        damagebox -26 -5 -13 62 10 83
+    }
+}

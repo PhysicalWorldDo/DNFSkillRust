@@ -1,0 +1,76 @@
+namespace extension
+
+motion "character/archer/animation/variationoflightcasting_body.ani" schema 1 {
+    source "character/archer/animation/variationoflightcasting_body.ani"
+    source-sha256 "807d75507fbf36f1e27cff8cc2a2ab12e679b436ea0b9c0691e8e0e5ae3ab78e"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 122
+        offset -248px -320px
+        damagebox -8 -5 -3 43 10 76
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VARIATION_OF_LIGHT_CAST"
+        event "play sound" "RG_AR_VARIATION_OF_LIGHT_01"
+        event "offset" "CreateFlash" 46 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 123
+        offset -248px -320px
+        damagebox -5 -5 -3 43 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 124
+        offset -248px -320px
+        damagebox 1 -5 -2 38 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 125
+        offset -248px -320px
+        damagebox -5 -5 -2 33 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 126
+        offset -248px -320px
+        damagebox -27 -5 -3 38 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        damagebox -14 -5 -3 31 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "shoot" 28 0 74
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -14 -5 -3 31 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -14 -5 -3 31 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_AR_VARIATION_OF_LIGHT_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/variationoflight/variationoflightcasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,96 @@
+namespace extension
+
+motion "character/priest/animation/apocalypse_body.ani" schema 1 {
+    source "character/priest/animation/apocalypse_body.ani"
+    source-sha256 "fe35b399c27485a0f83b787a4f554afdabe6c4f7791dde320c883edaaaa485c3"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 144
+        offset -222px -314px
+        event "flash" {
+            field "in time" 360
+            field "stay time" 3320
+            field "out time" 550
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 145
+        offset -222px -314px
+        event "play sound" "PR_APOCAL"
+        event "play sound" "APOCALYPSE_CHARGING"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 145
+        offset -222px -314px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 146
+        offset -222px -314px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 147
+        offset -222px -314px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 149
+        offset -222px -314px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 150
+        offset -222px -314px
+        event "offset" "bottom effect" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 150
+        offset -222px -314px
+        event "offset" "front effect" 0 0 0
+        event "offset" "back effect" 0 0 0
+        event "offset" "shine effect" 0 0 0
+        event "offset" "apply buff" 0 0 0
+        event "offset" "create lightning" 0 0 0
+        event "offset" "create explosion" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/apocalypse/apocalypse_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/priest/effect/animation/apocalypse/apocalypse_02.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/apocalypse/apocalypse_03.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/apocalypse/apocalypse_04.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 0 0
+    }
+}

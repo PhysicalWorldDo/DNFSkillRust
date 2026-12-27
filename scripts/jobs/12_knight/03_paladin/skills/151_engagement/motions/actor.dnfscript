@@ -1,0 +1,160 @@
+namespace extension
+
+motion "character/knight/animation/engagementcharging_body.ani" schema 1 {
+    source "character/knight/animation/engagementcharging_body.ani"
+    source-sha256 "0e74f2af40791724d1e3ceec45c3572450bc24edf29beedff1574d994657a293"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -14 -5 -1 24 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_ENGAGEMENT_01"
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -21 -5 -3 23 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -21 -5 -3 23 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -21 -5 -3 23 10 115
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" 2 0 131
+    }
+}
+
+motion "character/knight/animation/engagementstart1_body.ani" schema 1 {
+    source "character/knight/animation/engagementstart1_body.ani"
+    source-sha256 "fb21a5edd6ac157b2d52b4469fad0c979e9e204486729975d16e8f87eede8419"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -21 -5 -3 23 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -21 -5 3 30 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -8 -5 3 34 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -381px
+        damagebox -10 -5 -4 45 10 65
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 200
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "create attack" 10 0 12
+        event "offset" "create vp attack" 10 0 12
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 400ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/engagementstart2_body.ani" schema 1 {
+    source "character/knight/animation/engagementstart2_body.ani"
+    source-sha256 "3e7e2f81e9294cc8bd6fd61983480c313394078234fa5747dd232b7780e42d0a"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -21 -5 -3 23 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -21 -5 3 30 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -8 -5 3 34 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -381px
+        damagebox -10 -5 -4 45 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_ENGAGEMENT_02"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create attack" 10 0 12
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 400ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -10 -5 -3 45 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}

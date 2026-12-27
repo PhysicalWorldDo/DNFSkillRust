@@ -1,0 +1,4952 @@
+namespace extension
+
+motion "character/thief/animation/chainreaction_attack_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_attack_body.ani"
+    source-sha256 "ec530168d5edad24b50bdedd159cbb7f56c368593e7a75e40d667c02b26f6a68"
+    frame 0 {
+        time 60ms
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        hitbox -57 -25 -17 250 50 168
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -238px -327px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_attack_hit02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_attack_hit01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_attack_effect03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_attack_effect02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_attack_effect01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/thief/animation/chainreaction_backattack_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_backattack_body.ani"
+    source-sha256 "41093d82805414d1dacc62bbeceecf029ce2d713fc49f2337ab4f765e955b86b"
+    frame 0 {
+        time 65ms
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 66
+        offset -238px -327px
+        hitbox -45 -25 7 280 50 204
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_dust02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_dust01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_hit02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_hit01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_shock02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backattack_shock01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/chainreaction_buff_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_buff_body.ani"
+    source-sha256 "7f2ab5c1adc83cbd33637090aaebfc4c96f7c270b18aa0aad59fcafe6edc3b70"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+        event "play sound" "R_TF_CHAINREACT"
+        event "play sound" "CHAINREACTION_BUFF"
+        event "flash" {
+            field "in time" 50
+            field "stay time" 700
+            field "out time" 50
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        event "skill cutscene" 1
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_buff_shadow01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_buff_chain02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_buff_chain01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_buff_dodge01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/chainreaction_fail_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_fail_body.ani"
+    source-sha256 "04d3cbd34a53649792f924476dd52c6d94e238ef4fe41211ba73751bcb16f99e"
+    frame 0 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        damagebox 1 -5 16 50 10 75
+        damagebox -24 -5 -6 25 10 47
+        damagebox 26 -5 -6 25 10 22
+        damagebox 51 -5 41 28 10 25
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 50
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 21 10 29
+        damagebox 3 -5 73 25 10 25
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 75
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 20 10 29
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 75
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 20 10 29
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 75
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 20 10 29
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_fail_effect01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/chainreaction_finish_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_finish_body.ani"
+    source-sha256 "2ebc6a77bfe5ff242b0d9428a14d95c846014a119a8700ae45cc4d2fbe49ffe0"
+    frame 0 {
+        time 100ms
+        event "flash" {
+            field "in time" 50
+            field "stay time" 2700
+            field "out time" 10
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -238px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -195 -15 -50 390 30 272
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -1 0 96
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -214px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -1 0 110
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -204px -323px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 115
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -134px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 119
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -137px -295px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 120
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -393px -305px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 0
+        event "offset" "target" -10 0 118
+    }
+    frame 7 {
+        time 100ms
+        hitbox -204 -14 19 392 25 298
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -9 0 117
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -291px -374px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -20 0 133
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -341px -323px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -25 0 137
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -340px -313px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -27 0 136
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -368px -348px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 1
+        event "offset" "target" -28 0 136
+    }
+    frame 12 {
+        time 100ms
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -13 0 147
+    }
+    frame 13 {
+        time 100ms
+        hitbox -141 -18 8 298 34 313
+        event "offset" "target" -5 0 157
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -443px -349px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 2
+        event "offset" "target" -1 0 159
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -365px -362px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -11 0 162
+    }
+    frame 16 {
+        time 100ms
+        hitbox -375 -15 114 978 30 412
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -11 0 164
+    }
+    frame 17 {
+        time 100ms
+        event "set flag" 3
+        event "offset" "target" -11 0 164
+    }
+    frame 18 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset 88px -752px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 163
+    }
+    frame 19 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -575px 187px
+        scale 1 -1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 163
+    }
+    frame 20 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 116
+        offset 93px -645px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 163
+    }
+    frame 21 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 116
+        offset 92px -548px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 164
+    }
+    frame 22 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -512px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -11 0 150
+    }
+    frame 23 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -505px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 147
+    }
+    frame 24 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -501px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 149
+    }
+    frame 25 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -492px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 147
+    }
+    frame 26 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 118
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 20
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "target" -19 0 170
+    }
+    frame 27 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 119
+        offset 80px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -256 -13 63 489 28 283
+        event "shake" {
+            field "time" 120
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "target" -1 0 172
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 28 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 136 136 136 255
+        event "set flag" 4
+        event "offset" "target" -1 0 190
+    }
+    frame 29 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 170 170 170 255
+        event "offset" "target" 1 0 198
+    }
+    frame 30 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 204 204 204 255
+        event "offset" "target" 1 0 200
+    }
+    frame 31 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 238 238 238 255
+        event "set flag" 5
+        event "offset" "target" 2 0 196
+    }
+    frame 32 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 33 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 34 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 35 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_h.ani"
+        kind none-effect-add
+        layer-id -10060
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_g.ani"
+        kind none-effect-add
+        layer-id -10059
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_g02.ani"
+        kind none-effect-add
+        layer-id -10058
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_f.ani"
+        kind none-effect-add
+        layer-id -10057
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_e.ani"
+        kind none-effect-add
+        layer-id -10056
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_d.ani"
+        kind none-effect-add
+        layer-id -10055
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_c.ani"
+        kind none-effect-add
+        layer-id -10054
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_b.ani"
+        kind none-effect-add
+        layer-id -10053
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finishadd_eff_a.ani"
+        kind none-effect-add
+        layer-id -10052
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke08.ani"
+        kind none-effect-add
+        layer-id -10051
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke08.ani"
+        kind none-effect-add
+        layer-id -10050
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke07.ani"
+        kind none-effect-add
+        layer-id -10049
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke06.ani"
+        kind none-effect-add
+        layer-id -10048
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke05.ani"
+        kind none-effect-add
+        layer-id -10047
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke04.ani"
+        kind none-effect-add
+        layer-id -10046
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke02.ani"
+        kind none-effect-add
+        layer-id -10045
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_smoke03.ani"
+        kind none-effect-add
+        layer-id -10044
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_shock04.ani"
+        kind none-effect-add
+        layer-id -10043
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_shock03.ani"
+        kind none-effect-add
+        layer-id -10042
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_shock02.ani"
+        kind none-effect-add
+        layer-id -10041
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb9.ani"
+        kind none-effect-add
+        layer-id -10040
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb8.ani"
+        kind none-effect-add
+        layer-id -10039
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb7.ani"
+        kind none-effect-add
+        layer-id -10038
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb6.ani"
+        kind none-effect-add
+        layer-id -10037
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb5.ani"
+        kind none-effect-add
+        layer-id -10036
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb4.ani"
+        kind none-effect-add
+        layer-id -10035
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb3.ani"
+        kind none-effect-add
+        layer-id -10034
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb2.ani"
+        kind none-effect-add
+        layer-id -10033
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_windb1.ani"
+        kind none-effect-add
+        layer-id -10032
+    }
+    layer "layer29" {
+        order 29
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_flash02.ani"
+        kind none-effect-add
+        layer-id -10031
+    }
+    layer "layer30" {
+        order 30
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_flash01.ani"
+        kind none-effect-add
+        layer-id -10030
+    }
+    layer "layer31" {
+        order 31
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_dust02.ani"
+        kind none-effect-add
+        layer-id -10029
+    }
+    layer "layer32" {
+        order 32
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_shock.ani"
+        kind none-effect-add
+        layer-id -10028
+    }
+    layer "layer33" {
+        order 33
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_spin_shadow02.ani"
+        kind none-effect-add
+        layer-id -10027
+    }
+    layer "layer34" {
+        order 34
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_spin_shadow01.ani"
+        kind none-effect-add
+        layer-id -10026
+    }
+    layer "layer35" {
+        order 35
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_spin_shadow.ani"
+        kind none-effect-add
+        layer-id -10025
+    }
+    layer "layer36" {
+        order 36
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_bg_dust01.ani"
+        kind none-effect-add
+        layer-id -10024
+    }
+    layer "layer37" {
+        order 37
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_right_down01.ani"
+        kind none-effect-add
+        layer-id -10023
+    }
+    layer "layer38" {
+        order 38
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_left_up01.ani"
+        kind none-effect-add
+        layer-id -10022
+    }
+    layer "layer39" {
+        order 39
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_left_down01.ani"
+        kind none-effect-add
+        layer-id -10021
+    }
+    layer "layer40" {
+        order 40
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_up01.ani"
+        kind none-effect-add
+        layer-id -10020
+    }
+    layer "layer41" {
+        order 41
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_pull01.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer42" {
+        order 42
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_right_up01.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer43" {
+        order 43
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_down01.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer44" {
+        order 44
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_pull.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer45" {
+        order 45
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_up.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer46" {
+        order 46
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_last_down.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer47" {
+        order 47
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_right_up.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer48" {
+        order 48
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_left_down.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer49" {
+        order 49
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_left_up.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer50" {
+        order 50
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_right_down.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer51" {
+        order 51
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire06.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer52" {
+        order 52
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire05.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer53" {
+        order 53
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire04.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer54" {
+        order 54
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire03.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer55" {
+        order 55
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire02.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer56" {
+        order 56
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_fire01.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer57" {
+        order 57
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_frist.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer58" {
+        order 58
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitwave01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer59" {
+        order 59
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_aura01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer60" {
+        order 60
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_dust002.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer61" {
+        order 61
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_dust001.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer62" {
+        order 62
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_spin_glow01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer63" {
+        order 63
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit11.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer64" {
+        order 64
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit10.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer65" {
+        order 65
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer66" {
+        order 66
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer67" {
+        order 67
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit07.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer68" {
+        order 68
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_wave01.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer69" {
+        order 69
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_effect03.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer70" {
+        order 70
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_effect02.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer71" {
+        order 71
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_effect01.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer72" {
+        order 72
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_shadow03.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer73" {
+        order 73
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_shadow02.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer74" {
+        order 74
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_chain_shadow01.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer75" {
+        order 75
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_glow04.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer76" {
+        order 76
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit04.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer77" {
+        order 77
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_glow03.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer78" {
+        order 78
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit03.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer79" {
+        order 79
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_glow02.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer80" {
+        order 80
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit02.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer81" {
+        order 81
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backeffect01.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer82" {
+        order 82
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_backeffect02.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer83" {
+        order 83
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_glow01.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer84" {
+        order 84
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit01.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer85" {
+        order 85
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitdust07.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer86" {
+        order 86
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitdust06.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer87" {
+        order 87
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitdust05.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer88" {
+        order 88
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitdust00.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer89" {
+        order 89
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hitdust01.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer90" {
+        order 90
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_flash01.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer91" {
+        order 91
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom12.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer92" {
+        order 92
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom11.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+    layer "layer93" {
+        order 93
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom10.ani"
+        kind none-effect-add
+        layer-id 10034
+    }
+    layer "layer94" {
+        order 94
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom09.ani"
+        kind none-effect-add
+        layer-id 10035
+    }
+    layer "layer95" {
+        order 95
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom08.ani"
+        kind none-effect-add
+        layer-id 10036
+    }
+    layer "layer96" {
+        order 96
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom07.ani"
+        kind none-effect-add
+        layer-id 10037
+    }
+    layer "layer97" {
+        order 97
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom06.ani"
+        kind none-effect-add
+        layer-id 10038
+    }
+    layer "layer98" {
+        order 98
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom05.ani"
+        kind none-effect-add
+        layer-id 10039
+    }
+    layer "layer99" {
+        order 99
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom04.ani"
+        kind none-effect-add
+        layer-id 10040
+    }
+    layer "layer100" {
+        order 100
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom03.ani"
+        kind none-effect-add
+        layer-id 10041
+    }
+    layer "layer101" {
+        order 101
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom02.ani"
+        kind none-effect-add
+        layer-id 10042
+    }
+    layer "layer102" {
+        order 102
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_boom01.ani"
+        kind none-effect-add
+        layer-id 10043
+    }
+    layer "layer103" {
+        order 103
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_hit_dust01.ani"
+        kind none-effect-add
+        layer-id 10044
+    }
+    layer "layer104" {
+        order 104
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_spark02.ani"
+        kind none-effect-add
+        layer-id 10045
+    }
+    layer "layer105" {
+        order 105
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_spark01.ani"
+        kind none-effect-add
+        layer-id 10046
+    }
+    layer "layer106" {
+        order 106
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_slice04.ani"
+        kind none-effect-add
+        layer-id 10047
+    }
+    layer "layer107" {
+        order 107
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_slice03.ani"
+        kind none-effect-add
+        layer-id 10048
+    }
+    layer "layer108" {
+        order 108
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_slice02.ani"
+        kind none-effect-add
+        layer-id 10049
+    }
+    layer "layer109" {
+        order 109
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_shock02.ani"
+        kind none-effect-add
+        layer-id 10050
+    }
+    layer "layer110" {
+        order 110
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_chain_shock01.ani"
+        kind none-effect-add
+        layer-id 10051
+    }
+    layer "layer111" {
+        order 111
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_dash_dust02.ani"
+        kind none-effect-add
+        layer-id 10052
+    }
+    layer "layer112" {
+        order 112
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_dash_dust01.ani"
+        kind none-effect-add
+        layer-id 10053
+    }
+    layer "layer113" {
+        order 113
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_blade01.ani"
+        kind none-effect-add
+        layer-id 10054
+    }
+    layer "layer114" {
+        order 114
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_blood02.ani"
+        kind none-effect-add
+        layer-id 10055
+    }
+    layer "layer115" {
+        order 115
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_blood01.ani"
+        kind none-effect-add
+        layer-id 10056
+    }
+    layer "layer116" {
+        order 116
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_slice01.ani"
+        kind none-effect-add
+        layer-id 10057
+    }
+    layer "layer117" {
+        order 117
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_finish_center_01.ani"
+        kind none-effect-add
+        layer-id 10058
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_attack_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_attack_body.ani"
+    source-sha256 "a1213d9e2500695d9d81d42395d5ef2dffea4edabdff60a5f4eca75aad2b3ef2"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -283px
+        hitbox -83 -25 -15 192 50 193
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -239px -276px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 58
+        offset -234px -276px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_attack_hit02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_attack_hit01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_attack_hit03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_attack_shock02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_attack_shock01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_backattack_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_backattack_body.ani"
+    source-sha256 "b3bb6daad2d68ffb4655ba3fe6c931b2df91664eff06fc902565e59dd5cfdb0b"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 66
+        offset -238px -327px
+        hitbox -47 -25 -16 233 50 203
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_wave01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_dust01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_hit02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_hit01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_shock01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backattack_shock01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_finish_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_finish_body.ani"
+    source-sha256 "dc9d0050e443b0c739b1d2b82afb0a0857c87b13a512da5970df978da1fb3b78"
+    frame 0 {
+        time 70ms
+        event "flash" {
+            field "in time" 100
+            field "stay time" 700
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -274px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 20
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "target" -68 0 85
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -263px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "target" -64 0 99
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -257px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "set flag" 0
+        event "offset" "target" -61 0 102
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -250px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        event "offset" "target" -125 0 119
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -243px -327px
+        alpha 1
+        event "rgba" 102 102 102 255
+        event "offset" "target" -118 0 119
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -240px -327px
+        alpha 1
+        event "rgba" 136 136 136 255
+        event "offset" "target" -115 0 119
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        event "offset" "target" -113 0 119
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        event "offset" "target" -113 0 119
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_light_b.ani"
+        kind none-effect-add
+        layer-id -10022
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_light_a.ani"
+        kind none-effect-add
+        layer-id -10021
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_h.ani"
+        kind none-effect-add
+        layer-id -10020
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_f.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_e.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_d.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_c.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_b.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finishadd_eff_a.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_smoke07.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_smoke06.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_smoke05.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_smoke02.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_smoke03.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_bg_flash02.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_bg_flash01.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_bg_shock.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitwave01.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_aura04.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_aura03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_aura02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_aura01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_dagger.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_dust002.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_dust001.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hit11.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_effect03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_effect02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_effect01.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer29" {
+        order 29
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_shadow03.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer30" {
+        order 30
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_shadow02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer31" {
+        order 31
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_chain_shadow01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer32" {
+        order 32
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backeffect01.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer33" {
+        order 33
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_backeffect02.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer34" {
+        order 34
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_glow01.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer35" {
+        order 35
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hit01.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer36" {
+        order 36
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitdust07.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer37" {
+        order 37
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitdust06.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer38" {
+        order 38
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitdust05.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer39" {
+        order 39
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitdust00.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer40" {
+        order 40
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hitdust01.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer41" {
+        order 41
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_flash01.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer42" {
+        order 42
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_hit_dust01.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer43" {
+        order 43
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_chain_spark02.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer44" {
+        order 44
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_chain_shock02.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer45" {
+        order 45
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_chain_shock01.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer46" {
+        order 46
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_blade01.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer47" {
+        order 47
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_blood02.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer48" {
+        order 48
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_blood01.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer49" {
+        order 49
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_finish_slice01.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_move.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_move.ani"
+    source-sha256 "4b1803a02aa1d492e6fc59e104adb69cf174d9f05da8cc1348b86ba72caf6947"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -262px -313px
+        rotation -0.785398rad
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -262px -313px
+        rotation -0.785398rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_move_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_move_effect.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_pull_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_pull_body.ani"
+    source-sha256 "fa2247fdcd42aa28176abae153908d7127dc2ee2ced1f04a32a204733622b86a"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -279px
+        damagebox -3 -5 36 50 10 50
+        damagebox -28 -5 13 50 10 23
+        damagebox -3 -5 86 25 10 25
+        damagebox -28 -5 36 25 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 127
+        offset -238px -279px
+        damagebox -48 -5 34 25 10 25
+        damagebox 27 -5 9 25 10 50
+        damagebox -23 -5 -6 50 10 40
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_pull_effect01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_shoot_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_shoot_body.ani"
+    source-sha256 "8d918d068938f2c73b9b60ce8984364d73143aaa9b60d3b750a6d47d0d19ce39"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -238px -285px
+        damagebox -17 -5 34 42 10 50
+        damagebox -42 -5 84 67 10 25
+        damagebox -17 -5 9 25 10 25
+        damagebox -42 -5 -1 25 10 10
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -285px
+        hitbox -1 -27 -17 105 54 108
+        damagebox -3 -5 42 50 10 50
+        damagebox -28 -5 19 50 10 23
+        damagebox -3 -5 92 25 10 25
+        damagebox -28 -5 42 25 10 25
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -285px
+        hitbox 54 -27 -70 90 54 89
+        damagebox -3 -5 42 50 10 50
+        damagebox -28 -5 19 50 10 23
+        damagebox -3 -5 92 25 10 25
+        damagebox -28 -5 42 25 10 25
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -238px -285px
+        hitbox 67 -27 -83 84 54 110
+        damagebox -25 -5 40 49 10 50
+        damagebox -25 -5 8 25 10 32
+        damagebox 0 -5 90 24 10 25
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 58
+        offset -238px -285px
+        hitbox 115 -27 -152 88 54 99
+        damagebox -25 -5 39 49 10 50
+        damagebox -25 -5 8 25 10 31
+        damagebox 0 -5 89 24 10 25
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -285px
+        hitbox 148 -27 -205 100 54 100
+        damagebox -25 -5 39 49 10 50
+        damagebox -25 -5 8 25 10 31
+        damagebox 0 -5 89 24 10 25
+    }
+    frame 6 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -285px
+        hitbox 185 -27 -245 100 54 100
+        damagebox -25 -5 39 49 10 50
+        damagebox -25 -5 8 25 10 31
+        damagebox 0 -5 89 24 10 25
+    }
+    frame 7 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -285px
+        hitbox 239 -27 -294 92 54 100
+        damagebox -25 -5 39 49 10 50
+        damagebox -25 -5 8 25 10 31
+        damagebox 0 -5 89 24 10 25
+    }
+    frame 8 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -238px -285px
+        hitbox 266 -27 -337 100 54 100
+        damagebox -25 -5 39 49 10 50
+        damagebox -25 -5 8 25 10 31
+        damagebox 0 -5 89 24 10 25
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_shoot_chain.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_shoot_effect02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_shoot_effect01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_shoot_dagger.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_snatch.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_snatch.ani"
+    source-sha256 "7d2fbb87de74aa14e2e95cd6e4216bfb46dc236dfe1f875e46cfe08af30775f0"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -238px -307px
+        damagebox -30 -5 54 72 10 50
+        damagebox -5 -5 29 47 10 25
+        damagebox -30 -5 4 25 10 25
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -238px -307px
+        damagebox -26 -5 64 70 10 25
+        damagebox -26 -5 39 50 10 25
+        damagebox -1 -5 0 25 10 39
+        damagebox 24 -5 0 20 10 14
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -238px -324px
+        damagebox -4 -5 49 50 10 50
+        damagebox 46 -5 99 10 10 25
+        damagebox 21 -5 24 25 10 25
+        damagebox -4 -5 -6 25 10 30
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -238px -324px
+        damagebox -2 -5 17 44 10 100
+        damagebox -2 -5 -4 25 10 21
+        event "damage type" "SUPERARMOR"
+        event "set flag" 3
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -324px
+        damagebox -2 -5 17 44 10 100
+        damagebox -2 -5 -4 25 10 21
+        event "damage type" "SUPERARMOR"
+        event "set flag" 4
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_snatch_effect01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/chainreaction_j_superhold_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_j_superhold_body.ani"
+    source-sha256 "23e864a36f846c3c4fdc9231f51353216e8a9ba34badebd4b9cf18429aebaddc"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -286px -268px
+        scale -1 1
+        damagebox 24 -5 23 49 10 50
+        damagebox 48 -5 -9 25 10 32
+        damagebox 24 -5 73 24 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+        damagebox 12 -5 -10 50 10 66
+        damagebox 62 -5 -10 8 10 16
+        damagebox -13 -5 -10 25 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+        damagebox 12 -5 -10 50 10 66
+        damagebox 62 -5 -10 8 10 16
+        damagebox -13 -5 -10 25 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 12 -5 -10 50 10 66
+        damagebox 62 -5 -10 8 10 16
+        damagebox -13 -5 -10 25 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_superhold__shock01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_superhold_dust01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_j_superhold_swing01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/chainreaction_move.ani" schema 1 {
+    source "character/thief/animation/chainreaction_move.ani"
+    source-sha256 "160f71cc28ada30d3f5d83ba1928d4c53798c731d1b138c46b8bdbabcc5ce909"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -262px -313px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -31 -5 1 45 10 74
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -262px -313px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -31 -5 1 45 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_move_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_move_effect.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/chainreaction_pull_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_pull_body.ani"
+    source-sha256 "540cd892ec5f2cb459fe212ac205635451a93c543f12ba41a5721cb58710e5be"
+    frame 0 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+        damagebox 30 -40 17 50 10 50
+        damagebox -20 -40 -6 75 10 23
+        damagebox 5 -40 17 25 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        damagebox -22 -40 23 50 10 50
+        damagebox -22 -40 -6 25 10 29
+        damagebox 28 -40 -6 21 10 29
+        damagebox 3 -40 73 25 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -22 -40 23 50 10 75
+        damagebox -22 -40 -6 25 10 29
+        damagebox 28 -40 -6 20 10 29
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_pull_chain03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_pull_chain01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/chainreaction_shoot_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_shoot_body.ani"
+    source-sha256 "e5389a678beaa4857ba8f1f2e9786c56078e3de4303abe97a2d011c228a6911d"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 50
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 21 10 29
+        damagebox 3 -5 73 25 10 25
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        damagebox -22 -5 23 50 10 75
+        damagebox -22 -5 -6 25 10 29
+        damagebox 28 -5 -6 20 10 29
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        damagebox -22 -5 8 50 10 50
+        damagebox -22 -5 83 50 10 25
+        damagebox -22 -5 -6 25 10 14
+        damagebox 28 -5 -6 21 10 39
+        damagebox 3 -5 58 25 10 25
+    }
+    frame 3 {
+        time 12ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox 25 -27 25 137 54 73
+        damagebox 31 -5 48 70 10 25
+        damagebox 6 -5 23 75 10 25
+        damagebox -19 -5 -2 75 10 25
+        damagebox -19 -5 -6 25 10 4
+    }
+    frame 4 {
+        time 12ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox 62 -27 25 137 54 73
+        damagebox 31 -5 48 70 10 25
+        damagebox 6 -5 23 75 10 25
+        damagebox -19 -5 -2 75 10 25
+        damagebox -19 -5 -6 25 10 4
+    }
+    frame 5 {
+        time 12ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox 128 -27 25 119 54 73
+        damagebox 31 -5 48 70 10 25
+        damagebox 6 -5 23 75 10 25
+        damagebox -19 -5 -2 75 10 25
+        damagebox -19 -5 -6 25 10 4
+    }
+    frame 6 {
+        time 12ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox 153 -27 25 125 54 73
+        damagebox 31 -5 48 70 10 25
+        damagebox 6 -5 23 75 10 25
+        damagebox -19 -5 -2 75 10 25
+        damagebox -19 -5 -6 25 10 4
+    }
+    frame 7 {
+        time 14ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox 195 -27 25 119 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 8 {
+        time 14ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox 260 -27 25 100 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 9 {
+        time 14ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox 247 -27 25 120 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 10 {
+        time 14ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox 285 -27 25 140 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 11 {
+        time 16ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        hitbox 332 -27 25 136 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 12 {
+        time 16ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        hitbox 348 -27 25 140 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 13 {
+        time 16ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        hitbox 374 -27 25 100 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    frame 14 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -272px -317px
+        hitbox 362 -27 15 143 54 73
+        damagebox -4 -5 7 50 10 50
+        damagebox -54 -5 -16 75 10 23
+        damagebox -29 -5 7 25 10 25
+    }
+    frame 15 {
+        time 18ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+        hitbox 446 -27 25 100 54 73
+        damagebox 30 -5 17 50 10 50
+        damagebox -20 -5 -6 75 10 23
+        damagebox 5 -5 17 25 10 25
+    }
+    layer "layer0" {
+        order 0
+        start-frame 15
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_chain03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_chain02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_chain01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_effect02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_effect01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_shoot_dagger.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/chainreaction_snatch_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_snatch_body.ani"
+    source-sha256 "d1c1c40f8d56fd912a4bb1cf74d5bb147df311d4c20487bf8b59dfc37bd82086"
+    frame 0 {
+        time 110ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -22 -40 23 50 10 75
+        damagebox -22 -40 -6 25 10 29
+        damagebox 28 -40 -6 20 10 29
+        event "damage type" "SUPERARMOR"
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -238px -327px
+        scale -1 1
+        damagebox -66 -5 22 50 10 50
+        damagebox -16 -5 -3 50 10 25
+        damagebox -66 -5 -3 25 10 25
+        damagebox 9 -5 -8 25 10 5
+        damagebox -85 -5 22 19 10 25
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 2 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -238px -327px
+        scale -1 1
+        damagebox -67 -5 42 51 10 25
+        damagebox -66 -5 17 50 10 25
+        damagebox -16 -5 -8 50 10 25
+        damagebox -66 -5 -8 25 10 25
+        event "damage type" "SUPERARMOR"
+        event "set flag" 3
+    }
+    frame 3 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+        scale -1 1
+        damagebox -67 -5 43 51 10 25
+        damagebox -66 -5 18 50 10 25
+        damagebox -16 -5 -7 50 10 25
+        damagebox -66 -5 -7 25 10 25
+        damagebox 9 -5 -8 25 10 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 65ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+        scale -1 1
+        damagebox -67 -5 43 51 10 25
+        damagebox -66 -5 18 50 10 25
+        damagebox -16 -5 -7 50 10 25
+        damagebox -66 -5 -7 25 10 25
+        damagebox 9 -5 -8 25 10 1
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_snatch_chain03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_snatch_chain01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_snatch_effect01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/chainreaction_superhold_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_superhold_body.ani"
+    source-sha256 "7a96fc1917c323e17aeb230e030559e7ee39d28fda602d0ec93bb42f71722fef"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -286px -268px
+        scale -1 1
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_superhold__shock01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_superhold_dust01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_superhold_swing01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/chainreaction_teen_finish_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_teen_finish_body.ani"
+    source-sha256 "4166972943b7cb2830325fa82911367738a2e80968c59e459df1f2455768e488"
+    frame 0 {
+        time 100ms
+        event "flash" {
+            field "in time" 50
+            field "stay time" 2700
+            field "out time" 10
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -238px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -195 -15 -50 390 30 272
+        event "skill cutscene" 1
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -1 0 96
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -214px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -1 0 110
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -204px -323px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 115
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -134px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 119
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -137px -295px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 120
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -393px -305px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 0
+        event "offset" "target" -10 0 118
+    }
+    frame 7 {
+        time 100ms
+        hitbox -204 -14 19 392 25 298
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -9 0 117
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -291px -374px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -20 0 133
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -341px -323px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -25 0 137
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 49
+        offset -340px -313px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -27 0 136
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -368px -348px
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 1
+        event "offset" "target" -28 0 136
+    }
+    frame 12 {
+        time 100ms
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -13 0 147
+    }
+    frame 13 {
+        time 100ms
+        hitbox -141 -18 8 298 34 313
+        event "offset" "target" -5 0 157
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -443px -349px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "set flag" 2
+        event "offset" "target" -1 0 159
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 61
+        offset -365px -362px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -11 0 162
+    }
+    frame 16 {
+        time 100ms
+        hitbox -375 -15 114 978 30 412
+        event "shake" {
+            field "time" 70
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "target" -11 0 164
+    }
+    frame 17 {
+        time 100ms
+        event "set flag" 3
+        event "offset" "target" -11 0 164
+    }
+    frame 18 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset 88px -752px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 163
+    }
+    frame 19 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -575px 187px
+        scale 1 -1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 163
+    }
+    frame 20 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 116
+        offset 93px -645px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 163
+    }
+    frame 21 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 116
+        offset 92px -548px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -9 0 164
+    }
+    frame 22 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -512px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -11 0 150
+    }
+    frame 23 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -505px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 147
+    }
+    frame 24 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -501px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -12 0 149
+    }
+    frame 25 {
+        time 140ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset 82px -492px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "offset" "target" -10 0 147
+    }
+    frame 26 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 118
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 68 68 68 255
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 20
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "target" -19 0 170
+    }
+    frame 27 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 119
+        offset 80px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 102 102 102 255
+        hitbox -256 -13 63 489 28 283
+        event "shake" {
+            field "time" 120
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "target" -1 0 172
+    }
+    frame 28 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 136 136 136 255
+        event "set flag" 4
+        event "offset" "target" -1 0 190
+    }
+    frame 29 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 170 170 170 255
+        event "offset" "target" 1 0 198
+    }
+    frame 30 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 204 204 204 255
+        event "offset" "target" 1 0 200
+    }
+    frame 31 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        alpha 1
+        event "rgba" 238 238 238 255
+        event "set flag" 5
+        event "offset" "target" 2 0 196
+    }
+    frame 32 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 33 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 34 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    frame 35 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset 79px -327px
+        scale -1 1
+        event "offset" "target" 2 0 196
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_cr_blow01.ani"
+        kind none-effect-add
+        layer-id -10062
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_ready_ex4_5.ani"
+        kind none-effect-add
+        layer-id -10061
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_ready_ex4_4.ani"
+        kind none-effect-add
+        layer-id -10060
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_ready_ex4_3.ani"
+        kind none-effect-add
+        layer-id -10059
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_ready_ex4_2.ani"
+        kind none-effect-add
+        layer-id -10058
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_ready_ex4_1.ani"
+        kind none-effect-add
+        layer-id -10057
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_hit01.ani"
+        kind none-effect-add
+        layer-id -10056
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_fog_03.ani"
+        kind none-effect-add
+        layer-id -10055
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finishadd_eff_h.ani"
+        kind none-effect-add
+        layer-id -10054
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finishadd_eff_g.ani"
+        kind none-effect-add
+        layer-id -10053
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finishadd_eff_g02.ani"
+        kind none-effect-add
+        layer-id -10052
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke08.ani"
+        kind none-effect-add
+        layer-id -10051
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke08.ani"
+        kind none-effect-add
+        layer-id -10050
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke07.ani"
+        kind none-effect-add
+        layer-id -10049
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke06.ani"
+        kind none-effect-add
+        layer-id -10048
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke05.ani"
+        kind none-effect-add
+        layer-id -10047
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke04.ani"
+        kind none-effect-add
+        layer-id -10046
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke02.ani"
+        kind none-effect-add
+        layer-id -10045
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_smoke03.ani"
+        kind none-effect-add
+        layer-id -10044
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_shock04.ani"
+        kind none-effect-add
+        layer-id -10043
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_shock03.ani"
+        kind none-effect-add
+        layer-id -10042
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_shock02.ani"
+        kind none-effect-add
+        layer-id -10041
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb9.ani"
+        kind none-effect-add
+        layer-id -10040
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb8.ani"
+        kind none-effect-add
+        layer-id -10039
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb7.ani"
+        kind none-effect-add
+        layer-id -10038
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb6.ani"
+        kind none-effect-add
+        layer-id -10037
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb5.ani"
+        kind none-effect-add
+        layer-id -10036
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb4.ani"
+        kind none-effect-add
+        layer-id -10035
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb3.ani"
+        kind none-effect-add
+        layer-id -10034
+    }
+    layer "layer29" {
+        order 29
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb2.ani"
+        kind none-effect-add
+        layer-id -10033
+    }
+    layer "layer30" {
+        order 30
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_windb1.ani"
+        kind none-effect-add
+        layer-id -10032
+    }
+    layer "layer31" {
+        order 31
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_flash02.ani"
+        kind none-effect-add
+        layer-id -10031
+    }
+    layer "layer32" {
+        order 32
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_flash01.ani"
+        kind none-effect-add
+        layer-id -10030
+    }
+    layer "layer33" {
+        order 33
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_dust02.ani"
+        kind none-effect-add
+        layer-id -10029
+    }
+    layer "layer34" {
+        order 34
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_shock.ani"
+        kind none-effect-add
+        layer-id -10028
+    }
+    layer "layer35" {
+        order 35
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_spin_shadow02.ani"
+        kind none-effect-add
+        layer-id -10027
+    }
+    layer "layer36" {
+        order 36
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_spin_shadow01.ani"
+        kind none-effect-add
+        layer-id -10026
+    }
+    layer "layer37" {
+        order 37
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_spin_shadow.ani"
+        kind none-effect-add
+        layer-id -10025
+    }
+    layer "layer38" {
+        order 38
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_bg_dust01.ani"
+        kind none-effect-add
+        layer-id -10024
+    }
+    layer "layer39" {
+        order 39
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_right_down01.ani"
+        kind none-effect-add
+        layer-id -10023
+    }
+    layer "layer40" {
+        order 40
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_left_up01.ani"
+        kind none-effect-add
+        layer-id -10022
+    }
+    layer "layer41" {
+        order 41
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_left_down01.ani"
+        kind none-effect-add
+        layer-id -10021
+    }
+    layer "layer42" {
+        order 42
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_up01.ani"
+        kind none-effect-add
+        layer-id -10020
+    }
+    layer "layer43" {
+        order 43
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_pull01.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer44" {
+        order 44
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_right_up01.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer45" {
+        order 45
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_down01.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer46" {
+        order 46
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_pull.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer47" {
+        order 47
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_up.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer48" {
+        order 48
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_last_down.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer49" {
+        order 49
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_right_up.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer50" {
+        order 50
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_left_down.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer51" {
+        order 51
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_left_up.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer52" {
+        order 52
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_right_down.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer53" {
+        order 53
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire06.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer54" {
+        order 54
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire05.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer55" {
+        order 55
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire04.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer56" {
+        order 56
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire03.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer57" {
+        order 57
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire02.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer58" {
+        order 58
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_fire01.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer59" {
+        order 59
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_frist.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer60" {
+        order 60
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitwave01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer61" {
+        order 61
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_aura01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer62" {
+        order 62
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_dust002.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer63" {
+        order 63
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_dust001.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer64" {
+        order 64
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_spin_glow01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer65" {
+        order 65
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit11.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer66" {
+        order 66
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit10.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer67" {
+        order 67
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer68" {
+        order 68
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer69" {
+        order 69
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit07.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer70" {
+        order 70
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_wave01.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer71" {
+        order 71
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_effect03.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer72" {
+        order 72
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_effect02.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer73" {
+        order 73
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_effect01.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer74" {
+        order 74
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_shadow03.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer75" {
+        order 75
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_shadow02.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer76" {
+        order 76
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_chain_shadow01.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer77" {
+        order 77
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_glow04.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer78" {
+        order 78
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit04.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer79" {
+        order 79
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_glow03.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer80" {
+        order 80
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit03.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer81" {
+        order 81
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_glow02.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer82" {
+        order 82
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit02.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer83" {
+        order 83
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_glow01.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer84" {
+        order 84
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit01.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer85" {
+        order 85
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitdust07.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer86" {
+        order 86
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitdust06.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+    layer "layer87" {
+        order 87
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitdust05.ani"
+        kind none-effect-add
+        layer-id 10026
+    }
+    layer "layer88" {
+        order 88
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitdust00.ani"
+        kind none-effect-add
+        layer-id 10027
+    }
+    layer "layer89" {
+        order 89
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hitdust01.ani"
+        kind none-effect-add
+        layer-id 10028
+    }
+    layer "layer90" {
+        order 90
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_flash01.ani"
+        kind none-effect-add
+        layer-id 10029
+    }
+    layer "layer91" {
+        order 91
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom12.ani"
+        kind none-effect-add
+        layer-id 10030
+    }
+    layer "layer92" {
+        order 92
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom11.ani"
+        kind none-effect-add
+        layer-id 10031
+    }
+    layer "layer93" {
+        order 93
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom10.ani"
+        kind none-effect-add
+        layer-id 10032
+    }
+    layer "layer94" {
+        order 94
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom09.ani"
+        kind none-effect-add
+        layer-id 10033
+    }
+    layer "layer95" {
+        order 95
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom08.ani"
+        kind none-effect-add
+        layer-id 10034
+    }
+    layer "layer96" {
+        order 96
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom07.ani"
+        kind none-effect-add
+        layer-id 10035
+    }
+    layer "layer97" {
+        order 97
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom06.ani"
+        kind none-effect-add
+        layer-id 10036
+    }
+    layer "layer98" {
+        order 98
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom05.ani"
+        kind none-effect-add
+        layer-id 10037
+    }
+    layer "layer99" {
+        order 99
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom04.ani"
+        kind none-effect-add
+        layer-id 10038
+    }
+    layer "layer100" {
+        order 100
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom03.ani"
+        kind none-effect-add
+        layer-id 10039
+    }
+    layer "layer101" {
+        order 101
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom02.ani"
+        kind none-effect-add
+        layer-id 10040
+    }
+    layer "layer102" {
+        order 102
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_boom01.ani"
+        kind none-effect-add
+        layer-id 10041
+    }
+    layer "layer103" {
+        order 103
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_hit_dust01.ani"
+        kind none-effect-add
+        layer-id 10042
+    }
+    layer "layer104" {
+        order 104
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_spark02.ani"
+        kind none-effect-add
+        layer-id 10043
+    }
+    layer "layer105" {
+        order 105
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_spark01.ani"
+        kind none-effect-add
+        layer-id 10044
+    }
+    layer "layer106" {
+        order 106
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_slice04.ani"
+        kind none-effect-add
+        layer-id 10045
+    }
+    layer "layer107" {
+        order 107
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_slice03.ani"
+        kind none-effect-add
+        layer-id 10046
+    }
+    layer "layer108" {
+        order 108
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_slice02.ani"
+        kind none-effect-add
+        layer-id 10047
+    }
+    layer "layer109" {
+        order 109
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_shock02.ani"
+        kind none-effect-add
+        layer-id 10048
+    }
+    layer "layer110" {
+        order 110
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_chain_shock01.ani"
+        kind none-effect-add
+        layer-id 10049
+    }
+    layer "layer111" {
+        order 111
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_dash_dust02.ani"
+        kind none-effect-add
+        layer-id 10050
+    }
+    layer "layer112" {
+        order 112
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_dash_dust01.ani"
+        kind none-effect-add
+        layer-id 10051
+    }
+    layer "layer113" {
+        order 113
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_blade01.ani"
+        kind none-effect-add
+        layer-id 10052
+    }
+    layer "layer114" {
+        order 114
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_slice01.ani"
+        kind none-effect-add
+        layer-id 10053
+    }
+    layer "layer115" {
+        order 115
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_finish_center_01.ani"
+        kind none-effect-add
+        layer-id 10054
+    }
+}
+
+motion "character/thief/animation/chainreaction_teen_j_finish_body.ani" schema 1 {
+    source "character/thief/animation/chainreaction_teen_j_finish_body.ani"
+    source-sha256 "9c3df321fed97ff6b7da159bc4de52d8736540f42736ed7da153c27e2100526c"
+    frame 0 {
+        time 70ms
+        event "flash" {
+            field "in time" 100
+            field "stay time" 700
+            field "out time" 300
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -274px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 20
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "target" -68 0 85
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -263px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "target" -64 0 99
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -257px -327px
+        alpha 1
+        event "rgba" 68 68 68 255
+        hitbox -262 -80 -61 390 160 272
+        event "set flag" 0
+        event "offset" "target" -61 0 102
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -250px -327px
+        alpha 1
+        event "rgba" 85 85 85 255
+        event "offset" "target" -125 0 119
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -243px -327px
+        alpha 1
+        event "rgba" 102 102 102 255
+        event "offset" "target" -118 0 119
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -240px -327px
+        alpha 1
+        event "rgba" 136 136 136 255
+        event "offset" "target" -115 0 119
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        event "offset" "target" -113 0 119
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        event "offset" "target" -113 0 119
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_cr_blow01.ani"
+        kind none-effect-add
+        layer-id -10023
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_fog_03.ani"
+        kind none-effect-add
+        layer-id -10022
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_ready_ex4_4.ani"
+        kind none-effect-add
+        layer-id -10021
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_ready_ex4_3.ani"
+        kind none-effect-add
+        layer-id -10020
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_ready_ex4_2.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_ready_ex4_1.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_ready_ex4_5.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_hit01.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finishadd_light_a.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finishadd_eff_h.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_smoke07.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_smoke06.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_smoke05.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_smoke02.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_smoke03.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_bg_flash02.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_bg_flash01.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_bg_shock.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_hitwave01.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_aura04.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_aura03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_aura02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_aura01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_chain_dagger.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_chain_dust002.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_chain_dust001.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_hit11.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_glow01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_hit01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer29" {
+        order 29
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_hitdust01.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer30" {
+        order 30
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_flash01.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer31" {
+        order 31
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_hit_dust01.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer32" {
+        order 32
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_chain_spark02.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer33" {
+        order 33
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_chain_shock02.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer34" {
+        order 34
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_chain_shock01.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer35" {
+        order 35
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_blade01.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer36" {
+        order 36
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/chainreaction_teen_j_finish_slice01.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+}
+
+motion "character/thief/animation/chainreactionbindbodya_02.ani" schema 1 {
+    source "character/thief/animation/chainreactionbindbodya_02.ani"
+    source-sha256 "28ece1abf25d6e2e73031b0528f03da131e89f27bb68fbe53a6bc77a70c5bc89"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+        event "damage type" "NORMAL"
+        event "play sound" "CHAINREACTION_4ATK"
+        event "operation" 1
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        alpha 1
+        event "rgba" 93 93 93 255
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "damage type" "NORMAL"
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -101px -316px
+        scale -1 1
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -105px -301px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -105px -301px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -105px -301px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -418px -325px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -382px -317px
+        alpha 0
+        event "rgba" 85 67 67 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -382px -317px
+        alpha 0
+        event "rgba" 85 67 67 0
+        event "damage type" "NORMAL"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -126px -320px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -111px -319px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 16 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -110px -319px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 17 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -110px -319px
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 18 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -110px -319px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+    frame 19 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -430px -355px
+        scale -1 1
+        alpha 0
+        event "rgba" 0 0 0 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 20 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -431px -355px
+        scale -1 1
+        alpha 0
+        event "rgba" 86 59 59 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 21 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -431px -355px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 22 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -431px -355px
+        scale -1 1
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+    frame 23 {
+        time 20ms
+    }
+    frame 24 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -288px -314px
+        scale -1 1
+        alpha 0.2980392156862745
+        event "rgba" 66 47 47 76
+        event "damage type" "NORMAL"
+    }
+    frame 25 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -271px -326px
+        scale -1 1
+        alpha 1
+        event "rgba" 66 47 47 255
+        event "damage type" "NORMAL"
+    }
+    frame 26 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -271px -326px
+        scale -1 1
+        alpha 0.4
+        event "rgba" 66 47 47 102
+        event "damage type" "NORMAL"
+    }
+    frame 27 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -454px -304px
+        scale -1 1
+        alpha 0
+        event "rgba" 177 160 160 0
+        event "damage type" "NORMAL"
+    }
+    frame 28 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        alpha 0.2980392156862745
+        event "rgba" 0 0 0 76
+        event "damage type" "NORMAL"
+    }
+    frame 29 {
+        time 290ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 30 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -238px -327px
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 178
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "create botom effect" 0 0 0
+    }
+    frame 31 {
+        time 400ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -238px -327px
+        event "damage type" "NORMAL"
+        event "play sound" "CHAINREACTION_4ATK_DISAPPEAR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/chainreaction/bind/chainreactionbindbodya_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

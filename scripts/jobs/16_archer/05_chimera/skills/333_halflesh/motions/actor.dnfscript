@@ -1,0 +1,740 @@
+namespace extension
+
+motion "character/archer/animation/halfleshdash_body.ani" schema 1 {
+    source "character/archer/animation/halfleshdash_body.ani"
+    source-sha256 "b22051230c31d24f3519cd63056d7e256a8c8bfbdc4faf14125652b4d40fbe87"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 127
+        offset -248px -320px
+        damagebox -17 -5 20 40 10 60
+        damagebox -37 -5 -3 20 10 23
+        damagebox 23 -5 -3 12 10 23
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CHIMERA_F_HALFLESH_DASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 220
+        offset -251px -320px
+        damagebox -14 -5 -2 38 10 60
+        damagebox -34 -5 58 58 10 20
+        damagebox -34 -5 -3 20 10 21
+        event "damage type" "SUPERARMOR"
+        event "offset" "PlayVoice" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 220
+        offset -251px -320px
+        damagebox -14 -5 -2 38 10 60
+        damagebox -34 -5 58 58 10 20
+        damagebox -34 -5 -3 20 10 21
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 220
+        offset -251px -320px
+        damagebox -14 -5 -2 38 10 60
+        damagebox -34 -5 58 58 10 20
+        damagebox -34 -5 -3 20 10 21
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 221
+        offset -248px -313px
+        hitbox -10 -25 0 138 50 60
+        damagebox -7 -5 6 32 10 60
+        damagebox -47 -5 -3 20 10 9
+        damagebox -47 -5 6 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartDash" 0 0 0
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 222
+        offset -236px -308px
+        hitbox -10 -25 0 138 50 60
+        damagebox 0 -5 37 63 10 20
+        damagebox -20 -5 17 60 10 20
+        damagebox -40 -5 0 40 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 450ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -236px -308px
+        hitbox -10 -25 0 138 50 60
+        damagebox 0 -5 37 63 10 20
+        damagebox -20 -5 17 60 10 20
+        damagebox -40 -5 0 40 10 17
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 4
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdash_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/halfleshdashhit_body.ani" schema 1 {
+    source "character/archer/animation/halfleshdashhit_body.ani"
+    source-sha256 "bd50fe651956a9fb3fd6cff0ad07b240b8ae532fdcd1e32ad1aa59f5d159196e"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -236px -308px
+        hitbox -10 -15 23 138 30 60
+        event "play sound" "CHIMERA_F_HALFLESH_STAB_01"
+        event "shake" {
+            field "time" 250
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -237px -308px
+        hitbox -10 -15 23 138 30 60
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 223
+        offset -236px -308px
+        hitbox -10 -15 23 138 30 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdashhit_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdashhit_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdashhit_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/halfleshdashhit_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/halfleshfinish_body.ani" schema 1 {
+    source "character/archer/animation/halfleshfinish_body.ani"
+    source-sha256 "94fd028c01f91d32fe8d015eaba5566ee8ffd59afd7246478d628bcebf903c71"
+    frame 0 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 75
+        offset -258px -320px
+        event "play sound" "CHIMERA_F_HALFLESH_STAB_04"
+        event "offset" "FinishSlash" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 70
+        offset -239px -320px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 70
+        offset -239px -320px
+        rotation 0.05235987rad
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 71
+        offset -239px -320px
+        rotation 0.08726644rad
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 72
+        offset -239px -320px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 73
+        offset -258px -320px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 74
+        offset -258px -320px
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 76
+        offset -258px -320px
+        hitbox -50 -38 1 292 73 100
+        event "play sound" "CHIMERA_F_HALFLESH_DISAPPEAR"
+        event "shake" {
+            field "time" 200
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "ReleaseHold" 0 0 0
+        event "offset" "DestroySwordEffect" 0 0 0
+        event "offset" "CreateFinishDust" 0 0 0
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 77
+        offset -258px -320px
+        hitbox -50 -38 1 292 73 100
+    }
+    frame 9 {
+        time 300ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -258px -320px
+        hitbox -50 -38 1 292 73 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshfinish_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshfinish_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshfinish_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshfinish_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/halfleshgrabcannon_body.ani" schema 1 {
+    source "character/archer/animation/halfleshgrabcannon_body.ani"
+    source-sha256 "00ed35c840a4043279c2f9f12f716ceff40b32d166bd8b01a5a6f1e56971a8f3"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -248px -320px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 98
+        offset -248px -320px
+        event "offset" "GrabCannonJumpStart" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 99
+        offset -248px -320px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 101
+        offset -248px -320px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -248px -320px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 105
+        offset -248px -320px
+        event "play sound" "CHIMERA_F_HALFLESH_STAB_05"
+        event "offset" "DestroySwordEffect" 0 0 0
+        event "offset" "CreateGrabCannonSlash" 100 0 0
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        event "shake" {
+            field "time" 150
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "CreateLandingEffect" 0 0 0
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+    }
+    frame 10 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/halflesh/grabcannon/halfleshgrabcannon_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/archer/animation/halfleshknifethrow_body.ani" schema 1 {
+    source "character/archer/animation/halfleshknifethrow_body.ani"
+    source-sha256 "5dc82801d4fa24ed656ce5699e1095a40fdc1bfcbfd072ab294086663f1b7dc6"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 204
+        offset -268px -320px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 126
+        offset -248px -320px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 127
+        offset -248px -320px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 128
+        offset -248px -320px
+        event "play sound" "CHIMERA_F_HALFLESH_STAB_02"
+        event "offset" "ThrowKnife1" 110 0 40
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 129
+        offset -248px -320px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 220
+        offset -248px -320px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 201
+        offset -248px -320px
+        event "play sound" "CHIMERA_F_HALFLESH_STAB_03"
+        event "offset" "ThrowKnife2" 110 0 40
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 202
+        offset -248px -320px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 121
+        offset -248px -320px
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 122
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/halflesh/normal/halfleshknifethrow_06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/archer/animation/halfleshtalismancasting_body.ani" schema 1 {
+    source "character/archer/animation/halfleshtalismancasting_body.ani"
+    source-sha256 "5b2c4b9b708b70e26ecd5362a1443d0c5b0462362ca2b3617721f2db9eeb3f78"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 71
+        offset -264px -320px
+        event "flash" {
+            field "in time" 100
+            field "stay time" 500
+            field "out time" 50
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 72
+        offset -264px -320px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 73
+        offset -264px -320px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 235
+        offset -250px -320px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 74
+        offset -265px -320px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 207
+        offset -271px -315px
+        rotation 0.3665191rad
+        event "play sound" "CHIMERA_F_HALFLESH_AXE"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 236
+        offset -251px -320px
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 237
+        offset -251px -320px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 237
+        offset -251px -320px
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 237
+        offset -251px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_weaponfront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismancasting_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/archer/animation/halfleshtalismanswing_body.ani" schema 1 {
+    source "character/archer/animation/halfleshtalismanswing_body.ani"
+    source-sha256 "27ecaffead58c0f20a1078debf0e8fac7dccb48d97acd8b3378ffad7cb34f32e"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 238
+        offset -248px -320px
+        event "shake" {
+            field "time" 200
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 239
+        offset -244px -320px
+        event "offset" "DestroySwordEffect" 0 0 0
+        event "offset" "CreateTalismanSwingEffect" 0 0 0
+        event "offset" "CreateTalismanAttack" 110 0 50
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 239
+        offset -244px -320px
+        event "play sound" "CHIMERA_F_HALFLESH_ROTATE"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 240
+        offset -243px -317px
+        rotation -0.1047197rad
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 240
+        offset -239px -317px
+        rotation -0.1047197rad
+        event "play sound" "R_CHIMERA_F_AXE_DISAPPEAR_S"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/halflesh/talisman/halfleshtalismanswing_weaponback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

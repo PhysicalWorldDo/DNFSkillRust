@@ -1,0 +1,528 @@
+namespace extension
+
+motion "character/fighter/animation/shiningwingsflapattackstart01_body.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflapattackstart01_body.ani"
+    source-sha256 "f16bd51e9a17de0adf885fa610568bf8bbb73cdbe97541aaf99ebe9ada004f46"
+    frame 0 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+        damagebox 0 -5 0 33 10 81
+        event "play sound" "SHINING_WINGS_FLAP_GRAB"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 98
+        offset -248px -380px
+        damagebox 4 -5 0 39 10 76
+        event "play sound" "R_FT_SHINING_WINGS_FLAP"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 99
+        offset -248px -380px
+        damagebox 4 -5 0 37 10 78
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 100
+        offset -248px -380px
+        damagebox -36 -5 0 50 10 78
+    }
+    frame 4 {
+        time 360ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 101
+        offset -248px -380px
+        damagebox -48 -5 0 60 10 50
+        event "play sound" "SHINING_WINGS_FLAP_EXP"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 100
+            field "out time" 40
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "createSuplexExpObject" -89 0 2
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 102
+        offset -237px -319px
+        rotation 2.792526rad
+        damagebox -17 -5 0 45 10 50
+        event "offset" "createLexyObject" -95 0 2
+        event "offset" "suplexEnd" 53 0 119
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 102
+        offset -209px -343px
+        rotation 1.745329rad
+        damagebox -17 -5 0 45 10 50
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 45
+        offset -243px -397px
+        damagebox -28 -5 6 40 10 55
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 45
+        offset -243px -395px
+        damagebox -28 -5 6 40 10 55
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -252px -359px
+        rotation -0.1745329rad
+        damagebox -26 -5 33 44 10 52
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        damagebox -12 -5 0 39 10 30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 8
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattackstart01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattackstart01_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattacksuccess_00.ani"
+        kind create-draw-only-object
+        args 35 1 50
+    }
+}
+
+motion "character/fighter/animation/shiningwingsflapattackstart03_body.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflapattackstart03_body.ani"
+    source-sha256 "7a83a5c4ff4e9e3dc4c3ebf4596cd15d8b2e4f5d85c2b08f559b6c34fb961f7f"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -248px -380px
+        event "play sound" "ONEELBOW_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -249px -367px
+        rotation -0.5235987rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -251px -370px
+        rotation -0.5235987rad
+        event "play sound" "R_FT_SHINING_WINGS_FLAP"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -252px -372px
+        rotation -0.5235987rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -249px -360px
+        rotation -0.5235987rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        event "offset" "moveToGround" 2 0 3
+        event "play sound" "SHINING_WINGS_FLAP_EXP"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattackstart03_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattacksuccess_00.ani"
+        kind create-draw-only-object
+        args 35 1 50
+    }
+}
+
+motion "character/fighter/animation/shiningwingsflapattackstart03end_body.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflapattackstart03end_body.ani"
+    source-sha256 "126359a61779627752770b4bbc73ef12e68fbc8ec4186df6b634e4bdf66d3d17"
+    frame 0 {
+        time 1000ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        event "offset" "createLexyObject" 1 0 0
+        event "offset" "createSuplexExpObject" 0 0 1
+        event "offset" "suplexEnd" 12 0 122
+        event "offset" "cancelable" 8 0 -2
+    }
+}
+
+motion "character/fighter/animation/shiningwingsflapattackstart04_body.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflapattackstart04_body.ani"
+    source-sha256 "dfd47012368a69fce80c6a486c32b039d99b7457e4d6047a77aa8fcd74324203"
+    frame 0 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 98
+        offset -248px -380px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 99
+        offset -248px -380px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -277px -377px
+        event "play sound" "R_FT_SHINING_WINGS_FLAP_03"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 85
+        offset -247px -376px
+        scale -1 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -256px -378px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+        rotation -0.01745329rad
+        event "play sound" "SHINING_WINGS_FLAP_EXP"
+        event "flash" {
+            field "in time" 10
+            field "stay time" 100
+            field "out time" 40
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "createLexyObject" -62 0 1
+        event "offset" "createGrabCannonExpObject" 62 0 81
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+        event "offset" "cancelable" 8 0 -2
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 8 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 9 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 10 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 11 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 12 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 13 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 14 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 15 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 16 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 17 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 18 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 19 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 20 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 21 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    frame 22 {
+        time 45ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 133
+        offset -305px -383px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattackstart04_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattackstart04_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingflaspgrabcannon_03.ani"
+        kind create-draw-only-object
+        args 65 1 80
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingflaspgrabcannon_02.ani"
+        kind create-draw-only-object
+        args 65 1 80
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingflaspgrabcannon_01.ani"
+        kind create-draw-only-object
+        args 65 1 80
+    }
+}
+
+motion "character/fighter/animation/shiningwingsflaptry.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflaptry.ani"
+    source-sha256 "8b3fda21e4bcf8464afcf74573311b2b6231b1e0c0a6e9a74555e285402fcb7e"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 97
+        offset -248px -380px
+        hitbox -22 -35 -5 130 70 130
+        damagebox 0 -5 0 33 10 81
+        event "play sound" "FT_BACK"
+        event "play sound" "FT_HOLD"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattacktryeffect_00.ani"
+        kind create-draw-only-object-follow-parent
+        args 30 1 0
+    }
+}
+
+motion "character/fighter/animation/shiningwingsflaptryair.ani" schema 1 {
+    source "character/fighter/animation/shiningwingsflaptryair.ani"
+    source-sha256 "15e696fc58c1f2c21d937ff42c24e8f54c0d20905c0f0e642335413bcfb5feab"
+    frame 0 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -248px -380px
+        hitbox -50 -35 -20 100 70 107
+        damagebox -26 -5 33 44 10 52
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/shiningwingsflap/shiningwingsflapattacktryaireffect_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,58 @@
+namespace extension
+
+motion "character/priest/atanimation/pouressence_body.ani" schema 1 {
+    source "character/priest/atanimation/pouressence_body.ani"
+    source-sha256 "65a8843e0c2d50dec0b5b3a6ccc7c575d6d9edbbd1baf854cdaa6eb4dce5f18f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 139
+        offset -250px -290px
+        damagebox -23 -5 -2 55 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PW_ESSENCE_PHLEGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 157
+        offset -250px -290px
+        damagebox -32 -5 -4 55 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 140
+        offset -250px -290px
+        damagebox -14 -5 -2 57 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ESSENCE_SPLASH"
+        event "offset" "pour essence" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 141
+        offset -250px -290px
+        damagebox -32 -5 -4 55 10 93
+    }
+    frame 4 {
+        time 320ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 142
+        offset -250px -290px
+        damagebox -32 -5 -4 55 10 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atpouressence/scatter_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atpouressence/scatter_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

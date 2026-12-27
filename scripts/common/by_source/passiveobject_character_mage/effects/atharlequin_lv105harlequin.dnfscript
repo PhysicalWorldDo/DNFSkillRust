@@ -1,0 +1,67 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_move.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_move.ani"
+    source-sha256 "53606e53e9d07a486f66e414e6d895d9d2f24468ed22d16be29455b768cf6f9b"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATHarlequin/Move.img" 1
+        offset -132px -124px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_nyarlywhip.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_nyarlywhip.ani"
+    source-sha256 "4ff807ce522a158c13a6f39b721bb774cfb5293c3edbfeda40d5969d2f1959f2"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATNyarly/NyarlyWhip.img" 20
+        offset -152px -206px
+    }
+}
+
+motion "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_nyarlyeffectdodgeb.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_nyarlyeffectdodgeb.ani"
+    source-sha256 "ea4779be4fac84e19f72a3588663c3cc9fb99c186733ad1b5c2e760b412bd711"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATHarlequin/NyarlyEffectDodge.img" 20
+        offset -152px -205px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_nyarlyeffectnormalb.ani" schema 1 {
+    source "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_nyarlyeffectnormalb.ani"
+    source-sha256 "75f1084f4003e9a882bdf6a10a15281b2a3a33ec7544061d26e8a448a9d2da5f"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/ATHarlequin/NyarlyEffectNormal.img" 20
+        offset -152px -205px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_nyarlywhip.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_nyarlyeffectdodgeb.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atharlequin/lv105harlequin/lv105harlequin_moveb_move.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,82 @@
+namespace extension
+
+motion "character/priest/atanimation/miracleshine01_02.ani" schema 1 {
+    source "character/priest/atanimation/miracleshine01_02.ani"
+    source-sha256 "6ccd1bbe06cc802227c74de4a4f7b3f2be24e32121bbd1e2429be86bce1a45dd"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -12 -5 21 29 10 80
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MIRACLESHINE_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -18 -5 27 31 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -22 -5 26 28 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atmiracleshine/miracleshine01_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/miracleshine02_02.ani" schema 1 {
+    source "character/priest/atanimation/miracleshine02_02.ani"
+    source-sha256 "fc1caa0cad33e805ea70a5163280f2cb3d760ab9f28cbf6b2b56c119a8eb3d6b"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -17 -5 24 38 10 81
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 800ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -19 -5 25 41 10 80
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 480
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -17 -5 25 39 10 81
+        event "damage type" "SUPERARMOR"
+    }
+}

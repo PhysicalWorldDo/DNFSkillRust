@@ -1,0 +1,67 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/atlusthand/lusthandatk01_c_01.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atlusthand/lusthandatk01_c_01.ani"
+    source-sha256 "2509e479f23e071c28607def6b4bf8bbbe149cb61e0c365587c2a81264d95052"
+    frame 0 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 0
+        offset -253px -317px
+        hitbox -131 -30 -71 564 60 90
+    }
+    frame 1 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 0
+        offset -260px -317px
+        hitbox -131 -30 -92 564 60 111
+    }
+    frame 2 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 0
+        offset -266px -316px
+        hitbox -131 -30 -91 564 60 110
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 0
+        offset -266px -316px
+        hitbox -131 -30 -92 564 60 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/atlusthand/lusthandatk01_c_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/atlusthand/lusthandatk01_c_02.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atlusthand/lusthandatk01_c_02.ani"
+    source-sha256 "ff5e7a2043a8cbff34f8bfd6406bcfa6bcd85e92431eefed2d7d0553b48edf73"
+    frame 0 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 1
+        offset -253px -317px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 1
+        offset -260px -317px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 10ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 1
+        offset -266px -316px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATLustHand/Slash.img" 1
+        offset -266px -316px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

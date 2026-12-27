@@ -1,0 +1,122 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmoveend_body.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmoveend_body.ani"
+    source-sha256 "2e7a75783445f83b010a085cfe9430bef556473afec6d4502b84dcf111ed6332"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 16
+        offset -160px -160px
+        scale -1 1
+        rotation -0.2967059rad
+        event "operation" 1
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmoveloop_body.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmoveloop_body.ani"
+    source-sha256 "16bd43d6f15bb8e9c9dc6bb0ec0d751115b99070d4cc57c51463dbf528a8ff41"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 12
+        offset -160px -147px
+        rotation -0.2268928rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "operation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 13
+        offset -160px -147px
+        rotation -0.2268928rad
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_01.ani"
+    source-sha256 "9a9e22f9a4db75530f48f5fde0649db7863e169ab4f813a26e309c651eaf20da"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeConfusingMove/SpeedLineA.img" 14
+        offset -585px -80px
+        scale 0.25 1
+        rotation -0.2268928rad
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeConfusingMove/SpeedLineA.img" 13
+        offset -585px -80px
+        scale 0.25 1
+        rotation -0.2268928rad
+    }
+    frame 2 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_02.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_02.ani"
+    source-sha256 "49cee18d6f6198e88cc265a3d36c79bdf6e8fddaa942a8008e765046f7412eb8"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeConfusingMove/SpeedLineA.img" 4
+        offset -585px -80px
+        scale 0.25 1
+        rotation -0.2268928rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeConfusingMove/SpeedLineA.img" 3
+        offset -585px -80px
+        scale 0.25 1
+        rotation -0.2268928rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_body.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_body.ani"
+    source-sha256 "08f0c31197af0e432e150840ce56ee1464b10b06b7989df1b5454f7d3ff1be71"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 12
+        offset -160px -147px
+        rotation -0.2268928rad
+        event "play sound" "HUNTER_F_FALKECONFUSINGMOVE_FLYBY"
+        event "play sound" "R_HUNTER_F_VO_FALKE_CONFUSING_MOVE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 13
+        offset -160px -147px
+        rotation -0.2268928rad
+        event "offset" "createStartEffect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/falkeconfusingmove/falkeconfusingmovestart_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

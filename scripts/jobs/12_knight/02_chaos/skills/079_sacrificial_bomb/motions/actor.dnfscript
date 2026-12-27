@@ -1,0 +1,67 @@
+namespace extension
+
+motion "character/knight/animation/sacrificebomb_body.ani" schema 1 {
+    source "character/knight/animation/sacrificebomb_body.ani"
+    source-sha256 "674177870594726c071dd91c0d88c66bf14953f58f623250558814a331dcd513"
+    frame 0 {
+        time 180ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 182
+        offset -254px -381px
+        damagebox -27 -5 -3 67 10 76
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KICK_KN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 183
+        offset -254px -381px
+        damagebox 10 -5 -3 34 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_SACRIFICE_BOMB"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 184
+        offset -254px -381px
+        hitbox -5 -30 -1 130 60 100
+        damagebox -22 -5 -4 98 10 95
+        event "damage type" "NORMAL"
+        event "set flag" 1
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "KickSoldier" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 185
+        offset -254px -381px
+        hitbox -7 -30 4 130 60 104
+        damagebox -22 -5 -4 98 10 93
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 186
+        offset -254px -381px
+        damagebox -21 -5 -4 96 10 91
+        event "damage type" "NORMAL"
+        event "offset" "Final Attack Cancel" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 187
+        offset -254px -381px
+        damagebox -12 -5 -4 34 10 92
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 187
+        offset -254px -381px
+        damagebox -12 -5 -4 34 10 92
+        event "damage type" "NORMAL"
+    }
+}

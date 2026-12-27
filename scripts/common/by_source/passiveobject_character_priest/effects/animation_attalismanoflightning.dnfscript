@@ -1,0 +1,101 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackeff01.[pvp].ani" schema 1 {
+    source "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackeff01.[pvp].ani"
+    source-sha256 "8fcb72bc9a018b9b47952181edf294561ad36ba119e6af0c6b808f48d9a203fb"
+    frame 0 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 0
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 25
+            field "max alpha" 30
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 1
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -53 -35 107 103 70 45
+        hitbox -120 -35 -17 236 70 124
+    }
+    frame 2 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 2
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -35 -35 108 70 80 45
+        hitbox -120 -35 -17 236 70 126
+    }
+    frame 3 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 3
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 4
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 5
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 77ms
+        image "Character/Priest/Effect/ATTalismanOfLightning/AttackB.img" 6
+        offset -187px -657px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 77ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackfloor.ani"
+        kind create-draw-only-object
+        args 0 -1 -1000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackeff04.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackeff03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/attalismanoflightning/talismanoflightning_attackeff02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

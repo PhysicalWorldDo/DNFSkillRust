@@ -1,0 +1,43 @@
+namespace extension
+
+sound "HUNTER_F_CAST_01_1" schema 1 {
+  file "sounds/char/archer/effect/hunter_f_cast_01_1.ogg"
+}
+
+sound "HUNTER_F_CAST_01_2" schema 1 {
+  file "sounds/char/archer/effect/hunter_f_cast_01_2.ogg"
+}
+
+sound "HUNTER_F_VO_MASSIVE_PIERCER_01" schema 1 {
+  voice "sounds/char/archer/hunter_f_vo_massive_piercer_01.ogg"
+}
+
+sound "HUNTER_F_VO_MASSIVE_PIERCER_02" schema 1 {
+  voice "sounds/char/archer/hunter_f_vo_massive_piercer_02.ogg"
+}
+
+sound "HUNTER_F_VO_MASSIVE_PIERCER_03" schema 1 {
+  voice "sounds/char/archer/hunter_f_vo_massive_piercer_03.ogg"
+}
+
+sound "RG_HUNTER_F_VO_MASSIVE_PIERCER_01" schema 1 {
+  program "RG_HUNTER_F_VO_MASSIVE_PIERCER_01"
+  choice "HUNTER_F_VO_MASSIVE_PIERCER_01" 50
+  choice null 50
+}
+
+sound "RG_HUNTER_F_VO_MASSIVE_PIERCER_02" schema 1 {
+  program "RG_HUNTER_F_VO_MASSIVE_PIERCER_01"
+  choice null 50
+  choice "R_HUNTER_F_VO_MASSIVE_PIERCER" 50
+}
+
+sound "R_HUNTER_F_CAST_01" schema 1 {
+  choice "HUNTER_F_CAST_01_1" 50
+  choice "HUNTER_F_CAST_01_2" 50
+}
+
+sound "R_HUNTER_F_VO_MASSIVE_PIERCER" schema 1 {
+  choice "HUNTER_F_VO_MASSIVE_PIERCER_02" 50
+  choice "HUNTER_F_VO_MASSIVE_PIERCER_03" 50
+}

@@ -1,0 +1,1162 @@
+namespace extension
+
+motion "character/demoniclancer/animation/burnlocustair_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustair_body.ani"
+    source-sha256 "5b78abb40c14093563493892b4b106e034f22a2e029052c7c10ccc4a4d095466"
+    frame 0 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 151
+        offset -248px -331px
+        damagebox -20 -5 -13 51 10 95
+        event "damage type" "SUPERARMOR"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 9 0 43
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 152
+        offset -248px -331px
+        damagebox -12 -5 -6 46 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURN_LOCUST_JUMP"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustair_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustair_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustairjump_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustairjump_body.ani"
+    source-sha256 "b0a94d2bc956130d2d458e21d817cf96ef3b6f9ce071aca399ef0a7d24837bf5"
+    frame 0 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -242px -341px
+        hitbox -250 -70 -500 500 140 850
+        damagebox -9 -5 -1 29 10 137
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "assult usable" 33 0 29
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustcyclonespin_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustcyclonespin_body.ani"
+    source-sha256 "3c7fac43d1df42ac55119c07c5d0d59517919dcc09ab26fa9363a7ccd7f4b8bc"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        damagebox -37 -5 19 60 10 60
+        damagebox -57 -5 -1 40 10 20
+        damagebox 3 -5 -1 42 10 20
+        damagebox -57 -5 -7 20 10 6
+        damagebox 23 -5 -7 22 10 6
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        damagebox -37 -5 19 60 10 60
+        damagebox -57 -5 -1 40 10 20
+        damagebox 3 -5 -1 42 10 20
+        damagebox -57 -5 -7 20 10 6
+        damagebox 23 -5 -7 22 10 6
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -249px -336px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -12 -5 8 40 10 60
+        damagebox -32 -5 68 73 10 20
+        damagebox -52 -5 -7 20 10 15
+        damagebox 8 -5 -7 33 10 15
+        damagebox 28 -5 8 13 10 40
+        damagebox -52 -5 8 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_VO_BURN_LOCUST_VP1"
+        event "play sound" "BURN_LOCUST_ERADICATION_01"
+        event "offset" "SetAttackInfo" 1 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 161
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -30 -5 24 60 10 60
+        damagebox 10 -5 -5 32 10 29
+        damagebox -50 -5 4 40 10 20
+        damagebox -50 -5 -5 20 10 9
+        damagebox -10 -5 84 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 162
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 26 40 10 100
+        damagebox -51 -5 6 40 10 20
+        damagebox 9 -5 6 35 10 20
+        damagebox -51 -5 -6 20 10 12
+        damagebox 29 -5 -6 15 10 12
+        damagebox 9 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 162
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 26 40 10 100
+        damagebox -51 -5 6 40 10 20
+        damagebox 9 -5 6 35 10 20
+        damagebox -51 -5 -6 20 10 12
+        damagebox 29 -5 -6 15 10 12
+        damagebox 9 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 163
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 22 40 10 88
+        damagebox -51 -5 2 40 10 20
+        damagebox 9 -5 2 35 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 167
+        offset -246px -333px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -3 -5 69 26 10 26
+        damagebox -3 -5 29 20 10 40
+        damagebox -43 -5 -6 40 10 35
+        damagebox 17 -5 -6 25 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 168
+        offset -246px -333px
+        damagebox -22 -5 31 40 10 80
+        damagebox -42 -5 11 40 10 20
+        damagebox 18 -5 -8 20 10 59
+        damagebox -42 -5 -8 20 10 19
+        damagebox 38 -5 -8 5 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 169
+        offset -246px -335px
+        damagebox -9 -5 34 40 10 40
+        damagebox 11 -5 -6 32 10 40
+        damagebox -49 -5 74 80 10 20
+        damagebox -29 -5 -6 20 10 60
+        damagebox -49 -5 -6 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -248px -333px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -4 -5 21 40 10 60
+        damagebox -4 -5 81 50 10 20
+        damagebox -44 -5 1 40 10 20
+        damagebox 16 -5 1 30 10 20
+        damagebox -44 -5 -8 20 10 9
+        damagebox 16 -5 -8 20 10 9
+        event "damage type" "SUPERARMOR"
+        event "offset" "SetAttackInfo" 2 0 0
+    }
+    frame 11 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -248px -333px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -4 -5 21 40 10 60
+        damagebox -4 -5 81 50 10 20
+        damagebox -44 -5 1 40 10 20
+        damagebox 16 -5 1 30 10 20
+        damagebox -44 -5 -8 20 10 9
+        damagebox 16 -5 -8 20 10 9
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURN_LOCUST_ERADICATION_02"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 162
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 26 40 10 100
+        damagebox -51 -5 6 40 10 20
+        damagebox 9 -5 6 35 10 20
+        damagebox -51 -5 -6 20 10 12
+        damagebox 29 -5 -6 15 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 162
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 26 40 10 100
+        damagebox -51 -5 6 40 10 20
+        damagebox 9 -5 6 35 10 20
+        damagebox -51 -5 -6 20 10 12
+        damagebox 29 -5 -6 15 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 163
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 22 40 10 100
+        damagebox -51 -5 2 40 10 20
+        damagebox 9 -5 2 35 10 20
+        damagebox -51 -5 -6 20 10 8
+        damagebox 29 -5 -6 15 10 8
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 163
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 22 40 10 100
+        damagebox -51 -5 2 40 10 20
+        damagebox 9 -5 2 35 10 20
+        damagebox -51 -5 -6 20 10 8
+        damagebox 29 -5 -6 15 10 8
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 162
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -31 -5 26 40 10 100
+        damagebox -51 -5 6 40 10 20
+        damagebox 9 -5 6 35 10 20
+        damagebox -51 -5 -6 20 10 12
+        damagebox 29 -5 -6 15 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 161
+        offset -257px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -30 -5 24 60 10 60
+        damagebox 10 -5 -5 32 10 29
+        damagebox -50 -5 4 40 10 20
+        damagebox -50 -5 -5 20 10 9
+        damagebox -10 -5 84 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 168
+        offset -253px -334px
+        damagebox -29 -5 32 40 10 80
+        damagebox -49 -5 12 40 10 20
+        damagebox 11 -5 -7 20 10 59
+        damagebox -49 -5 -7 20 10 19
+        damagebox 31 -5 -7 5 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -249px -336px
+        damagebox -12 -5 8 40 10 60
+        damagebox -32 -5 68 73 10 20
+        damagebox -52 -5 -7 20 10 15
+        damagebox 8 -5 -7 33 10 15
+        damagebox -52 -5 8 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "SetAttackInfo" 3 0 0
+    }
+    frame 20 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -248px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -34 -5 55 60 10 40
+        damagebox -14 -5 15 60 10 40
+        damagebox -54 -5 -7 20 10 22
+        damagebox 6 -5 -5 20 10 20
+        damagebox -34 -5 15 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURN_LOCUST_ERADICATION_03"
+        event "shake" {
+            field "time" 150
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 21 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 126
+        offset -248px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -52 -5 57 60 10 40
+        damagebox -32 -5 17 60 10 40
+        damagebox -52 -5 -7 20 10 24
+        damagebox 8 -5 -7 20 10 24
+        damagebox 28 -5 -7 4 10 4
+        event "damage type" "SUPERARMOR"
+    }
+    frame 22 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 127
+        offset -248px -331px
+        hitbox -400 -100 -31 800 200 200
+        damagebox -33 -5 18 60 10 40
+        damagebox -9 -5 78 17 10 20
+        damagebox -16 -5 58 23 10 20
+        damagebox -53 -5 -2 40 10 20
+        damagebox 7 -5 -2 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 19
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/burnlocustcyclonespin_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/burnlocustcyclonespin_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/burnlocustcyclonespin_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/slasha_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 11
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/slashb_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 19
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/slashc_06.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/bottoma_00.ani"
+        kind create-draw-only-object
+        args 0 1 -10000
+    }
+    layer "layer7" {
+        order 7
+        start-frame 11
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/bottoma_00.ani"
+        kind create-draw-only-object
+        args 0 1 -10000
+    }
+    layer "layer8" {
+        order 8
+        start-frame 19
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/cyclonespin/bottomb_00.ani"
+        kind create-draw-only-object
+        args 0 1 -10000
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustdraw_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustdraw_body.ani"
+    source-sha256 "00e7e7d69ca5169e4f361879f517cd3ff401e29c7a27f6f12c7e528f1ac532f8"
+    frame 0 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -246px -331px
+        damagebox -16 -5 -12 52 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 164
+        offset -248px -331px
+        damagebox -16 -5 -12 50 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 165
+        offset -248px -331px
+        hitbox -347 -75 -13 754 135 233
+        damagebox -9 -5 -10 47 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_BURN_LOCUST_01"
+        event "play sound" "BURN_LOCUST_WHOOSH"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 166
+        offset -248px -331px
+        hitbox -280 -75 -2 627 135 212
+        damagebox -15 -5 -9 43 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 167
+        offset -248px -331px
+        hitbox -253 -75 8 573 135 197
+        damagebox -21 -5 -9 53 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 150
+        offset -248px -331px
+        damagebox -9 -5 -9 48 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustdraw_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustdraw_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustdraw_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustdrillingfinish_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustdrillingfinish_body.ani"
+    source-sha256 "8a494ab412df70252018e270bc871f88cb29454da0a777292abe96cd96bd4707"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 83
+        offset -219px -381px
+        rotation 1.047197rad
+        damagebox -68 -5 42 22 10 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 59
+        offset -248px -331px
+        hitbox -150 -60 0 400 120 290
+        damagebox -11 -5 -1 54 10 60
+        damagebox -31 -5 59 20 10 20
+        damagebox -71 -5 -4 20 10 3
+        damagebox 9 -5 -4 20 10 3
+        damagebox -31 -5 -1 20 10 40
+        damagebox -71 -5 -1 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURN_LOCUST_IMPACT"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 60
+        offset -248px -331px
+        hitbox -150 -60 0 400 120 290
+        damagebox -12 -5 19 53 10 40
+        damagebox -52 -5 59 40 10 20
+        damagebox -72 -5 -1 60 10 20
+        damagebox 8 -5 -1 33 10 20
+        damagebox -72 -5 -4 20 10 3
+        damagebox 8 -5 -4 20 10 3
+        damagebox -32 -5 19 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -248px -331px
+        hitbox -150 -60 0 400 120 290
+        damagebox -12 -5 19 53 10 40
+        damagebox -52 -5 59 40 10 20
+        damagebox -72 -5 -1 60 10 20
+        damagebox 8 -5 -1 33 10 20
+        damagebox -72 -5 -4 20 10 3
+        damagebox 8 -5 -4 20 10 3
+        damagebox -32 -5 19 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/finisheffectback_00.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 50 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingfinish_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingfinish_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingfinish_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingfinish_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/finisheffectbottom_00.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 50 0 -10000
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/finisheffectfront_05.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 50 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustdrillingready_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustdrillingready_body.ani"
+    source-sha256 "aeaabee22375e003c854b22e305d4d3aacb996cde163e6015a8cd6ff965aa2be"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -272px -342px
+        damagebox -33 -5 73 24 10 40
+        damagebox -53 -5 113 40 10 20
+        damagebox -53 -5 53 40 10 20
+        damagebox -53 -5 10 20 10 43
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -272px -342px
+        damagebox -33 -5 73 24 10 40
+        damagebox -53 -5 113 40 10 20
+        damagebox -53 -5 53 40 10 20
+        damagebox -53 -5 10 20 10 43
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -272px -342px
+        damagebox -33 -5 73 24 10 40
+        damagebox -53 -5 113 40 10 20
+        damagebox -53 -5 53 40 10 20
+        damagebox -53 -5 10 20 10 43
+        event "damage type" "SUPERARMOR"
+        event "offset" "assult usable" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -9 -5 68 40 10 40
+        damagebox -69 -5 48 80 10 20
+        damagebox 31 -5 48 11 10 40
+        damagebox -69 -5 38 20 10 10
+        damagebox 11 -5 108 20 10 20
+        damagebox -29 -5 68 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -9 -5 68 40 10 40
+        damagebox -69 -5 48 80 10 20
+        damagebox 31 -5 48 11 10 40
+        damagebox -69 -5 38 20 10 10
+        damagebox 11 -5 108 20 10 20
+        damagebox -29 -5 68 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox -9 -5 68 40 10 40
+        damagebox -69 -5 48 80 10 20
+        damagebox 31 -5 48 11 10 40
+        damagebox -69 -5 38 20 10 10
+        damagebox 11 -5 108 20 10 20
+        damagebox -29 -5 68 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/readyeffect_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustdrillingspin_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustdrillingspin_body.ani"
+    source-sha256 "fe6b21367c3626e916adac749936026ede908d0f230753fc0a1851abe0a06eb6"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BURN_LOCUST_AIRSMASH"
+        event "offset" "assult usable" 0 0 0
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 204
+        offset -328px -344px
+        rotation -0.8726645rad
+        hitbox 38 -45 -127 150 90 150
+        hitbox -18 -45 -35 127 90 133
+        hitbox -73 -45 46 106 90 106
+        damagebox 34 -5 7 38 10 51
+        damagebox -4 -5 42 38 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackback_00.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/burnlocustdrillingspin_07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_17.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_18.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_19.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_20.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_00.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_01.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_02.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_03.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_04.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_05.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_06.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_07.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_08.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_09.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_10.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_11.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_12.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_13.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_14.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_15.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/drilling/spinattackfront_16.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+}
+
+motion "character/demoniclancer/animation/burnlocustground_body.ani" schema 1 {
+    source "character/demoniclancer/animation/burnlocustground_body.ani"
+    source-sha256 "37a769e2d49680b9b990aa8d583029c21a2054bc3b7854cd90ff4f00db2f5934"
+    frame 0 {
+        time 130ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 151
+        offset -248px -331px
+        damagebox -13 -5 -13 41 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_BURN_LOCUST_02"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 22 0 48
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 152
+        offset -248px -331px
+        hitbox -298 -65 0 635 125 137
+        damagebox -13 -5 -6 48 10 94
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 250
+            field "power" 9
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 153
+        offset -248px -331px
+        hitbox -239 -65 0 589 125 237
+        damagebox -10 -5 -6 51 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 154
+        offset -248px -331px
+        hitbox -213 -65 0 560 125 218
+        damagebox -11 -5 -6 52 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 155
+        offset -248px -331px
+        hitbox -195 -65 0 540 125 218
+        damagebox -8 -5 -6 48 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 155
+        offset -248px -331px
+        damagebox -12 -5 -6 52 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 155
+        offset -248px -331px
+        damagebox -11 -5 -6 52 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustground_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustground_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/burnlocust/burnlocustground_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

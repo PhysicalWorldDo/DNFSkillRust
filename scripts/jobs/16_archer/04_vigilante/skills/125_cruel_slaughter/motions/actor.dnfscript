@@ -1,0 +1,1194 @@
+namespace extension
+
+motion "character/archer/animation/cruelslaughterdashbody_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterdashbody_body.ani"
+    source-sha256 "71d348d97ec8219ef3ee62a2692350898f27cd5090e249e23c1fbef9fc81ec7e"
+    frame 0 {
+        time 10ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 103
+        offset -431px -438px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 104
+        offset -400px -436px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+        hitbox -29 -35 -14 177 70 151
+        event "damage type" "NORMAL"
+        event "offset" "dash effect" 0 0 0
+        event "offset" "grab effect" 0 0 0
+    }
+}
+
+motion "character/archer/animation/cruelslaughterfinishabody_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterfinishabody_body.ani"
+    source-sha256 "61495949c02486cc439e103f755f0426f5203838af2f045d1baace180816357f"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 128
+        offset -400px -436px
+        damagebox -10 -5 0 51 10 106
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 30
+            field "out time" 210
+            field "max alpha" 204
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 115
+        offset -400px -436px
+        hitbox -225 -80 -11 450 160 251
+        damagebox -47 -5 0 87 10 66
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_THORN"
+        event "shake" {
+            field "time" 200
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "enable cancel" -4 0 10
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 115
+        offset -400px -436px
+        hitbox -225 -80 -11 450 160 251
+        damagebox -47 -5 0 87 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 116
+        offset -400px -436px
+        hitbox -225 -80 -11 450 160 251
+        damagebox -47 -5 0 87 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 117
+        offset -400px -436px
+        hitbox -225 -80 -11 450 160 251
+        damagebox -47 -5 0 87 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 118
+        offset -400px -436px
+        damagebox -47 -5 0 87 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishabody_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishabody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishabody_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishabody_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/cruelslaughterfinishb_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterfinishb_body.ani"
+    source-sha256 "0603c578ffe600054e936edcedbd661fbed7db23f6917b165243c9be4b2db5ab"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 118
+        offset -400px -436px
+        damagebox -46 -5 0 86 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 120
+        offset -400px -436px
+        damagebox -46 -5 0 86 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 119
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_BITE"
+        event "offset" "down action start" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 119
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 119
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 119
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 119
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 204
+            field "rgb" 139 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 7 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 120
+        offset -400px -436px
+        hitbox -58 -35 -26 181 70 134
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 600
+            field "max alpha" 102
+            field "rgb" 139 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 120
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "down action end" 0 0 0
+    }
+    frame 8 {
+        time 180ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 120
+        offset -400px -436px
+        damagebox -48 -5 0 88 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 64
+        offset -400px -436px
+        damagebox -48 -5 0 84 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "release hold" 0 0 0
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 63
+        offset -400px -436px
+        damagebox -48 -5 0 84 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 7
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterfinishb_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}
+
+motion "character/archer/animation/cruelslaughterjump_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterjump_body.ani"
+    source-sha256 "21b79d12d71ae886fb438fdaa3727555919c8c3d6b12e74c431fd46f9d3911a9"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -354px -400px
+        rotation 1.570796rad
+        damagebox -34 -5 -16 45 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_JUMP"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -362px -400px
+        rotation 1.570796rad
+        damagebox -34 -5 -16 45 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -370px -400px
+        rotation 1.570796rad
+        damagebox -34 -5 -16 45 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 124
+        offset -393px -344px
+        rotation 1.570796rad
+        damagebox -46 -5 -39 51 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 125
+        offset -397px -344px
+        rotation 1.570796rad
+        damagebox -27 -5 -39 78 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterjump_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterjump_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/cruelslaughterloopa_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterloopa_body.ani"
+    source-sha256 "a3b548393b8b07da05e6131ca50a49284532360dba066c0a1c851a6998d118e6"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -397px -350px
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_SPIN"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "loop effect" 0 0 0
+        event "offset" "enable preinput" 21 0 -36
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -397px -350px
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -397px -350px
+        rotation -3.141592rad
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "loop effect" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -397px -350px
+        rotation -3.141592rad
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopa_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/archer/animation/cruelslaughterloopb_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterloopb_body.ani"
+    source-sha256 "d6939230c37e2fe5148b730fcb356a6fc3c36475699e0ffd99771000cad79917"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -397px -350px
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_SPIN"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "loop effect" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -397px -350px
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -397px -350px
+        rotation -3.141592rad
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "loop effect" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -397px -350px
+        rotation -3.141592rad
+        hitbox -145 -40 -145 290 80 290
+        damagebox -46 -5 -39 83 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/cruelslaughterloopb_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/archer/animation/cruelslaughterstartbody_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughterstartbody_body.ani"
+    source-sha256 "f4507913f8fb4441f5742cbd984b6ce0fd4779d0d0d77b090c1db4bbe249766f"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -396px -436px
+        damagebox -58 -5 0 83 10 47
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -396px -436px
+        damagebox -58 -5 0 83 10 47
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -396px -436px
+        damagebox -58 -5 0 83 10 47
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 49
+        offset -446px -436px
+        damagebox -74 -5 0 72 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_MONSTERFORM_CRUEL_SLAUGHTER_DASH"
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_CRUEL_SLAUGHTER"
+        event "offset" "start effect" -54 0 18
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 50
+        offset -423px -436px
+        damagebox -64 -5 0 72 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -347px -436px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        damagebox -11 -5 34 96 10 29
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 54
+        offset -311px -435px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/cruelslaughtertalismanstartbody_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughtertalismanstartbody_body.ani"
+    source-sha256 "277ac9e19e7313ad2a783fafe1340926c69ced31d93e6d0b2ecdb8d51bc8f41a"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 52
+        offset -396px -436px
+        damagebox -55 -5 -1 84 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 53
+        offset -396px -436px
+        damagebox -55 -5 -1 84 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 55
+        offset -396px -436px
+        damagebox -22 -5 -1 51 10 65
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_MONSTERFORM_CRUEL_SLAUGHTER"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 55
+        offset -399px -436px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/archer/animation/cruelslaughtertalismanteleportbody_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughtertalismanteleportbody_body.ani"
+    source-sha256 "baafab4ec3c8f620649d30955a6aef3d57e795738da747fd5239091ed36fc574"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 124
+        offset -399px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 125
+        offset -399px -364px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+        damagebox -44 -5 -25 88 10 87
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 126
+        offset -399px -358px
+        damagebox -44 -5 -25 88 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Effect/VigilanteMonsterform/VigilanteMonsterform.img" 127
+        offset -399px -351px
+        damagebox -44 -5 -25 88 10 87
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/cruelslaughtervpbodya_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughtervpbodya_body.ani"
+    source-sha256 "b9f370898fcc507d71e4fedf6c56bbbf9feac33c843a05094bcbae77fd99d4f5"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 116
+        offset -248px -320px
+        damagebox -34 -5 0 36 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 117
+        offset -248px -320px
+        damagebox -34 -5 0 36 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 118
+        offset -248px -320px
+        damagebox -34 -5 0 36 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 115
+        offset -248px -320px
+        damagebox -28 -5 0 38 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 10ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 115
+        offset -248px -320px
+        damagebox -28 -5 0 38 10 70
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_CRUEL_SLAUGHTER_VP2_01"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 76
+        offset -263px -320px
+        damagebox -14 -5 2 40 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_CRUEL_SLAUGHTER_SLASH_S"
+        event "shake" {
+            field "time" 100
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "front vp effect" 0 0 0
+        event "offset" "back vp effect" 0 0 0
+        event "offset" "create vp slashA" -56 0 9
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 204
+        offset -263px -320px
+        damagebox -8 -5 0 34 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 220
+        offset -251px -320px
+        damagebox -14 -5 0 30 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 204
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 77
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 77
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 76
+        offset -263px -320px
+        damagebox -14 -5 0 42 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_02.ani"
+        kind create-draw-only-object
+        args 0 -2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_01.ani"
+        kind create-draw-only-object
+        args 0 -3 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_00.ani"
+        kind create-draw-only-object
+        args 0 -4 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodya_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/cruelslaughtervpbodyb_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughtervpbodyb_body.ani"
+    source-sha256 "a74a19d1022585a757f9c78610ea9d7f0b8d843c6c2e1705e8ab8be44c2415a3"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 72
+        offset -248px -320px
+        damagebox -8 -5 0 29 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "create vp slashA" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 72
+        offset -248px -320px
+        damagebox -8 -5 0 31 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 72
+        offset -248px -320px
+        damagebox -8 -5 0 31 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 73
+        offset -248px -320px
+        damagebox -8 -5 0 31 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 10ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 73
+        offset -248px -320px
+        damagebox -8 -5 0 31 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_CRUEL_SLAUGHTER_VP2_01"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "VIGILANTE_F_CRUEL_SLAUGHTER_SLASH_S"
+        event "shake" {
+            field "time" 100
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "front vp effect" 0 0 0
+        event "offset" "back vp effect" 0 0 0
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 207
+        offset -258px -300px
+        damagebox -8 -5 0 35 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_02.ani"
+        kind create-draw-only-object
+        args 0 -2 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_01.ani"
+        kind create-draw-only-object
+        args 0 -3 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_00.ani"
+        kind create-draw-only-object
+        args 0 -4 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/cruelslaughter/vp/cruelslaughtervpbodyb_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/cruelslaughtervpbodyc_body.ani" schema 1 {
+    source "character/archer/animation/cruelslaughtervpbodyc_body.ani"
+    source-sha256 "5e1e0807a9634b13a47cee968c3a9297bb703e4d9acd2b5fb0f47a0f8ceec5d4"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 208
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_VIGILANTE_F_VO_CRUEL_SLAUGHTER_VP2_02"
+        event "play sound" "VIGILANTE_F_CRUEL_SLAUGHTER_SLASH_M"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "front c effect" 0 0 0
+        event "offset" "create vp slashB" 0 0 0
+        event "offset" "enable preinput" 21 0 -17
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 209
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+        event "offset" "enable cancel" 14 0 5
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 210
+        offset -278px -320px
+        damagebox -21 -5 0 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+}

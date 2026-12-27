@@ -1,0 +1,157 @@
+namespace extension
+
+motion "character/swordman/effect/animation/rapidmoveslash_ds/dust.ani" schema 1 {
+    source "character/swordman/effect/animation/rapidmoveslash_ds/dust.ani"
+    source-sha256 "d158a9a28cd69b1ef62c8bc4f989ccd7480216a2ee781f1c23661cc71b7dee44"
+    frame 0 {
+        time 90ms
+        image "Character/Swordman/Effect/HardAttackCharge/dust.img" 0
+        offset -103px -70px
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Swordman/Effect/HardAttackCharge/dust.img" 1
+        offset -103px -70px
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Swordman/Effect/HardAttackCharge/dust.img" 2
+        offset -103px -70px
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Swordman/Effect/HardAttackCharge/dust.img" 3
+        offset -103px -70px
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Swordman/Effect/HardAttackCharge/dust.img" 4
+        offset -103px -70px
+    }
+}
+
+motion "character/swordman/effect/animation/rapidmoveslash_ds/move1.ani" schema 1 {
+    source "character/swordman/effect/animation/rapidmoveslash_ds/move1.ani"
+    source-sha256 "3fb36fcfa03bec920ff376e586bc96c441116efaf663f54fc99b8de610acf062"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 0
+        offset -167px -124px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 1
+        offset -167px -124px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 2
+        offset -167px -124px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 3
+        offset -167px -124px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 4
+        offset -167px -124px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/m-02.img" 5
+        offset -167px -124px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/swordman/effect/animation/rapidmoveslash_ds/move2.ani" schema 1 {
+    source "character/swordman/effect/animation/rapidmoveslash_ds/move2.ani"
+    source-sha256 "5d047af22526c7a8b401b7535014e700ca7532faaa504d0c2f8bec7a04773d55"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 0
+        offset -85px -99px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 1
+        offset -61px -99px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 2
+        offset -61px -99px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 0
+        offset -61px -99px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 1
+        offset -61px -99px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/face.img" 2
+        offset -61px -99px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/rapidmoveslash_ds/move1.ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/rapidmoveslash_ds/slash1.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}
+
+motion "character/swordman/effect/animation/rapidmoveslash_ds/slash1.ani" schema 1 {
+    source "character/swordman/effect/animation/rapidmoveslash_ds/slash1.ani"
+    source-sha256 "7c8d557b5e4fc47b3d35a59e9d333053decf847b8ebf73609d033cbfcffb07aa"
+    frame 0 {
+        time 100ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/s-01.img" 0
+        offset -35px -148px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/s-01.img" 1
+        offset -35px -148px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/s-01.img" 2
+        offset -35px -148px
+    }
+    frame 3 {
+        time 100ms
+        image "Character/DemonicSwordsman/Effect/RapidMoveSlash/s-01.img" 3
+        offset -35px -148px
+    }
+    frame 4 {
+        time 80ms
+    }
+}

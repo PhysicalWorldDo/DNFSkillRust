@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/knight/animation/uppershieldattack.ani" schema 1 {
+    source "character/knight/animation/uppershieldattack.ani"
+    source-sha256 "7f23eb82e887bfd60e3de71fe078da67074c3c8100718ef16dfc0e1b6a092ba1"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -249px -380px
+        damagebox -39 -5 -5 60 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 143
+        offset -249px -380px
+        damagebox -36 -5 -5 96 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "UPPERSHIELD"
+        event "play sound" "R_KN_UPPERSHIELD"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 144
+        offset -249px -380px
+        hitbox 14 -36 8 110 68 110
+        damagebox -27 -5 -7 71 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -249px -380px
+        hitbox 14 -36 8 110 68 110
+        damagebox -28 -5 -7 56 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -249px -380px
+        damagebox -28 -5 -7 56 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 35ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -380px
+        damagebox -26 -5 -7 54 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -380px
+        damagebox -26 -5 -7 54 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/uppershield/newattack_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/uppershield/newattack_01.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/uppershielddash.ani" schema 1 {
+    source "character/knight/animation/uppershielddash.ani"
+    source-sha256 "52da13f65e3aef38f0f302723cc817eee0703018a514130594b088a411f282b6"
+    frame 0 {
+        time 300ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -52 -5 0 85 10 67
+        event "damage type" "SUPERARMOR"
+    }
+}

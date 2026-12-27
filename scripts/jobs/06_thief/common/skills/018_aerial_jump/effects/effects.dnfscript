@@ -1,0 +1,64 @@
+namespace extension
+
+motion "character/thief/effect/animation/aerialjumpbottom.ani" schema 1 {
+    source "character/thief/effect/animation/aerialjumpbottom.ani"
+    source-sha256 "2606c487c3b44fa6689303ee1079c02bd2e67dc426ddb06a434dd806f70e7b7d"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpBottom.img" 0
+        offset -42px -13px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpBottom.img" 0
+        offset -42px -13px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpBottom.img" 0
+        offset -42px -13px
+        scale 1.05 1.05
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/aerialjumpup.ani"
+        kind add
+        layer-id 10
+    }
+}
+
+motion "character/thief/effect/animation/aerialjumpup.ani" schema 1 {
+    source "character/thief/effect/animation/aerialjumpup.ani"
+    source-sha256 "8d4004661bc3b6f6a689c5fce7747ba4a31aa7debcd9465a1e234c1434c30022"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpUp.img" 0
+        offset -143px -330px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpUp.img" 1
+        offset -143px -330px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Effect/AerialJumpUp.img" 2
+        offset -143px -330px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

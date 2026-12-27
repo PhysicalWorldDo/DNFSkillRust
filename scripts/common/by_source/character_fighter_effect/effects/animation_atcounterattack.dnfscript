@@ -1,0 +1,52 @@
+namespace extension
+
+motion "character/fighter/effect/animation/atcounterattack/counterattack_01.ani" schema 1 {
+    source "character/fighter/effect/animation/atcounterattack/counterattack_01.ani"
+    source-sha256 "332dc29193fbcf4318e4baf2cbdd57985d8b8ab5a7a5409f3ac920a944e37c3c"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -141px -142px
+        scale 0.8 0.8
+        alpha 1
+        event "rgba" 255 10 10 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+    }
+}
+
+motion "character/fighter/effect/animation/atcounterattack/counterattack_02.ani" schema 1 {
+    source "character/fighter/effect/animation/atcounterattack/counterattack_02.ani"
+    source-sha256 "ed4e68554007f1b59b461409d8c8e3bbcae286ed399578ea4dfc47df436006c2"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Effect/ATCounterAttack/CounterAttack.img" 0
+        offset -89px -94px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Effect/ATCounterAttack/CounterAttack.img" 1
+        offset -89px -94px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Fighter/Effect/ATCounterAttack/CounterAttack.img" 2
+        offset -89px -94px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atcounterattack/counterattack_01.ani"
+        kind add
+        layer-id -1
+    }
+}

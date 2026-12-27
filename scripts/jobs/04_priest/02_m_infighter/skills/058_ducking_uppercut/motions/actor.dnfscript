@@ -1,0 +1,57 @@
+namespace extension
+
+motion "character/priest/animation/duckingupper.ani" schema 1 {
+    source "character/priest/animation/duckingupper.ani"
+    source-sha256 "c52b7b072564411ecfaf69a40893d28ce95dfda5b6d3f38f5c4803dbec0fd3d2"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 16
+        offset -222px -314px
+        damagebox 4 -7 0 59 14 61
+        event "play sound" "PR_DUPPER"
+        event "play sound" "DUPPER"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 17
+        offset -222px -314px
+        damagebox 4 -7 0 59 14 61
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 18
+        offset -222px -314px
+        hitbox 35 -16 0 53 32 66
+        damagebox 4 -7 0 59 14 61
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 20
+        offset -222px -314px
+        hitbox 12 -16 81 38 32 71
+        hitbox 25 -16 11 40 32 104
+        damagebox 4 -7 0 53 14 109
+    }
+    frame 4 {
+        time 140ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 21
+        offset -222px -314px
+        hitbox 12 -16 81 38 32 71
+        hitbox 25 -16 33 40 32 82
+        damagebox 4 -7 0 53 14 109
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 22
+        offset -222px -314px
+        damagebox 4 -7 0 53 14 109
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/duckingupper.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

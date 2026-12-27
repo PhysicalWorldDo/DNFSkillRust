@@ -1,0 +1,163 @@
+namespace extension
+
+motion "character/archer/animation/gypsophila_body.ani" schema 1 {
+    source "character/archer/animation/gypsophila_body.ani"
+    source-sha256 "de33d4dbdc80b153954037ecfc4cf978a77f0529e565fddf6750a80356b333aa"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 109
+        offset -248px -320px
+        damagebox -23 -5 4 43 10 91
+        event "play sound" "GYPSOPHILA_SHOOT"
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "StartJump" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 88
+        offset -248px -320px
+        damagebox -33 -5 10 69 10 83
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -227px -303px
+        rotation 0.5235987rad
+        damagebox -23 -5 49 61 10 50
+        event "shake" {
+            field "time" 400
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateSwirlEffect" 0 0 40
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -222px -321px
+        rotation 0.5235987rad
+        damagebox -51 -5 46 92 10 47
+        event "offset" "Shoot" 0 0 60
+        event "offset" "ReverseShoot" 0 0 60
+        event "offset" "CreateArrowHeadDummy" 0 0 10
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -199px -311px
+        rotation 0.785398rad
+        damagebox -37 -5 46 65 10 49
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -227px -303px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox -35 -5 52 56 10 48
+        event "offset" "Shoot" 0 0 60
+        event "offset" "ReverseShoot" 0 0 60
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -222px -321px
+        scale -1 1
+        rotation 0.5235987rad
+        damagebox -42 -5 46 94 10 47
+        event "offset" "CreateSwirlEffect" 0 0 40
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -189px -304px
+        scale -1 1
+        rotation 0.8726645rad
+        damagebox -36 -5 39 62 10 64
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -227px -303px
+        rotation 0.5235987rad
+        damagebox -22 -5 46 56 10 54
+        event "offset" "Shoot" 0 0 60
+        event "offset" "ReverseShoot" 0 0 60
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 92
+        offset -222px -321px
+        rotation 0.5235987rad
+        damagebox -50 -5 46 92 10 45
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 93
+        offset -218px -319px
+        rotation 0.5235987rad
+        damagebox -46 -5 46 92 10 45
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 11 {
+        time 0ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 113
+        offset -248px -320px
+        damagebox -26 -5 31 49 10 59
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/gypsophila/gypsophila_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/gypsophila/gypsophila_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/gypsophilaairmove_body.ani" schema 1 {
+    source "character/archer/animation/gypsophilaairmove_body.ani"
+    source-sha256 "27fb8595d783caabeabe4b8dec66a70f9ffe2d13cba1459441eed329ed5b6f95"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 113
+        offset -248px -320px
+        damagebox -26 -5 31 49 10 59
+        event "play sound" "GYPSOPHILA_DOWN"
+    }
+}
+
+motion "character/archer/animation/gypsophilaend_body.ani" schema 1 {
+    source "character/archer/animation/gypsophilaend_body.ani"
+    source-sha256 "2a74f056573fc5978366a30f558eb8f27496b36ee718bcd365a714e7a13168c5"
+    frame 0 {
+        time 0ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -34 -5 -5 66 10 52
+    }
+}

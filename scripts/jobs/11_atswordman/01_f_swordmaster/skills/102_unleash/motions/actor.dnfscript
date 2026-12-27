@@ -1,0 +1,1273 @@
+namespace extension
+
+motion "character/swordman/atanimation/atmagicswordshotvp_body.ani" schema 1 {
+    source "character/swordman/atanimation/atmagicswordshotvp_body.ani"
+    source-sha256 "1a911eee6210415c4aae91383256107c0cbbe7e123c3c5009e49988b8c4fcf85"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 127
+        offset -249px -382px
+        damagebox -22 -5 -2 31 10 112
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateStarEffect" 200 0 500
+        event "offset" "CreateLaevateinnBlackFlash" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 91
+        offset -275px -382px
+        scale -1 1
+        damagebox -8 -5 0 30 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 92
+        offset -291px -382px
+        scale -1 1
+        damagebox -10 -5 -2 31 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 93
+        offset -291px -382px
+        scale -1 1
+        damagebox -10 -5 -2 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 54
+        offset -270px -382px
+        scale -1 1
+        damagebox -28 -5 -4 40 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MAGIC_SWORD_SHOOT_SLASH"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 243
+        offset -249px -382px
+        scale -1 1
+        damagebox -16 -5 -4 40 10 64
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_VO_MAGIC_SWORD_SHOOT_VP2_01"
+        event "shake" {
+            field "time" 150
+            field "power" 7
+            field "only me" 1
+        }
+        event "offset" "CreateSummonCrack" 200 0 500
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 243
+        offset -249px -382px
+        scale -1 1
+        damagebox -16 -5 -4 40 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 400ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 244
+        offset -249px -382px
+        scale -1 1
+        damagebox -18 -5 -4 46 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/vpoption/atmagicswordshotvp_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_dark_loop.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_dark_loop.ani"
+    source-sha256 "fd849d037d3d4dc3e74ba460b132b15db0ffa27aed5b51cd94b7030bc445491d"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -68 -35 -16 280 70 219
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_dark_shoot.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_dark_shoot.ani"
+    source-sha256 "8c56104b1dbe026ad0bcd7342f62ea30440bbbd68484f02f1bc5ba468aa9b8f8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -249px -382px
+        damagebox -28 -5 -1 91 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox -28 -5 -2 91 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -249px -382px
+        damagebox -28 -5 -1 94 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -249px -382px
+        damagebox -30 -5 -2 100 10 69
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+        event "play sound" "SW_SWORDSHOOT_02"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -249px -382px
+        damagebox -29 -5 -2 101 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/03_shoot/magicswordshot_shoot_shadow.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_dark_start.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_dark_start.ani"
+    source-sha256 "41828fdd9ceb5efdd3dab43da4e23081bbb725abe8a69e7aff2f1f5d5e168744"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 160
+        offset -249px -382px
+        damagebox -42 -5 -2 69 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_SWORDSHOOT_01"
+        event "play sound" "SWORDSHOOT_CAST_DARK"
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 159
+        offset -249px -382px
+        damagebox -42 -5 -2 84 10 96
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 1
+            field "stay time" 1
+            field "out time" 50
+            field "max alpha" 76
+            field "rgb" 192 192 192
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_fastblur02.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_fastblur01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_elemental01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_sword02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_sword01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_splash01.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/dark/01_ready/magicswordshot_ready_shadow_loop01.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_fire_loop.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_fire_loop.ani"
+    source-sha256 "fd849d037d3d4dc3e74ba460b132b15db0ffa27aed5b51cd94b7030bc445491d"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -68 -35 -16 280 70 219
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_fire_shoot.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_fire_shoot.ani"
+    source-sha256 "8c56104b1dbe026ad0bcd7342f62ea30440bbbd68484f02f1bc5ba468aa9b8f8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -249px -382px
+        damagebox -28 -5 -1 91 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox -28 -5 -2 91 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -249px -382px
+        damagebox -28 -5 -1 94 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -249px -382px
+        damagebox -30 -5 -2 100 10 69
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+        event "play sound" "SW_SWORDSHOOT_02"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -249px -382px
+        damagebox -29 -5 -2 101 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/03_shoot/magicswordshot_shoot_fire.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_fire_start.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_fire_start.ani"
+    source-sha256 "9b900e375871c4b6db9704b1542b799f7b9118215bba5f08c46b6577a9ecf59d"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 160
+        offset -249px -382px
+        damagebox -42 -5 -2 69 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_SWORDSHOOT_01"
+        event "play sound" "SWORDSHOOT_CAST_FIRE"
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 159
+        offset -249px -382px
+        damagebox -42 -5 -2 84 10 96
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 1
+            field "stay time" 1
+            field "out time" 50
+            field "max alpha" 76
+            field "rgb" 255 69 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_fastblur02.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_fastblur01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_elemental01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_sword02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_sword01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_splash01.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/fire/01_ready/magicswordshot_ready_fire_loop01.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_ice_loop.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_ice_loop.ani"
+    source-sha256 "fd849d037d3d4dc3e74ba460b132b15db0ffa27aed5b51cd94b7030bc445491d"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -68 -35 -16 280 70 219
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_ice_shoot.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_ice_shoot.ani"
+    source-sha256 "8c56104b1dbe026ad0bcd7342f62ea30440bbbd68484f02f1bc5ba468aa9b8f8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -249px -382px
+        damagebox -28 -5 -1 91 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox -28 -5 -2 91 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -249px -382px
+        damagebox -28 -5 -1 94 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -249px -382px
+        damagebox -30 -5 -2 100 10 69
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+        event "play sound" "SW_SWORDSHOOT_02"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -249px -382px
+        damagebox -29 -5 -2 101 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/03_shoot/magicswordshot_shoot_frozen.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_ice_start.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_ice_start.ani"
+    source-sha256 "aa0986ee7534b386b4afed710dffab8578b88fb64526471c2f7965a435d1aeb8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 160
+        offset -249px -382px
+        damagebox -42 -5 -2 69 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_SWORDSHOOT_01"
+        event "play sound" "SWORDSHOOT_CAST_ICE"
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 159
+        offset -249px -382px
+        damagebox -42 -5 -2 84 10 96
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 1
+            field "stay time" 1
+            field "out time" 50
+            field "max alpha" 76
+            field "rgb" 65 105 225
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_fastblur02.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_fastblur01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_elemental01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_sword02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_sword01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_splash01.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/ice/01_ready/magicswordshot_ready_frozen_loop01.ani"
+        kind add
+        layer-id 10006
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_light_loop.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_light_loop.ani"
+    source-sha256 "521d64fc73d70dd3fe24d3efe3af63ca2c392c2ae3613612e7f3b5c29c6cda9e"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -68 -35 -16 280 70 219
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        hitbox -77 -35 -26 289 70 229
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 240
+            field "power" 2
+            field "only me" 1
+        }
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_light_shoot.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_light_shoot.ani"
+    source-sha256 "8c56104b1dbe026ad0bcd7342f62ea30440bbbd68484f02f1bc5ba468aa9b8f8"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 67
+        offset -249px -382px
+        damagebox -28 -5 -1 91 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 68
+        offset -249px -382px
+        damagebox -28 -5 -2 91 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 69
+        offset -249px -382px
+        damagebox -28 -5 -1 94 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 70
+        offset -249px -382px
+        damagebox -30 -5 -2 100 10 69
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 4
+            field "only me" 1
+        }
+        event "play sound" "SW_SWORDSHOOT_02"
+        event "play sound" "SWORDSHOOT"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 71
+        offset -249px -382px
+        damagebox -29 -5 -2 101 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 72
+        offset -249px -382px
+        damagebox -29 -5 -2 102 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/03_shoot/magicswordshot_shoot_light.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/atanimation/magicswordshot_light_start.ani" schema 1 {
+    source "character/swordman/atanimation/magicswordshot_light_start.ani"
+    source-sha256 "2ee5f42c4e7c9e0155c393369fe55898c9d7f04c84dae8995ad1185ab5e1186c"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 160
+        offset -249px -382px
+        damagebox -42 -5 -2 69 10 98
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SW_SWORDSHOOT_01"
+        event "play sound" "SWORDSHOOT_CAST_LIGHT"
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 159
+        offset -249px -382px
+        damagebox -42 -5 -2 84 10 96
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 1
+            field "stay time" 1
+            field "out time" 50
+            field "max alpha" 76
+            field "rgb" 255 255 224
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 360
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 27
+        offset -249px -382px
+        damagebox -55 -5 -2 103 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 26
+        offset -249px -382px
+        damagebox -55 -5 -2 104 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_fastblur02.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_fastblur01.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_elemental01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_sword02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_sword01.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_splash01.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atmagicswordshoot/light/01_ready/magicswordshot_ready_light_loop01.ani"
+        kind add
+        layer-id 10006
+    }
+}

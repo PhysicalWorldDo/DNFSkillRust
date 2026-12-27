@@ -1,0 +1,639 @@
+namespace extension
+
+motion "character/thief/animation/cutnecka_body.ani" schema 1 {
+    source "character/thief/animation/cutnecka_body.ani"
+    source-sha256 "5031b1b807e8e6d57f9bfbe2a9c70d109777cb16f109f678415c77946177bf80"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 85
+        offset -238px -327px
+        damagebox -34 -5 -8 40 10 90
+        damagebox -54 -5 82 60 10 20
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 116
+        offset -238px -327px
+        damagebox -15 -5 57 41 10 20
+        damagebox -14 -5 -5 46 10 62
+        damagebox -34 -5 -5 20 10 2
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 117
+        offset -238px -327px
+        damagebox -2 -5 -6 40 10 67
+        damagebox -22 -5 61 40 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 118
+        offset -238px -327px
+        hitbox -40 -18 50 99 36 75
+        hitbox -8 -18 -7 131 36 76
+        damagebox 11 -5 8 60 10 40
+        damagebox -9 -5 -7 60 10 15
+        damagebox 71 -5 -7 8 10 35
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 119
+        offset -238px -327px
+        hitbox -9 -18 -8 132 36 80
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+    frame 5 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset -238px -327px
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/animation/cutnecka_eff_c.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/thief/animation/cutnecka_eff_b.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/thief/animation/cutnecka_bodyeff.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/cutnecka_bodyeff.ani" schema 1 {
+    source "character/thief/animation/cutnecka_bodyeff.ani"
+    source-sha256 "7c988f5c854b16506197e95f486457d02b0aab5d22648cb7bf5429c3cfad73aa"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 5
+        offset -270px -444px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 6
+        offset -270px -444px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 7
+        offset -270px -444px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 8
+        offset -270px -444px
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutnecka_eff_b.ani" schema 1 {
+    source "character/thief/animation/cutnecka_eff_b.ani"
+    source-sha256 "c1c6c5001f70c0a8277bb7d052fe2b31155a4a96ffd79624d9e25475ba32fc47"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 0
+        offset -270px -444px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 1
+        offset -270px -444px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 2
+        offset -270px -444px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 3
+        offset -270px -444px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 4
+        offset -270px -444px
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutnecka_eff_c.ani" schema 1 {
+    source "character/thief/animation/cutnecka_eff_c.ani"
+    source-sha256 "316e3d272fbcd29ab5e82e9fd92dd932858bb6cec49b87930dcc46edb8e2d5e4"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 0
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 1
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 2
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 3
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_body.ani" schema 1 {
+    source "character/thief/animation/cutneckb_body.ani"
+    source-sha256 "fa01c4c50ec0ee7f932dbb5123f56cf42f2a5dede1a7a5887e9092767b1fc02a"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -250px -329px
+        hitbox -46 -18 -7 169 36 86
+        damagebox 3 -5 -7 55 10 53
+        damagebox -17 -5 46 75 10 20
+        damagebox 23 -5 -6 20 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -254px -329px
+        hitbox -46 -18 -7 169 36 86
+        damagebox -1 -5 -6 47 10 52
+        damagebox -21 -5 46 67 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -255px -329px
+        damagebox -10 -5 -6 55 10 52
+        damagebox -22 -5 46 67 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -256px -329px
+        damagebox -15 -5 -7 60 10 53
+        damagebox -23 -5 46 69 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_bodyeff_c.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_eff_d.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_eff_c.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_bodyeff_b.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_bodyeff_a.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/animation/cutneckb_light.ani"
+        kind add
+        layer-id 10005
+    }
+}
+
+motion "character/thief/animation/cutneckb_bodyeff_a.ani" schema 1 {
+    source "character/thief/animation/cutneckb_bodyeff_a.ani"
+    source-sha256 "b6701bcaf66ea4c1394d81f48e1c3d82b2c9c8a92ada4bfae7ed392a7b538885"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 17
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 18
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 19
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 20
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_bodyeff_b.ani" schema 1 {
+    source "character/thief/animation/cutneckb_bodyeff_b.ani"
+    source-sha256 "1b1834aaf994624a256aba41de1631221647fda734960d04eca076083707c449"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 9
+        offset -270px -444px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 10
+        offset -270px -444px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 11
+        offset -270px -444px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 12
+        offset -270px -444px
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_bodyeff_c.ani" schema 1 {
+    source "character/thief/animation/cutneckb_bodyeff_c.ani"
+    source-sha256 "353a17acb751af76c318ccd8a737599d8a50bebcbaa288b96ae68cc060778152"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 13
+        offset -270px -444px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 14
+        offset -270px -444px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 15
+        offset -270px -444px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 16
+        offset -270px -444px
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_eff_c.ani" schema 1 {
+    source "character/thief/animation/cutneckb_eff_c.ani"
+    source-sha256 "46dca1d8d70007b99f7dc6f61a7f9a4b848b6d8753820a57fd1952496ff14ae3"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 0
+        offset -422px -444px
+        scale -1 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 1
+        offset -422px -444px
+        scale -1 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 2
+        offset -422px -444px
+        scale -1 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 3
+        offset -422px -444px
+        scale -1 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 4
+        offset -422px -444px
+        scale -1 1
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_eff_d.ani" schema 1 {
+    source "character/thief/animation/cutneckb_eff_d.ani"
+    source-sha256 "12794cbd45462f60708f4020710e742a60eeaf057e8ee30dcafe2cb445ee5d55"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 0
+        offset -422px -444px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 1
+        offset -422px -444px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 2
+        offset -422px -444px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckB.img" 3
+        offset -422px -444px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cutneckb_light.ani" schema 1 {
+    source "character/thief/animation/cutneckb_light.ani"
+    source-sha256 "5e3d90b07601df1705cd2830c5f6d82e29b86d225f860f7446d3ec72f62e138c"
+    frame 0 {
+        time 300ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 21
+        offset -270px -444px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeck.img" 21
+        offset -270px -444px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/thief/animation/cuttingneckcbodya_body.ani" schema 1 {
+    source "character/thief/animation/cuttingneckcbodya_body.ani"
+    source-sha256 "58a6ccb24a3afab457e953385c2a2794898bdb73bf259829b4db51679ca480e8"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 150
+        offset -275px -322px
+        rotation -0.3490658rad
+        damagebox -22 -5 18 40 10 91
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 151
+        offset -254px -324px
+        rotation -0.1745329rad
+        damagebox -24 -5 20 55 10 88
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -238px -327px
+        damagebox -19 -5 21 55 10 88
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -327px
+        damagebox -15 -5 28 42 10 80
+    }
+    frame 4 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -327px
+        hitbox -57 -18 15 171 36 118
+        damagebox -18 -5 28 43 10 80
+    }
+    frame 5 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -327px
+        hitbox -57 -18 15 171 36 118
+    }
+    frame 6 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -327px
+        hitbox -57 -18 15 171 36 118
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 48
+        offset -238px -288px
+        damagebox -15 -5 17 51 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/animation/cuttingneckcbodya_eff_b.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/animation/cuttingneckcbodya_eff_a.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/cuttingneckcbodya_eff_a.ani" schema 1 {
+    source "character/thief/animation/cuttingneckcbodya_eff_a.ani"
+    source-sha256 "6e8855c7705d98e5fb4071a63c252e0ab2a63587e6c71723870f55df504ad1f9"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 0
+        offset -280px -315px
+    }
+    frame 1 {
+        time 40ms
+    }
+    frame 2 {
+        time 45ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 1
+        offset -280px -315px
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 2
+        offset -280px -315px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 45ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 2
+        offset -280px -315px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/thief/animation/cuttingneckcbodya_eff_b.ani" schema 1 {
+    source "character/thief/animation/cuttingneckcbodya_eff_b.ani"
+    source-sha256 "4cc089fb051c607fbb29f6a955257d9f2ba7afa361296d5dbd7cd8086a99bb23"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 3
+        offset -280px -315px
+    }
+    frame 1 {
+        time 45ms
+        image "Character/Thief/Effect/CuttingNeck/CuttingNeckC.img" 4
+        offset -280px -315px
+    }
+    frame 2 {
+        time 45ms
+    }
+    frame 3 {
+        time 45ms
+    }
+    frame 4 {
+        time 45ms
+    }
+}
+
+motion "character/thief/animation/cuttingneckcbodyb.ani" schema 1 {
+    source "character/thief/animation/cuttingneckcbodyb.ani"
+    source-sha256 "c233f7ef455a4d9ce1ecbf05812a9dc2872d164228f83fa033cd866979236fee"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 118
+        offset -238px -327px
+        hitbox -40 -15 50 99 30 75
+        hitbox -8 -15 -7 131 30 76
+        damagebox 11 -5 8 60 10 40
+        damagebox -9 -5 -7 60 10 15
+        damagebox 71 -5 -7 8 10 35
+        event "offset" "AbleReservationCardioClasis" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 119
+        offset -238px -327px
+        hitbox -9 -15 -8 132 30 80
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset -238px -327px
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+}
+
+motion "character/thief/animation/cuttingneckcbodyc.ani" schema 1 {
+    source "character/thief/animation/cuttingneckcbodyc.ani"
+    source-sha256 "ee693fb48099ee261f53b7bf8376f63ee6fb1a8790f583334630d8fced19995f"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 118
+        offset -238px -327px
+        hitbox -40 -15 50 99 30 75
+        hitbox -8 -15 -7 131 30 76
+        damagebox 11 -5 8 60 10 40
+        damagebox -9 -5 -7 60 10 15
+        damagebox 71 -5 -7 8 10 35
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 119
+        offset -238px -327px
+        hitbox -9 -15 -8 132 30 80
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+    frame 2 {
+        time 210ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 120
+        offset -238px -327px
+        hitbox 26 -47 -2 100 58 52
+        damagebox 11 -5 9 60 10 40
+        damagebox -9 -5 -7 60 10 16
+        damagebox 71 -5 -7 8 10 36
+    }
+}

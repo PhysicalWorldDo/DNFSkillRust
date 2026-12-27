@@ -1,0 +1,565 @@
+namespace extension
+
+motion "character/priest/animation/darkhowling/darkhowlingawakeningcast.ani" schema 1 {
+    source "character/priest/animation/darkhowling/darkhowlingawakeningcast.ani"
+    source-sha256 "8d53b1adc2e66905f26d92b00397a48e3ffc8658eeca187a40b123df5ddeb63d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+        event "play sound" "DARKHOWLING_CAST"
+        event "offset" "start usable reaper" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 59
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 59
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 59
+        offset -240px -344px
+        damagebox -22 -5 -14 73 10 124
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_circle_normal1.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_circle_dodge1.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_focusline_normal.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_focusline_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_shock_dodge.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_cast_eyes_dodge.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/animation/darkhowling/darkhowlingawakeningend.ani" schema 1 {
+    source "character/priest/animation/darkhowling/darkhowlingawakeningend.ani"
+    source-sha256 "18578868b644eddc75f067f6409d8fc8c3d8f4713a1c780c9c40f9baa2c4edec"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -26 -5 -5 55 10 163
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/darkhowling/darkhowlingawakeningenddodge.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_end_eyes_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_end_eyes_dodge2.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/darkhowling/darkhowlingawakeningenddodge.ani" schema 1 {
+    source "character/priest/animation/darkhowling/darkhowlingawakeningenddodge.ani"
+    source-sha256 "3a202e7701c4e1757cd5ea3534bbc02bcab18dcc4682b19a7cc1aed2191a4208"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/darkhowling/darkhowlingawakeningloop.ani" schema 1 {
+    source "character/priest/animation/darkhowling/darkhowlingawakeningloop.ani"
+    source-sha256 "3b271a8a1af4cea04ea03c941ee530bad4189b95c043e77fbd57b12466f91695"
+    frame 0 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+        event "set flag" 0
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+    }
+    frame 3 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+    }
+    frame 5 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -240px -344px
+        damagebox -31 -5 -12 55 10 163
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/animation/darkhowling/darkhowlingawakeningloopdodge.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_loop_eyes_dodge.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh2_loop_eyes_dodge2.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/darkhowling/darkhowlingawakeningloopdodge.ani" schema 1 {
+    source "character/priest/animation/darkhowling/darkhowlingawakeningloopdodge.ani"
+    source-sha256 "632541a007bc3f4b4f7a48cab5b4bde89276eb33c2794033172428d2cbcd0044"
+    frame 0 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 61
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 35ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger_dodge.img" 62
+        offset -240px -344px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/priest/animation/darkhowlingend.ani" schema 1 {
+    source "character/priest/animation/darkhowlingend.ani"
+    source-sha256 "32aa2511cedf4430d2a7954b563ec33973fd3de4531a1cc9bc1c42eff50e490c"
+    frame 0 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+        event "set flag" 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh1_devil_normal_end.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/darkhowlingloop.ani" schema 1 {
+    source "character/priest/animation/darkhowlingloop.ani"
+    source-sha256 "c80943a72c851c548440178f134ca295ef4324c172b26e97da9189164689d0b3"
+    frame 0 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+        event "set flag" 0
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+    }
+    frame 6 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+    }
+    frame 7 {
+        time 20ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh1_devil_normal_loop.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/darkhowlingstart.ani" schema 1 {
+    source "character/priest/animation/darkhowlingstart.ani"
+    source-sha256 "4674e0451fc17e69353958ae295842a30ad8ee8d723dd32f4c50a839791d19c8"
+    frame 0 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 154
+        offset -222px -314px
+        event "play sound" "DARKHOWLING_CAST"
+        event "offset" "start usable reaper" 0 0 0
+    }
+    frame 1 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 155
+        offset -222px -314px
+    }
+    frame 2 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 156
+        offset -222px -314px
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 157
+        offset -222px -314px
+    }
+    frame 4 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 158
+        offset -222px -314px
+    }
+    frame 5 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 155
+        offset -222px -314px
+    }
+    frame 6 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 156
+        offset -222px -314px
+    }
+    frame 7 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 157
+        offset -222px -314px
+    }
+    frame 8 {
+        time 45ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 158
+        offset -222px -314px
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+        event "set flag" 0
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+        hitbox -177 -70 -64 347 140 292
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh1_devil_normal_start.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh1_focusline_normal.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/darkhowling/dh1_focusline_dodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,153 @@
+namespace extension
+
+motion "character/knight/effect/animation/signoflife/castfullcharge.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/castfullcharge.ani"
+    source-sha256 "9a39dd5ddf031194d9b1843a433da8b614cec4769a1c6e111c6dde6363a70108"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife00.img" 0
+        offset -162px -180px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife00.img" 1
+        offset -162px -180px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife00.img" 2
+        offset -162px -180px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife00.img" 3
+        offset -162px -180px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/signoflife/ui_bar.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/ui_bar.ani"
+    source-sha256 "07681876e343f6bed3cfe8c7de8d0c408620f7a12941b7da317acb3c7138767b"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife02.img" 0
+        offset -78px -45px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/ui_center.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/effect/animation/signoflife/ui_center.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/ui_center.ani"
+    source-sha256 "cb5bc3b4f67a14012f7204cc48de425700039e82d325c509273bf1a886ebbd38"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife02.img" 3
+        offset -78px -45px
+    }
+}
+
+motion "character/knight/effect/animation/signoflife/ui_cursor.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/ui_cursor.ani"
+    source-sha256 "4d709ee660958615d2d72095d840aa48801ce7ba1584e499ef8997cc3adc83f5"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife02.img" 1
+        offset -80px -45px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/knight/effect/animation/signoflife/ui_disappear01.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/ui_disappear01.ani"
+    source-sha256 "e4d7b0adb517d52ffbe8d6ed59de2d3a2320f49e11c6bcde21ed1ed6f8eeb32c"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/ATBlackMirror/glow.img" 0
+        offset -142px -138px
+        scale 0.5 0.5
+        alpha 1
+        event "rgba" 0 129 129 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+    }
+}
+
+motion "character/knight/effect/animation/signoflife/ui_disappear02.ani" schema 1 {
+    source "character/knight/effect/animation/signoflife/ui_disappear02.ani"
+    source-sha256 "30f2fa421d14207d81324e98d14f3e3c0f2876030b1b142e6d76c09e717a9c00"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Effect/SignOfLife/SignOfLife02.img" 2
+        offset -78px -45px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldRush/rushui01.img" 9
+        offset -88px -59px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldRush/rushui01.img" 10
+        offset -88px -59px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldRush/rushui01.img" 11
+        offset -88px -59px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Effect/ShieldRush/rushui01.img" 12
+        offset -88px -59px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/ui_bar.ani"
+        kind add
+        layer-id -3
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/ui_center.ani"
+        kind add
+        layer-id -2
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/signoflife/ui_disappear01.ani"
+        kind add
+        layer-id 10001
+    }
+}

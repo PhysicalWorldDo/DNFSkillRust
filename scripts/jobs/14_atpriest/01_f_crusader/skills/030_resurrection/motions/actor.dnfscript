@@ -1,0 +1,116 @@
+namespace extension
+
+motion "character/priest/atanimation/revive_cast_body.ani" schema 1 {
+    source "character/priest/atanimation/revive_cast_body.ani"
+    source-sha256 "79e75e7a36b480686e59df5f7b22e421bc6b075957a23536c1afd697c451b398"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 4
+        offset -250px -290px
+        damagebox -9 -5 -5 28 10 113
+        event "play sound" "R_PW_REVIVE"
+        event "play sound" "REVIVE_CAST"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 5
+        offset -250px -290px
+        damagebox -6 -5 -5 25 10 113
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 6
+        offset -250px -290px
+        damagebox -7 -5 -5 26 10 113
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 300
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 7
+        offset -250px -290px
+        damagebox -5 -5 -5 24 10 113
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 8
+        offset -250px -290px
+        damagebox -7 -5 -5 26 10 113
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 8
+        offset -250px -290px
+        damagebox -5 -5 -5 24 10 113
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atrevive/revivecast01_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/revive_throw_body.ani" schema 1 {
+    source "character/priest/atanimation/revive_throw_body.ani"
+    source-sha256 "b191acb3deb39405954e45558bf09d2cde17cd38ab35cc1439823cbca3eaed8f"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 136
+        offset -250px -290px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox 13 -5 -6 43 10 49
+        event "play sound" "REVIVE"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+    frame 7 {
+        time 300ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -250px -290px
+        damagebox 13 -5 -6 43 10 49
+    }
+}

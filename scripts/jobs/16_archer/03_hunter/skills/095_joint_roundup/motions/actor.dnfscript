@@ -1,0 +1,515 @@
+namespace extension
+
+motion "character/archer/animation/jointroundupattack1_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupattack1_body.ani"
+    source-sha256 "5d12bb0bf6acfdab87dfe2e5cfd914d449722e7ea57f1598f7e8ff79aa24fd31"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_FALKE_FLY_01"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 1000
+            field "out time" 240
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    frame 2 {
+        time 44ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_BOLT"
+        event "shake" {
+            field "time" 400
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "ShootAttack1" 80 0 30
+        event "offset" "MoveAttack1" 0 0 0
+    }
+    frame 3 {
+        time 44ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "offset" "CreateBox" 0 0 0
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "offset" "ShootAttack1" 80 0 30
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "offset" "ShootAttack1" 80 0 30
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack1_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack1_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack1_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/jointroundupattack2_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupattack2_body.ani"
+    source-sha256 "cae636f00732341a2a4287853d0fe9acfe068808f57fd523df67814a82d57a32"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 27
+        offset -248px -320px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 27
+        offset -274px -310px
+        rotation -0.5235987rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -306px -283px
+        scale -1 1
+        rotation -0.785398rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -295px -288px
+        scale -1 1
+        rotation -0.6544983rad
+        event "offset" "AttackSoundGroundStart1" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -289px -293px
+        scale -1 1
+        rotation -0.5235987rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -286px -295px
+        scale -1 1
+        rotation -0.4654268rad
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -283px -297px
+        scale -1 1
+        rotation -0.4072376rad
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -280px -299px
+        scale -1 1
+        rotation -0.3490658rad
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_SHOT"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "ShootExplosionBolt" -44 0 21
+        event "offset" "AttackSoundGroundStart2" 0 0 0
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 88
+        offset -231px -314px
+        scale -1 1
+        rotation 0.3316125rad
+        event "offset" "OppositeDirection" 0 0 0
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 88
+        offset -276px -309px
+        scale -1 1
+        rotation 5.707225rad
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -302px -210px
+        rotation 4.188789rad
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -227px -207px
+        rotation 2.827433rad
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -295px -219px
+        rotation 4.00553rad
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -303px -294px
+        rotation 5.305799rad
+        event "interpolation" 1
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -279px -320px
+        rotation 5.855578rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack2_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack2_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 8
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack2_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 10
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupattack2_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/jointroundupend_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupend_body.ani"
+    source-sha256 "afb98da967d0adc1392a5a81c21fd9751ddbcf42fd010764caa5287c7d8f3313"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        event "play sound" "HUNTER_F_VO_JOINT_ROUNDUP_02_D"
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        event "offset" "EndSoundSkyStart" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        event "offset" "EndSoundGroundStart" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 30
+        offset -248px -320px
+    }
+}
+
+motion "character/archer/animation/jointroundupfalling_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupfalling_body.ani"
+    source-sha256 "6cdb107189f69b5e1ddec1edd85b8040e7d0d5a62ece89b0ba26e38cd46ab009"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -248px -320px
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 193
+        offset -248px -320px
+    }
+}
+
+motion "character/archer/animation/jointroundupheight_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupheight_body.ani"
+    source-sha256 "21e77af02cd58ace141cb33b1d82c1b9e8073c64b6dfedd0b9c113161382fee7"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 189
+        offset -248px -320px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 540
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 480ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 190
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupheight_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/jointroundupjumpready_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupjumpready_body.ani"
+    source-sha256 "211f76a26071bdabf3ff963514d86d7bd770e40caa04916c1cb09c55c07d1160"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 97
+        offset -248px -320px
+        event "offset" "Jump" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 98
+        offset -248px -320px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 99
+        offset -248px -320px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 101
+        offset -248px -320px
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_SET"
+        event "play sound" "RG_HUNTER_F_VO_JOINT_ROUNDUP_02"
+        event "offset" "CatchFalke" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -248px -320px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupjumpready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupjumpready_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupjumpready_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/archer/animation/jointroundupready_body.ani" schema 1 {
+    source "character/archer/animation/jointroundupready_body.ani"
+    source-sha256 "fa35a5f7ee409489e8d460e9897a4406241ed5d2b2c935c50092ef6c97c325d9"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -248px -320px
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_START"
+        event "play sound" "RG_HUNTER_F_VO_JOINT_ROUNDUP_01"
+        event "flash" {
+            field "in time" 480
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -248px -320px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -248px -320px
+        event "offset" "ReadyEffect" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 97
+        offset -248px -320px
+        event "offset" "Jump" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 98
+        offset -248px -320px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 99
+        offset -248px -320px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 100
+        offset -248px -320px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 101
+        offset -248px -320px
+        event "play sound" "HUNTER_F_JOINT_ROUND_UP_SET"
+        event "play sound" "RG_HUNTER_F_VO_JOINT_ROUNDUP_02"
+        event "offset" "CatchFalke" 0 0 0
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -248px -320px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupready_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/archer/effect/animation/jointroundup/jointroundupready_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

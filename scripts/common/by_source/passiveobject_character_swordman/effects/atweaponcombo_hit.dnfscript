@@ -1,0 +1,91 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/atweaponcombo/hit/hit_wind.[pvp].ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atweaponcombo/hit/hit_wind.[pvp].ani"
+    source-sha256 "f029f7273378e76b5969671793f142fa97ab6001808ca8230a5be79ed6a8877f"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Effect/ATEmpireSword/wind2.img" 0
+        offset -281px -295px
+        scale -0.84 -0.42
+        rotation -2.356194rad
+        alpha 1
+        event "rgba" 10 201 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -117 -20 -20 266 40 121
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Effect/ATEmpireSword/wind2.img" 1
+        offset -281px -295px
+        scale -0.84 -0.42
+        rotation -2.356194rad
+        alpha 1
+        event "rgba" 10 201 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -117 -20 -20 266 40 121
+    }
+    frame 3 {
+        time 65ms
+        image "Character/Swordman/Effect/ATEmpireSword/wind2.img" 2
+        offset -281px -295px
+        scale -0.84 -0.42
+        rotation -2.356194rad
+        alpha 1
+        event "rgba" 10 74 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -117 -20 -20 266 40 121
+    }
+    frame 4 {
+        time 65ms
+        image "Character/Swordman/Effect/ATEmpireSword/wind2.img" 3
+        offset -281px -295px
+        scale -0.84 -0.42
+        rotation -2.356194rad
+        alpha 0.49411764705882355
+        event "rgba" 10 74 255 126
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -117 -20 -20 266 40 121
+    }
+    frame 5 {
+        time 65ms
+        image "Character/Swordman/Effect/ATEmpireSword/wind2.img" 4
+        offset -281px -295px
+        scale -0.84 -0.42
+        rotation -2.356194rad
+        alpha 0.2
+        event "rgba" 10 74 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -117 -20 -20 266 40 121
+    }
+    frame 6 {
+        time 65ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atweaponcombo/hit/hit_hit.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atweaponcombo/hit/hit_wind2.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atweaponcombo/hit/hit_glow.ani"
+        kind add
+        layer-id 10001
+    }
+}

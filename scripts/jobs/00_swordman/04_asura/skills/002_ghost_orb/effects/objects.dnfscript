@@ -1,0 +1,121 @@
+namespace legacy
+
+motion "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-end-normal.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-end-normal.ani"
+    source-sha256 "e989ab6c0fa260953a9e67fcb98e0ccb79ffb51484a2c74be16d2d47ee065d39"
+    frame 0 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball-normal.img" 1
+        offset -70px -70px
+    }
+    frame 1 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-end.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-end.ani"
+    source-sha256 "d0f95713fc5513e1213994558dd3b8e957fd098b454dc141cb52fd065a3f0e28"
+    frame 0 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 1
+        offset -70px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 2
+        offset -70px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 3
+        offset -70px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 4
+        offset -70px -70px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 4
+        offset -70px -70px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "ALL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-end-normal.ani"
+        kind add
+        layer-id -10010
+    }
+}
+
+motion "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-normal.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-normal.ani"
+    source-sha256 "121710e135470650f10b1e3c65e36e4b2f0cbb347f92c11b9d5e37a05ac0c916"
+    frame 0 {
+        time 200ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball-normal.img" 0
+        offset -70px -69px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball-normal.img" 0
+        offset -70px -69px
+        rotation -6.265732rad
+    }
+}
+
+motion "passiveobject/character/swordman/animation/reflectguardbead/eg-ball.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/reflectguardbead/eg-ball.ani"
+    source-sha256 "92fef87baf46442f8bf9f164ea28fa38833175c31453d6e00d5a7a7bbab00c6d"
+    frame 0 {
+        time 200ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 0
+        offset -70px -69px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -44 -20 -46 93 40 94
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Swordman/Effect/ReflectGuard/eg-ball.img" 0
+        offset -70px -69px
+        rotation -6.265732rad
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -44 -20 -46 93 40 94
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/reflectguardbead/eg-ball-normal.ani"
+        kind add
+        layer-id -10010
+    }
+}
+
+motion "passiveobject/common/animation/noneexplosion.ani" schema 1 {
+    source "passiveobject/common/animation/noneexplosion.ani"
+    source-sha256 "73506be80a1e1a40b9a703c2df48c7c61067b8408ed8511b93a9c102d720547c"
+    frame 0 {
+        time 400ms
+        hitbox -65 -45 -50 130 90 100
+    }
+}

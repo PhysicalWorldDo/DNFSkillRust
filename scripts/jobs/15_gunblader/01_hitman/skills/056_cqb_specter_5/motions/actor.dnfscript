@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/gunblader/animation/specter5jumpattack_body.ani" schema 1 {
+    source "character/gunblader/animation/specter5jumpattack_body.ani"
+    source-sha256 "229fe70db0d79dc4c118375e546102d9578ea334093fe2dd218f1b8eea7eaf49"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 52
+        offset -221px -310px
+        damagebox -27 -5 4 50 10 136
+    }
+    frame 1 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 53
+        offset -221px -312px
+        damagebox -25 -5 1 50 10 120
+        event "play sound" "R_SPECTER5_SMG"
+        event "offset" "Normal Attack Shot Specter5-0" 78 0 93
+    }
+    frame 2 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 53
+        offset -221px -310px
+        damagebox -25 -5 -1 50 10 120
+        event "offset" "Normal Attack Shot Specter5-1" 83 0 62
+    }
+    frame 3 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 54
+        offset -221px -312px
+        damagebox -26 -5 -1 50 10 122
+        event "offset" "Normal Attack Shot Specter5-2" 63 0 22
+    }
+    frame 4 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 54
+        offset -221px -312px
+        damagebox -24 -5 -1 50 10 122
+        event "offset" "Normal Attack Shot Specter5-3" 9 0 28
+    }
+    frame 5 {
+        time 415ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 55
+        offset -221px -310px
+        damagebox -29 -5 -2 42 10 125
+    }
+    frame 6 {
+        time 15ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 54
+        offset -221px -312px
+        damagebox -24 -5 -1 50 10 122
+    }
+    frame 7 {
+        time 10ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 53
+        offset -221px -310px
+        damagebox -25 -5 -1 50 10 120
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/specter5/specter5jumpattack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/specter5/specter5jumpattackmagazineeffect_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

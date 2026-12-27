@@ -1,0 +1,98 @@
+namespace extension
+
+motion "character/archer/animation/fasttrigger01_body.ani" schema 1 {
+    source "character/archer/animation/fasttrigger01_body.ani"
+    source-sha256 "a23b5f666628f35142d7c8b4c5c6f73c1be24c5ab47a8dd8746b042b88d4740c"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 82
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 38 10 81
+        event "play sound" "R_HUNTER_F_FASTTRIGGER_SHOT"
+        event "offset" "ShootSmallBolt" 40 1 56
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fasttrigger/fasttrigger01_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/fasttrigger02_body.ani" schema 1 {
+    source "character/archer/animation/fasttrigger02_body.ani"
+    source-sha256 "f85f8126ee1e8964232cc2e4d5540f02aa9bf15c946f03663563021dfb486c04"
+    frame 0 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 37 10 82
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 169
+        offset -248px -320px
+        damagebox -27 -5 -3 37 10 82
+        event "play sound" "HUNTER_F_FASTTRIGGER_SHOT_FINISHI"
+        event "play sound" "RG_HUNTER_F_VO_FAST_TRIGGER_02"
+        event "shake" {
+            field "time" 180
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "ShootLargeBolt" 84 1 61
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 170
+        offset -248px -320px
+        damagebox -29 -5 -3 37 10 81
+        event "offset" "enable after delay cancel by boost gear" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 171
+        offset -248px -320px
+        damagebox -29 -5 -3 37 10 83
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 172
+        offset -248px -320px
+        damagebox -33 -5 -3 43 10 85
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 173
+        offset -248px -320px
+        damagebox -33 -5 -3 42 10 83
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 168
+        offset -248px -320px
+        damagebox -21 -5 -3 32 10 85
+    }
+    frame 7 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -248px -320px
+        damagebox -15 -5 -3 28 10 86
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/fasttrigger/fasttrigger02_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

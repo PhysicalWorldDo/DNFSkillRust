@@ -1,0 +1,91 @@
+namespace extension
+
+motion "character/gunblader/animation/diffusionbustattack_body.ani" schema 1 {
+    source "character/gunblader/animation/diffusionbustattack_body.ani"
+    source-sha256 "1b8e877b0edac928e2f04fe7d90318ea4052deb2f1c7c09122fe134dae89abe2"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 77
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+        event "play sound" "DIFUSSIONBURST_1GUN_FIRE"
+        event "offset" "CreateDustEffect" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 77
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 78
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+        event "play sound" "R_GB_DIFFUSION_BURST"
+        event "shake" {
+            field "time" 150
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "CreateShotgun" 0 0 0
+        event "offset" "MoveBack" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+        event "offset" "CancelByRollingMove" 0 0 0
+        event "offset" "CancelNextFlame" 0 0 0
+        event "offset" "CancelByGetOnFire" 0 0 0
+        event "offset" "EnableBurnToSlash" 0 0 0
+        event "offset" "EnableCancelTheNineBarrel" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    frame 8 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -12 -5 -4 53 10 127
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/diffusionbust/diffusionbustattack_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/diffusionbust/diffusionbustattack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,97 @@
+namespace extension
+
+motion "character/knight/animation/massivefire_charge.ani" schema 1 {
+    source "character/knight/animation/massivefire_charge.ani"
+    source-sha256 "a0e6e029f1c9ff0a092709b4b2c7c189b4bb6f1cd50ba7fbcbd6f76837ad31be"
+    frame 0 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 138
+        offset -248px -382px
+        damagebox -20 -5 22 34 10 62
+        event "damage type" "SUPERARMOR"
+        event "offset" "playSoundCharge" 87 1 47
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -248px -382px
+        damagebox -20 -5 22 27 10 62
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateTalismanLaserEffect" 87 1 47
+    }
+    frame 2 {
+        time 559ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -248px -382px
+        damagebox -24 -5 22 38 10 50
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 880
+            field "stay time" 160
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+    }
+}
+
+motion "character/knight/animation/massivefire_finish.ani" schema 1 {
+    source "character/knight/animation/massivefire_finish.ani"
+    source-sha256 "1ab715e610edda3dcc2ffa0e16795cb14cab29b0507c22544d527d62f8ca17d8"
+    frame 0 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -248px -382px
+        damagebox -27 -5 22 38 10 44
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -248px -382px
+        damagebox 11 -5 18 58 10 42
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_MASSIVEFIRE"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 400
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+            field "option type" 2
+        }
+        event "shake" {
+            field "time" 250
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "playSoundFinish" 87 1 47
+        event "offset" "CreateLaserObject" 87 1 47
+    }
+    frame 2 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -248px -382px
+        damagebox 11 -5 18 58 10 42
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 295ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -248px -382px
+        damagebox 11 -5 18 58 10 42
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 600ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -248px -382px
+        damagebox 11 -5 18 58 10 42
+        event "damage type" "SUPERARMOR"
+        event "offset" "Final Attack Cancel" 0 0 0
+    }
+}

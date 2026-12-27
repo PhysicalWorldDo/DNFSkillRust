@@ -1,0 +1,327 @@
+namespace extension
+
+motion "character/mage/animation/mad_sewingafter.ani" schema 1 {
+    source "character/mage/animation/mad_sewingafter.ani"
+    source-sha256 "e0f9cb499f1f8d49027c86aa66d78ebb30f3214a146648e2c79ba1fe5eb29954"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 44
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 43
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 42
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+    }
+}
+
+motion "character/mage/animation/mad_sewingstart.ani" schema 1 {
+    source "character/mage/animation/mad_sewingstart.ani"
+    source-sha256 "fbb8ff7c190f60e1f941dd45be54ab7b497d10eccbfc80a0119dbdfc6a904c28"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 42
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MARIONETE_MAD_ATK_VO_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 43
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 44
+        offset -201px -283px
+        damagebox -16 -5 -1 41 10 51
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/animation/sewingcast_body.ani" schema 1 {
+    source "character/mage/animation/sewingcast_body.ani"
+    source-sha256 "6e194b9414e94f95db7ce6e989160289612a9b5119dcc83da4531a1ef16077d5"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -23 -5 0 19 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -31 -5 2 19 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -43 -5 4 28 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcast_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcast_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcast_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/sewingcast_bodymadthebig.ani" schema 1 {
+    source "character/mage/animation/sewingcast_bodymadthebig.ani"
+    source-sha256 "014a6cc3783d05834802dc152963b94217a41865a4ed22bf2010a239c3ec143a"
+    frame 0 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -23 -5 0 19 10 81
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -31 -5 2 19 10 81
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -43 -5 4 28 10 75
+    }
+}
+
+motion "character/mage/animation/sewingheal_body.ani" schema 1 {
+    source "character/mage/animation/sewingheal_body.ani"
+    source-sha256 "3ac256495352119952c37991ad41b541dd6ebe7fdf61c86cc9c1a5cd510d395f"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -30 -5 5 18 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -22 -5 5 16 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "StopMotion" 0 0 0
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -29 -5 5 18 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "SubSewingHeal" 9 0 -26
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -30 -5 5 19 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -22 -5 5 16 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -29 -5 5 18 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "SubSewingHeal" 9 0 -26
+    }
+    frame 12 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -30 -5 5 19 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -22 -5 5 16 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -29 -5 5 18 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+        event "offset" "SubSewingHeal" 9 0 -26
+    }
+    frame 18 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -30 -5 5 19 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 166
+        offset -248px -378px
+        damagebox -22 -5 5 16 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -29 -5 5 18 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 22 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -46 -5 5 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcasting_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcasting_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcasting_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/sewing/sewingcasting_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,237 @@
+namespace extension
+
+motion "character/archer/animation/perfectaiminga_body.ani" schema 1 {
+    source "character/archer/animation/perfectaiminga_body.ani"
+    source-sha256 "5ab7e1fc60dd199987be952f50581c59f535ca89242608f42b5da7f393450039"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 167
+        offset -251px -318px
+        event "play sound" "HUNTER_F_PERFECT_AIMING_CAST"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 220
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "offset" "disable finisher cancel by boost gear" 0 0 0
+        event "offset" "finisher ready" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 96
+        offset -251px -318px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 97
+        offset -251px -318px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -194px -281px
+        rotation 0.9773842rad
+        event "offset" "start back jump" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -188px -264px
+        rotation 1.27409rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -188px -238px
+        rotation 1.623156rad
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 90
+        offset -188px -241px
+        rotation 1.623156rad
+        event "play sound" "RG_HUNTER_F_VO_PERFECT_AIMING_01"
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create first bolt" 36 0 136
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/perfectaiming/body/perfectaiminga_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/perfectaimingb_body.ani" schema 1 {
+    source "character/archer/animation/perfectaimingb_body.ani"
+    source-sha256 "389439a59a9dc9dacb879aabbb1d466de14aa15ce2101ec9e7a828525d8d0846"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 102
+        offset -248px -318px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 2900
+            field "out time" 280
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 103
+        offset -248px -318px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 104
+        offset -244px -318px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 105
+        offset -241px -320px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+    }
+    frame 5 {
+        time 600ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 182
+        offset -248px -320px
+        event "play sound" "HUNTER_F_PERFECT_AIMING_SHOT"
+        event "play sound" "RG_HUNTER_F_VO_PERFECT_AIMING_02"
+        event "shake" {
+            field "time" 140
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "create second bolt" 70 0 42
+    }
+    frame 7 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 183
+        offset -248px -320px
+    }
+    frame 8 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 181
+        offset -248px -320px
+    }
+    frame 9 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+        event "flash" {
+            field "in time" 900
+            field "stay time" 900
+            field "out time" 800
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "skill cutscene" 1
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 180
+        offset -248px -320px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+    }
+    frame 12 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 179
+        offset -248px -320px
+        event "play sound" "RG_HUNTER_F_VO_PERFECT_AIMING_03"
+    }
+    frame 13 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+    }
+    frame 14 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 178
+        offset -248px -320px
+        event "play sound" "HUNTER_F_PERFECT_AIMING_WHOOSH"
+    }
+    frame 15 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 127
+        offset -248px -320px
+        scale -1 1
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 127
+        offset -248px -320px
+        scale -1 1
+    }
+    frame 17 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 127
+        offset -248px -320px
+        scale -1 1
+    }
+    frame 18 {
+        time 600ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 184
+        offset -248px -320px
+        scale -1 1
+    }
+    frame 19 {
+        time 800ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 185
+        offset -248px -320px
+        scale -1 1
+        event "shake" {
+            field "time" 480
+            field "power" 8
+            field "only me" 1
+        }
+        event "offset" "stop scroll" 0 0 0
+    }
+    frame 20 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 185
+        offset -248px -320px
+        scale -1 1
+        event "play sound" "R_HUNTER_F_VO_PERFECT_AIMING"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/perfectaiming/body/perfectaimingb_pjt.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,101 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyattackbox.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyattackbox.ani"
+    source-sha256 "6f63c89b17c86f85e7e91d67ac523936ad518e1e0432c81c5d3b87cae6e07109"
+    frame 0 {
+        time 300ms
+        hitbox -1000 -450 0 2000 900 400
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyreadyaground_00.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyreadyaground_00.ani"
+    source-sha256 "d253e1a8e1a0486dbcefd5a15c8be37eda91f1aba01992b2b1a17a11536b1af2"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 0
+        offset -301px -181px
+        event "play sound" "DEATHDOORDESTROY_1_02"
+        event "offset" "DEATHDOORDESTROY_SOUND_1" -29 0 -8
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 1
+        offset -301px -181px
+        scale 2 2
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        hitbox -500 -120 0 1000 240 300
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 2
+        offset -301px -181px
+        scale 2.2 2.2
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        hitbox -600 -160 0 1200 320 300
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 3
+        offset -301px -181px
+        scale 2.3 2.3
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        hitbox -600 -200 0 1200 400 300
+    }
+    frame 4 {
+        time 0ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyreadyaground_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyreadyaground_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atdeathdoordestroy/deathdoordestroyreadyaground_01.ani"
+    source-sha256 "7b6f29fed7a7d4476ca655a1031ba535e6ec1eef227513b0e5247935d0f5ddc4"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 5
+        offset -301px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 6
+        offset -301px -181px
+        scale 2 2
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 6
+        offset -301px -181px
+        scale 2.2 2.2
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/ATDeathDoorDestroy/StartShockWaveA.img" 6
+        offset -301px -181px
+        scale 2.3 2.3
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 0ms
+    }
+}

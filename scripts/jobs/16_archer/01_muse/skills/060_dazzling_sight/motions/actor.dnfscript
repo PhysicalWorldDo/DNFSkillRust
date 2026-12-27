@@ -1,0 +1,323 @@
+namespace extension
+
+motion "character/archer/animation/dazzlingscene01_body.ani" schema 1 {
+    source "character/archer/animation/dazzlingscene01_body.ani"
+    source-sha256 "9502384d5e6969ced8d8c45ea40a9779573567f8a24121a6778af60dbdef39c8"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 142
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DAZZLING_SCENE_01"
+        event "offset" "enable Use Special Opening Without Motion" 0 0 0
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 20
+            field "out time" 0
+            field "max alpha" 12
+            field "rgb" 128 128 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 90
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot1" 8 0 60
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 143
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene01_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene01_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/dazzlingscene02_body.ani" schema 1 {
+    source "character/archer/animation/dazzlingscene02_body.ani"
+    source-sha256 "bc5ae43aa082dfc8c8611b58336675cca95c59d7264f4269e03351d63a182d5d"
+    frame 0 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DAZZLING_SCENE_02"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 20
+            field "out time" 0
+            field "max alpha" 12
+            field "rgb" 128 128 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 120
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot2" 8 0 60
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 143
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene02_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/dazzlingscene03_body.ani" schema 1 {
+    source "character/archer/animation/dazzlingscene03_body.ani"
+    source-sha256 "9baf7d7c121e1dd67690adb49760786bdffc68554ae15a36ecac4372961a5969"
+    frame 0 {
+        time 240ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DAZZLING_SCENE_03"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 20
+            field "out time" 0
+            field "max alpha" 12
+            field "rgb" 128 128 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "shoot3" 8 0 60
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene03_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingscene03_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/archer/animation/dazzlingscenecast_body.ani" schema 1 {
+    source "character/archer/animation/dazzlingscenecast_body.ani"
+    source-sha256 "d05e1c4a703067c81fb49676e4bf334ce3d7b314929ce177d3de8904da104943"
+    frame 0 {
+        time 28ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_AR_DAZZLING_SCENE"
+        event "play sound" "DAZZLING_SCENE_CAST"
+        event "offset" "enable Use Special Opening Without Motion" 0 0 0
+    }
+    frame 1 {
+        time 86ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 150
+            field "out time" 50
+            field "max alpha" 12
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "cast back effect" 53 0 39
+    }
+    frame 2 {
+        time 57ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        alpha 1
+        event "rgba" 45 45 45 255
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "offset" "cast front effect" 58 0 20
+    }
+    frame 3 {
+        time 57ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        alpha 1
+        event "rgba" 45 45 45 255
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 28ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 143
+        offset -248px -320px
+        alpha 1
+        event "rgba" 70 70 70 255
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "offset" "cast floor effect" 72 0 38
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 141
+        offset -248px -320px
+        alpha 1
+        event "rgba" 122 122 122 255
+        damagebox -20 -5 16 39 10 62
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create cast flash" 0 0 0
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 141
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/archer/animation/dazzlingsceneonceattack_body.ani" schema 1 {
+    source "character/archer/animation/dazzlingsceneonceattack_body.ani"
+    source-sha256 "bb12d48ae69a4d40c67b0e041f59cb88d639e5379e176620f0309e71d314b741"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 142
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DAZZLING_SCENE_01"
+        event "offset" "enable Use Special Opening Without Motion" 0 0 0
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 145
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 20
+            field "out time" 0
+            field "max alpha" 12
+            field "rgb" 128 128 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 90
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot1" 8 0 60
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 144
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 143
+        offset -248px -320px
+        damagebox -20 -5 16 39 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingsceneonceattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/dazzlingscene/dazzlingsceneonceattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

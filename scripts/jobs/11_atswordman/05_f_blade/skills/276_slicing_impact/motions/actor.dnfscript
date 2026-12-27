@@ -1,0 +1,131 @@
+namespace extension
+
+motion "character/swordman/atanimation/sliceimpactattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/sliceimpactattack_body.ani"
+    source-sha256 "d49e120ee3b4d2bbd572357a842d20d6051b3cb2acdd34d6faee2ebde456efff"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -58 -5 -1 100 10 100
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+        event "play sound" "R_SW_SLICEIMPACT"
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -58 -5 -1 100 10 100
+        event "offset" "enable cancel by other skill" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsliceimpact/sliceimpactattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsliceimpact/sliceimpactattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/sliceimpactcast_body.ani" schema 1 {
+    source "character/swordman/atanimation/sliceimpactcast_body.ani"
+    source-sha256 "0f5f0ed3716bef57db1b93e1499e7b4892b130d9e77d849a6db35e1b09799181"
+    frame 0 {
+        time 20ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -50 -5 -1 100 10 100
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -249px -382px
+        rotation -0.04014256rad
+        damagebox -50 -5 -1 100 10 100
+    }
+    frame 2 {
+        time 40ms
+        event "offset" "create Dust Effect" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsliceimpact/sliceimpactcast_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/sliceimpactmove_body.ani" schema 1 {
+    source "character/swordman/atanimation/sliceimpactmove_body.ani"
+    source-sha256 "2257500d5a7f18a6bba00be0aacfe3916dcaa2d8712b8562dd2f20abb3debcc6"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -56 -5 -1 100 10 100
+        event "play sound" "SLICEIMPACT_STAB"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -56 -5 -1 100 10 100
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -56 -5 -1 100 10 100
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -56 -5 -1 100 10 100
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -249px -382px
+        rotation -0.04188789rad
+        damagebox -56 -5 -1 100 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsliceimpact/sliceimpactmove_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atsliceimpact/sliceimpactmove_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

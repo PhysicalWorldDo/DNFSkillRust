@@ -1,0 +1,256 @@
+namespace extension
+
+motion "character/archer/animation/vpstararrow_airmove_body.ani" schema 1 {
+    source "character/archer/animation/vpstararrow_airmove_body.ani"
+    source-sha256 "96822b2ef7c3fc8db054b1a9f9c00b96fbbbfd24f51ba9d9b347dba94d695381"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 16
+        offset -248px -320px
+        damagebox -19 -5 -2 59 10 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "QUICKMOVE_AIR"
+    }
+}
+
+motion "character/archer/animation/vpstararrow_body.ani" schema 1 {
+    source "character/archer/animation/vpstararrow_body.ani"
+    source-sha256 "436a51925a127251ba8852ecd1567b450e1ac3f156f1efd0e5f976ddec3e9023"
+    frame 0 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 120
+        offset -258px -320px
+        damagebox -40 -5 -3 30 10 74
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_AR_VO_STAR_ARROW_VP2"
+    }
+    frame 1 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 121
+        offset -258px -320px
+        damagebox -40 -5 -3 30 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 55
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "STAR_ARROW_CAST_M"
+    }
+    frame 3 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 55
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 57
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 58
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 240
+            field "max alpha" 204
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 15
+            field "only me" 1
+        }
+        event "play sound" "R_STAR_ARROW_CAST"
+        event "play sound" "JET_STREAM_1SHOOT"
+        event "offset" "KausMediaShoot" 70 0 49
+    }
+    frame 11 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 12 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 78ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body0000.img" 50
+        offset -248px -320px
+        damagebox -19 -5 -3 30 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/stararrow/vp/vpstararrow_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/archer/animation/vpstararrow_landing_body.ani" schema 1 {
+    source "character/archer/animation/vpstararrow_landing_body.ani"
+    source-sha256 "d3aedd004285ddd39c4ae239093cbb3b206c1f0f6b1abbe1fee363ec61063d65"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 60
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "CreateEndEffect" 0 0 0
+        event "offset" "CreateAirEndEffect" 0 0 35
+        event "offset" "CreateArriveEffect" 50 0 20
+        event "offset" "CreateAirArriveEffect" 100 0 20
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 106
+        offset -248px -320px
+        damagebox -41 -5 -5 73 10 51
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 107
+        offset -248px -320px
+        damagebox -36 -5 -5 68 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -34 -5 -5 66 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -34 -5 -5 66 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 20ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 108
+        offset -248px -320px
+        damagebox -34 -5 -5 66 10 52
+        event "damage type" "SUPERARMOR"
+    }
+}

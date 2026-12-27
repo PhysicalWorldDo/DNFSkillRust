@@ -1,0 +1,85 @@
+namespace extension
+
+motion "character/priest/animation/curebuff.ani" schema 1 {
+    source "character/priest/animation/curebuff.ani"
+    source-sha256 "7258ef06b87c3876259c66177030859ea1ea28df956476eff5d8bda2cb58df3a"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 149
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "play sound" "CURE_SEND"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 150
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 151
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 152
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "offset" "StartCure" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 153
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/curecast2.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "character/priest/animation/curecast.ani" schema 1 {
+    source "character/priest/animation/curecast.ani"
+    source-sha256 "33d132a390de0754c31809e0399665e454f33c5495b1780d679b0df0d1a61991"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 145
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+        event "play sound" "R_PR_CURE"
+        event "play sound" "GET_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 146
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 147
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 148
+        offset -222px -314px
+        damagebox -25 -7 1 44 14 118
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/curecast1.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}

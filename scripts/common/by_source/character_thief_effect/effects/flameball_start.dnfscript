@@ -1,0 +1,89 @@
+namespace extension
+
+motion "character/thief/effect/animation/flameball/start/start_flameball_dodge.ani" schema 1 {
+    source "character/thief/effect/animation/flameball/start/start_flameball_dodge.ani"
+    source-sha256 "2ab8abf22e3bb96769380d1da68fddf0fe479bc816023cf3964d12d1121743a6"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 50ms
+    }
+    frame 5 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_dodge.img" 0
+        offset -59px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_dodge.img" 1
+        offset -59px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_dodge.img" 2
+        offset -59px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_dodge.img" 3
+        offset -59px -168px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/thief/effect/animation/flameball/start/start_flameball_normal.ani" schema 1 {
+    source "character/thief/effect/animation/flameball/start/start_flameball_normal.ani"
+    source-sha256 "da4c284e2c9e71398089743e9732efea8163542856d311f8e91810ea9a6b33d8"
+    frame 0 {
+        time 60ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 50ms
+    }
+    frame 5 {
+        time 45ms
+    }
+    frame 6 {
+        time 45ms
+    }
+    frame 7 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_normal.img" 0
+        offset -69px -170px
+    }
+    frame 8 {
+        time 45ms
+        image "Character/Thief/Effect/FlameBall/FlameBall_normal.img" 1
+        offset -69px -170px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flameball/start/start_flameball_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+}

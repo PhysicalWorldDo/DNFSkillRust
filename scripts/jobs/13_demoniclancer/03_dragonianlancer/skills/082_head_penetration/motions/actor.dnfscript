@@ -1,0 +1,267 @@
+namespace extension
+
+motion "character/demoniclancer/animation/penetratehead_shootlance.ani" schema 1 {
+    source "character/demoniclancer/animation/penetratehead_shootlance.ani"
+    source-sha256 "d6c45a8e83dfda0f0f040a24248b792cee5b7895cd708dde1e1bd27ca7375fb9"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 67
+        offset -248px -331px
+        damagebox -42 -5 -5 85 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 68
+        offset -248px -331px
+        damagebox -42 -5 -5 86 10 99
+        event "damage type" "SUPERARMOR"
+        event "play sound" "BRANDISH_02"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 69
+        offset -248px -331px
+        damagebox -43 -5 -4 111 10 99
+        event "damage type" "SUPERARMOR"
+        event "offset" "CreateShootSpear" -69 0 48
+    }
+    frame 3 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 70
+        offset -248px -331px
+        damagebox -54 -5 -4 100 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 71
+        offset -248px -331px
+        damagebox -49 -5 -4 95 10 101
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/penetratehead_shootlanceair.ani" schema 1 {
+    source "character/demoniclancer/animation/penetratehead_shootlanceair.ani"
+    source-sha256 "dfc19fbb63ffea16a7c4a04f4df037edf9f2573290e09d73cb469203966ba6ee"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -29 -5 -1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -331px
+        damagebox -19 -5 22 41 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 54
+        offset -248px -331px
+        damagebox -21 -5 17 44 10 118
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HUNTERS_MOVESET_JUMP_SMASH"
+        event "offset" "assult usable" 67 0 0
+        event "offset" "CreateShootSpear" -69 0 48
+    }
+    frame 3 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 84
+        offset -276px -351px
+        rotation -0.5235987rad
+        damagebox -32 -5 14 60 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_HUNTERS_MOVESET_JUMP"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 141
+        offset -280px -343px
+        rotation -0.785398rad
+        damagebox -52 -5 5 53 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -248px -331px
+        damagebox -25 -5 27 38 10 92
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/penetrateheaddive_body.ani" schema 1 {
+    source "character/demoniclancer/animation/penetrateheaddive_body.ani"
+    source-sha256 "1ca36d5c9023168fd4004f4c6a67a62e9ab1089581f6acf86f4ed64645e18869"
+    frame 0 {
+        time 20ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -261px -231px
+        rotation -1.22173rad
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -261px -231px
+        rotation -1.22173rad
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -261px -231px
+        rotation -1.22173rad
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -282px -249px
+        rotation -0.2617993rad
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/penetratehead/penetrateheaddive_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/penetratehead/penetrateheaddive_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/penetratehead/penetrateheaddive_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/penetrateheadendbody.ani" schema 1 {
+    source "character/demoniclancer/animation/penetrateheadendbody.ani"
+    source-sha256 "6fb2eb53ce2bbdf59f9a184d4e34d96a6e73e7b971a339f3f5a9dd3e97b21740"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DL_PENETRATE_HEAD"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 160ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 180
+        offset -248px -331px
+        damagebox -31 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/penetrateheadreadybody.ani" schema 1 {
+    source "character/demoniclancer/animation/penetrateheadreadybody.ani"
+    source-sha256 "354382e7f06a21b08a38c7b364fd652510d771d644301151286623b7e90e5ff0"
+    frame 0 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "PENETRATE_HEAD"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 42
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/penetrateheadreadytodivebody.ani" schema 1 {
+    source "character/demoniclancer/animation/penetrateheadreadytodivebody.ani"
+    source-sha256 "13ca94550e80e917c15eec1f1b2906c186645dc903553f3eb8009fdfaf08ae89"
+    frame 0 {
+        time 35ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+        event "offset" "assult usable" 0 0 0
+    }
+    frame 1 {
+        time 35ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        event "damage type" "SUPERARMOR"
+    }
+}

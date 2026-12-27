@@ -1,0 +1,59 @@
+namespace extension
+
+motion "character/priest/animation/luckystraight.ani" schema 1 {
+    source "character/priest/animation/luckystraight.ani"
+    source-sha256 "8ce57d9cddc3cf9b27c9ee240e7062e352f3bc4061c0cda7b640bf233d84c441"
+    frame 0 {
+        time 190ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 60
+        offset -222px -314px
+        damagebox -13 -7 0 59 14 84
+        event "play sound" "PR_LUCKY"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 61
+        offset -222px -314px
+        hitbox -38 -12 39 87 24 50
+        damagebox -13 -7 0 59 14 84
+        event "play sound" "LSTRAIGHT"
+        event "offset" "start first attack" 0 0 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 11
+        offset -222px -314px
+        hitbox -29 -12 39 89 24 50
+        damagebox -13 -7 0 59 14 84
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 12
+        offset -222px -314px
+        hitbox 5 -12 39 140 25 50
+        damagebox 32 -7 0 34 14 84
+        event "offset" "create glow effect" 0 0 0
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 13
+        offset -222px -314px
+        hitbox 5 -12 39 140 25 50
+        damagebox 12 -7 -1 59 14 84
+    }
+    frame 5 {
+        time 350ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 14
+        offset -222px -314px
+        hitbox 5 -12 39 140 25 50
+        damagebox 16 -7 1 59 14 84
+        event "offset" "start second attack" 0 0 0
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 15
+        offset -222px -314px
+        damagebox -8 -7 0 59 14 84
+        event "offset" "remove glow effect" 0 0 0
+    }
+}

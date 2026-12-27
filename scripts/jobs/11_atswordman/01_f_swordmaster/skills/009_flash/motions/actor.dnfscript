@@ -1,0 +1,1019 @@
+namespace extension
+
+motion "character/swordman/atanimation/atflashcpattacka_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashcpattacka_body.ani"
+    source-sha256 "fb8f09f02686c3e3b32b9f91fc4280c1053b98ead7993933a7783e9ecd659fa5"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 172
+        offset -249px -382px
+        damagebox -16 -5 -2 44 10 64
+        event "play sound" "SW_VO_FLASH_VP2_01"
+        event "play sound" "R_FLASH_SLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 173
+        offset -249px -382px
+        damagebox -24 -5 -2 38 10 68
+        event "shake" {
+            field "time" 30
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "SendHitPacketToBladeSoul" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/atflashcpattackb_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashcpattackb_body.ani"
+    source-sha256 "2131621175a787f7e39e1c0eecd15c388c2643cecd54d89e6d48af72f3618c08"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 52
+        offset -240px -381px
+        scale -1 1
+        damagebox -54 -5 -2 36 10 90
+        event "play sound" "R_FLASH_SLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 184
+        offset -256px -382px
+        damagebox -20 -5 -2 54 10 56
+        event "shake" {
+            field "time" 30
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "SendHitPacketToBladeSoul" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/atflashcpattackc_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashcpattackc_body.ani"
+    source-sha256 "d6707103131089651f25e1b07f4058decc33b7c848835bc88b70cecb81e3e332"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 168
+        offset -249px -382px
+        damagebox -18 -5 -2 46 10 64
+        event "play sound" "R_FLASH_SLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 169
+        offset -249px -382px
+        damagebox -24 -5 -2 38 10 66
+        event "shake" {
+            field "time" 30
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "SendHitPacketToBladeSoul" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/atflashcpfinishleft_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashcpfinishleft_body.ani"
+    source-sha256 "63d4fc54eb545d3b52b833e9290a6bbb3f3759b61b22e637669d57ef1fcc56a0"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -230px -380px
+        scale -1 1
+        damagebox -15 -5 -4 34 10 86
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -230px -380px
+        scale -1 1
+        damagebox -15 -5 -4 34 10 86
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -230px -380px
+        scale -1 1
+        damagebox -15 -5 -4 34 10 86
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -230px -380px
+        scale -1 1
+        damagebox -15 -5 -4 34 10 86
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 73
+        offset -283px -382px
+        damagebox -32 -5 -2 34 10 86
+        event "play sound" "FLASH_FINAL_CUT"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 75
+        offset -283px -382px
+        damagebox -30 -5 -2 34 10 90
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "SendHitPacketToBladeSoul" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 76
+        offset -283px -382px
+        damagebox -28 -5 -2 30 10 90
+    }
+    frame 7 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 77
+        offset -283px -382px
+        damagebox -26 -5 -2 30 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishleft_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishleft_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishleft_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpattackend_right.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/atflashcpfinishright_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashcpfinishright_body.ani"
+    source-sha256 "c28e0b676973d56a59f9f8fb1c863a0937749f2646c6e82f19132e8a42bb4023"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -248px -381px
+        damagebox 13 -5 -5 30 10 92
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -248px -381px
+        damagebox 13 -5 -5 30 10 92
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -381px
+        damagebox 13 -5 -5 30 10 92
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -381px
+        damagebox 13 -5 -5 30 10 92
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 84
+        offset -283px -382px
+        damagebox -22 -5 -4 30 10 92
+        event "play sound" "FLASH_FINAL_CUT"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 85
+        offset -283px -382px
+        damagebox -10 -5 -2 38 10 62
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "SendHitPacketToBladeSoul" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 86
+        offset -283px -382px
+        damagebox -8 -5 -2 36 10 62
+    }
+    frame 7 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 87
+        offset -283px -382px
+        damagebox -8 -5 -2 34 10 64
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishright_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishright_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpfinishright_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashcpattackend_left.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/atflashvp01attack_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashvp01attack_body.ani"
+    source-sha256 "75609ef725d14c7abc983eaf48a6fb8a338228a60a4ee834edc8cf4c8fc8e479"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -249px -382px
+        damagebox -26 -5 -2 30 10 86
+        event "play sound" "FLASH_ATK"
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -249px -382px
+        damagebox -16 -5 -2 44 10 70
+        event "offset" "CreateFlashObject_3" 0 0 0
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -249px -382px
+        damagebox -16 -5 -2 44 10 70
+        event "offset" "CreateFlashObject_2" 0 0 0
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        damagebox -30 -5 -2 34 10 74
+        event "offset" "CreateFlashObject_1" 0 0 0
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        damagebox -30 -5 -2 34 10 74
+    }
+    frame 5 {
+        time 550ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -249px -382px
+        damagebox -28 -5 -2 32 10 78
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 145
+        offset -249px -382px
+        damagebox -22 -5 -4 28 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/atflashvp01attack_body_02.ani" schema 1 {
+    source "character/swordman/atanimation/atflashvp01attack_body_02.ani"
+    source-sha256 "c22db0b38e005046be4931ce137d0c7c2b61a6fb84521e1413c6f816b0c2d25d"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -249px -382px
+        damagebox -26 -5 -2 30 10 86
+        event "play sound" "FLASH_ATK"
+    }
+    frame 1 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -249px -382px
+        damagebox -16 -5 -2 44 10 70
+        event "offset" "CreateFlashObject_3" 0 0 0
+    }
+    frame 2 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -249px -382px
+        damagebox -16 -5 -2 44 10 70
+        event "offset" "CreateFlashObject_2" 0 0 0
+    }
+    frame 3 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        damagebox -30 -5 -2 34 10 74
+        event "offset" "CreateFlashObject_1" 0 0 0
+    }
+    frame 4 {
+        time 25ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        damagebox -30 -5 -2 34 10 74
+        event "offset" "CreateFlashObject_4" 0 0 0
+    }
+    frame 5 {
+        time 550ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -249px -382px
+        damagebox -28 -5 -2 32 10 78
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 145
+        offset -249px -382px
+        damagebox -22 -5 -4 28 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01attack_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/atflashvp01casting_body.ani" schema 1 {
+    source "character/swordman/atanimation/atflashvp01casting_body.ani"
+    source-sha256 "8408f1b4958e4226b98bf36843336ed87f9c69faf7a5bdddb6e10193f983ef2e"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 146
+        offset -249px -382px
+        damagebox -28 -5 -2 34 10 84
+        event "play sound" "FLASH_CAST"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -249px -382px
+        damagebox -28 -5 -2 34 10 84
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        damagebox -28 -5 -2 34 10 84
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -249px -382px
+        damagebox -28 -5 -2 34 10 84
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/vpoption/atflashvp01casting_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/swordman/atanimation/flash1.ani" schema 1 {
+    source "character/swordman/atanimation/flash1.ani"
+    source-sha256 "48b5c0c286ed6b0949305c9c36365c41ffcfd5f6f56c1145f668ae8b7e93e0ed"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/charge_flash_charge.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/charge_flash_charge_light.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/flash1_vp02.ani" schema 1 {
+    source "character/swordman/atanimation/flash1_vp02.ani"
+    source-sha256 "4adf339cfce27d5ef6d4d636e7bba075216feef1cfa3089922087afe3ce82436"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+        event "flash" {
+            field "in time" 400
+            field "stay time" 350
+            field "out time" 300
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 147
+        offset -238px -379px
+        damagebox -13 -5 24 20 10 60
+        damagebox -33 -5 -5 20 10 29
+        damagebox 7 -5 -5 20 10 49
+        damagebox 7 -5 44 20 10 20
+        damagebox -33 -5 44 20 10 20
+        damagebox 27 -5 -5 4 10 9
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/charge_flash_charge.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/charge_flash_charge_light.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/flash2.ani" schema 1 {
+    source "character/swordman/atanimation/flash2.ani"
+    source-sha256 "2b275e4f5690d44c8504ab9c24365728b443c6f149be43b746f2bb8382293f19"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 168
+        offset -238px -379px
+        hitbox 18 -20 10 147 40 53
+        damagebox -14 -5 44 100 10 20
+        damagebox -14 -5 24 60 10 20
+        damagebox -34 -5 4 40 10 20
+        damagebox 26 -5 -5 20 10 29
+        damagebox -34 -5 -5 20 10 9
+        event "play sound" "SW_FLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 169
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_1" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 172
+        offset -238px -379px
+        hitbox 19 -20 0 146 40 46
+        damagebox -14 -5 24 60 10 40
+        damagebox -34 -5 4 40 10 20
+        damagebox 26 -5 -5 20 10 29
+        damagebox -34 -5 -5 20 10 9
+        damagebox 46 -5 24 40 10 20
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 173
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_2" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -238px -379px
+        hitbox 27 -20 40 163 40 69
+        damagebox 46 -5 68 27 10 20
+        damagebox -14 -5 48 80 10 20
+        damagebox -14 -5 28 60 10 20
+        damagebox -34 -5 8 40 10 20
+        damagebox 26 -5 -5 20 10 33
+        damagebox -34 -5 -5 20 10 13
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 171
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_3" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -238px -379px
+        damagebox -34 -5 29 40 10 40
+        damagebox -34 -5 -6 20 10 35
+        damagebox 6 -5 9 20 10 40
+        damagebox 26 -5 -6 8 10 15
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -238px -379px
+        damagebox -34 -5 31 40 10 40
+        damagebox -34 -5 -5 20 10 36
+        damagebox 6 -5 11 20 10 40
+        damagebox 26 -5 -5 8 10 16
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -238px -379px
+        damagebox -17 -5 15 40 10 60
+        damagebox -37 -5 -5 20 10 40
+        damagebox 23 -5 -5 8 10 20
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -238px -379px
+        damagebox -17 -5 15 40 10 60
+        damagebox -37 -5 -5 20 10 40
+        damagebox 23 -5 -5 8 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/atflash/attack_flash_finish.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atflash/attack_flash_sword3.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atflash/attack_flash_sword2.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/attack_flash_sword1.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/swordman/atanimation/flash3_flash2.ani" schema 1 {
+    source "character/swordman/atanimation/flash3_flash2.ani"
+    source-sha256 "096ebf3d26e9355758aa1cdf69f7a773d217139bd4c3ea10a96e0f0930350172"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 168
+        offset -238px -379px
+        hitbox 18 -20 10 147 40 53
+        damagebox -14 -5 44 100 10 20
+        damagebox -14 -5 24 60 10 20
+        damagebox -34 -5 4 40 10 20
+        damagebox 26 -5 -5 20 10 29
+        damagebox -34 -5 -5 20 10 9
+        event "play sound" "SW_FLASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 169
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_1" 0 0 0
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 172
+        offset -238px -379px
+        hitbox 19 -20 0 146 40 46
+        damagebox -14 -5 24 60 10 40
+        damagebox -34 -5 4 40 10 20
+        damagebox 26 -5 -5 20 10 29
+        damagebox -34 -5 -5 20 10 9
+        damagebox 46 -5 24 40 10 20
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 173
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_2" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 170
+        offset -238px -379px
+        hitbox 27 -20 40 163 40 69
+        damagebox 46 -5 68 27 10 20
+        damagebox -14 -5 48 80 10 20
+        damagebox -14 -5 28 60 10 20
+        damagebox -34 -5 8 40 10 20
+        damagebox 26 -5 -5 20 10 33
+        damagebox -34 -5 -5 20 10 13
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 169
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_3" 0 0 0
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 172
+        offset -238px -379px
+        hitbox 19 -20 0 146 40 46
+        damagebox -14 -5 24 60 10 40
+        damagebox -34 -5 4 40 10 20
+        damagebox 26 -5 -5 20 10 29
+        damagebox -34 -5 -5 20 10 9
+        damagebox 46 -5 24 40 10 20
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 171
+        offset -238px -379px
+        damagebox -35 -5 25 60 10 40
+        damagebox -35 -5 5 40 10 20
+        damagebox 25 -5 -5 20 10 30
+        damagebox -35 -5 -5 20 10 10
+        damagebox 45 -5 -5 3 10 10
+        event "offset" "CreateFlashObject_4" 0 0 0
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -238px -379px
+        damagebox -34 -5 29 40 10 40
+        damagebox -34 -5 -6 20 10 35
+        damagebox 6 -5 9 20 10 40
+        damagebox 26 -5 -6 8 10 15
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -238px -379px
+        damagebox -34 -5 31 40 10 40
+        damagebox -34 -5 -5 20 10 36
+        damagebox 6 -5 11 20 10 40
+        damagebox 26 -5 -5 8 10 16
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -238px -379px
+        damagebox -17 -5 15 40 10 60
+        damagebox -37 -5 -5 20 10 40
+        damagebox 23 -5 -5 8 10 20
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -238px -379px
+        damagebox -17 -5 15 40 10 60
+        damagebox -37 -5 -5 20 10 40
+        damagebox 23 -5 -5 8 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/swordman/effect/animation/atflash/flash3_attack_flash_sword2.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/swordman/effect/animation/atflash/flash3_attack_flash_finish.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/swordman/effect/animation/atflash/flash3_attack_flash_sword3.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/atflash/flash3_attack_flash_sword2_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atflash/flash3_attack_flash_sword1.ani"
+        kind add
+        layer-id 10005
+    }
+}

@@ -1,0 +1,574 @@
+namespace extension
+
+motion "character/fighter/animation/torbellino_dash.ani" schema 1 {
+    source "character/fighter/animation/torbellino_dash.ani"
+    source-sha256 "e7cc95ee39cdfffcaa736324af67e4e6acce3d854912eadfad4a30fdbb213ece"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 17
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -18 -5 0 44 10 85
+        event "loop"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 18
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -20 -5 0 48 10 85
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 19
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -9 -5 0 36 10 85
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 18
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -20 -5 0 48 10 85
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 20
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -9 -5 0 36 10 85
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 21
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -18 -5 0 45 10 85
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 22
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -20 -5 0 47 10 85
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 23
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -9 -5 0 36 10 85
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 24
+        offset -248px -380px
+        hitbox -55 -30 -1 140 60 120
+        damagebox -9 -5 0 36 10 85
+    }
+}
+
+motion "character/fighter/animation/torbellino_dashend_body.ani" schema 1 {
+    source "character/fighter/animation/torbellino_dashend_body.ani"
+    source-sha256 "f2dcd99d1429956a9eec1a99223b310d81a5f195bc5a30a98582d8e1bdf0b10a"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+        event "play sound" "TORBELLINO_SLIDE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 86
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 48
+        offset -248px -380px
+        damagebox -25 -5 0 39 10 92
+    }
+}
+
+motion "character/fighter/animation/torbellino_end_body.ani" schema 1 {
+    source "character/fighter/animation/torbellino_end_body.ani"
+    source-sha256 "6ab0232e84832e76c76e893f77aa0b90fbecb000ac01352bbff7dffc991954d1"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -248px -380px
+        alpha 0.49019607843137253
+        event "rgba" 255 255 255 125
+        event "play sound" "TORBELLINO_BACK_SLIDE"
+        event "shake" {
+            field "time" 200
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        event "offset" "CreateEndSmoke" 0 0 0
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+        event "set flag" 2
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 32
+        offset -248px -380px
+    }
+}
+
+motion "character/fighter/animation/torbellino_jump_body.ani" schema 1 {
+    source "character/fighter/animation/torbellino_jump_body.ani"
+    source-sha256 "a1e4d7ed13096fdff6b955fe5761b14f2731b241b65e6489d670ec8d68828bf8"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 64
+        offset -248px -380px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 65
+        offset -248px -380px
+        event "play sound" "TORBELLINO_SPIN"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -250px -411px
+        rotation -0.349066rad
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -240px -386px
+        alpha 0.6274509803921569
+        event "rgba" 255 255 255 160
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -240px -386px
+        alpha 0.47058823529411764
+        event "rgba" 255 255 255 120
+        hitbox -160 -30 -115 258 60 230
+    }
+    frame 5 {
+        time 60ms
+        hitbox -160 -30 -115 258 60 230
+        event "offset" "CreateSpinStartEffect" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        hitbox -160 -30 -115 258 60 230
+    }
+}
+
+motion "character/fighter/animation/torbellino_jump_loop_talisman.ani" schema 1 {
+    source "character/fighter/animation/torbellino_jump_loop_talisman.ani"
+    source-sha256 "b605912f88b551ba2809a8b1eaff15c86232373a16a3c28658d5974c960cc2d3"
+    frame 0 {
+        time 800ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 121
+        offset -255px -363px
+        rotation -0.5235987rad
+        hitbox -65 -30 -50 144 60 160
+        damagebox -2 -5 4 46 10 53
+        event "offset" "StartMove" 0 0 0
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/talisman/torbellinofly_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/torbellino_jump_start_talisman.ani" schema 1 {
+    source "character/fighter/animation/torbellino_jump_start_talisman.ani"
+    source-sha256 "86e22be373a2dd670ceab3c290c52b994a92c25f4635dc6af671487712112ae0"
+    frame 0 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -370px
+        damagebox -16 -5 14 42 10 67
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -248px -358px
+        hitbox -65 -30 -50 144 60 160
+        damagebox -14 -5 10 46 10 53
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/talisman/boom.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/talisman/body_fire.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/talisman/boom_glow.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/fighter/animation/torbellino_jumpattacksuccess_body_talisman.ani" schema 1 {
+    source "character/fighter/animation/torbellino_jumpattacksuccess_body_talisman.ani"
+    source-sha256 "fcd77aef56d6c1bfacc70ad21a67379b151e7fc85363e2cbf64b56f38b8894ed"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -250px -411px
+        rotation -0.349066rad
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 80
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -250px -411px
+        rotation -0.349066rad
+        event "play sound" "TORBELLINO_SPIN"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 49
+        offset -250px -411px
+        rotation -0.349066rad
+        alpha 0.7843137254901961
+        event "rgba" 255 255 255 200
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -240px -386px
+        alpha 0.6274509803921569
+        event "rgba" 255 255 255 160
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -240px -386px
+        alpha 0.47058823529411764
+        event "rgba" 255 255 255 120
+        hitbox -160 -30 -115 258 60 230
+    }
+    frame 5 {
+        time 60ms
+        hitbox -160 -30 -115 258 60 230
+        event "offset" "CreateSpinStartEffect" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        hitbox -160 -30 -115 258 60 230
+    }
+}
+
+motion "character/fighter/animation/torbellino_spin.ani" schema 1 {
+    source "character/fighter/animation/torbellino_spin.ani"
+    source-sha256 "9ce50b4259c417d9433fa1503ebcd91cfddf2913c04a463e0dc9c3bfef87a415"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 0
+        offset -426px -482px
+        rotation -1.047197rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "offset" "playSpinSound" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 1
+        offset -426px -482px
+        rotation -1.047197rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 2
+        offset -426px -482px
+        rotation -1.047197rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 3
+        offset -426px -482px
+        rotation -1.047197rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 4
+        offset -426px -482px
+        rotation -1.047197rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+    frame 6 {
+        time 60ms
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 0
+        offset -372px -571px
+        scale 0.7 0.7
+        rotation 0.1745329rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 1
+        offset -372px -571px
+        scale 0.7 0.7
+        rotation 0.1745329rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 2
+        offset -372px -571px
+        scale 0.7 0.7
+        rotation 0.1745329rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 3
+        offset -372px -571px
+        scale 0.7 0.7
+        rotation 0.1745329rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Fighter/Effect/Torbellino/Torbellino_02.img" 4
+        offset -372px -571px
+        scale 0.7 0.7
+        rotation 0.1745329rad
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_09.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_08.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_07.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_06.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_05.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_04.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_spin_eff_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/torbellino_vpfall_body.ani" schema 1 {
+    source "character/fighter/animation/torbellino_vpfall_body.ani"
+    source-sha256 "bd360a344419bcb58a507bcccaeaae78381c9f17b3166af604ce349c9e3579dc"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 120
+        offset -248px -380px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 120
+        offset -248px -380px
+        hitbox -42 -30 -9 100 90 106
+        event "play sound" "R_FT_VO_TORBELLINO_VP2_02"
+    }
+}
+
+motion "character/fighter/animation/torbellino_vpfall_landing.ani" schema 1 {
+    source "character/fighter/animation/torbellino_vpfall_landing.ani"
+    source-sha256 "87311a275761663d070d70cba842616c02250d2e767055081193969c66e4c9bb"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/torbellino/torbellino_end_smoke.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}

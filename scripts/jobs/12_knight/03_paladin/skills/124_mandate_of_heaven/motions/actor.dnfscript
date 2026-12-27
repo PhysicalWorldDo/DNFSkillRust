@@ -1,0 +1,237 @@
+namespace extension
+
+motion "character/knight/animation/mandateofheaven_casting.ani" schema 1 {
+    source "character/knight/animation/mandateofheaven_casting.ani"
+    source-sha256 "a2ffb3d24cd679d1bad6145ae14697f6c92bf575b76cb607e4810513dfdceef9"
+    frame 0 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 77
+        offset -249px -382px
+        damagebox -32 -5 -2 60 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MANDATE_HEAVEN_CHARGE"
+        event "play sound" "KN_MANDATE_HEAVEN_01"
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -249px -382px
+        damagebox -32 -5 -2 60 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 180ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 78
+        offset -249px -382px
+        damagebox -32 -5 -2 60 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" 22 0 45
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/mandateofheaven/casting_dust.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}
+
+motion "character/knight/animation/mandateofheaven_finish.ani" schema 1 {
+    source "character/knight/animation/mandateofheaven_finish.ani"
+    source-sha256 "11e7d98e70d33c27c67ac0101f011dfdd023c0962094ce9d9cd6aa235bfb6773"
+    frame 0 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 66
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 120
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "option type" 2
+            field "effect" "NONE"
+            field "layer" "[closeback]"
+        }
+        event "shake" {
+            field "time" 320
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 1 {
+        time 70ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 630ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 45 10 66
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/mandateofheaven_jump.ani" schema 1 {
+    source "character/knight/animation/mandateofheaven_jump.ani"
+    source-sha256 "4316da24be6b298c8b3ea5cdef17160a3c7781d3093901181ae13f42e40dafb5"
+    frame 0 {
+        time 40ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        hitbox -125 -40 0 250 80 150
+    }
+    frame 1 {
+        time 40ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -234px -364px
+        rotation 0.1745329rad
+        hitbox -75 -25 0 150 50 200
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -234px -364px
+        rotation 0.1745329rad
+        hitbox -75 -25 0 150 50 300
+    }
+    frame 3 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -234px -364px
+        rotation 0.1745329rad
+        hitbox -75 -25 0 150 50 400
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/mandateofheaven/jumpeffect_line.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/mandateofheaven_landing.ani" schema 1 {
+    source "character/knight/animation/mandateofheaven_landing.ani"
+    source-sha256 "c7f360e026110a0bb263420f7da1963809b6d3619f27b9e31c044d487867e233"
+    frame 0 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -250px -263px
+        rotation 3.141592rad
+        event "play sound" "R_KN_MANDATE_HEAVEN_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -250px -263px
+        rotation 3.141592rad
+        event "play sound" "MANDATE_HEAVEN_EXP"
+    }
+}
+
+motion "character/knight/animation/mandateofheavenvp1bodyattack_body.ani" schema 1 {
+    source "character/knight/animation/mandateofheavenvp1bodyattack_body.ani"
+    source-sha256 "03c894fbab280c78b59cdbd41e1929650b1db86f2dfbbb1ef79be1c908f160db"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "offset" "create talisman" 3 0 2
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -248px -383px
+        damagebox -22 -5 -3 42 10 93
+        event "damage type" "SUPERARMOR"
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+}
+
+motion "character/knight/animation/mandateofheavenvp1bodystart_body.ani" schema 1 {
+    source "character/knight/animation/mandateofheavenvp1bodystart_body.ani"
+    source-sha256 "071e4193a2fc165015ba3517ae9cc484bf385cc89dd368fd5ff2593a01331553"
+    frame 0 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -25 -5 -3 50 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_MANDATE_HEAVEN_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -248px -383px
+        damagebox -22 -5 -3 42 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 178
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 179
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 127
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -248px -383px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+        event "offset" "start paladin charging effect" 0 0 162
+    }
+}

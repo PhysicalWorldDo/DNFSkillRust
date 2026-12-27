@@ -1,0 +1,66 @@
+namespace extension
+
+motion "character/mage/atanimation/athorror_body.ani" schema 1 {
+    source "character/mage/atanimation/athorror_body.ani"
+    source-sha256 "816bb538ad2c87b25e6ee76eb8a83c0afcb9d6aeb02accdcb22b0f0384d9db25"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -248px -378px
+        event "play sound" "HORROR_CRACK"
+        event "shake" {
+            field "time" 200
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -248px -378px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -248px -378px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -248px -378px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -248px -378px
+    }
+}
+
+motion "character/mage/atanimation/athorror_body_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/athorror_body_cast_body.ani"
+    source-sha256 "1ee0dab0236fdaf87e6c93599d7d2869e24cb0035b9a2f4785b744063a9f1fdf"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -248px -378px
+        event "play sound" "R_MW_HORROR"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -248px -378px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/athorror/00_bodyeffect/athorror_body_cast_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

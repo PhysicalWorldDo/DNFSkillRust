@@ -1,0 +1,468 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/tripleaxel/arrowmist_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/arrowmist_00.ani"
+    source-sha256 "ac74bf097b758a5f89a8ebf715764abeb3e1ea005f54500e9611ff56fcf8b6db"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 0
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 1
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 2
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 3
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 4
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 5
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 6
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistArrow.img" 7
+        offset -147px -40px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/arrownormal_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/arrownormal_00.ani"
+    source-sha256 "f356ddf8ba00c85d294d09c639c4478a9ab77646cbac76ec9795da68c0c9a3b6"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Arrow/ArrowGlow.img" 0
+        offset -172px -100px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -60 -30 -13 120 60 50
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/arrownormal_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/arrownormal_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/arrownormal_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/arrownormal_01.ani"
+    source-sha256 "f24c3ea7f46fc40f9b91378b098a5e4dbbaeb87cad848c08343145d076a675f4"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Arrow/Traveler_NormalArrow.img" 0
+        offset -76px -4px
+        event "loop"
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/arrownormal_02.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/arrownormal_02.ani"
+    source-sha256 "51a61f8ba9620024de92d5f74304991e5fd4615b9a6bfc8052367205690477d4"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Arrow/ArrowGlow.img" 0
+        offset -171px -100px
+        scale 0.7 1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitmist_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitmist_00.ani"
+    source-sha256 "5a41047d444a9f5da3a7b5e8aee0d88e74ae2baa0d66d37bb483d301c10d2bde"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 0
+        offset -155px -139px
+        hitbox -120 -60 0 240 120 120
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "play sound" "R_TRIPLE_AXEL_IMPACT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 1
+        offset -155px -139px
+        hitbox -120 -60 0 240 120 120
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 2
+        offset -155px -139px
+        hitbox -120 -60 0 240 120 120
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 3
+        offset -155px -139px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 4
+        offset -155px -139px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 5
+        offset -155px -139px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 6
+        offset -155px -139px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 7
+        offset -155px -139px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 8
+        offset -155px -139px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 9
+        offset -155px -139px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 10
+        offset -155px -139px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 11
+        offset -155px -139px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 12
+        offset -155px -139px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/MistHitA.img" 13
+        offset -155px -139px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/hitmist_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitmist_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitmist_01.ani"
+    source-sha256 "33475b75474670cc9d975471a4589d054b897c5e50f766ce5fb282841586927f"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistHitA.img" 1
+        offset -82px -141px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistHitA.img" 2
+        offset -82px -141px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistHitA.img" 3
+        offset -82px -141px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistHitA.img" 4
+        offset -82px -141px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/AcrobaticRaid/MistHitA.img" 5
+        offset -82px -141px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitnormal_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitnormal_00.ani"
+    source-sha256 "45e1d50d7602f6cc01a59945f8af78d7ebee86caf399f996035c0d85733d5bad"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 0
+        offset -191px -166px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 1
+        offset -191px -166px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 2
+        offset -191px -166px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 3
+        offset -191px -166px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 4
+        offset -191px -166px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 5
+        offset -191px -166px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 6
+        offset -191px -166px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitD.img" 7
+        offset -191px -166px
+    }
+    frame 8 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitnormal_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitnormal_01.ani"
+    source-sha256 "67092eae271c2399322c6ff5723b9338c52e3d1219c73e8a0798298301c28ab7"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 0
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -120 -60 0 240 120 120
+        event "shake" {
+            field "time" 60
+            field "power" 3
+            field "only me" 1
+        }
+        event "play sound" "R_TRIPLE_AXEL_IMPACT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 1
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -120 -60 0 240 120 120
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 2
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -120 -60 0 240 120 120
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 3
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 4
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 5
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 6
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 7
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitC.img" 8
+        offset -191px -166px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/hitnormal_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/hitnormal_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/tripleaxel/hitnormal_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitnormal_02.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitnormal_02.ani"
+    source-sha256 "27d06786e4362753907380ca6a141dade0acae18bc935f208b1d88a3c0f14249"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 0
+        offset -191px -166px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 1
+        offset -191px -166px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 2
+        offset -191px -166px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 3
+        offset -191px -166px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 4
+        offset -191px -166px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitB.img" 5
+        offset -191px -166px
+    }
+    frame 6 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/tripleaxel/hitnormal_03.ani" schema 1 {
+    source "passiveobject/character/archer/animation/tripleaxel/hitnormal_03.ani"
+    source-sha256 "4afea6dd757c8182572cf1dfb0e297e84a0ae4f1942ab2f26261a16918e169ff"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 0
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 1
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 2
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 3
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 4
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Effect/TripleAxel/NormalHitA.img" 5
+        offset -191px -171px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 0ms
+    }
+}

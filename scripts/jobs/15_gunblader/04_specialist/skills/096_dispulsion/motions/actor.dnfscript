@@ -1,0 +1,1250 @@
+namespace extension
+
+motion "character/gunblader/animation/dispersionend_body.ani" schema 1 {
+    source "character/gunblader/animation/dispersionend_body.ani"
+    source-sha256 "e3a6dda693ab236ba789a5b2003c453f2d23bea273cc7eddb9a5a5ae04b4406c"
+    frame 0 {
+        time 96ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -182px -310px
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 48ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -1 -5 -6 75 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "DISPERSION_EXP" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 200
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "SetFinishAttack" 0 0 0
+    }
+    frame 2 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -12 -5 -5 63 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableCancelSkill" 0 0 0
+    }
+    frame 3 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -10 -5 -7 63 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 72ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -10 -5 -6 63 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionend_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackend_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/dispersionend_body_vp1.ani" schema 1 {
+    source "character/gunblader/animation/dispersionend_body_vp1.ani"
+    source-sha256 "f37263370aa3454804dd7db62de8616dd53629855c3b83e83982f6b5af7a79ec"
+    frame 0 {
+        time 150ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -182px -310px
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -1 -5 -6 75 10 96
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "DISPERSION_EXP" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 260
+            field "power" 16
+            field "only me" 1
+        }
+        event "offset" "SetFinishAttack" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 131
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -12 -5 -5 63 10 91
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableCancelSkill" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 132
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -10 -5 -7 63 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 133
+        offset -221px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox -10 -5 -6 63 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionend_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/attackend_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/dispersionloop_body.ani" schema 1 {
+    source "character/gunblader/animation/dispersionloop_body.ani"
+    source-sha256 "5cdaf432b4940e26060b3241f4e21c2bf8db9a33513b958fc27a7d3abb6f273f"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 960
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "EffectCorrection" 125 0 65
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -182px -310px
+        hitbox 630 -65 -33 320 130 233
+        hitbox 60 -40 8 169 80 93
+        hitbox 229 -45 -7 182 90 135
+        hitbox 411 -55 -11 218 110 172
+        damagebox 12 -5 -6 93 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_22.ani"
+        kind none-effect-add
+        layer-id -10023
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_21.ani"
+        kind none-effect-add
+        layer-id -10022
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_20.ani"
+        kind none-effect-add
+        layer-id -10021
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_19.ani"
+        kind none-effect-add
+        layer-id -10020
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_18.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_17.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_16.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_15.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_14.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_13.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_12.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_11.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_10.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_09.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_08.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_07.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_06.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_05.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_04.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_03.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/object/attackloop_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer26" {
+        order 26
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer27" {
+        order 27
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_02.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer28" {
+        order 28
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer29" {
+        order 29
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionloop_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/gunblader/animation/dispersionstart_body.ani" schema 1 {
+    source "character/gunblader/animation/dispersionstart_body.ani"
+    source-sha256 "89dc05a8a80c716860a594615bd7f2ed0ecaca0b50b2e6549d9c180a2ee51eb2"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 134
+        offset -221px -310px
+        damagebox -32 -5 -6 57 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_GB_DISPERSION" "PLAY_MY_GLOBAL"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 135
+        offset -221px -310px
+        damagebox -31 -5 -6 63 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        hitbox -30 -40 -7 220 80 114
+        damagebox -1 -5 -6 76 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "DISPERSION_READY" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -221px -310px
+        hitbox 0 -40 -6 190 80 144
+        damagebox 14 -5 -6 68 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 128
+        offset -221px -310px
+        hitbox -10 -40 -7 200 80 141
+        damagebox 7 -5 -6 51 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 124
+        offset -221px -310px
+        hitbox 0 -40 -8 190 80 107
+        damagebox 19 -5 -5 36 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -182px -310px
+        damagebox 16 -5 -7 75 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "DISPERSION_BURST" "PLAY_MY_GLOBAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/dispersionstart_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/gunblader/animation/dispersionstart_body_vp1.ani" schema 1 {
+    source "character/gunblader/animation/dispersionstart_body_vp1.ani"
+    source-sha256 "3e23c8ccc796dc6da378bf5581c7fc507b23754cf7c62e17efda59115f621b55"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 134
+        offset -221px -310px
+        damagebox -32 -5 -6 57 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_GB_DISPERSION" "PLAY_MY_GLOBAL"
+        event "flash" {
+            field "in time" 700
+            field "stay time" 150
+            field "out time" 100
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "coord" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 135
+        offset -221px -310px
+        damagebox -31 -5 -6 63 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 137
+        offset -221px -310px
+        hitbox -30 -40 -7 220 80 114
+        damagebox -1 -5 -6 76 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "DISPERSION_READY" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 130
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 129
+        offset -221px -310px
+        hitbox 0 -40 -6 190 80 144
+        damagebox 14 -5 -6 68 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 128
+        offset -221px -310px
+        hitbox -10 -40 -7 200 80 141
+        damagebox 7 -5 -6 51 10 112
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 124
+        offset -221px -310px
+        hitbox 0 -40 -8 190 80 107
+        damagebox 19 -5 -5 36 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -182px -310px
+        damagebox 16 -5 -7 75 10 90
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 300
+            field "stay time" 50
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/vp1/dispersionstart_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/gunblader/animation/dispersionthrowenergy_body.ani" schema 1 {
+    source "character/gunblader/animation/dispersionthrowenergy_body.ani"
+    source-sha256 "88d1d8c75e027bbc88563598ebeb78c611155214d9dadf9f6866eb4fb448433c"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 170
+        offset -222px -310px
+        damagebox -9 -5 -7 39 10 130
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_DISPERSION"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 171
+        offset -226px -308px
+        damagebox -4 -5 -5 46 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 172
+        offset -226px -308px
+        damagebox 6 -5 -3 52 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DISPERSION_THROW"
+        event "offset" "CreateFrontEffect" 450 1 70
+    }
+    frame 3 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 173
+        offset -226px -308px
+        damagebox -4 -5 -3 38 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 174
+        offset -226px -308px
+        damagebox -4 -5 -3 34 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 174
+        offset -226px -308px
+        damagebox -4 -5 -3 34 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 174
+        offset -226px -308px
+        damagebox -4 -5 -3 34 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 173
+        offset -226px -308px
+        damagebox -4 -5 -3 38 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -198px -308px
+        damagebox -24 -5 -5 57 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -198px -308px
+        damagebox -40 -5 -5 57 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -198px -308px
+        damagebox -42 -5 -6 58 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -198px -308px
+        damagebox -42 -5 -6 58 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -198px -308px
+        damagebox -40 -5 -5 57 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -9 71 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DISPERSION_READY"
+        event "flash" {
+            field "in time" 25
+            field "stay time" 50
+            field "out time" 25
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "StartMultiHit" 0 0 0
+    }
+    frame 14 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 90
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 4 -5 -10 70 10 94
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DISPERSION_BURST_SHORT"
+        event "offset" "CreateBackEffect" 450 -1 70
+    }
+    frame 15 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 25
+            field "stay time" 50
+            field "out time" 25
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 18 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 25
+            field "stay time" 50
+            field "out time" 25
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 22 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 23 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 24 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 25 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -130 -140 1000 260 480
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 26 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -135 -140 1000 270 600
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DISPERSION_EXP"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 120
+            field "out time" 150
+            field "max alpha" 165
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "shake" {
+            field "time" 320
+            field "power" 13
+            field "only me" 1
+        }
+        event "offset" "SetFinishAttack" 0 0 0
+    }
+    frame 27 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -135 -140 1000 270 600
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 28 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -135 -140 1000 270 600
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+        event "offset" "EnableCancelSkill" 0 0 0
+    }
+    frame 29 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -135 -140 1000 270 600
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 30 {
+        time 75ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -198px -308px
+        hitbox -50 -135 -140 1000 270 600
+        damagebox 5 -5 -11 68 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 13
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/throwcoreenergy/dispersionvpbody_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/throwcoreenergy/dispersionvpbody_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 14
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/throwcoreenergy/dispersionvpbody_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 14
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/throwcoreenergy/dispersionvpbody_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 13
+        follow actor
+        clip "character/gunblader/effect/animation/dispersion/throwcoreenergy/dispersionvpbody_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

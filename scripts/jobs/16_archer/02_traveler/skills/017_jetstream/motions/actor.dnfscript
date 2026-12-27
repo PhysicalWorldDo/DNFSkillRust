@@ -1,0 +1,196 @@
+namespace extension
+
+motion "character/archer/animation/jetstream1attack_body.ani" schema 1 {
+    source "character/archer/animation/jetstream1attack_body.ani"
+    source-sha256 "1329330cbcd3c033897fff9ea8b210f72ec1834f42c8549ff97c1b8ae4b10a26"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 37
+        offset -248px -320px
+        damagebox -32 -5 -3 57 10 87
+        event "play sound" "RG_AR_JET_STREAM_01"
+        event "play sound" "JET_STREAM_1SHOOT"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 38
+        offset -248px -320px
+        damagebox -34 -5 -4 55 10 95
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 39
+        offset -248px -320px
+        damagebox -41 -5 -4 61 10 95
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 40
+        offset -248px -320px
+        damagebox -42 -5 -4 62 10 95
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 41
+        offset -248px -320px
+        damagebox -43 -5 -4 62 10 95
+        event "shake" {
+            field "time" 150
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "First Arrow" 38 0 78
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 42
+        offset -248px -320px
+        damagebox -46 -5 -4 66 10 99
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 43
+        offset -248px -320px
+        damagebox -45 -5 -4 65 10 95
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 44
+        offset -248px -320px
+        damagebox -33 -5 -3 63 10 89
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream1attack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream1attack_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream1attack_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/archer/animation/jetstream2attack_body.ani" schema 1 {
+    source "character/archer/animation/jetstream2attack_body.ani"
+    source-sha256 "767353e0c78faccf8e434b8e9bde609da7963d68197cf8a576bdae7dec05b6de"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 50
+        offset -248px -320px
+        damagebox -37 -5 -3 68 10 87
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 51
+        offset -248px -320px
+        damagebox -55 -5 -3 86 10 80
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 52
+        offset -248px -320px
+        damagebox -56 -5 -3 86 10 69
+        event "play sound" "JET_STREAM_2SHOOT"
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 56
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 57
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "play sound" "RG_AR_JET_STREAM_02"
+        event "shake" {
+            field "time" 100
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "Second Arrow" 38 0 50
+        event "offset" "SetUpCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 58
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 59
+        offset -248px -320px
+        damagebox -57 -5 -3 87 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream2attack_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream2attack_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/jetstream/jetstream2attack_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

@@ -1,0 +1,351 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/cursespear/appear.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/appear.ani"
+    source-sha256 "d30c64bfb7d22784dc886227f4bb59067394d72e1022971b03aa3577bdc8abe5"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 0
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 1
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 2
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 3
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 4
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/appear.img" 5
+        offset -80px -17px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/blank.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/blank.ani"
+    source-sha256 "047349339cae109db8204493b5a5b72ac6b7fc8f7fbcdecb980218ea39b3ef92"
+    frame 0 {
+        time 80ms
+        event "interpolation" 0
+    }
+    frame 1 {
+        time 80ms
+        event "interpolation" 0
+    }
+    frame 2 {
+        time 80ms
+        event "interpolation" 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/appear.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/spear_over.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_bone.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_bone.ani"
+    source-sha256 "98a3016049886f5dc03e7b3c422d4884d453fd9784c841c78658fa9a322ff3e1"
+    frame 0 {
+        time 640ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 2
+        offset -52px -8px
+        hitbox -80 -15 -30 115 30 60
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/spear_loop2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/spear_loop1.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/spear_bone_effect1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/cursespear/spear_bone_effect2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_bone_effect1.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_bone_effect1.ani"
+    source-sha256 "54c9b45a5e23fe24f7c0cfe3ab10911adb3e0eb7d93b7f4c88b5047a83a9c6fa"
+    frame 0 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 0
+        offset -52px -8px
+        alpha 0.6862745098039216
+        event "rgba" 255 255 255 175
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 0
+        offset -52px -8px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 0
+        offset -52px -8px
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_bone_effect2.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_bone_effect2.ani"
+    source-sha256 "bf749c112c3d305de081b65f372d89b20de035e8735cf11e41e7c8ca667127a6"
+    frame 0 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 1
+        offset -52px -8px
+        alpha 0.8823529411764706
+        event "rgba" 255 255 255 225
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 1
+        offset -52px -8px
+        alpha 0.5882352941176471
+        event "rgba" 255 255 255 150
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Thief/Effect/CurseSpear/bone.img" 1
+        offset -52px -8px
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_loop1.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_loop1.ani"
+    source-sha256 "86dd6c4c0f241253bc277a6f1294ba9832aa665650daa5c12b9f1c769a2066ae"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 0
+        offset -60px -17px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 1
+        offset -60px -17px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 2
+        offset -60px -17px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 3
+        offset -60px -17px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 4
+        offset -60px -17px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 5
+        offset -60px -17px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 6
+        offset -60px -17px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop1.img" 7
+        offset -60px -17px
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_loop2.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_loop2.ani"
+    source-sha256 "0a8160932b9aa69996a4e1ed408d61361050c08b38c74e359701541862594983"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 0
+        offset -60px -17px
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 1
+        offset -60px -17px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 2
+        offset -60px -17px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 3
+        offset -60px -17px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 4
+        offset -60px -17px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 5
+        offset -60px -17px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 6
+        offset -60px -17px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/loop2.img" 7
+        offset -60px -17px
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/spear_over.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/spear_over.ani"
+    source-sha256 "e8af3a26a339989e4573dea2ae3ce4cf2db564ffc5dc210c5a531a2b08984fb4"
+    frame 0 {
+        time 80ms
+        event "interpolation" 0
+    }
+    frame 1 {
+        time 80ms
+        event "interpolation" 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/spear_over.img" 0
+        offset -55px -8px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/spear_over.img" 1
+        offset -55px -8px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/spear_over.img" 2
+        offset -55px -8px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Effect/CurseSpear/spear_over.img" 3
+        offset -55px -8px
+        scale 1 1
+        rotation 0rad
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+    }
+}
+
+motion "passiveobject/character/thief/animation/cursespear/tail.ani" schema 1 {
+    source "passiveobject/character/thief/animation/cursespear/tail.ani"
+    source-sha256 "9fddae252aeaba4916a1e35ea0415a95359d092a9e07ee9b5725f0e94163c097"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Effect/Hellbenter/energy.img" 2
+        offset -21px -3px
+        scale 1 1
+        rotation 0rad
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "image property: graphic effect" "NONE"
+        event "interpolation" 0
+        event "loop"
+    }
+}

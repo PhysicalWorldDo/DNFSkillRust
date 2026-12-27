@@ -1,0 +1,87 @@
+namespace extension
+
+motion "character/demoniclancer/animation/needler_body.ani" schema 1 {
+    source "character/demoniclancer/animation/needler_body.ani"
+    source-sha256 "34f81c4b51de4c07976cf8cf842930413aca1f0853d9ef21445bf004249941eb"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 158
+        offset -248px -331px
+        damagebox -30 -5 -6 49 10 94
+        event "play sound" "NEEDLER_SWISH"
+        event "play sound" "DL_NEEDLER"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 159
+        offset -248px -331px
+        damagebox -30 -5 -7 46 10 86
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 160
+        offset -248px -331px
+        damagebox -32 -5 -7 46 10 86
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 125
+        offset -248px -331px
+        damagebox -23 -5 -7 50 10 102
+        event "offset" "create spear" 15 0 67
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 126
+        offset -248px -331px
+        damagebox -20 -5 -7 41 10 104
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -25 -5 -7 48 10 104
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -24 -5 -7 49 10 104
+    }
+    frame 7 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -24 -5 -7 45 10 104
+    }
+    frame 8 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 128
+        offset -248px -331px
+        damagebox -24 -5 -7 49 10 104
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/needler/needler_03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/needler/needler_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/needler/needler_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

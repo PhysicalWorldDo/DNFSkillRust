@@ -1,0 +1,427 @@
+namespace extension
+
+motion "character/demoniclancer/animation/lungestrike_carry_body.ani" schema 1 {
+    source "character/demoniclancer/animation/lungestrike_carry_body.ani"
+    source-sha256 "c45b4b60c95962010062894705d57e647d7f8b672d9ea5f9fcfe3d535096444b"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 103
+        offset -243px -336px
+        damagebox -25 -5 28 50 10 40
+        damagebox 12 -5 88 37 10 10
+        damagebox -28 -5 68 65 10 20
+        damagebox -54 -5 8 40 10 20
+        damagebox 13 -5 -3 16 10 31
+        damagebox -55 -5 -3 20 10 11
+        damagebox 25 -5 28 12 10 20
+        event "play sound" "R_HALBERD_03"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 32
+        offset -253px -339px
+        damagebox -26 -5 24 40 10 80
+        damagebox -46 -5 4 20 10 30
+        damagebox 14 -5 -1 13 10 66
+        damagebox -54 -5 -2 8 10 14
+        event "offset" "carryLiftOnHead" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 32
+        offset -253px -339px
+        damagebox -26 -5 24 40 10 80
+        damagebox -46 -5 4 20 10 30
+        damagebox 14 -5 -1 13 10 66
+        damagebox -54 -5 -2 8 10 14
+        event "offset" "carryBackwardMove1" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 32
+        offset -253px -339px
+        damagebox -26 -5 24 40 10 80
+        damagebox -46 -5 4 20 10 30
+        damagebox 14 -5 -1 13 10 66
+        damagebox -54 -5 -2 8 10 14
+        event "offset" "carryBackWardMove2" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 123
+        offset -248px -332px
+        damagebox -34 -5 27 60 10 60
+        damagebox 13 -5 -5 16 10 32
+        damagebox -48 -5 7 30 10 20
+        damagebox -54 -5 -5 15 10 12
+        damagebox 26 -5 27 7 10 40
+        event "offset" "CarryDown" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 123
+        offset -248px -332px
+        damagebox -34 -5 27 60 10 60
+        damagebox 13 -5 -5 16 10 32
+        damagebox -48 -5 7 30 10 20
+        damagebox -54 -5 -5 15 10 12
+        damagebox 26 -5 27 7 10 40
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 123
+        offset -248px -332px
+        damagebox -34 -5 27 60 10 60
+        damagebox 13 -5 -5 16 10 32
+        damagebox -48 -5 7 30 10 20
+        damagebox -54 -5 -5 15 10 12
+        damagebox 26 -5 27 7 10 40
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/lungestrike/lungestrikeb_eff_b.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/lungestrike/lungestrikeb_eff_a.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/lungestrike_finish_body.ani" schema 1 {
+    source "character/demoniclancer/animation/lungestrike_finish_body.ani"
+    source-sha256 "c176d61e8640997980ac12ff77ee5adee383ffd9c6f70008737bbf2da6c7849e"
+    frame 0 {
+        time 250ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -305px
+        damagebox -11 -5 7 33 10 97
+        damagebox -41 -5 55 30 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CRESCENT_SLASH_JUMP"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -305px
+        damagebox -11 -5 7 33 10 97
+        damagebox -41 -5 55 30 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "finishRisingAdd" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -289px
+        damagebox -9 -5 26 40 10 27
+        damagebox -60 -5 6 70 10 20
+        damagebox 31 -5 21 11 10 30
+        damagebox -69 -5 -4 10 10 10
+        damagebox 11 -5 53 20 10 20
+        damagebox -29 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "finishFall" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 59
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_LUNGESTRIKE_02"
+        event "play sound" "LUNGESTRIKE_EXP"
+        event "offset" "finishShockWave" 0 0 0
+        event "offset" "impactSmashOn" 103 0 104
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 60
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/lungestrike_finish_body_vp.ani" schema 1 {
+    source "character/demoniclancer/animation/lungestrike_finish_body_vp.ani"
+    source-sha256 "c176d61e8640997980ac12ff77ee5adee383ffd9c6f70008737bbf2da6c7849e"
+    frame 0 {
+        time 250ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -305px
+        damagebox -11 -5 7 33 10 97
+        damagebox -41 -5 55 30 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "CRESCENT_SLASH_JUMP"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -305px
+        damagebox -11 -5 7 33 10 97
+        damagebox -41 -5 55 30 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "finishRisingAdd" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -289px
+        damagebox -9 -5 26 40 10 27
+        damagebox -60 -5 6 70 10 20
+        damagebox 31 -5 21 11 10 30
+        damagebox -69 -5 -4 10 10 10
+        damagebox 11 -5 53 20 10 20
+        damagebox -29 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "finishFall" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 59
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_LUNGESTRIKE_02"
+        event "play sound" "LUNGESTRIKE_EXP"
+        event "offset" "finishShockWave" 0 0 0
+        event "offset" "impactSmashOn" 103 0 104
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 60
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 61
+        offset -248px -331px
+        damagebox -25 -5 -6 57 10 68
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/demoniclancer/animation/lungestrike_pierce_body.ani" schema 1 {
+    source "character/demoniclancer/animation/lungestrike_pierce_body.ani"
+    source-sha256 "2358cd0c468f847e81e6a1e734cfdeec9b61d03d1acbcf2b8df919fe3d9144c4"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 87
+        offset -274px -330px
+        damagebox -58 -5 61 53 10 20
+        damagebox -46 -5 41 62 10 20
+        damagebox -66 -5 21 74 10 20
+        damagebox -66 -5 -6 20 10 27
+        damagebox 0 -5 1 27 10 20
+        damagebox 14 -5 -6 20 10 7
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 88
+        offset -232px -331px
+        damagebox 5 -5 50 52 10 28
+        damagebox -34 -5 18 80 10 32
+        damagebox -55 -5 -2 32 10 20
+        damagebox 22 -5 -5 20 10 23
+        damagebox -55 -5 -5 20 10 3
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 89
+        offset -232px -331px
+        hitbox -30 -30 0 302 60 100
+        damagebox 6 -5 12 50 10 40
+        damagebox 9 -5 72 24 10 12
+        damagebox 26 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_LUNGESTRIKE_01"
+        event "play sound" "LUNGESTRIKE_SWISH"
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 90
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 12
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/lungestrike/lungestrikea_eff.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/lungestrike_pierce_vp_body.ani" schema 1 {
+    source "character/demoniclancer/animation/lungestrike_pierce_vp_body.ani"
+    source-sha256 "08aa2e79d4bda550c9b738eb0d71a06172f9d34be0cb965abf39798324d2f282"
+    frame 0 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 87
+        offset -274px -330px
+        damagebox -58 -5 61 53 10 20
+        damagebox -46 -5 41 62 10 20
+        damagebox -66 -5 21 74 10 20
+        damagebox -66 -5 -6 20 10 27
+        damagebox 0 -5 1 27 10 20
+        damagebox 14 -5 -6 20 10 7
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 88
+        offset -232px -331px
+        damagebox 5 -5 50 52 10 28
+        damagebox -34 -5 18 80 10 32
+        damagebox -55 -5 -2 32 10 20
+        damagebox 22 -5 -5 20 10 23
+        damagebox -55 -5 -5 20 10 3
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 89
+        offset -232px -331px
+        hitbox -30 -30 0 302 60 100
+        damagebox 6 -5 12 50 10 40
+        damagebox 9 -5 72 24 10 12
+        damagebox 26 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DL_LUNGESTRIKE_01"
+        event "play sound" "LUNGESTRIKE_SWISH"
+        event "offset" "start flash" 0 0 0
+        event "shake" {
+            field "time" 160
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 90
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 12
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 91
+        offset -232px -331px
+        damagebox 6 -5 12 50 10 40
+        damagebox 8 -5 72 24 10 11
+        damagebox 21 -5 52 75 10 20
+        damagebox -54 -5 -6 20 10 18
+        damagebox 26 -5 -6 14 10 18
+        damagebox -34 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/lungestrike/lungestrikea_eff_vp.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

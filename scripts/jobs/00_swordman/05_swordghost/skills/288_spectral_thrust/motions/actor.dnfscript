@@ -1,0 +1,141 @@
+namespace legacy
+
+motion "character/swordman/animation/ghostpierceattack_body.ani" schema 1 {
+    source "character/swordman/animation/ghostpierceattack_body.ani"
+    source-sha256 "fd4be49a8b79c3fd0120eee8b89a94bc3c02e1ec39d83f84aae1a3a06ee669c9"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 32
+        offset -232px -333px
+        damagebox -25 -5 0 48 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 34
+        offset -222px -333px
+        damagebox 6 -5 0 53 10 87
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 35
+        offset -222px -333px
+        hitbox -68 -35 0 325 70 140
+        damagebox 14 -5 0 61 10 72
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 12
+            field "only me" 1
+            field "shake type" "HORIZONTAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "play sound" "R_SM_GHOST_PIERCE_02"
+        event "play sound" "GHOSTPIERCE_ATK_01"
+        event "offset" "cancelable frame" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 36
+        offset -222px -333px
+        hitbox -68 -35 0 325 70 140
+        damagebox 14 -5 0 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 37
+        offset -222px -333px
+        hitbox -68 -35 0 325 70 140
+        damagebox 14 -5 0 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 38
+        offset -222px -333px
+        damagebox 14 -5 0 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 38
+        offset -222px -333px
+        damagebox 14 -5 0 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 38
+        offset -222px -333px
+        damagebox 14 -5 0 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/ghostpierce/attackdust_03.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/swordman/animation/ghostpiercecast_body.ani" schema 1 {
+    source "character/swordman/animation/ghostpiercecast_body.ani"
+    source-sha256 "f566058a6c5a082ed9969a9bb233c88e7bf7bc0430165c129347d483f6cc0850"
+    frame 0 {
+        time 359ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SM_GHOST_PIERCE_01_2"
+        event "play sound" "GHOSTPIERCE_READY"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/ghostpierce/cast_06.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/animation/ghostpierceend_body.ani" schema 1 {
+    source "character/swordman/animation/ghostpierceend_body.ani"
+    source-sha256 "b5a13f1eda33123601afb2b379c6cfb7267d657e96465638f214dd93bf43fc7c"
+    frame 0 {
+        time 27ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 33
+        offset -232px -333px
+        damagebox -25 -5 0 50 10 91
+        event "damage type" "SUPERARMOR"
+        event "play sound" "GHOSTPIERCE_ATK_02"
+    }
+    frame 1 {
+        time 41ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -240px -333px
+        damagebox -39 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/swordman/effect/animation/ghostpierce/endsmoke_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

@@ -1,0 +1,658 @@
+namespace extension
+
+motion "character/swordman/atanimation/hermittriplestepattack1.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplestepattack1.ani"
+    source-sha256 "93d452348245cf9d3dbbb9b71f8b791f47b9db8f2d13af60c202bc0a16776f91"
+    frame 0 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 85
+        offset -270px -347px
+        hitbox -260 -100 -50 900 200 220
+        event "interpolation" 1
+        event "play sound" "FLOWER_BLADE_SLASH_DASH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 86
+        offset -265px -347px
+        hitbox -260 -100 -50 900 200 220
+        event "offset" "StartCheckInputFrontKey" 0 0 0
+        event "offset" "StartCheckInputSkillKey" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplestepattack2.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplestepattack2.ani"
+    source-sha256 "112c379dbdff3fa85a3e9c2656d8d7d0a05dbbba8787565967b5dd49c10db17a"
+    frame 0 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 182
+        offset -274px -425px
+        scale -1 1
+        hitbox -480 -100 -50 900 200 220
+        event "interpolation" 1
+        event "play sound" "FLOWER_BLADE_SLASH_DASH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 183
+        offset -279px -425px
+        scale -1 1
+        hitbox -480 -100 -50 900 200 220
+    }
+    frame 2 {
+        time 36ms
+        hitbox -480 -100 -50 900 200 220
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplestepattack3.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplestepattack3.ani"
+    source-sha256 "dfbfbd63b88f5df45f5fe39f6d1744b97c2e4dac921bc548b6f6ce810c0f259d"
+    frame 0 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 149
+        offset -300px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 120
+            field "out time" 360
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -306px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+        event "interpolation" 1
+        event "play sound" "FLOWER_BLADE_SLASH_DASH"
+    }
+    frame 2 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -309px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -309px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+    }
+    frame 4 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -309px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+    }
+    frame 5 {
+        time 36ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 150
+        offset -309px -377px
+        scale -1 1
+        hitbox -700 -100 -50 900 200 220
+        event "offset" "EndCheckInputFrontKey" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplestepcast.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplestepcast.ani"
+    source-sha256 "19b274bd26c229cc1feeef59c0c0a4fd2c30c2060439e72b8bd2534b4e489526"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 81
+        offset -249px -382px
+        damagebox -35 -5 9 40 10 100
+        damagebox -15 -5 -3 33 10 12
+        damagebox 5 -5 9 13 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SW_FLOWER_BLADE_SLASH_01"
+        event "play sound" "FLOWER_BLADE_SLASH_CAST"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 420
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        damagebox -36 -5 34 40 10 80
+        damagebox -16 -5 -3 34 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 83
+        offset -249px -382px
+        damagebox -35 -5 16 40 10 100
+        damagebox -15 -5 -3 33 10 19
+        damagebox 5 -5 16 13 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 30ms
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplesteplast1.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplesteplast1.ani"
+    source-sha256 "76914d0b7118dbc8b0af512bac82d5a3418dc79b3c8ecb47e42b93f4f7c0570d"
+    frame 0 {
+        time 60ms
+        event "play sound" "FLOWER_BLADE_SLASH_RETURN"
+    }
+    frame 1 {
+        time 60ms
+    }
+    frame 2 {
+        time 60ms
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 13
+        offset -294px -382px
+        scale -1 1
+        event "flash" {
+            field "in time" 720
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 14
+        offset -286px -382px
+        scale -1 1
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 15
+        offset -278px -382px
+        scale -1 1
+        event "offset" "FindBestTarget" 0 0 0
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 16
+        offset -270px -382px
+        scale -1 1
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 17
+        offset -262px -382px
+        scale -1 1
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 18
+        offset -254px -382px
+        scale -1 1
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 19
+        offset -247px -382px
+        scale -1 1
+    }
+    frame 12 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 124
+        offset -249px -382px
+        event "play sound" "R_SW_FLOWER_BLADE_SLASH_02"
+    }
+    frame 13 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 123
+        offset -249px -382px
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 122
+        offset -249px -382px
+    }
+    frame 15 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 16 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 17 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 18 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplesteplast1front.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplesteplast1front.ani"
+    source-sha256 "ee9c4bb5a3f01498c9fab2375cbcbf4b6177620142bcdd1472f340c62aa8b42e"
+    frame 0 {
+        time 300ms
+        event "play sound" "FLOWER_BLADE_SLASH_RETURN"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 13
+        offset -294px -382px
+        event "flash" {
+            field "in time" 720
+            field "stay time" 120
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 14
+        offset -286px -382px
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 15
+        offset -278px -382px
+        event "offset" "FindBestTarget" 0 0 0
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 16
+        offset -270px -382px
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 17
+        offset -262px -382px
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 18
+        offset -254px -382px
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 19
+        offset -247px -382px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 124
+        offset -249px -382px
+        event "play sound" "R_SW_FLOWER_BLADE_SLASH_02"
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 123
+        offset -249px -382px
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 122
+        offset -249px -382px
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 12 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 13 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplesteplast2.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplesteplast2.ani"
+    source-sha256 "ea99cde09529590cf4d8d67e81b265da37b948510218d9e988b36fbacdaf90e6"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 121
+        offset -249px -382px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 600
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+        event "play sound" "FLOWER_BLADE_SLASH_SHEATHE"
+        event "shake" {
+            field "time" 250
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "SendDamage" 0 0 0
+        event "offset" "EnableCancelHermitTripleStep" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 82
+        offset -249px -382px
+    }
+}
+
+motion "character/swordman/atanimation/hermittriplesteptalisman_body.ani" schema 1 {
+    source "character/swordman/atanimation/hermittriplesteptalisman_body.ani"
+    source-sha256 "10d40f916e4ca679f906afa5abdb984f259e28ab2462a6cfc68bcc6ebe5ca556"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound" "HERMIT_TRIPLE_STEP_T_MOVE"
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -248px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -246px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -244px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -242px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -240px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 33
+        offset -238px -365px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 13 {
+        time 120ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -248px -379px
+        event "play sound" "R_SW_FLOWER_BLADE_SLASH_02"
+        event "offset" "MoveToTarget" 0 0 0
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+        event "play sound" "HERMIT_TRIPLE_STEP_T_SHEATH"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+        event "play sound" "FLOWER_BLADE_SLASH_SHEATHE"
+        event "shake" {
+            field "time" 250
+            field "power" 6
+            field "only me" 1
+        }
+        event "offset" "SendDamage" 0 0 0
+        event "offset" "EnableCancelHermitTripleStep" 0 0 0
+        event "offset" "cancelable timing" 0 0 0
+    }
+    frame 16 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+    }
+    frame 17 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+    }
+    frame 18 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -248px -379px
+    }
+    frame 19 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -245px -379px
+    }
+    frame 20 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -245px -379px
+    }
+    frame 21 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -245px -379px
+    }
+    frame 22 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -245px -379px
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -245px -379px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/athermittriplestep/moveeffect/hermittriplesteptalisman_11.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 14
+        follow actor
+        clip "character/swordman/effect/animation/athermittriplestep/lastb_effect02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 14
+        follow actor
+        clip "character/swordman/effect/animation/athermittriplestep/moveeffect/hermittriplesteptalisman_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

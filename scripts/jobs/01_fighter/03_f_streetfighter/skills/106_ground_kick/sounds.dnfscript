@@ -1,0 +1,42 @@
+namespace extension
+
+sound "FT_VO_GROUND_KICK_01" schema 1 {
+  voice "sounds/char/fighter/ft_vo_ground_kick_01.ogg"
+}
+
+sound "FT_VO_GROUND_KICK_02" schema 1 {
+  voice "sounds/char/fighter/ft_vo_ground_kick_02.ogg"
+}
+
+sound "FT_VO_GROUND_KICK_03" schema 1 {
+  voice "sounds/char/fighter/ft_vo_ground_kick_03.ogg"
+}
+
+sound "GROUNDKICK" schema 1 {
+  file "sounds/char/fighter/effect/groundkick.ogg"
+}
+
+sound "GROUNDKICK_HIT" schema 1 {
+  file "sounds/char/fighter/effect/groundkick_hit.ogg"
+}
+
+sound "GROUNDKICK_SWISH" schema 1 {
+  file "sounds/char/fighter/effect/groundkick_swish.ogg"
+}
+
+sound "RG_FT_VO_GROUND_KICK_01" schema 1 {
+  program "RG_FT_VO_GROUND_KICK_01"
+  choice "R_FT_VO_GROUND_KICK" 70
+  choice null 30
+}
+
+sound "RG_FT_VO_GROUND_KICK_02" schema 1 {
+  program "RG_FT_VO_GROUND_KICK_01"
+  choice null 70
+  choice "FT_VO_GROUND_KICK_01" 30
+}
+
+sound "R_FT_VO_GROUND_KICK" schema 1 {
+  choice "FT_VO_GROUND_KICK_02" 50
+  choice "FT_VO_GROUND_KICK_03" 50
+}

@@ -1,0 +1,86 @@
+namespace extension
+
+motion "character/priest/atanimation/holysmash_body.ani" schema 1 {
+    source "character/priest/atanimation/holysmash_body.ani"
+    source-sha256 "2dcc09b4bedaf1e000b8d2b86f7322585061039ccd6e6f279c19d1d28577877d"
+    frame 0 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 77
+        offset -250px -290px
+        damagebox -39 -5 -4 57 10 96
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 78
+        offset -250px -290px
+        damagebox -41 -5 -4 55 10 93
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 79
+        offset -250px -290px
+        damagebox -37 -5 -4 55 10 94
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 120
+        offset -250px -290px
+        damagebox -14 -5 -4 50 10 112
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 121
+        offset -252px -290px
+        damagebox -22 -5 -4 51 10 92
+        event "play sound" "R_PW_HOLYSMASH"
+        event "play sound" "HOLYSMASH"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 179
+        offset -250px -290px
+        hitbox -7 -25 -16 204 50 198
+        damagebox -17 -5 -4 44 10 92
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -290px
+        damagebox -19 -5 -4 43 10 92
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -290px
+        damagebox -19 -5 -4 43 10 92
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -290px
+        damagebox -23 -5 -4 45 10 93
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 180
+        offset -250px -290px
+        damagebox -19 -5 -4 45 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atholysmash/holysmash_eff.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atholysmash/hseff_hseffa.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}

@@ -1,0 +1,345 @@
+namespace extension
+
+motion "character/thief/animation/swordofkusanagi_catchbody.ani" schema 1 {
+    source "character/thief/animation/swordofkusanagi_catchbody.ani"
+    source-sha256 "572cdb494cee49105cc96893e4690ff93447efd61f371a7f9dc6bbe7f12deb65"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        event "play sound" "TF_SWORD_KUSANAGI_03"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        event "play sound" "SWORD_KUSANAGI_EQUIP"
+        event "shake" {
+            field "time" 160
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "remove sword" 99 0 56
+        event "skill cutscene" 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_07.ani"
+        kind add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_06.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_05.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_04.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_03.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_02.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kkcatch_01.ani"
+        kind add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/swordofkusanagi_normaljumpatk_body.ani" schema 1 {
+    source "character/thief/animation/swordofkusanagi_normaljumpatk_body.ani"
+    source-sha256 "8edebe5567f2690d52fe5ac8b3b6697f4bbf2f76d8fe5a966c190485210a37e9"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -238px -270px
+        damagebox -36 -5 10 60 10 80
+        damagebox 24 -5 50 16 10 20
+        event "play sound" "R_TF_SWORD_KUSANAGI_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -270px
+        hitbox -82 -15 -36 264 30 222
+        damagebox -28 -5 22 80 10 40
+        damagebox -28 -5 4 60 10 18
+        damagebox -28 -5 62 60 10 40
+        event "play sound" "R_SWORD_KUSANAGI"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -239px -314px
+        rotation -0.2617993rad
+        hitbox -82 -15 -36 264 30 222
+        damagebox -11 -5 21 42 10 73
+        damagebox 35 -5 -20 19 10 61
+        event "offset" "jump attack shoot" 48 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -238px -318px
+        hitbox -82 -15 -36 264 30 222
+        damagebox -26 -5 60 70 10 40
+        damagebox -26 -5 11 60 10 49
+        damagebox 34 -5 11 10 10 9
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 154
+        offset -238px -310px
+        damagebox -22 -5 11 60 10 80
+        damagebox 38 -5 51 3 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kknormaljumpatk_04.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kknormaljumpatk_03.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kknormaljumpatk_02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/kknormaljumpatk_01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/swordofkusanagi/fire/jumpfront_00.ani"
+        kind create-draw-only-object
+        args 0 40 0
+    }
+}
+
+motion "character/thief/animation/swordofkusanagicast.ani" schema 1 {
+    source "character/thief/animation/swordofkusanagicast.ani"
+    source-sha256 "8fb0a77403198219c97c58ac548fd85484919ba9971968fdf9fd0cae9e91bdae"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 32
+        offset -238px -327px
+        damagebox -7 -5 0 31 10 90
+        event "play sound" "R_TF_SWORD_KUSANAGI_01"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 33
+        offset -238px -327px
+        damagebox -8 -5 1 23 10 102
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 34
+        offset -238px -327px
+        damagebox -7 -5 0 23 10 102
+        event "shake" {
+            field "time" 50
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 35
+        offset -238px -327px
+        damagebox -7 -5 0 23 10 100
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 36
+        offset -238px -327px
+        damagebox -7 -5 0 23 10 101
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 37
+        offset -238px -327px
+        damagebox -23 -5 1 23 10 93
+        event "shake" {
+            field "time" 50
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 38
+        offset -238px -327px
+        damagebox -23 -5 0 34 10 93
+    }
+    frame 7 {
+        time 400ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 38
+        offset -238px -327px
+        damagebox -23 -5 0 34 10 93
+        event "offset" "summon sword" 182 0 3
+    }
+}
+
+motion "character/thief/animation/swordofkusanagiend_body.ani" schema 1 {
+    source "character/thief/animation/swordofkusanagiend_body.ani"
+    source-sha256 "024e8d2184425af9e1b44900a2b14b56360bf2f0ca1ad67695d1a9bef420a8dc"
+    frame 0 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 41
+        offset -238px -327px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 42
+        offset -238px -327px
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 43
+        offset -238px -327px
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -238px -327px
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 9 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 46
+        offset -238px -327px
+    }
+}

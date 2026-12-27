@@ -1,0 +1,1190 @@
+namespace extension
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_00.ani"
+    source-sha256 "ba72bd84e65c49b2e4352a6fef7a2c526a7a6083c3536bdeab8f54ee665e2ff8"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 0
+        offset -227px -93px
+        scale 0.4 0.4
+        rotation 0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 1
+        offset -227px -93px
+        scale 0.4 0.4
+        rotation 0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 2
+        offset -227px -93px
+        scale 0.4 0.4
+        rotation 0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_01.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_01.ani"
+    source-sha256 "a8cb0a69beb2ea9e7b80419a96188cc427a8e23969f415680418757b43888d30"
+    frame 0 {
+        time 180ms
+        image "Character/Gunner/Effect/Stinger/big_glow.img" 0
+        offset -34px -27px
+        rotation 0.785398rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_02.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_02.ani"
+    source-sha256 "2e62f4f21b404814ffeaff5e6d24fd1d596da66dcd2976fa4d3f987653994914"
+    frame 0 {
+        time 180ms
+        image "Character/Gunner/Effect/Stinger/big_normal.img" 0
+        offset -18px -9px
+        rotation 0.785398rad
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissile_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_00.ani"
+    source-sha256 "bcb80ed21d89b82fe60e6c29e38e85644de72f5f59a346c60d3abf5112dd26e3"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 0
+        offset -227px -93px
+        scale 0.4 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 1
+        offset -227px -93px
+        scale 0.4 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/BoostFire.img" 2
+        offset -227px -93px
+        scale 0.4 0.4
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_01.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_01.ani"
+    source-sha256 "b11a855be8c189d596f080ca4d0c21bee003b919ea0587bf7ea6cf63484741ae"
+    frame 0 {
+        time 180ms
+        image "Character/Gunner/Effect/Stinger/big_glow.img" 0
+        offset -34px -27px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_02.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_02.ani"
+    source-sha256 "7629cc9731ada631513089446c8800640d7d67d9bf0c4f97b25f94f4c56c253c"
+    frame 0 {
+        time 180ms
+        image "Character/Gunner/Effect/Stinger/big_normal.img" 0
+        offset -18px -9px
+        event "play sound" "STINGER_SHOT_FALL_TP"
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/boostermissilereturn_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_00.ani"
+    source-sha256 "42aad2fcaa136d14749a4d1cda1edda7d5a9324a754ba6d18fcedd9539aa7b6c"
+    frame 0 {
+        time 480ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -389px
+        scale 1.3 1.3
+        alpha 1
+        event "rgba" 255 129 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -389px
+        scale 1.3 1.3
+        alpha 0
+        event "rgba" 255 129 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_01.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_01.ani"
+    source-sha256 "f104a29601ba26a784af43367aefa3b5a586914c3a7f4b738ebe2e9fa68a4af9"
+    frame 0 {
+        time 720ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -357px
+        scale 1.7 1.7
+        alpha 1
+        event "rgba" 255 62 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect/Glow/Circle.img" 0
+        offset -250px -357px
+        scale 1.7 1.7
+        alpha 0
+        event "rgba" 255 62 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_02.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_02.ani"
+    source-sha256 "0fcbae2e693df05dc6724304d814ccd3e33fd39d4b5ab924dfed5f8279d48c62"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 0
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 1
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 2
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 3
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 4
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 5
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 6
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 7
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 8
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ShockWave.img" 9
+        offset -539px -328px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_03.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_03.ani"
+    source-sha256 "e107ffbb48a598007298514306adb916f4a883a11ec7b0eedd7b63a38da308b8"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 0
+        offset -319px -245px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 1
+        offset -319px -245px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 2
+        offset -319px -245px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 3
+        offset -319px -245px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 4
+        offset -319px -245px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 5
+        offset -319px -245px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 6
+        offset -319px -245px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 7
+        offset -319px -245px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 8
+        offset -319px -245px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 9
+        offset -319px -245px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 10
+        offset -319px -245px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustA.img" 11
+        offset -319px -245px
+    }
+    frame 12 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_04.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_04.ani"
+    source-sha256 "aa34d0ca43eeed5e4a1c24371cbd868eb5f2d5ade77a97e012fd74206a4c8f77"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 0
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 1
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 2
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 3
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 4
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 5
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 6
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 7
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 8
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 9
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 10
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/GunBlader/Effect/GBomb/SparkA.img" 11
+        offset -235px -293px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_05.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_05.ani"
+    source-sha256 "6ec7924cc6600576f6cd1d90bfa922328bb51ca8c50b4b9c6d542413a6b65b6f"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 0
+        offset -374px -477px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 1
+        offset -374px -477px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 2
+        offset -374px -477px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 3
+        offset -374px -477px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 4
+        offset -374px -477px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 5
+        offset -374px -477px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 6
+        offset -374px -477px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 7
+        offset -374px -477px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 8
+        offset -374px -477px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 9
+        offset -374px -477px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 10
+        offset -374px -477px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Frag.img" 11
+        offset -374px -477px
+    }
+    frame 12 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_06.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_06.ani"
+    source-sha256 "34deb76c0d4b98e9063820f39daead95af830fb65215f95c2d331474453713b8"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 0
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 1
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 2
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 3
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 4
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 5
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 6
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 7
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 8
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 9
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 10
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 11
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 12
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 13
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 14
+        offset -250px -355px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionFlame.img" 15
+        offset -12px 51px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_07.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_07.ani"
+    source-sha256 "c3e4650b359d4de4eb69d16dcd60595831ad3bd14f72f73f9deb50fcabd32921"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 0
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 1
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 2
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 3
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 4
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 5
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 6
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 7
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 8
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 9
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 10
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 11
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 12
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 13
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 14
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 15
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 16
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 17
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 18
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/ExplosionDustB.img" 19
+        offset -184px -284px
+        scale 2 2
+    }
+    frame 20 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_08.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_08.ani"
+    source-sha256 "24467a24e797927eef56263fd1f5b83b6b3258d62f4ace5f071c4ef7be460254"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 0
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+        event "play sound" "STINGER_SHOT_EXP_TP"
+        event "shake" {
+            field "time" 500
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 1
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 2
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 3
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 4
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 5
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 6
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 7
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 8
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 9
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 10
+        offset -204px -194px
+        hitbox -213 -55 -50 400 110 390
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 11
+        offset -204px -194px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 12
+        offset -204px -194px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 13
+        offset -204px -194px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 14
+        offset -204px -194px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 15
+        offset -204px -194px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 16
+        offset -204px -194px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 17
+        offset -204px -194px
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 18
+        offset -204px -194px
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 19
+        offset -204px -194px
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 20
+        offset -204px -194px
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 21
+        offset -204px -194px
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 22
+        offset -204px -194px
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/Dust.img" 23
+        offset -204px -194px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_07.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_01.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_00.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/fm92stingersw/stingercp/groundcrack_00.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_09.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/explosion_09.ani"
+    source-sha256 "588cd53105c69a30e659443b7deae61a0d90c40ca07fc89158d788decc2c086f"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 0
+        offset -270px -96px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 1
+        offset -270px -96px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 2
+        offset -270px -96px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 3
+        offset -270px -96px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 4
+        offset -270px -96px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 5
+        offset -270px -96px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 6
+        offset -270px -96px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 7
+        offset -270px -96px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 8
+        offset -270px -96px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 9
+        offset -270px -96px
+        alpha 0.8745098039215686
+        event "rgba" 255 255 255 223
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 10
+        offset -270px -96px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 11
+        offset -270px -96px
+        alpha 0.6235294117647059
+        event "rgba" 255 255 255 159
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 12
+        offset -270px -96px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 13
+        offset -270px -96px
+        alpha 0.37254901960784315
+        event "rgba" 255 255 255 95
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 14
+        offset -270px -96px
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Effect/ATStinger/GroundDust.img" 15
+        offset -270px -96px
+        alpha 0.12156862745098039
+        event "rgba" 255 255 255 31
+    }
+    frame 16 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/fm92stingersw/stingercp/groundcrack_00.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/fm92stingersw/stingercp/groundcrack_00.ani"
+    source-sha256 "c6f2be83dc110569aa2471b3676d632c17b1e6f07bb2c03dc3175c54488be5f3"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 0
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 1
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 2
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 3
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 4
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 5
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 6
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 7
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 8
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 9
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 10
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 11
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 12
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 13
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 14
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/Effect/DimensionRunner/GroundCrack.img" 15
+        offset -178px -56px
+        scale 1.55 1.55
+    }
+}

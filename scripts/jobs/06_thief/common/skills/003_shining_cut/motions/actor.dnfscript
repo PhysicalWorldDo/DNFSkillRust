@@ -1,0 +1,83 @@
+namespace extension
+
+motion "character/thief/animation/flashcut.ani" schema 1 {
+    source "character/thief/animation/flashcut.ani"
+    source-sha256 "116cf4868be0460071b39d620461c92386c6da824fcb584837b1aadd1e350f6b"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -23 -5 0 23 10 88
+        event "play sound" "BENDYCUT_SWORD"
+        event "set flag" 100
+        event "offset" "Enable To Input Hitend Skill" 12 0 11
+        event "offset" "Enable To Input ShiningCut Skill" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -23 -5 0 23 10 89
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -23 -5 0 23 10 89
+    }
+    frame 3 {
+        time 80ms
+        hitbox -18 -20 10 204 40 99
+        event "set flag" 1
+    }
+    frame 4 {
+        time 80ms
+        hitbox -18 -20 10 204 40 99
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        hitbox -18 -20 10 204 40 99
+        damagebox 28 -5 0 29 10 81
+        event "play sound" "R_TF_SHININGCUT"
+        event "set flag" 101
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+        hitbox -18 -20 10 204 40 99
+        damagebox 25 -5 0 26 10 88
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -238px -327px
+        damagebox 25 -5 0 26 10 87
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+        event "offset" "Enable To Execute ShiningCut Skill" 0 0 0
+    }
+    frame 8 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        damagebox 25 -5 0 26 10 88
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flashcut.ani"
+        kind add
+        layer-id 10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/flashcuthit.ani"
+        kind add
+        layer-id 10010
+    }
+}

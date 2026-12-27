@@ -1,0 +1,39 @@
+namespace extension
+
+motion "character/mage/effect/animation/atfatality/fatality_attackfail_attackhand.ani" schema 1 {
+    source "character/mage/effect/animation/atfatality/fatality_attackfail_attackhand.ani"
+    source-sha256 "2eb30e8e6212779d86157eb87354bf5eb10b9bbe033efc610ef70b73e25a786b"
+    frame 0 {
+        time 160ms
+        image "Character/Mage/Effect/ATFatality/AttackHand.img" 5
+        offset -115px -103px
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATFatality/AttackHand.img" 5
+        offset -115px -103px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/mage/effect/animation/atfatality/fatality_attackfail_handglow.ani" schema 1 {
+    source "character/mage/effect/animation/atfatality/fatality_attackfail_handglow.ani"
+    source-sha256 "deea92a529aa89f3b987f077f26943a7c35bf1b55f6fdcafb5d251aa56214a9a"
+    frame 0 {
+        time 160ms
+        image "Character/Mage/Effect/ATFatality/Heart.img" 0
+        offset 50px -80px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/ATFatality/Heart.img" 0
+        offset 50px -80px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

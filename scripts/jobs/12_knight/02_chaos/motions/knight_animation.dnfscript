@@ -1,0 +1,102 @@
+namespace extension
+
+motion "character/knight/animation/commoncall.ani" schema 1 {
+    source "character/knight/animation/commoncall.ani"
+    source-sha256 "acfdcfa75d2694f14fdb89bcf9e1d88381af18abdb0f65ae601a20ef8283f70d"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 157
+        offset -249px -382px
+        damagebox -25 -5 -4 63 10 87
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 159
+        offset -249px -382px
+        damagebox -27 -5 -5 76 10 77
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 160
+        offset -249px -382px
+        damagebox -26 -5 -5 77 10 78
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 161
+        offset -249px -382px
+        damagebox -26 -5 -5 78 10 78
+    }
+}
+
+motion "character/knight/animation/devaatenrevive.ani" schema 1 {
+    source "character/knight/animation/devaatenrevive.ani"
+    source-sha256 "cd01205353a6b2c69f013bc17a103854f9b965f85b58da1390d058440bf1b310"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+        event "play sound" "KN_SUMMON_ATEN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+        event "play sound" "DIMENSION_MOLT_CAST"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/devaaten/body_glow.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/devaaten/effect2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/devaaten/effect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/devaatenrevivewating.ani" schema 1 {
+    source "character/knight/animation/devaatenrevivewating.ani"
+    source-sha256 "61c67bb39ba9b6dd47eabcf79ffb5e354014cac17907a00f426f74e0f20c7b3b"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+    }
+    frame 1 {
+        time 1800ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -379px
+        damagebox -24 -5 -17 48 10 47
+    }
+}

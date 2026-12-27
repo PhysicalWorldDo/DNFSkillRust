@@ -1,0 +1,148 @@
+namespace extension
+
+motion "character/gunner/animation/orbitaldisasterend_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisasterend_body.ani"
+    source-sha256 "a9a2745644f026a3b24f94fba4b38f91e1c7a73693b25839395737695252d7a4"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 0
+        offset -248px -375px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 1
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin1_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin1_body.ani"
+    source-sha256 "d39c8666158223749e427389e85534604239460703eef84def4e120ee56756bb"
+    frame 0 {
+        time 525ms
+        event "play sound" "ORBITAL_DISASTER_CAST"
+        event "offset" "PlayFirstSound" 0 0 0
+    }
+    frame 1 {
+        time 850ms
+        event "offset" "HideMapAllObject" 0 0 0
+        event "camera" "OrbitalDisaster"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/orbitaldisaster/orbitaldisastersin1_addbody.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/orbitaldisaster/orbitaldisastersin1_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/orbitaldisaster/orbitaldisastersin1_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin2_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin2_body.ani"
+    source-sha256 "518820226ed418c826e9d1fdbfcf8e078ae39457775a659f4ebbdebaa1777795"
+    frame 0 {
+        time 350ms
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin3_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin3_body.ani"
+    source-sha256 "b1c271a7d1ef8dde70ea6d37c1d07a4b35c5f96c7df373286382b72318374888"
+    frame 0 {
+        time 600ms
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin4_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin4_body.ani"
+    source-sha256 "0fa3758d73e7e33b17418cb0608ad929c377c0c2315185d7bce6f9b74944008f"
+    frame 0 {
+        time 50ms
+    }
+    frame 1 {
+        time 20ms
+        event "shake" {
+            field "time" 250
+            field "power" 50
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 430ms
+        event "shake" {
+            field "time" 1200
+            field "power" 30
+            field "only me" 1
+        }
+        event "offset" "CreateMissileAttackBox" 0 0 0
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin5_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin5_body.ani"
+    source-sha256 "0a6e4ca4088a58066a9900668700efc62e8d558a960476803310c43ef925964d"
+    frame 0 {
+        time 500ms
+        event "offset" "PlaySecondSound" 0 0 0
+    }
+    frame 1 {
+        time 350ms
+        event "play sound" "ORBITAL_DISASTER_CUTSCENE"
+        event "skill cutscene" 1
+        event "offset" "LockPartyPlayerCutScene" 1 0 0
+    }
+    frame 2 {
+        time 1000ms
+    }
+    frame 3 {
+        time 750ms
+        event "shake" {
+            field "time" 400
+            field "power" 100
+            field "only me" 1
+        }
+        event "offset" "CreateBeamAttackBox" 0 0 0
+        event "offset" "LockPartyPlayerCutScene" 0 0 0
+    }
+}
+
+motion "character/gunner/animation/orbitaldisastersin6_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisastersin6_body.ani"
+    source-sha256 "3770e9f832cb9ea7e7c788440ce49e3484f62ffa4ed1760629b5640b5841fded"
+    frame 0 {
+        time 840ms
+        event "shake" {
+            field "time" 1000
+            field "power" 50
+            field "only me" 1
+        }
+        event "offset" "CreateExplosionAttackBox" 0 0 0
+    }
+}
+
+motion "character/gunner/animation/orbitaldisasterstart_body.ani" schema 1 {
+    source "character/gunner/animation/orbitaldisasterstart_body.ani"
+    source-sha256 "55fc324357268892926a79be81b808306df620cf36214671b72cd4eb5ce2fbd2"
+    frame 0 {
+        time 75ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 0
+        offset -248px -375px
+    }
+}

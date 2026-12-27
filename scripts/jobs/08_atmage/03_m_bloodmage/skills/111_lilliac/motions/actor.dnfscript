@@ -1,0 +1,197 @@
+namespace extension
+
+motion "character/mage/atanimation/liliac_cast_body.ani" schema 1 {
+    source "character/mage/atanimation/liliac_cast_body.ani"
+    source-sha256 "d2c15cfc85cfd44cb92ee3ea5bb513b6c58a09a62c50032a6796688da656b60a"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -253px -378px
+        damagebox -21 -5 -4 41 10 102
+        event "play sound" "MW_LIGHTWALL"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+        event "play sound" "LILIAC_FLAP"
+        event "offset" "shootBat" 44 0 66
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/liliac_cast_effect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/atanimation/liliac_castawake_body.ani" schema 1 {
+    source "character/mage/atanimation/liliac_castawake_body.ani"
+    source-sha256 "790765578e1d5840daaed4921f9d53943863df25950bdf1ffd434c50821039ff"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -253px -378px
+        damagebox -21 -5 -4 41 10 102
+        event "play sound" "MW_LIGHTWALL"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+        event "play sound" "LILIAC_FLAP"
+        event "offset" "shootBat" 44 0 66
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -253px -378px
+        damagebox -21 -5 -5 42 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/liliac_castawake_effect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/atanimation/lv95atliliac_body.ani" schema 1 {
+    source "character/mage/atanimation/lv95atliliac_body.ani"
+    source-sha256 "6ddfd3cbbaa3bbff31751a73d65660fc252f1c049af4e9c8c67c13d56d9f7740"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -253px -378px
+        damagebox -17 -5 -5 30 10 104
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 160
+        offset -253px -378px
+        damagebox -13 -5 -5 26 10 102
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 161
+        offset -253px -378px
+        damagebox -17 -5 -5 30 10 102
+        event "play sound" "MW_LILIAC"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 162
+        offset -253px -378px
+        damagebox -13 -5 -5 30 10 102
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 163
+        offset -253px -378px
+        damagebox -13 -5 -5 30 10 102
+        event "play sound" "LILIAC_BLOODBYSS"
+        event "shake" {
+            field "time" 500
+            field "power" 1
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "shoot blood Byss Bat" 44 0 66
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 164
+        offset -253px -378px
+        damagebox -13 -5 -5 30 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/lv95atbloodbyss/lv95atliliac_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/lv95atbloodbyss/lv95atliliac_01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/lv95atbloodbyss/lv95atliliac_05.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/lv95atbloodbyss/lv95atliliac_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atliliac/lv95atbloodbyss/lv95atliliac_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

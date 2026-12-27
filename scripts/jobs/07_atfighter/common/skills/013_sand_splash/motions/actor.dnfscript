@@ -1,0 +1,178 @@
+namespace extension
+
+motion "character/fighter/atanimation/throwsand.ani" schema 1 {
+    source "character/fighter/atanimation/throwsand.ani"
+    source-sha256 "88160d27618bc4b3488d35b2533abd05f3715fb896a1c955d97829fd0a385d84"
+    frame 0 {
+        time 100ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 43
+        offset -266px -328px
+        damagebox -46 -5 -9 54 10 124
+    }
+    frame 1 {
+        time 30ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 44
+        offset -266px -328px
+        damagebox -11 -5 -3 40 10 25
+        damagebox -13 -5 25 50 10 40
+        damagebox -19 -5 62 43 10 40
+        damagebox -19 -5 96 40 10 10
+    }
+    frame 2 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 47
+        offset -266px -328px
+        damagebox -8 -5 -4 31 10 58
+        damagebox 14 -5 43 50 10 40
+        damagebox -10 -5 51 40 10 40
+        damagebox -26 -5 87 40 10 20
+        damagebox 1 -5 84 40 10 16
+        damagebox 49 -5 45 36 10 21
+        event "play sound" "HELLTER"
+        event "set flag" 1
+        event "offset" "cancelThrow" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 64
+        offset -267px -330px
+        damagebox -11 -5 -1 24 10 25
+        damagebox -39 -5 10 50 10 48
+        damagebox -39 -5 56 40 10 24
+    }
+    frame 4 {
+        time 50ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 107
+        offset -266px -328px
+        damagebox -49 -5 -6 59 10 83
+        damagebox -46 -5 77 40 10 18
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/atanimation/throwsandadd00.ani"
+        kind none-effect-add
+        layer-id 10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/atanimation/throwsandadd01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/fighter/atanimation/throwsandadd00.ani" schema 1 {
+    source "character/fighter/atanimation/throwsandadd00.ani"
+    source-sha256 "356f19965a1cb146a171f39b3ca4a8c7df8416331e35e9f896e029db9bb711a0"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATGrabExplosion/first_dodge.img" 0
+        offset -163px -334px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+    }
+}
+
+motion "character/fighter/atanimation/throwsandadd01.ani" schema 1 {
+    source "character/fighter/atanimation/throwsandadd01.ani"
+    source-sha256 "be1641fe475b28f48da8f9c73df8915fefbf7f2dfac7cf5dfe5d0b658ea87be2"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Effect/ATGrabExplosion/first_dodge.img" 1
+        offset -163px -334px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Effect/ATGrabExplosion/first_dodge.img" 2
+        offset -163px -334px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Effect/ATGrabExplosion/first_dodge.img" 3
+        offset -163px -334px
+        scale 0.7 0.7
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/fighter/atanimation/throwsanddouble.ani" schema 1 {
+    source "character/fighter/atanimation/throwsanddouble.ani"
+    source-sha256 "b4a5478103d48428e76aed7916536dcaa72b7d8ac66e64450982745931ae5730"
+    frame 0 {
+        time 100ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 43
+        offset -266px -328px
+        damagebox -37 -5 -1 46 10 116
+        damagebox -52 -5 -1 18 10 10
+    }
+    frame 1 {
+        time 30ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 44
+        offset -266px -328px
+        damagebox -15 -5 0 50 10 119
+    }
+    frame 2 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 47
+        offset -266px -328px
+        damagebox -21 -5 -2 49 10 112
+        event "play sound" "HELLTER"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 64
+        offset -266px -328px
+        damagebox -41 -5 -3 54 10 92
+    }
+    frame 4 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 107
+        offset -266px -328px
+        damagebox -48 -5 -9 57 10 106
+    }
+    frame 5 {
+        time 30ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 44
+        offset -266px -328px
+        damagebox -18 -5 -3 54 10 124
+    }
+    frame 6 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 47
+        offset -266px -328px
+        damagebox -22 -5 -3 66 10 111
+        event "play sound" "HELLTER"
+        event "set flag" 2
+        event "offset" "cancelThrow" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 64
+        offset -266px -328px
+        damagebox -44 -5 -2 57 10 94
+    }
+    frame 8 {
+        time 100ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 107
+        offset -266px -328px
+        damagebox -49 -5 -9 60 10 107
+    }
+}

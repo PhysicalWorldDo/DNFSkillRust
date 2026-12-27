@@ -1,0 +1,172 @@
+namespace extension
+
+motion "character/archer/animation/busking_body.ani" schema 1 {
+    source "character/archer/animation/busking_body.ani"
+    source-sha256 "11b9d63f7beb8ba62e2f4b44036d89729b83fd942d8c2178366e3996460b2c96"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 153
+        offset -248px -320px
+        damagebox -19 -5 -3 38 10 87
+        event "damage type" "NORMAL"
+        event "play sound" "R_AR_BUSKING"
+        event "offset" "enable Use Special Opening Without Motion" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 153
+        offset -248px -320px
+        damagebox -19 -5 -3 38 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -16 -5 -3 39 10 79
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 160
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "BuskingMusicStart" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -16 -5 -3 39 10 79
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 155
+        offset -248px -320px
+        damagebox -16 -5 -3 38 10 81
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 155
+        offset -248px -320px
+        damagebox -16 -5 -3 38 10 81
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 156
+        offset -248px -320px
+        damagebox -17 -5 -3 37 10 83
+        event "damage type" "NORMAL"
+        event "offset" "InstantHold" 0 0 0
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 153
+        offset -248px -320px
+        damagebox -18 -5 -3 36 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 153
+        offset -248px -320px
+        damagebox -18 -5 -3 36 10 87
+        event "damage type" "NORMAL"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -17 -5 -3 40 10 79
+        event "damage type" "NORMAL"
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "EnableReserveEffecorOn" 0 0 0
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 154
+        offset -248px -320px
+        damagebox -17 -5 -3 40 10 79
+        event "damage type" "NORMAL"
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 155
+        offset -248px -320px
+        damagebox -17 -5 -3 39 10 81
+        event "damage type" "NORMAL"
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 156
+        offset -248px -320px
+        damagebox -17 -5 -3 37 10 83
+        event "damage type" "NORMAL"
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 150
+        offset -248px -320px
+        damagebox -16 -5 -3 41 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 159
+        offset -248px -320px
+        damagebox -22 -5 -3 44 10 91
+        event "damage type" "NORMAL"
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 160
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 161
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    frame 17 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 161
+        offset -248px -320px
+        damagebox -23 -5 -3 44 10 89
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/busking/buskingbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/busking/buskingbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/busking/buskingbody_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

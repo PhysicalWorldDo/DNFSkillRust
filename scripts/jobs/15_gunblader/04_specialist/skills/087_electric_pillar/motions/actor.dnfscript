@@ -1,0 +1,173 @@
+namespace extension
+
+motion "character/gunblader/animation/electricpillarajump_body.ani" schema 1 {
+    source "character/gunblader/animation/electricpillarajump_body.ani"
+    source-sha256 "de4e90ad7a61d6b0715872c9cdedcb94baadc54bea335e749c71b464057f96dc"
+    frame 0 {
+        time 150ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -231px -253px
+        damagebox -46 -5 -32 57 10 114
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GB_ELECTRIC_PILLAR"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 116
+        offset -219px -253px
+        damagebox -33 -5 11 64 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 117
+        offset -213px -253px
+        damagebox -25 -5 12 74 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 10ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 118
+        offset -209px -253px
+        hitbox 1 -15 -78 97 30 160
+        damagebox -17 -5 -3 74 10 70
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 80
+            field "stay time" 0
+            field "out time" 0
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarajump_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/electricpillarbhit_body.ani" schema 1 {
+    source "character/gunblader/animation/electricpillarbhit_body.ani"
+    source-sha256 "2a83776d8b90ccbfe99a41a5095167fc6062380d47432a43afeb52d1ff2b789c"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 119
+        offset -228px -310px
+        damagebox 2 -5 -5 67 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ELECTRICPILLAR_READY"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 240
+            field "max alpha" 51
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "CreateHeadObject" 107 1 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 120
+        offset -228px -310px
+        damagebox -1 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 180ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 121
+        offset -228px -310px
+        damagebox -2 -5 -5 71 10 78
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_06.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_05.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/electricpillar/electricpillarbhit_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

@@ -1,0 +1,470 @@
+namespace extension
+
+motion "character/knight/animation/shacklesofnature.ani" schema 1 {
+    source "character/knight/animation/shacklesofnature.ani"
+    source-sha256 "3800c737a891c2be4ee6a8b25a25b1a88aad33d5445142edcdbaa015bb7cd84d"
+    frame 0 {
+        time 68ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        event "play sound" "KN_VINE"
+        event "play sound" "VINE_READY"
+    }
+    frame 1 {
+        time 68ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+    }
+    frame 2 {
+        time 136ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        damagebox -34 -5 -3 63 10 85
+    }
+    frame 3 {
+        time 68ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -249px -382px
+        hitbox 0 -50 -11 340 100 150
+        damagebox -23 -5 -3 109 10 77
+        event "play sound" "VINE_SPREAD"
+    }
+    frame 4 {
+        time 68ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -249px -382px
+        hitbox 31 -50 -14 313 100 163
+        damagebox -24 -5 -3 108 10 75
+    }
+    frame 5 {
+        time 170ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        hitbox 59 -50 -18 289 100 174
+        damagebox -24 -5 -3 108 10 75
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_glow.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_plus01.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_plus00.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_shock.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_vineattack1.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_vineattack2.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_leaf.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_vineparticle.ani"
+        kind add
+        layer-id 10008
+    }
+}
+
+motion "character/knight/animation/shacklesofnaturepull.ani" schema 1 {
+    source "character/knight/animation/shacklesofnaturepull.ani"
+    source-sha256 "91d27627ec499d01ea7101f298165e9675f3904160af08c142377b72c76728b4"
+    frame 0 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        hitbox 8 -50 -18 133 100 171
+        damagebox -31 -5 -3 57 10 89
+        event "play sound" "R_KN_VINE_PULL"
+        event "play sound" "VINE_PULL"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -31 -5 -3 54 10 91
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -30 -5 -3 53 10 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus01.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus02.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus04.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus05.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature2_plus06.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/shacklesofnature1_vineattack3.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/shacklesofnaturevp2dashbody_body.ani" schema 1 {
+    source "character/knight/animation/shacklesofnaturevp2dashbody_body.ani"
+    source-sha256 "8b9ba4817144b7bf829551b7db26954c350540ebab98ddcff728c3ceb8ebfcb6"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 133
+        offset -249px -386px
+        damagebox -52 -5 4 85 10 67
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 134
+        offset -249px -392px
+        damagebox -47 -5 9 80 10 69
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 134
+        offset -249px -386px
+        damagebox -47 -5 3 80 10 69
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 137
+        offset -249px -385px
+        damagebox -41 -5 -1 61 10 76
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 138
+        offset -251px -385px
+        damagebox -34 -5 0 55 10 89
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 138
+        offset -249px -382px
+        damagebox -32 -5 -3 55 10 89
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 6
+        offset -249px -382px
+        damagebox -25 -5 -3 51 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/vp2/vpshacklesofnature2dashbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/vp2/vpshacklesofnature2dashbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/shacklesofnaturevp2start_body.ani" schema 1 {
+    source "character/knight/animation/shacklesofnaturevp2start_body.ani"
+    source-sha256 "f4242b22feaa6de6698f43ac9f561622feb55d3f004d02ca511498e664ba9fe2"
+    frame 0 {
+        time 64ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        event "damage type" "NORMAL"
+        event "play sound" "KN_VINE"
+        event "play sound" "VINE_READY"
+        event "offset" "__SKILL_AUTO_SCALE_PIVOT_POS__" 85 0 50
+    }
+    frame 1 {
+        time 64ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 128ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 62
+        offset -249px -382px
+        damagebox -34 -5 -3 63 10 85
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 64ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 63
+        offset -249px -382px
+        hitbox 0 -50 -13 340 100 150
+        damagebox -23 -5 -3 109 10 77
+        event "damage type" "NORMAL"
+        event "play sound" "VINE_SPREAD"
+    }
+    frame 4 {
+        time 64ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 64
+        offset -249px -382px
+        hitbox 31 -50 -10 313 100 163
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 192ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 65
+        offset -249px -382px
+        hitbox 59 -50 -18 289 100 174
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 129
+        offset -234px -382px
+        damagebox -42 -5 -8 67 10 78
+        event "offset" "start dash" -16 0 -69
+    }
+    frame 7 {
+        time 48ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 130
+        offset -235px -382px
+        damagebox -48 -5 -3 71 10 71
+    }
+    frame 8 {
+        time 48ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body0000.img" 131
+        offset -236px -382px
+        damagebox -51 -5 -1 71 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/vp2/shacklesofnature2startbody_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/shacklesofnaturevpbodyend_body.ani" schema 1 {
+    source "character/knight/animation/shacklesofnaturevpbodyend_body.ani"
+    source-sha256 "f2e2c23ce6b4f17fe2099ea54cc70239caf0df3e361305260f153e9678d6038b"
+    frame 0 {
+        time 46ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -9 -5 -3 38 10 53
+    }
+    frame 1 {
+        time 46ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 59
+        offset -249px -382px
+        damagebox -6 -5 -4 41 10 80
+    }
+    frame 2 {
+        time 61ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 53
+        offset -249px -382px
+        damagebox -18 -5 -3 25 10 90
+        event "shake" {
+            field "time" 120
+            field "power" 2
+            field "only me" 1
+            field "only in screen" 0
+        }
+    }
+    frame 3 {
+        time 61ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 54
+        offset -249px -382px
+        damagebox -19 -5 -3 26 10 91
+    }
+    frame 4 {
+        time 92ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 55
+        offset -249px -382px
+        damagebox -19 -5 -3 28 10 89
+    }
+    frame 5 {
+        time 46ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 52
+        offset -249px -382px
+        damagebox -16 -5 -3 25 10 90
+    }
+    frame 6 {
+        time 46ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 51
+        offset -249px -382px
+        damagebox -17 -5 -3 25 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/vp1/shacklesofnaturevpendeffectsword_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shacklesofnature/vp1/shacklesofnaturevpendeffectsword_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/knight/animation/shacklesofnaturevpbodystart_body.ani" schema 1 {
+    source "character/knight/animation/shacklesofnaturevpbodystart_body.ani"
+    source-sha256 "ac3709631bb5f755fdc351d1d0910225e87dc1f60aff4086400893085d5ff5e2"
+    frame 0 {
+        time 41ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -16 -5 -3 24 10 100
+    }
+    frame 1 {
+        time 82ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -19 -5 -3 24 10 103
+    }
+    frame 2 {
+        time 124ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -19 -5 -3 21 10 101
+    }
+    frame 3 {
+        time 41ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -9 -5 -3 40 10 51
+        event "shake" {
+            field "time" 300
+            field "power" 2
+            field "only me" 1
+            field "only in screen" 0
+        }
+        event "offset" "create vp shackles" 40 0 0
+        event "play sound" "KN_VINE"
+    }
+    frame 4 {
+        time 41ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -9 -5 -3 39 10 52
+    }
+    frame 5 {
+        time 41ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -9 -5 -3 39 10 53
+    }
+    frame 6 {
+        time 207ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 39 10 52
+    }
+}

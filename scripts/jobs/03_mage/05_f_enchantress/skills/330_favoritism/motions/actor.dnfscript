@@ -1,0 +1,136 @@
+namespace extension
+
+motion "character/mage/animation/favoritismcasting_body.ani" schema 1 {
+    source "character/mage/animation/favoritismcasting_body.ani"
+    source-sha256 "2f224ad3539e5b1a7db3df65be5b54bdd7813a6120246f33b014b10bbebd4593"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 63
+        offset -248px -378px
+        damagebox -7 -5 10 14 10 73
+        event "play sound" "R_WZ_FAVORITISM"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 167
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 168
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 169
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 169
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/favoritism/favoritismcasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/mage/effect/animation/favoritism/favoritismcasting_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/animation/favoritismcasting_mad_body.ani" schema 1 {
+    source "character/mage/animation/favoritismcasting_mad_body.ani"
+    source-sha256 "fac4217f18d9ffc44efd3e21c3b35dde3c91530377855980df57338350e4da30"
+    frame 0 {
+        time 140ms
+        image "Character/Mad.img" 50
+        offset -197px -280px
+        damagebox -18 -5 0 39 10 50
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Mad.img" 51
+        offset -197px -280px
+        damagebox -18 -5 -6 39 10 50
+    }
+    frame 2 {
+        time 140ms
+        image "Character/Mad.img" 51
+        offset -197px -280px
+        damagebox -18 -5 -6 39 10 50
+    }
+    frame 3 {
+        time 140ms
+        image "Character/Mad.img" 51
+        offset -197px -280px
+        damagebox -17 -5 -6 39 10 50
+    }
+}
+
+motion "character/mage/animation/favoritismcastingafter_body.ani" schema 1 {
+    source "character/mage/animation/favoritismcastingafter_body.ani"
+    source-sha256 "9ab67be892b9d81ff0ba3517cfc6c8e51c842d1859335bc30fa75bfb95f767d2"
+    frame 0 {
+        time 800ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 169
+        offset -248px -378px
+        damagebox -11 -5 8 12 10 73
+        event "offset" "FavoritismHeart" 0 -1 60
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 167
+        offset -248px -378px
+        damagebox -13 -5 2 14 10 78
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 64
+        offset -248px -378px
+        damagebox -13 -5 2 14 10 78
+    }
+}
+
+motion "character/mage/animation/favoritismcastingafter_mad_body.ani" schema 1 {
+    source "character/mage/animation/favoritismcastingafter_mad_body.ani"
+    source-sha256 "b280d175834e4158db858e65a0ab43f2466321028bcb36a194f974cc4ace9ce2"
+    frame 0 {
+        time 800ms
+        image "Character/Mad.img" 51
+        offset -197px -280px
+        damagebox -17 -5 -6 39 10 50
+        event "offset" "FavoritismHeart" 0 -1 30
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mad.img" 52
+        offset -197px -280px
+        damagebox -17 -5 -6 39 10 50
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mad.img" 52
+        offset -197px -280px
+        damagebox -17 -5 -6 39 10 50
+    }
+}

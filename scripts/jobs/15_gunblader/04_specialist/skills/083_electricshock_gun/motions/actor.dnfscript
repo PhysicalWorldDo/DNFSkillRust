@@ -1,0 +1,260 @@
+namespace extension
+
+motion "character/gunblader/animation/singularitycoretaserfinish_body.ani" schema 1 {
+    source "character/gunblader/animation/singularitycoretaserfinish_body.ani"
+    source-sha256 "fdcb93a27db0e2ffb4133f452c8379171280436461649da09e5bc9a383fa874d"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 161
+        offset -221px -310px
+        damagebox -11 -5 -6 45 10 130
+        event "shake" {
+            field "time" 90
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -17 -5 -6 45 10 130
+    }
+    frame 2 {
+        time 170ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -19 -5 -6 45 10 130
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/lv95singularitycore/taserfinish_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/singularitycoretaserloop_body.ani" schema 1 {
+    source "character/gunblader/animation/singularitycoretaserloop_body.ani"
+    source-sha256 "95733a5902cea67784cc7e004cd8036d5cd8ee4ea070dbfaf2d21288eeb46b71"
+    frame 0 {
+        time 640ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        event "play sound" "TASER_CONNECT"
+        event "operation" 1
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/lv95singularitycore/taserloop_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/singularitycoretaserloopintension_body.ani" schema 1 {
+    source "character/gunblader/animation/singularitycoretaserloopintension_body.ani"
+    source-sha256 "82e45ac7d14ac5f8407e73f43746d44445493d8c9ee29361793af6bcb744b205"
+    frame 0 {
+        time 640ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        event "operation" 1
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/lv95singularitycore/taserloopintension_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/singularitycoretasershoot_body.ani" schema 1 {
+    source "character/gunblader/animation/singularitycoretasershoot_body.ani"
+    source-sha256 "b07d2bb29b3466eac9c013d457466c2f3abb822cf179ee462709371acf7b6ecd"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -16 -5 -7 35 10 132
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+        event "offset" "create floor effect" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 51 10 125
+        event "play sound" "R_GB_TASER_01"
+        event "play sound" "TASER_FIRE"
+        event "offset" "create singularity shoot effect" 78 0 87
+    }
+    frame 4 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 48 10 126
+        event "offset" "shoot singularity taser" 105 0 90
+    }
+}
+
+motion "character/gunblader/animation/singularitycoretasershootintension_body.ani" schema 1 {
+    source "character/gunblader/animation/singularitycoretasershootintension_body.ani"
+    source-sha256 "b07d2bb29b3466eac9c013d457466c2f3abb822cf179ee462709371acf7b6ecd"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -16 -5 -7 35 10 132
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+        event "offset" "create floor effect" 0 0 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 51 10 125
+        event "play sound" "R_GB_TASER_01"
+        event "play sound" "TASER_FIRE"
+        event "offset" "create singularity shoot effect" 78 0 87
+    }
+    frame 4 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 48 10 126
+        event "offset" "shoot singularity taser" 105 0 90
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/lv95singularitycore/tasershootintension_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/lv95singularitycore/tasershootintension_02.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/gunblader/animation/tasera_body.ani" schema 1 {
+    source "character/gunblader/animation/tasera_body.ani"
+    source-sha256 "58634d221fcca611abed11084882a11b0b51d070d0127c2208a214106c1038bc"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 163
+        offset -221px -310px
+        damagebox -16 -5 -7 35 10 132
+    }
+    frame 1 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -15 -5 -7 36 10 132
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 51 10 125
+        event "play sound" "R_GB_TASER_01"
+        event "play sound" "TASER_FIRE"
+        event "offset" "create shoot effect" 108 0 88
+    }
+    frame 4 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        damagebox -16 -5 -7 48 10 126
+        event "offset" "shoot taser" 105 0 90
+    }
+}
+
+motion "character/gunblader/animation/taserb_body.ani" schema 1 {
+    source "character/gunblader/animation/taserb_body.ani"
+    source-sha256 "fdcb93a27db0e2ffb4133f452c8379171280436461649da09e5bc9a383fa874d"
+    frame 0 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 161
+        offset -221px -310px
+        damagebox -11 -5 -6 45 10 130
+        event "shake" {
+            field "time" 90
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 164
+        offset -221px -310px
+        damagebox -17 -5 -6 45 10 130
+    }
+    frame 2 {
+        time 170ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 165
+        offset -221px -310px
+        damagebox -19 -5 -6 45 10 130
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/taser/taserb_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/taserloop_body.ani" schema 1 {
+    source "character/gunblader/animation/taserloop_body.ani"
+    source-sha256 "0ba46e2489d99264b4dc555e7251c077be4d2596b027a431e1e2daadc522ed74"
+    frame 0 {
+        time 640ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -221px -310px
+        event "loop"
+    }
+}

@@ -1,0 +1,68 @@
+namespace extension
+
+motion "character/knight/animation/warcry_body.ani" schema 1 {
+    source "character/knight/animation/warcry_body.ani"
+    source-sha256 "a71b29c983bbea843aeebae77493f99c0bb7c88e5f464cdb0cbec3ed4b1de36f"
+    frame 0 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -25 -5 -3 50 10 82
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -249px -382px
+        damagebox -22 -5 -3 42 10 93
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 178
+        offset -249px -382px
+        damagebox -17 -5 -6 29 10 128
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_WARCRY"
+        event "play sound" "WARCRY_SCREAM"
+        event "set flag" 1
+        event "shake" {
+            field "time" 200
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 179
+        offset -249px -382px
+        damagebox -17 -5 -6 29 10 127
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -249px -382px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 420ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+        damagebox -17 -5 -6 29 10 126
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -25 -5 -3 50 10 82
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/warcry/warcry_warcry.ani"
+        kind add
+        layer-id 10001
+    }
+}

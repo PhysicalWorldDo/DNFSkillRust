@@ -1,0 +1,314 @@
+namespace extension
+
+motion "character/archer/animation/nebulaa_body.ani" schema 1 {
+    source "character/archer/animation/nebulaa_body.ani"
+    source-sha256 "72d26b3cdf89164b8070390f76039fec72e44a02cda0e3c7527c7ebd69cf3289"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 24
+        offset -248px -320px
+        event "play sound" "RG_AR_NEBULA_01"
+        event "offset" "StarArrowPreInput" 0 0 0
+        event "offset" "StartInvincible" -12 0 -29
+    }
+}
+
+motion "character/archer/animation/nebulab_air_body.ani" schema 1 {
+    source "character/archer/animation/nebulab_air_body.ani"
+    source-sha256 "1ec4eedc5df9246c855987f592c0630dbb393dcc6fca0311095084a3abddda89"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 25
+        offset -248px -320px
+        event "play sound" "RG_AR_NEBULA_01"
+        event "offset" "StarArrowPreInput" 0 0 0
+        event "offset" "StartInvincible" -12 0 -29
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 26
+        offset -248px -320px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 27
+        offset -248px -320px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 27
+        offset -248px -320px
+    }
+}
+
+motion "character/archer/animation/nebulab_body.ani" schema 1 {
+    source "character/archer/animation/nebulab_body.ani"
+    source-sha256 "a169fad8458f8a4faca3e1ce72f953cc3087cc1f4946de8bb8cc525188606233"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+        event "play sound" "NEBULA_JUMP"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 12
+        offset -248px -320px
+    }
+}
+
+motion "character/archer/animation/nebulac_body.ani" schema 1 {
+    source "character/archer/animation/nebulac_body.ani"
+    source-sha256 "b22f54c2899df5830a33eea693de9f06f1c8d1d6f80310658517287559da3116"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 88
+        offset -248px -320px
+        event "flash" {
+            field "in time" 540
+            field "stay time" 960
+            field "out time" 300
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 89
+        offset -275px -299px
+        rotation -0.392699rad
+        event "play sound" "NEBULA_CAST"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+        event "offset" "CreateGearHead" 0 0 -2
+        event "offset" "StarArrowEnable" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 91
+        offset -297px -283px
+        rotation -0.959931rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_02.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_05.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_08.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_09.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_10.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_12.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_13.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_14.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/nebulac_15.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+}
+
+motion "character/archer/animation/nebulad_body.ani" schema 1 {
+    source "character/archer/animation/nebulad_body.ani"
+    source-sha256 "6a6dcb3ee95c4a37816b129867171c4bbadae909c5398b7e1fe77f9ff086eb97"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 93
+        offset -284px -298px
+        rotation -0.6544983rad
+        event "play sound" "RG_AR_NEBULA_02"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "StarArrowDisable" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 94
+        offset -278px -306px
+        rotation -0.5235987rad
+        event "play sound" "NEBULA_SHOOT"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 95
+        offset -278px -306px
+        rotation -0.5235987rad
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 95
+        offset -278px -306px
+        rotation -0.5235987rad
+        event "offset" "SetUpCancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/dback_00.ani"
+        kind create-draw-only-object
+        args 0 -3 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/nebula/dfront_03.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}

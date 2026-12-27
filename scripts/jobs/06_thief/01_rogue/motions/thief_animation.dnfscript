@@ -1,0 +1,1339 @@
+namespace extension
+
+motion "character/thief/animation/accellinksa_body.ani" schema 1 {
+    source "character/thief/animation/accellinksa_body.ani"
+    source-sha256 "d2bf8f1bd0c657983df3207c0506eff5de10aeffa0260dc1c1f192ce31ae7515"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 39
+        offset -238px -327px
+        damagebox -33 -5 -8 46 10 111
+        event "play sound" "ACCEL_LINKS_CAST"
+        event "play sound" "TF_ACCEL_LINKS"
+        event "skill cutscene" 1
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+        damagebox -33 -5 -8 46 10 111
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 40
+        offset -238px -327px
+        damagebox -33 -5 -8 46 10 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/accellinks/accellinksa_shock.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/accellinks/accellinksa_set01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/excelstrikehitlb.ani" schema 1 {
+    source "character/thief/animation/excelstrikehitlb.ani"
+    source-sha256 "631bb1f38e5a3cb6f00f2206fb1214e9aceeb0a558e04b772522ef3944fdf9da"
+    frame 0 {
+        time 40ms
+    }
+    frame 1 {
+        time 20ms
+    }
+    frame 2 {
+        time 20ms
+    }
+    frame 3 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 145
+        offset -241px -311px
+        damagebox -5 -5 0 24 10 95
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+        event "offset" "hitend start effect" -18 0 19
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -241px -311px
+        damagebox 7 -5 -2 20 10 108
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_DASH_FIN"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -241px -311px
+        damagebox 18 -5 -2 29 10 89
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 148
+        offset -241px -311px
+        damagebox 13 -5 -17 39 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/linkedblastdown.ani"
+        kind create-draw-only-object
+        args 0 -1 30
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbstart.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehitlb.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbhit.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit4effect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/traceeffect.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/excelstrikehitnodownonlylb.ani" schema 1 {
+    source "character/thief/animation/excelstrikehitnodownonlylb.ani"
+    source-sha256 "1ff6f26e7ef46368a1e60929a87e7b809d891cc20836060c88edc4e579fe9b2b"
+    frame 0 {
+        time 40ms
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 0
+        offset -206px -328px
+        scale -1 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 20ms
+        image "Character/Thief/Effect/ExcelStrikeStartShadow.img" 1
+        offset -206px -328px
+        scale -1 1
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 21 -5 -1 50 10 66
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 4 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 156
+        offset -238px -327px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 15ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -238px -327px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_DASH_FIN"
+        event "set flag" 1
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -201px -200px
+        rotation 1.570796rad
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 157
+        offset -201px -200px
+        rotation 1.570796rad
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/linkedblastdown.ani"
+        kind create-draw-only-object
+        args 0 -1 30
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbstart.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehitlbnodown.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/linkedblastup.ani"
+        kind create-draw-only-object
+        args 0 1 30
+    }
+    layer "layer4" {
+        order 4
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/excelstrikeadd/lbhitnodown.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/excelstrikehit4effectnodown.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/flyingsquirreltryland.ani" schema 1 {
+    source "character/thief/animation/flyingsquirreltryland.ani"
+    source-sha256 "c6c81c6116d977cb399c5681bdf84489612c593ee7e4f3aabc589e483caafc2b"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -248px -292px
+        damagebox -20 -5 44 23 10 60
+        event "play sound" "R_TF_SQUIRREL"
+        event "set flag" 100
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -248px -292px
+        hitbox -20 -20 0 120 40 100
+        damagebox -17 -5 45 37 10 45
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/flyingsquirrel/try.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/inazmakickkick.ani" schema 1 {
+    source "character/thief/animation/inazmakickkick.ani"
+    source-sha256 "d852ae33f8f1fa98e02412265d553b7bb28bdd64f5dfc044a328a5aa547166f4"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 4
+        offset -61px -93px
+        rotation -0.3490658rad
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        hitbox -95 -30 -35 180 60 190
+        event "play sound" "LIGHTNING_DASH_FIN"
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 5
+        offset -83px -106px
+        rotation -0.3490658rad
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        hitbox -95 -30 -35 180 60 190
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -257px -299px
+        rotation -0.3490658rad
+        hitbox -95 -30 -35 180 60 190
+        event "play sound" "R_TF_LIGHTNING_FIN"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/inazmakickkick_eff.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/silverstreamattack1.ani" schema 1 {
+    source "character/thief/animation/silverstreamattack1.ani"
+    source-sha256 "b35ec9d6a164761d96eee8fcb103c2e18b0bec412ba84e8fbea63116a4b9007b"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        event "play sound" "R_SILVER_SATK12"
+    }
+    frame 2 {
+        time 1000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        hitbox -500 -190 -50 700 380 350
+        event "set flag" 2
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+        hitbox -500 -190 -50 700 380 350
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -238px -327px
+    }
+    frame 6 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        event "interpolation" 1
+    }
+    frame 7 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -228px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/silverstream/dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/silverstreamattack1_1_body.ani" schema 1 {
+    source "character/thief/animation/silverstreamattack1_1_body.ani"
+    source-sha256 "1d87cb3eaaa5a707399cf712a587c8a0ac424b9b79dd0c09cf39b12f36d6e377"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -273px -306px
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -273px -306px
+        event "play sound" "R_SILVER_SATK12"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 170ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -273px -306px
+        event "set flag" 2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -273px -306px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -273px -306px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -273px -306px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/silverstreamattack1_1_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/thief/animation/silverstreamattack2.ani" schema 1 {
+    source "character/thief/animation/silverstreamattack2.ani"
+    source-sha256 "fc59e231d28d53a1408aadf0181b8f1e404014bcbbb5e690d9ad8a1f32c314e8"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+        event "play sound" "R_SILVER_SATK12"
+    }
+    frame 1 {
+        time 1000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 112
+        offset -253px -310px
+        event "set flag" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 112
+        offset -253px -310px
+        hitbox -380 -190 -200 700 380 350
+        event "set flag" 2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -253px -310px
+        hitbox -380 -190 -200 700 380 350
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -253px -310px
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -243px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/silverstreamattack3.ani" schema 1 {
+    source "character/thief/animation/silverstreamattack3.ani"
+    source-sha256 "b52a21c2344a0e1335bc3ac47eda4539e2c25d992260f31cb625d955668205d8"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -284px -325px
+        rotation -0.785398rad
+        event "play sound" "R_SILVER_SATK12"
+    }
+    frame 1 {
+        time 1000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -284px -325px
+        rotation -0.785398rad
+        event "set flag" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -284px -325px
+        rotation -0.785398rad
+        hitbox -560 -190 -50 700 380 350
+        event "set flag" 2
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -284px -325px
+        rotation -0.785398rad
+        hitbox -560 -190 -50 700 380 350
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 60
+        offset -250px -328px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack3dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/silverstreamfinishslash.ani" schema 1 {
+    source "character/thief/animation/silverstreamfinishslash.ani"
+    source-sha256 "a6c8387b0535b862902b0f243bda2472fd855e92811eefa415c9d91ae1cd87c8"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 86
+        offset -267px -329px
+        event "play sound" "TF_SILVER_FIN"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 87
+        offset -267px -329px
+        hitbox -630 -190 -50 750 380 350
+        event "play sound" "SILVER_SATK4"
+        event "set flag" 2
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 88
+        offset -267px -329px
+        hitbox -630 -190 -50 750 380 350
+    }
+    frame 3 {
+        time 6000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 89
+        offset -267px -329px
+        event "set flag" 99
+    }
+    frame 4 {
+        time 700ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 90
+        offset -267px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/silverstream/finishslasheffect.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/finishslasheffectback.ani"
+        kind create-draw-only-object
+        args 180 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/silverstream/backdust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/silverstreamnormalattack1.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormalattack1.ani"
+    source-sha256 "1b31c88125e778a85f50ac998818bd3ac0662ed136128e1bea78d5c6dfc4be59"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        damagebox -23 -5 0 23 10 80
+        event "play sound" "SILVER_ATK12"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        damagebox 4 -5 0 26 10 75
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -238px -327px
+        hitbox -10 -25 15 210 50 120
+        damagebox 28 -5 0 29 10 74
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -238px -327px
+        hitbox -10 -25 15 210 50 120
+        damagebox 25 -5 0 26 10 74
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -238px -327px
+        damagebox 25 -5 0 26 10 74
+    }
+    frame 5 {
+        time 480ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -238px -327px
+        damagebox 25 -5 0 26 10 74
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack1.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/silverstreamnormalattack2.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormalattack2.ani"
+    source-sha256 "cb93d220f734dda2115abf7305edbb6286cf6e1b31319eb738131b8e1be79d88"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        damagebox 15 -5 0 25 10 80
+        event "play sound" "SILVER_ATK12"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        hitbox -10 -25 15 210 50 120
+        damagebox -3 -5 0 23 10 85
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        hitbox -70 -25 15 250 50 120
+        damagebox -3 -5 0 23 10 85
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -238px -327px
+        damagebox -3 -5 0 23 10 85
+    }
+    frame 4 {
+        time 480ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        damagebox -3 -5 0 23 10 85
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack2.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/silverstreamnormalattack3.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormalattack3.ani"
+    source-sha256 "a155d2c0d22ce504c151637c86a4131f676944711129e8b274efa1c6922d901d"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 158
+        offset -267px -329px
+        damagebox -5 -5 0 32 10 51
+        event "play sound" "SILVER_ATK3"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 159
+        offset -267px -329px
+        hitbox -30 -30 0 230 60 90
+        damagebox -7 -5 0 33 10 47
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 160
+        offset -267px -329px
+        hitbox -30 -30 0 230 60 90
+        damagebox -13 -5 0 31 10 51
+    }
+    frame 3 {
+        time 480ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 161
+        offset -267px -329px
+        damagebox -33 -5 -1 32 10 58
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack3up.ani"
+        kind add
+        layer-id 10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack3bottom.ani"
+        kind add
+        layer-id -10000
+    }
+}
+
+motion "character/thief/animation/silverstreamnormalattack4.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormalattack4.ani"
+    source-sha256 "bdf302588e9ac9f01ce5340bb37e08aced70251a18bb61c0388fe9277bebf88a"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 86
+        event "play sound" "SILVER_ATK12"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+        damagebox 1 -5 -1 29 10 74
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        hitbox -40 -30 0 250 60 135
+        damagebox 28 -5 0 33 10 70
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        hitbox -40 -30 0 250 60 135
+        damagebox 31 -5 0 34 10 60
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 83
+        offset -238px -327px
+        damagebox 31 -5 0 34 10 60
+    }
+    frame 5 {
+        time 330ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+        damagebox 31 -5 0 34 10 60
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/attack4.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/silverstreamnormaldashattack.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormaldashattack.ani"
+    source-sha256 "aa31562632a05acdcedf7d7b9517f7a766cdeef084e2cc50862cac378708bcf7"
+    frame 0 {
+        time 150ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 101
+        offset -238px -327px
+        damagebox -14 -5 -1 23 10 89
+        event "play sound" "SILVER_ATK12"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 102
+        offset -238px -327px
+        damagebox -7 -5 -1 23 10 86
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 103
+        offset -238px -327px
+        hitbox -60 -27 15 270 54 90
+        damagebox 24 -5 0 27 10 70
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 104
+        offset -238px -327px
+        hitbox -60 -27 15 270 54 90
+        damagebox 24 -5 0 27 10 69
+        event "set flag" 1
+    }
+    frame 4 {
+        time 300ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 105
+        offset -238px -327px
+        damagebox 24 -5 0 27 10 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/dashattack.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/silverstreamnormaljumpattack.ani" schema 1 {
+    source "character/thief/animation/silverstreamnormaljumpattack.ani"
+    source-sha256 "1a05e7e9934c8934577c886fc52ff0ab0986669aefeb6fff06ba3aafd40c9422"
+    frame 0 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -248px -292px
+        damagebox -20 -5 45 28 10 61
+        event "play sound" "SILVER_ATK12"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -248px -292px
+        hitbox -40 -27 -30 220 54 240
+        damagebox -19 -5 43 41 10 40
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -248px -292px
+        hitbox -40 -27 -30 220 54 240
+        damagebox -20 -5 48 41 10 40
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -248px -292px
+        hitbox -40 -27 -30 220 54 240
+        damagebox -21 -5 46 39 10 45
+        event "play sound" "SILVER_ATK12"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -248px -292px
+        damagebox -23 -5 45 32 10 57
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 58
+        offset -248px -292px
+        damagebox -23 -5 45 32 10 57
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/jumpattack.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/sit.ani" schema 1 {
+    source "character/thief/animation/sit.ani"
+    source-sha256 "af2ab62b9e6348a8eed0510a1c3636ba65e14f8eeb4b2e4637726739a6180d9b"
+    frame 0 {
+        time 150ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 60
+        offset -238px -327px
+        damagebox -10 -5 0 30 10 34
+    }
+}
+
+motion "character/thief/animation/skilldash.ani" schema 1 {
+    source "character/thief/animation/skilldash.ani"
+    source-sha256 "38f63c6c06534a970a78340938f0299d4a4232b1af68811fa9eb7015327fd295"
+    frame 0 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+        event "play sound" "TF_BRUSH"
+        event "play sound" "BREAKING_RUSH"
+    }
+    frame 2 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 106
+        offset -238px -327px
+        damagebox -3 -10 1 47 20 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/silverstream/dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/thief/animation/uppercut.ani" schema 1 {
+    source "character/thief/animation/uppercut.ani"
+    source-sha256 "4c750a292ab3492a73bb3edf0842d5148de77485c238cc67b1a387dce6571d04"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -238px -327px
+        damagebox -2 -5 1 42 10 107
+        event "play sound" "R_TF_RISINGCUT"
+        event "set flag" 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -238px -327px
+        damagebox -1 -5 -2 41 10 123
+        event "play sound" "BENDYCUT_SWORD"
+        event "set flag" 101
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -238px -327px
+        damagebox 0 -5 1 40 10 121
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -327px
+        damagebox -1 -5 0 41 10 120
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -238px -327px
+        damagebox 1 -5 5 39 10 116
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/uppercut.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/uppercutlb.ani" schema 1 {
+    source "character/thief/animation/uppercutlb.ani"
+    source-sha256 "99f75079936a5b35ea6bc4a477c7441101fff886cac8bfe4aae21d00f588aa63"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 111
+        offset -238px -327px
+        damagebox 15 -10 14 45 19 97
+        event "play sound" "BENDYCUT_SPINSWORD"
+        event "offset" "hitend start effect" 25 0 98
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 112
+        offset -238px -327px
+        hitbox 15 -20 0 145 40 180
+        damagebox 7 -10 12 60 19 133
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -238px -327px
+        hitbox 15 -20 0 145 40 180
+        damagebox 20 -10 17 35 19 127
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 114
+        offset -238px -327px
+        damagebox 18 -10 19 37 19 125
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 115
+        offset -238px -327px
+        damagebox 17 -10 20 38 19 125
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/linkedblastdown.ani"
+        kind create-draw-only-object
+        args 0 -1 30
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/linkedblastup.ani"
+        kind create-draw-only-object
+        args 0 1 30
+    }
+}
+
+motion "character/thief/animation/verticalspiralexspin.ani" schema 1 {
+    source "character/thief/animation/verticalspiralexspin.ani"
+    source-sha256 "57a4f5bd9619ae50ba9f730ae211dd4c4a005efdfc07caf26c78d01e4b5cfeec"
+    frame 0 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 155
+        offset -296px -319px
+        rotation 0.785398rad
+        hitbox -180 -30 -10 200 60 180
+        damagebox -147 -5 0 120 10 86
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -296px -319px
+        rotation 0.785398rad
+        hitbox -180 -30 -10 200 60 180
+        damagebox -147 -5 0 120 10 86
+    }
+}
+
+motion "character/thief/animation/vpverticalspiralex_body.ani" schema 1 {
+    source "character/thief/animation/vpverticalspiralex_body.ani"
+    source-sha256 "263ba5ded4c2872b532bb6315c605abdef5ee78c852946dd2f7ad778cfcc100a"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -210px -257px
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -210px -257px
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -210px -257px
+        scale -1 1
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -210px -257px
+        scale -1 1
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -210px -257px
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -210px -257px
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -210px -257px
+        scale -1 1
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 55
+        offset -210px -257px
+        scale -1 1
+        rotation 0.6981315rad
+        hitbox -120 -24 -14 240 48 134
+        hitbox -90 -36 -14 180 72 134
+        hitbox -60 -48 -14 120 96 134
+        damagebox -17 -5 1 40 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_00.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_01.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_02.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_03.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_04.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_05.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_06.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_07.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_08.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_09.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_10.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_11.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexback_12.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_07.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_08.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_09.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_10.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/verticalspiralex/vp/vpverticalspiralexfront_11.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+}

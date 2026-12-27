@@ -1,0 +1,120 @@
+namespace extension
+
+motion "character/mage/animation/rosevine_body.ani" schema 1 {
+    source "character/mage/animation/rosevine_body.ani"
+    source-sha256 "84c91cc96535d6d6763f587aadb804e7e28c3b817dd33355ba0844ef8cdd8c2b"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 77
+        offset -248px -378px
+        damagebox -10 -5 9 32 10 50
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 53
+        offset -248px -378px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        damagebox -7 -5 -7 36 10 54
+        event "play sound" "WZ_ROSEVINE"
+        event "offset" "CreateThornContainer" 40 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+        damagebox -7 -5 -7 36 10 54
+        event "play sound" "ROSEVINE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/rosevine/rosevine_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/rosevine/castingsmoke.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/mage/animation/rosevine_madbody.ani" schema 1 {
+    source "character/mage/animation/rosevine_madbody.ani"
+    source-sha256 "8ade8baa1401abc8ed8044e0e64db802633cd3da6647b69e112b4a418f685f38"
+    frame 0 {
+        time 40ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -10 -5 9 32 10 50
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -7 -5 -7 36 10 54
+        event "offset" "CreateThornContainer" 40 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -7 -5 -7 36 10 54
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Mad.img" 52
+        offset -199px -280px
+        damagebox -7 -5 -7 36 10 54
+        event "play sound" "ROSEVINE"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/rosevine/rosevine_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/rosevine/castingsmoke.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}

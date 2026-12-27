@@ -1,0 +1,104 @@
+namespace extension
+
+motion "character/mage/atanimation/windblaster_blast_body.ani" schema 1 {
+    source "character/mage/atanimation/windblaster_blast_body.ani"
+    source-sha256 "d8d2e721af6f02ef816472b23e451a3727f62934ad5ec1eed220e7c6e7cb9ea5"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 156
+        offset -248px -378px
+        damagebox -1 -5 0 18 10 85
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 60
+            field "power" 5
+            field "only me" 1
+        }
+        event "play sound" "R_MW_WINDBLASTER"
+        event "play sound" "WINDBLASTER"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 157
+        offset -248px -378px
+        damagebox -1 -5 0 18 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -248px -378px
+        damagebox -1 -5 0 18 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 158
+        offset -248px -378px
+        damagebox -1 -5 0 18 10 85
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/mage/atanimation/windblaster_ready_body.ani" schema 1 {
+    source "character/mage/atanimation/windblaster_ready_body.ani"
+    source-sha256 "13920c12c21ba3c04508e29d297d5cabca5317d2f4a1e67e085dd407a4966855"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -248px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WINDBLASTER_CAST"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -249px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -248px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -249px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 154
+        offset -248px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 155
+        offset -250px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 155
+        offset -249px -378px
+        damagebox -10 -5 0 23 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atwindblaster/windblaster_ready_effect01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

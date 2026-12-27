@@ -1,0 +1,140 @@
+namespace extension
+
+motion "character/gunner/animation/fortressblitz_fire_body.ani" schema 1 {
+    source "character/gunner/animation/fortressblitz_fire_body.ani"
+    source-sha256 "ea8aaa1009e6ed559c6f3171c3a3103e08496a3d8aa8e4b7b2420ed976aee424"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -249px -374px
+        damagebox 20 -5 0 26 10 123
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FORTRESSBLITZ_UP"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 400
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 21 -5 0 26 10 124
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Shield" 6 0 167
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 196
+        offset -248px -375px
+        damagebox 21 -5 0 26 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 21 -5 0 26 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 6 -5 0 26 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -8 -5 5 20 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fortressblitz/start/fortressblitz_fire_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fortressblitz/start/fortressblitz_fire_02.ani"
+        kind no-apply-global-alpha
+        layer-id 2790
+    }
+}
+
+motion "character/gunner/animation/fortressblitz_start_body.ani" schema 1 {
+    source "character/gunner/animation/fortressblitz_start_body.ani"
+    source-sha256 "7da65d3b554bfb97d45c37e1d17da920f68d4d00e3ed30a52582fce2da0559d6"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 5
+        offset -248px -375px
+        damagebox -11 -5 0 24 10 127
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_GN_FORTRESS_BLITZ"
+        event "play sound" "FORTRESSBLITZ_LOAD"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 6
+        offset -248px -375px
+        damagebox -12 -5 0 24 10 125
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 7
+        offset -248px -375px
+        damagebox -12 -5 0 24 10 125
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 8
+        offset -248px -375px
+        damagebox -12 -5 0 24 10 125
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 193
+        offset -248px -375px
+        damagebox -8 -5 5 20 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 194
+        offset -248px -375px
+        damagebox 6 -5 0 26 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 195
+        offset -248px -375px
+        damagebox 21 -5 0 26 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/fortressblitz/start/fortressblitz_start_01.ani"
+        kind no-apply-global-alpha
+        layer-id 2790
+    }
+}

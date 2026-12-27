@@ -1,0 +1,146 @@
+namespace extension
+
+motion "character/priest/animation/spearofdestiny_cast_body.ani" schema 1 {
+    source "character/priest/animation/spearofdestiny_cast_body.ani"
+    source-sha256 "82765f987087f8a74e40ec093a7242ca7f517af38cc28fe36e231f26a9c1105d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 79
+        offset -212px -307px
+        damagebox -31 -5 -6 66 10 130
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPEAR_DESTINY_CAST"
+        event "flash" {
+            field "in time" 120
+            field "stay time" 60
+            field "out time" 360
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 80
+        offset -212px -307px
+        damagebox -33 -5 1 62 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 81
+        offset -212px -307px
+        damagebox -33 -5 1 62 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 82
+        offset -212px -307px
+        damagebox -33 -5 1 62 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 82
+        offset -212px -307px
+        damagebox -33 -5 1 62 10 118
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 83
+        offset -212px -307px
+        damagebox -56 -5 -10 83 10 111
+        damagebox 27 -5 -10 14 10 28
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PR_SPEAR_DESTINY"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 84
+        offset -215px -307px
+        hitbox -83 -45 -4 363 90 300
+        damagebox -48 -5 -4 104 10 83
+        damagebox -48 -5 -10 83 10 6
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPEAR_DESTINY_THROW"
+        event "set flag" 100
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 85
+        offset -212px -307px
+        damagebox -20 -5 -10 63 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 86
+        offset -212px -307px
+        damagebox -20 -5 -10 63 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -212px -307px
+        damagebox -20 -5 -10 63 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -212px -307px
+        damagebox -20 -5 -10 63 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 88
+        offset -211px -316px
+        damagebox -21 -5 -9 73 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofdestiny/spearofdestiny_cast_backeff.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofdestiny/spearofdestiny_cast_eff01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofdestiny/spearofdestiny_cast_eff02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/priest/effect/animation/spearofdestiny/spearofdestiny_cast_eff03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofdestiny/spearofdestiny_cast_eff04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

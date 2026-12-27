@@ -1,0 +1,103 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_backdodge.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_backdodge.ani"
+    source-sha256 "9ed7af2d0e8f2cfbe5670040d14a09768741461db39adeca8cc9cfc264b82c3e"
+    frame 0 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 12
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 13
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 14
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Monster/zig/zig_backdodge.img" 15
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_body.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_body.ani"
+    source-sha256 "bfe5215f7e57043a5e35070f58d386abe4d6d8f4fe3c9a65537bf288e85d59b1"
+    frame 0 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 12
+        offset -290px -447px
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 13
+        offset -290px -447px
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 14
+        offset -290px -447px
+    }
+    frame 3 {
+        time 60ms
+        image "Monster/zig/zig_normal.img" 15
+        offset -290px -447px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_dodge.ani"
+        kind add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_backdodge.ani"
+        kind add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_dodge.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/zigadventequip/stonfallloop/stonefalling_dodge.ani"
+    source-sha256 "0d498ba8488ae73d444f56929f1d58cdce0291f4cc9d5852b25346f298465fa6"
+    frame 0 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 12
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 13
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 14
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Monster/zig/zig_dodge.img" 15
+        offset -290px -447px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

@@ -1,0 +1,381 @@
+namespace extension
+
+motion "character/fighter/atanimation/groundkick_vp_attack.ani" schema 1 {
+    source "character/fighter/atanimation/groundkick_vp_attack.ani"
+    source-sha256 "13fd8f538d1a00d195afb8ef75f0e7d99b3830552971ce64af9d5c422f6cff75"
+    frame 0 {
+        time 88ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -276px -324px
+        rotation 0.3490658rad
+        hitbox -142 -80 -26 280 160 160
+        damagebox -91 -5 0 90 10 45
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 350
+            field "power" 4
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 88ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -274px -325px
+        rotation 0.3490658rad
+        hitbox -142 -80 -26 280 160 160
+        damagebox -91 -5 2 90 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 88ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -276px -324px
+        rotation 0.3490658rad
+        hitbox -142 -80 -26 280 160 160
+        damagebox -91 -5 0 90 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 88ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -277px -322px
+        rotation 0.3490658rad
+        hitbox -142 -80 -26 280 160 160
+        damagebox -91 -5 -2 90 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/kick_dust_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/attack_spin_dust_back_normal.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/dash_foot_dodge.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/dash_light_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/kick_dust_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/kick_dust_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/attack_spin_dust_front_normal.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/kick_dust_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/fighter/atanimation/groundkick_vp_finish.ani" schema 1 {
+    source "character/fighter/atanimation/groundkick_vp_finish.ani"
+    source-sha256 "ab02bae021b2dbda59ac83290af41f0a165b09f435272b52db6de3ae60182fdc"
+    frame 0 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -246px -329px
+        damagebox -18 -5 0 40 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -246px -329px
+        damagebox -18 -5 0 40 10 72
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/finish_kick_dust_01.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/finish_light_dodge.ani"
+        kind create-draw-only-object
+        args 0 1 -1000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/finish_kick_dust_02.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/finish_kick_dust_03.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/finish_kick_dust_00.ani"
+        kind create-draw-only-object
+        args 0 5 0
+    }
+}
+
+motion "character/fighter/atanimation/groundkick_vp_jump.ani" schema 1 {
+    source "character/fighter/atanimation/groundkick_vp_jump.ani"
+    source-sha256 "2f85d13a1f141bd91834439abaf7657e110e09bff849aa83953617abc0d3f7c0"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -248px -323px
+        damagebox -20 -5 -6 40 10 71
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -304px -349px
+        damagebox -76 -5 20 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 55ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -381px -348px
+        damagebox -86 -5 31 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 55ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 57
+        offset -226px -409px
+        scale -1 1
+        rotation -0.5235987rad
+        damagebox -107 -5 37 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 55ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 120
+        offset -370px -325px
+        rotation -0.6981315rad
+        damagebox -106 -5 51 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 55ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 112
+        offset -295px -372px
+        damagebox -92 -5 43 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/dust_big_normal.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/jump_spin_dust_back_normal.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/jump_spin_dust_front_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/vp/dust_foot_normal.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/groundkickattack.ani" schema 1 {
+    source "character/fighter/atanimation/groundkickattack.ani"
+    source-sha256 "99ca10a03a57dbb0cb0e33c96471bf3553a56c77b860479e1eec858d37ea42e2"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -276px -324px
+        rotation 0.785398rad
+        hitbox -90 -40 -1 130 80 110
+        damagebox -91 -5 0 90 10 45
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -276px -324px
+        rotation 0.785398rad
+        hitbox -90 -40 -1 130 80 110
+        damagebox -91 -5 0 90 10 45
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/dash_foot_dodge.ani"
+        kind none-effect-add
+        layer-id 9999
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/dash_light_dodge.ani"
+        kind none-effect-add
+        layer-id 10000
+    }
+}
+
+motion "character/fighter/atanimation/groundkickfinish.ani" schema 1 {
+    source "character/fighter/atanimation/groundkickfinish.ani"
+    source-sha256 "f434a869c336034d9a6a57e79adeb9f01927d4e83f3e01298f4ba22b7efe0e9b"
+    frame 0 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -246px -329px
+        damagebox -18 -5 0 40 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -246px -329px
+        damagebox -18 -5 0 40 10 72
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/finish_light_dodge.ani"
+        kind create-draw-only-object
+        args 0 0 -1000
+    }
+}
+
+motion "character/fighter/atanimation/groundkickjump.ani" schema 1 {
+    source "character/fighter/atanimation/groundkickjump.ani"
+    source-sha256 "46b4072526fa6d31c5adf66a3b65300cb0cb582bac6db701fb3fa8a9b2178190"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 23
+        offset -248px -323px
+        damagebox -20 -5 -6 40 10 71
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 105
+        offset -304px -349px
+        damagebox -76 -5 20 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 124
+        offset -372px -341px
+        damagebox -77 -5 24 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 112
+        offset -297px -352px
+        damagebox -94 -5 23 40 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/jump_spin_dust_back_normal.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/jump_spin_dust_front_normal.ani"
+        kind none-effect-add
+        layer-id 10000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/dust_foot_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/atgroundkick/dust_big_normal.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}

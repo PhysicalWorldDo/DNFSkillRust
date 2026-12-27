@@ -1,0 +1,159 @@
+namespace extension
+
+motion "character/priest/atanimation/contractspacebymagicappear_03.ani" schema 1 {
+    source "character/priest/atanimation/contractspacebymagicappear_03.ani"
+    source-sha256 "c9a4b0f9c8e2a6dbc04b77f348f4c2f44779575c667b8b3fdbded64251bbc5f4"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 136
+        offset -273px -290px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 137
+        offset -273px -290px
+        damagebox -11 -5 -6 36 10 52
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -273px -290px
+        damagebox -13 -5 -6 38 10 53
+    }
+    frame 3 {
+        time 300ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 138
+        offset -273px -290px
+        damagebox -10 -5 -6 28 10 53
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 135
+        offset -256px -290px
+        damagebox 0 -5 -6 29 10 92
+    }
+}
+
+motion "character/priest/atanimation/contractspacebymagiccast_02.ani" schema 1 {
+    source "character/priest/atanimation/contractspacebymagiccast_02.ani"
+    source-sha256 "9ea8f4e8fd3ea54ce79b13b866e465254cc74126913c7dfc09c2b2058c1f616d"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 113
+        offset -256px -290px
+        damagebox -15 -5 -6 28 10 115
+        event "play sound" "R_PW_1ATK"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 149
+        offset -256px -290px
+        scale 1 0.99
+        damagebox -12 -5 -6 29 10 115
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -256px -290px
+        damagebox -9 -5 -6 26 10 115
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 150
+        offset -256px -290px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "play sound" "CONTRACT_SPACE_WARP_01"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcontractspacebymagic/contractspacebymagiccast_03.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atcontractspacebymagic/contractspacebymagiccast_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/lifedeprivedispositioncontractspace_end_body.ani" schema 1 {
+    source "character/priest/atanimation/lifedeprivedispositioncontractspace_end_body.ani"
+    source-sha256 "49ad4d2e34b28bcab454d5dd4a1ae0345476362f3aa9b268d89ca8433af1a8c2"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 164
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 165
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIFE_DEPRIVE_DISPOSITION_EXP"
+        event "set flag" 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 166
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 167
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 167
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 167
+        offset -259px -290px
+        damagebox -12 -5 -1 29 10 95
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlifedeprivedisposition/lifedeprivedispositioncontractspace_lifedeprivedispositioncontractspace_end_backeff.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlifedeprivedisposition/lifedeprivedispositioncontractspace_newlayer_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atlifedeprivedisposition/lifedeprivedispositioncontractspace_newlayer_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

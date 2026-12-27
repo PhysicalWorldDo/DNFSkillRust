@@ -1,0 +1,205 @@
+namespace extension
+
+motion "character/knight/animation/wheeloffortuneattack.ani" schema 1 {
+    source "character/knight/animation/wheeloffortuneattack.ani"
+    source-sha256 "f21256fa76ac68dd0b391c739891e7789ec8d7960fbdec05651b43c5516ced64"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -260px -361px
+        hitbox -14 -50 3 108 100 140
+        damagebox -27 -5 6 45 10 99
+        event "play sound" "R_KN_DESTINY_WHEEL_02"
+        event "play sound" "DESTINY_WHEEL_UP"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -255px -366px
+        damagebox -20 -5 9 53 10 109
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -254px -369px
+        damagebox -19 -5 12 53 10 109
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -253px -370px
+        damagebox -18 -5 13 53 10 109
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 46
+        offset -252px -371px
+        damagebox -17 -5 14 53 10 109
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 50
+        offset -244px -370px
+        damagebox -24 -5 17 40 10 93
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 33
+        offset -252px -372px
+        damagebox -22 -5 10 44 10 85
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -382px
+        damagebox -25 -5 -3 50 10 82
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 35
+        offset -249px -382px
+        damagebox -25 -5 -3 51 10 83
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wofgrabb_eff_b.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wofgrabb_eff_a.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/thunderslash_updust.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/knight/animation/wheeloffortuneattackready.ani" schema 1 {
+    source "character/knight/animation/wheeloffortuneattackready.ani"
+    source-sha256 "95a0c74b84a96bc50536e20c91ac03754f3517450b475825d663dad3ec52fd7d"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 151
+        offset -245px -380px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 150
+        offset -246px -380px
+    }
+}
+
+motion "character/knight/animation/wheeloffortunegrab.ani" schema 1 {
+    source "character/knight/animation/wheeloffortunegrab.ani"
+    source-sha256 "7ac12eec224cc92ed9ede2446e2fea033e739478769e93cdf07b739b10173706"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 139
+        offset -249px -382px
+        damagebox -44 -5 -3 66 10 87
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_DESTINY_WHEEL_01"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 140
+        offset -249px -382px
+        damagebox -39 -5 -3 60 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 141
+        offset -249px -382px
+        damagebox -38 -5 -3 60 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 142
+        offset -249px -382px
+        damagebox -36 -5 -3 62 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 143
+        offset -249px -382px
+        damagebox -36 -5 -3 96 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 144
+        offset -249px -382px
+        hitbox 55 -50 -1 100 100 100
+        damagebox -27 -5 -5 71 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DESTINY_WHEEL"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 145
+        offset -249px -382px
+        hitbox -8 -50 -3 178 100 100
+        damagebox -28 -5 -5 56 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 146
+        offset -249px -382px
+        damagebox -28 -5 -5 56 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 147
+        offset -249px -382px
+        damagebox -26 -5 -5 54 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 148
+        offset -249px -382px
+        damagebox -26 -5 -3 58 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 148
+        offset -249px -382px
+        damagebox -26 -5 -3 58 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame -1
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wofgraba_eff_b.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/wheeloffate/wofgraba_eff_a.ani"
+        kind add
+        layer-id 10002
+    }
+}

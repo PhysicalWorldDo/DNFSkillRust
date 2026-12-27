@@ -1,0 +1,92 @@
+namespace extension
+
+motion "character/priest/animation/spearofvictoryloop.ani" schema 1 {
+    source "character/priest/animation/spearofvictoryloop.ani"
+    source-sha256 "03d6a64b80356a47f679fa75d2376595efab1ea7e7883b333fea2bb0dc1b743d"
+    frame 0 {
+        time 420ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 82
+        offset -222px -314px
+        damagebox -36 -7 2 44 14 111
+        event "loop"
+    }
+}
+
+motion "character/priest/animation/spearofvictoryready.ani" schema 1 {
+    source "character/priest/animation/spearofvictoryready.ani"
+    source-sha256 "7bcade6ca5bdb3c69369d3e3349d7cfca5b3ae1b471393b60a0da630012d5370"
+    frame 0 {
+        time 42ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 80
+        offset -222px -314px
+        damagebox -36 -7 2 44 14 111
+    }
+    frame 1 {
+        time 42ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 81
+        offset -222px -314px
+        damagebox -36 -7 2 44 14 111
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+    }
+    frame 2 {
+        time 84ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 82
+        offset -222px -314px
+        damagebox -36 -7 2 44 14 111
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofvictory/spearstart.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/spearofvictorythrow.ani" schema 1 {
+    source "character/priest/animation/spearofvictorythrow.ani"
+    source-sha256 "15f34b77c7f1885b556a9e2ff1a5df52dad3659099b0f6c5367694a894f6ed8c"
+    frame 0 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 83
+        offset -222px -314px
+        damagebox -54 -7 1 77 14 41
+        damagebox -36 -7 27 42 14 71
+        event "play sound" "PR_WSPEAR_THROW"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 84
+        offset -222px -314px
+        damagebox -28 -7 46 78 14 34
+        damagebox -54 -7 -1 63 14 48
+        event "offset" "CreateSpear" 0 0 0
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 85
+        offset -222px -314px
+        damagebox -22 -7 -1 43 14 70
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 86
+        offset -222px -314px
+        damagebox -22 -7 -1 43 14 70
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 87
+        offset -222px -314px
+        damagebox -22 -7 -1 43 14 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/spearofvictory/throweffect.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

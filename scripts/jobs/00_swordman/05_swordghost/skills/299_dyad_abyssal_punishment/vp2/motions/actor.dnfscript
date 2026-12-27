@@ -1,0 +1,222 @@
+namespace legacy
+
+motion "character/swordman/animation/vphellslashattack_body.ani" schema 1 {
+    source "character/swordman/animation/vphellslashattack_body.ani"
+    source-sha256 "fb4d95959ef4125f409e527441d3a6d396e3f5ec40b7cdf492b4652d3d2b7129"
+    frame 0 {
+        time 30ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 169
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -17 -5 0 42 10 90
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HELL_SLASH_CROSS_VS"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 172
+        offset -302px -333px
+        scale 1 0.9
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 300
+            field "power" 12
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 173
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 600
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 174
+        offset -302px -333px
+        scale 1 0.9
+        damagebox -52 -5 -4 60 10 52
+        event "damage type" "SUPERARMOR"
+        event "offset" "CameraRelease" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hellslash/vp/vphellslashattackfront_09.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hellslash/vp/vphellslashattackbottom_00.ani"
+        kind create-draw-only-object
+        args 0 0 -1001
+    }
+}
+
+motion "character/swordman/animation/vphellslashdash_body.ani" schema 1 {
+    source "character/swordman/animation/vphellslashdash_body.ani"
+    source-sha256 "899e09464be02ed1909e9595c55a9dd996455aec5d2cb9dc38af917461c5a9fb"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 169
+        offset -292px -333px
+        scale 1 0.9
+        damagebox -5 -5 2 36 10 90
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SPIRITMOVE"
+        event "play sound" "RG_SM_VO_HELL_SLASH_VP2_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hellslash/vp/vphellslashdash_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/animation/vphellslashstart_body.ani" schema 1 {
+    source "character/swordman/animation/vphellslashstart_body.ani"
+    source-sha256 "4a64f70286e31ba70e0418f7adff066dea59dfd5ef69c8466ecf5b20cda4071e"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 164
+        offset -232px -333px
+        scale 1 0.9
+        damagebox -28 -5 -4 44 10 68
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_SM_VO_HELL_SLASH_VP2_01"
+        event "play sound" "GHOST_DECOLLATION_READY"
+        event "play sound" "HELL_SLASH_THROW_BS"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 600
+            field "out time" 600
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "apply master speed" 1
+        }
+        event "offset" "CameraStart" 0 0 0
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 165
+        offset -232px -333px
+        scale 1 0.9
+        damagebox -28 -5 -4 44 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 167
+        offset -232px -333px
+        scale 1 0.9
+        damagebox -28 -5 -4 58 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 168
+        offset -232px -333px
+        scale 1 0.9
+        damagebox -6 -5 -2 36 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hellslash/vp/vphellslashstart_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

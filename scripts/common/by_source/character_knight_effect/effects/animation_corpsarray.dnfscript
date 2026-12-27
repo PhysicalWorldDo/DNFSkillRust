@@ -1,0 +1,92 @@
+namespace extension
+
+motion "character/knight/effect/animation/corpsarray/demonwallnew03floor_00.[pvp].ani" schema 1 {
+    source "character/knight/effect/animation/corpsarray/demonwallnew03floor_00.[pvp].ani"
+    source-sha256 "d465dfd5b76309e09cd90196c69935b270320b9a1d8b72347bfc15afcb12ba5d"
+    frame 0 {
+        time 360ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 2
+        offset -300px -150px
+        scale 0.5 0.5
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "play sound" "CORPS_ARRAY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 2
+        offset -300px -150px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/corpsarray/demonwallnew03floor_02.[pvp].ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/corpsarray/demonwallnew03floor_01.[pvp].ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}
+
+motion "character/knight/effect/animation/corpsarray/demonwallnew03floor_01.[pvp].ani" schema 1 {
+    source "character/knight/effect/animation/corpsarray/demonwallnew03floor_01.[pvp].ani"
+    source-sha256 "157565b81c6002170b50057d0255b976d36a0d2cedd3797c360e0bfded47e5b0"
+    frame 0 {
+        time 300ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 1
+        offset -300px -150px
+        scale 0.5 0.5
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 1
+        offset -300px -150px
+        scale 1.2 1.2
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}
+
+motion "character/knight/effect/animation/corpsarray/demonwallnew03floor_02.[pvp].ani" schema 1 {
+    source "character/knight/effect/animation/corpsarray/demonwallnew03floor_02.[pvp].ani"
+    source-sha256 "7210911f0b02300b0ab5407d722ea84b3666a94a45f3250c803830305d79a1ce"
+    frame 0 {
+        time 240ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 0
+        offset -300px -150px
+        scale 0.5 0.5
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Effect/DestroyLight/ToToMa10.img" 0
+        offset -300px -150px
+        scale 2 2
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+    }
+}

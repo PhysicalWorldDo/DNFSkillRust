@@ -1,0 +1,31 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/falkewebdrop/webdropbody.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkewebdrop/webdropbody.ani"
+    source-sha256 "18db01a24868089210d92b2866b3ac14df31432e2561363fbe49bc32845963f9"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+        event "play sound" "FALKE_WEB_DROP_SHOT"
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+            field "shake type" "VERTICAL"
+            field "shake cooltime" 0
+            field "shake count" 0
+        }
+        event "offset" "createWebDrop" -17 0 43
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/Falke/Falke.img" 0
+        offset -160px -160px
+    }
+}

@@ -1,0 +1,716 @@
+namespace extension
+
+motion "passiveobject/character/priest/animation/devilstrike/attack1/1_attack_back_dodge.ani" schema 1 {
+    source "passiveobject/character/priest/animation/devilstrike/attack1/1_attack_back_dodge.ani"
+    source-sha256 "d713e935c52a85a487506a89e5113b906c7b30f77f4438883ae2572b5464ce97"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+    }
+    frame 2 {
+        time 80ms
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/1_attack_back_dodge.img" 0
+        offset -36px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/Effect/DevilStrike/1_attack_back_dodge.img" 1
+        offset -28px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/1_attack_back_dodge.img" 2
+        offset -26px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/devilstrike/attack1/2_shadow_normal.ani" schema 1 {
+    source "passiveobject/character/priest/animation/devilstrike/attack1/2_shadow_normal.ani"
+    source-sha256 "402cb7a1d2b1a56702d686fef708f395a277aa016d53306900c11468ab995cfa"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 0
+        offset -96px -216px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 1
+        offset -76px -216px
+        scale 1.1 1.1
+        hitbox -43 -22 43 60 44 111
+        event "play sound" "DGUARDIAN_ATK_1"
+        event "play sound" "PR_DGUARDIAN_DOOMCRUSH_ITEM"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 2
+        offset -56px -216px
+        scale 1.1 1.1
+        hitbox -24 -24 -13 293 55 99
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 3
+        offset -36px -216px
+        scale 1.1 1.1
+        hitbox 17 -31 -16 274 72 134
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 4
+        offset -28px -216px
+        scale 1.1 1.1
+        hitbox 68 -27 -16 233 53 171
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 4
+        offset -26px -216px
+        scale 1.1 1.1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+        hitbox 93 -29 -4 207 64 161
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 4
+        offset -24px -216px
+        scale 1.1 1.1
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/2_shadow_normal.img" 4
+        offset -24px -216px
+        scale 1.1 1.1
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+    }
+    frame 8 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/devilstrike/attack1/1_attack_back_dodge.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/devilstrike/attack1/3_attack_front_dodge.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/priest/animation/devilstrike/attack1/3_attack_front_dodge.ani" schema 1 {
+    source "passiveobject/character/priest/animation/devilstrike/attack1/3_attack_front_dodge.ani"
+    source-sha256 "3c5d21cf61635f1539cc5b549b1532417e9ccbc14f05ed45f1749c9dbb35ffe3"
+    frame 0 {
+        time 80ms
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/3_attack_front_dodge.img" 0
+        offset -76px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/3_attack_front_dodge.img" 1
+        offset -56px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/3_attack_front_dodge.img" 2
+        offset -36px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/Effect/DevilStrike/3_attack_front_dodge.img" 3
+        offset -28px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/DevilStrike/3_attack_front_dodge.img" 4
+        offset -26px -216px
+        scale 1.1 1.1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_body.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_body.ani"
+    source-sha256 "4546de3dad55537b7a0ae4cb72c88a3a6fa57da7e52d2f9db897832bf09e87a0"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 19
+        offset -241px -344px
+        alpha 0.2
+        event "rgba" 0 0 0 51
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 21
+        offset -220px -344px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        hitbox -10 -30 28 239 60 154
+        event "play sound" "DGUARDIAN_ATK_1"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 22
+        offset -210px -344px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        hitbox 32 -35 38 218 -7 156
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 73
+        offset -198px -344px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        event "set flag" 0
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 25
+        offset -163px -343px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        hitbox 28 -30 12 230 60 199
+        event "play sound" "DGUARDIAN_ATK_1"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 74
+        offset -158px -343px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        hitbox 24 -35 14 242 70 189
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 19
+        offset -160px -344px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        event "set flag" 1
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 69
+        offset -146px -344px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        hitbox 39 -30 18 278 60 146
+        event "play sound" "DGUARDIAN_ATK_1"
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 70
+        offset -138px -344px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        hitbox 53 -35 23 271 70 139
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 66
+        offset -126px -344px
+        alpha 0.4
+        event "rgba" 0 0 0 102
+        event "set flag" 2
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 67
+        offset -110px -344px
+        alpha 0.8
+        event "rgba" 0 0 0 204
+        hitbox 37 -30 28 290 60 132
+        event "interpolation" 1
+        event "play sound" "DGUARDIAN_ATK_1"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 68
+        offset -105px -344px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        hitbox 42 -35 29 287 70 127
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 160ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 68
+        offset -104px -344px
+        alpha 0.6
+        event "rgba" 0 0 0 153
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 68
+        offset -102px -344px
+        alpha 0
+        event "rgba" 0 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_redeye02.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n004.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 7
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n003.ani"
+        kind add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n002.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n001.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 10
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d004.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d03.ani"
+        kind add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 4
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d002.ani"
+        kind add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d001.ani"
+        kind add
+        layer-id 10009
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d001.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d001.ani"
+    source-sha256 "47632ea55ad72b145186c3c9269298a08e990c081f3d04ca2bfd46feea25479f"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 0
+        offset -104px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 1
+        offset -89px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 2
+        offset -84px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d002.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d002.ani"
+    source-sha256 "39442c62b3e8608faf4dbc109a4eb8fa3106a0984cfd38351ed0a3ae228fc67e"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 3
+        offset -45px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 4
+        offset -40px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 5
+        offset -35px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d004.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d004.ani"
+    source-sha256 "f50f4cdc5b4ec6f01243ee5b17fb37021a544b45f8127682a641523f2806512b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 9
+        offset -12px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 10
+        offset 3px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 11
+        offset 6px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 11
+        offset 6px -211px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d03.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_d03.ani"
+    source-sha256 "e7e1d50679447ad9c7df5231ca914a9f7d6bc3d8a3ed80c3930de424ebed6335"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 6
+        offset -30px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 7
+        offset -28px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 8
+        offset -28px -211px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n001.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n001.ani"
+    source-sha256 "79766436dc86f4bbad40003f2398c3e8ba05a720661aceca2eaad75dcccd63a2"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 0
+        offset -104px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 1
+        offset -89px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 2
+        offset -84px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n002.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n002.ani"
+    source-sha256 "46a56f45822f88306c33619a12a07daf7c702fffa384b674c2915250a2280a4c"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 3
+        offset -45px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 4
+        offset -40px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 5
+        offset -35px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n003.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n003.ani"
+    source-sha256 "60b21b2ab989552fc6db72129c9bfc48cffcc2367cb3519cf67d4317c92210b4"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 6
+        offset -30px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 7
+        offset -28px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 8
+        offset -28px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n004.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_n004.ani"
+    source-sha256 "761ed5dfe7261bc90ea4841dc803a56f03b8332240cc7e29fc16461f5ae4ea14"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 9
+        offset -12px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 10
+        offset 3px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 11
+        offset 6px -211px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/LoopNormal.img" 11
+        offset 6px -211px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 4 {
+        time 80ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_redeye02.ani" schema 1 {
+    source "passiveobject/character/priest/animation/metamorphosis/devilstrike/attack1/devilstrike01_redeye02.ani"
+    source-sha256 "ed91c393cf2d260ba0971452ffbe1e53e0b5a9787b496f65c4487b1931ab8778"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 41
+        offset -54px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 30
+        offset -33px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 31
+        offset -23px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 32
+        offset -13px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 33
+        offset 17px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 34
+        offset 22px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 35
+        offset 27px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 36
+        offset 41px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 37
+        offset 43px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 38
+        offset 53px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 39
+        offset 69px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 40
+        offset 74px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 12 {
+        time 160ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 40
+        offset 75px -181px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Priest/Effect/UnHolyFury/redeye02.img" 40
+        offset 77px -181px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

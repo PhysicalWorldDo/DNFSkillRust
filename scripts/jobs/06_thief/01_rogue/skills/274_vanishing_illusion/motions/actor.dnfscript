@@ -1,0 +1,1475 @@
+namespace extension
+
+motion "character/thief/animation/vanishingillusion_hitend_body.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_hitend_body.ani"
+    source-sha256 "5643e4103183e002369e9aecad32da5e876c1e6cc3c17ece029358f56a181d12"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "flash" {
+            field "in time" 20
+            field "stay time" 80
+            field "out time" 60
+            field "max alpha" 239
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound option" "VANISHING_ILLUSION_ADD" "PLAY_MY_GLOBAL"
+        event "shake" {
+            field "time" 200
+            field "power" 25
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -306px -312px
+        scale -1 1
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        damagebox 25 -5 15 63 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 160
+        offset -228px -327px
+        alpha 1
+        event "rgba" 99 99 99 255
+        damagebox 22 -5 -6 45 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 161
+        offset -229px -327px
+        alpha 1
+        event "rgba" 147 147 147 255
+        hitbox -50 -130 0 900 260 320
+        damagebox 2 -5 -5 46 10 69
+        event "damage type" "SUPERARMOR"
+        event "offset" "smoke back" 81 0 8
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 161
+        offset -231px -327px
+        alpha 1
+        event "rgba" 207 207 207 255
+        hitbox -50 -130 0 900 260 320
+        damagebox 0 -5 -6 45 10 70
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -232px -327px
+        hitbox -50 -130 0 900 260 320
+        damagebox 17 -5 -10 48 10 65
+        event "damage type" "SUPERARMOR"
+        event "offset" "smoke front" 101 0 10
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 44
+        offset -234px -327px
+        hitbox -50 -130 0 900 260 320
+        damagebox 17 -5 -10 46 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -235px -327px
+        hitbox -50 -130 0 900 260 320
+        damagebox 17 -5 -10 45 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -237px -327px
+        hitbox -50 -130 0 900 260 320
+        damagebox 17 -5 -10 43 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        hitbox -50 -130 0 900 260 320
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 45
+        offset -238px -327px
+        damagebox 17 -5 -10 42 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/hitend/vanishingillusion_hitend_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/hitend/vanishingillusion_hitend_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/hitend/vanishingillusion_hitend_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/hitend/vanishingillusion_hitend_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_hitendstart_body.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_hitendstart_body.ani"
+    source-sha256 "527fc9593f04273677e4de9cb6e40f9ac43f6565e72a776294272a13775a8dc9"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        damagebox 10 -5 -8 60 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "hitend start effect" -39 0 37
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+        damagebox 10 -5 -8 60 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 158
+        offset -238px -327px
+        damagebox 21 -5 -13 46 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 160
+        offset -238px -327px
+        damagebox 14 -5 -6 45 10 59
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_move_body.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_move_body.ani"
+    source-sha256 "403d859bdc561a3bf7d2f912624a5c91cecfccb6f9a3530252b13cd43f3db492"
+    frame 0 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "play sound option" "VANISHING_ILLUSION_DASH" "PLAY_MY_GLOBAL"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 0
+            field "max alpha" 174
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 750
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "Enable To Input Hitend Skill" 0 0 0
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_moveend_body.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_moveend_body.ani"
+    source-sha256 "5f5d0a6493b3675b3715fbb3076f640fa03449ebab358713dcd4abd0d97ce2a6"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -274px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        damagebox 2 -5 -8 32 10 72
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 300
+            field "out time" 100
+            field "max alpha" 184
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 99
+        offset -249px -327px
+        alpha 1
+        event "rgba" 51 51 51 255
+        damagebox 2 -5 -8 57 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -247px -327px
+        alpha 1
+        event "rgba" 102 102 102 255
+        damagebox 2 -5 -8 59 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -246px -327px
+        alpha 1
+        event "rgba" 153 153 153 255
+        damagebox 2 -5 -8 60 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -245px -327px
+        alpha 1
+        event "rgba" 204 204 204 255
+        damagebox 2 -5 -8 61 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -243px -327px
+        damagebox 2 -5 -8 63 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -242px -327px
+        damagebox 2 -5 -8 64 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -241px -327px
+        damagebox 2 -5 -8 65 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -239px -327px
+        damagebox 2 -5 -8 67 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 2 -5 -8 68 10 72
+        event "damage type" "SUPERARMOR"
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 10 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 100
+        offset -238px -327px
+        damagebox 2 -5 -8 68 10 72
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/moveend/vanishingillusion_moveend_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/moveend/vanishingillusion_moveend_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/moveend/vanishingillusion_moveend_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/moveend/vanishingillusion_moveend_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_start_body.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_start_body.ani"
+    source-sha256 "dd5164679675b8f8042ae7c72c551617cbc9ff24b30d10c0c348a6b2f0321992"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 73
+        offset -238px -327px
+        damagebox -7 -5 -6 51 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 74
+        offset -238px -327px
+        damagebox -20 -5 -6 47 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 75
+        offset -238px -327px
+        damagebox -20 -5 -6 44 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_TF_VANISHING_ILLUSION" "PLAY_MY_GLOBAL"
+        event "play sound option" "VANISHING_ILLUSION_CAST" "PLAY_MY_GLOBAL"
+    }
+    frame 3 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 76
+        offset -238px -327px
+        damagebox -20 -5 -6 44 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 20ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        alpha 1
+        event "rgba" 221 221 221 255
+        damagebox -20 -5 -6 44 10 102
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 300
+            field "out time" 0
+            field "max alpha" 174
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox -20 -5 -6 44 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+        alpha 1
+        event "rgba" 119 119 119 255
+        damagebox -20 -5 -6 44 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+        alpha 1
+        event "rgba" 52 52 52 255
+        damagebox -1 -5 -6 46 10 102
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 25
+            field "only me" 1
+        }
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -139px -305px
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        damagebox 42 -5 -8 100 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/start/vanishingillusion_start_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/start/vanishingillusion_start_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/start/vanishingillusion_start_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/start/vanishingillusion_start_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/start/vanishingillusion_start_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_start_body_jump.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_start_body_jump.ani"
+    source-sha256 "fa4db95aab2192bd14bc28585a55897483270fbf307a84bd55539ef2c41da137"
+    frame 0 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 125
+        offset -233px -305px
+        damagebox -16 -5 40 67 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -233px -305px
+        damagebox -17 -5 38 60 10 48
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 126
+        offset -200px -239px
+        rotation 1.570796rad
+        damagebox -22 -5 15 49 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "R_TF_VANISHING_ILLUSION" "PLAY_MY_GLOBAL"
+        event "play sound option" "VANISHING_ILLUSION_CAST" "PLAY_MY_GLOBAL"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -222px -274px
+        alpha 1
+        event "rgba" 187 187 187 255
+        damagebox 3 -5 24 33 10 63
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 60
+            field "stay time" 300
+            field "out time" 0
+            field "max alpha" 174
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -222px -274px
+        alpha 1
+        event "rgba" 119 119 119 255
+        damagebox 3 -5 24 33 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+        rotation -0.08726645rad
+        alpha 1
+        event "rgba" 52 52 52 255
+        damagebox -1 -5 -6 46 10 102
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 25
+            field "only me" 1
+        }
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -139px -305px
+        rotation -0.08726645rad
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        damagebox 42 -5 -8 100 10 75
+        damagebox 42 -5 -8 100 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/jumpstart/vanishingillusion_start_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/jumpstart/vanishingillusion_start_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/jumpstart/vanishingillusion_start_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/jumpstart/vanishingillusion_start_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/jumpstart/vanishingillusion_start_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_typea_00.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_typea_00.ani"
+    source-sha256 "7e07035e8e5806df7d6c3373bcb0f15b2222c827b4b24f48f7998c5c1a84efbd"
+    frame 0 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -350px -335px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "play sound" "R_VANISHING_ILLUSION_MON"
+        event "operation" 1
+    }
+    frame 1 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -350px -335px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 2 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -350px -335px
+        alpha 0.6431372549019608
+        event "rgba" 255 255 255 164
+    }
+    frame 3 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -350px -335px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 4 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -350px -335px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 5 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -350px -335px
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 6 {
+        time 56ms
+    }
+    frame 7 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 151
+        offset -316px -383px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 8 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 151
+        offset -316px -383px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 9 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -316px -383px
+        alpha 0.6431372549019608
+        event "rgba" 255 255 255 164
+    }
+    frame 10 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -316px -383px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 11 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -316px -383px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 12 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -316px -383px
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 13 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -375px -312px
+        scale -1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 14 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -375px -312px
+        scale -1 1
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 15 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -375px -312px
+        scale -1 1
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 16 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -375px -312px
+        scale -1 1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 17 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -375px -312px
+        scale -1 1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 18 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -375px -312px
+        scale -1 1
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 19 {
+        time 56ms
+    }
+    frame 20 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -353px -336px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 21 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 97
+        offset -353px -336px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+    }
+    frame 22 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -353px -336px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 23 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 98
+        offset -353px -336px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 24 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -374px -338px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 25 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -374px -338px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 26 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -374px -338px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 27 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -374px -338px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 28 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -374px -338px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 29 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -374px -338px
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 30 {
+        time 104ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -374px -338px
+        alpha 0.1411764705882353
+        event "rgba" 255 255 255 36
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typea_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_typea_01.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_typea_01.ani"
+    source-sha256 "4ab598821dfd1a38dc6589f723b8523f75279c50bfdfd6b0f3dd2beafc634aa7"
+    frame 0 {
+        time 56ms
+        event "operation" 1
+    }
+    frame 1 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 112
+        offset -359px -324px
+        scale -1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 2 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 112
+        offset -359px -324px
+        scale -1 1
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 3 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -359px -324px
+        scale -1 1
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 4 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 113
+        offset -359px -324px
+        scale -1 1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 5 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 114
+        offset -359px -324px
+        scale -1 1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 6 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 114
+        offset -359px -324px
+        scale -1 1
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 7 {
+        time 56ms
+    }
+    frame 8 {
+        time 720ms
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_typeb_00.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_typeb_00.ani"
+    source-sha256 "5faa1c2c062b97d7cba5e0b203a8cee301118deed378490a21960731776c6ed7"
+    frame 0 {
+        time 56ms
+        event "play sound" "R_VANISHING_ILLUSION_MON"
+        event "operation" 1
+    }
+    frame 1 {
+        time 56ms
+    }
+    frame 2 {
+        time 56ms
+    }
+    frame 3 {
+        time 56ms
+    }
+    frame 4 {
+        time 56ms
+    }
+    frame 5 {
+        time 56ms
+    }
+    frame 6 {
+        time 56ms
+    }
+    frame 7 {
+        time 56ms
+    }
+    frame 8 {
+        time 56ms
+    }
+    frame 9 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -377px -310px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 10 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 138
+        offset -377px -310px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 11 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -377px -310px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+    }
+    frame 12 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -377px -310px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 13 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -377px -310px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 14 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -377px -310px
+        alpha 0.5490196078431373
+        event "rgba" 255 255 255 140
+    }
+    frame 15 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 16 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.4470588235294118
+        event "rgba" 255 255 255 114
+    }
+    frame 17 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 18 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+    }
+    frame 19 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.14901960784313725
+        event "rgba" 255 255 255 38
+    }
+    frame 20 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -377px -310px
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+    }
+    frame 21 {
+        time 160ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_08.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_09.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_10.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_11.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 5
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typeb_12.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+}
+
+motion "character/thief/animation/vanishingillusion_typec_00.ani" schema 1 {
+    source "character/thief/animation/vanishingillusion_typec_00.ani"
+    source-sha256 "e5205acf43fe25a8e8f10fba1393438e05cbff781d89a5337df26155d2515a72"
+    frame 0 {
+        time 56ms
+        event "play sound" "R_VANISHING_ILLUSION_MON"
+        event "operation" 1
+    }
+    frame 1 {
+        time 56ms
+    }
+    frame 2 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -383px -334px
+        scale -1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 3 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 69
+        offset -383px -334px
+        scale -1 1
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 4 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -383px -334px
+        scale -1 1
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 5 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 70
+        offset -383px -334px
+        scale -1 1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 6 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -383px -334px
+        scale -1 1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 7 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 71
+        offset -383px -334px
+        scale -1 1
+        alpha 0.34901960784313724
+        event "rgba" 255 255 255 89
+    }
+    frame 8 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -383px -334px
+        scale -1 1
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+    }
+    frame 9 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 72
+        offset -383px -334px
+        scale -1 1
+        alpha 0.1411764705882353
+        event "rgba" 255 255 255 36
+    }
+    frame 10 {
+        time 56ms
+    }
+    frame 11 {
+        time 56ms
+    }
+    frame 12 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -353px -335px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 13 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 107
+        offset -353px -335px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 14 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -353px -335px
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 15 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 108
+        offset -353px -335px
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 16 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -353px -335px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 17 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 109
+        offset -353px -335px
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 18 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -353px -335px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 19 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 110
+        offset -353px -335px
+        alpha 0.14901960784313725
+        event "rgba" 255 255 255 38
+    }
+    frame 20 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -374px -330px
+        scale -1 1
+        alpha 0.8
+        event "rgba" 255 255 255 204
+    }
+    frame 21 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -374px -330px
+        scale -1 1
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+    }
+    frame 22 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -374px -330px
+        scale -1 1
+        alpha 0.6470588235294118
+        event "rgba" 255 255 255 165
+    }
+    frame 23 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 139
+        offset -374px -330px
+        scale -1 1
+        alpha 0.6
+        event "rgba" 255 255 255 153
+    }
+    frame 24 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -374px -330px
+        scale -1 1
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 25 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -374px -330px
+        scale -1 1
+        alpha 0.4
+        event "rgba" 255 255 255 102
+    }
+    frame 26 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -374px -330px
+        scale -1 1
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 27 {
+        time 28ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -374px -330px
+        scale -1 1
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 28 {
+        time 104ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -374px -330px
+        scale -1 1
+        alpha 0.09803921568627451
+        event "rgba" 255 255 255 25
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 9
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 2
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_09.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_10.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_11.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_12.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/vanishingillusion/attackloop/attackloop_typec_13.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+}

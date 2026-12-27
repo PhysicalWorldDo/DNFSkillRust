@@ -1,0 +1,436 @@
+namespace legacy
+
+motion "character/fighter/animation/randomkick_talisman_end.ani" schema 1 {
+    source "character/fighter/animation/randomkick_talisman_end.ani"
+    source-sha256 "7269ce81baa5dc53a295dbfbfdafe4865112359448ae0da81bfb77fbac98e451"
+    frame 0 {
+        time 40ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 91
+        offset -239px -380px
+        damagebox 20 -5 -3 33 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DASH_PUNCH_WHOOSH_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 92
+        offset -240px -380px
+        damagebox 21 -5 -3 33 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 93
+        offset -240px -380px
+        damagebox 21 -5 -3 33 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -239px -380px
+        damagebox -3 -5 -3 33 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 47
+        offset -247px -381px
+        damagebox -17 -5 -3 33 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 48
+        offset -247px -381px
+        damagebox -17 -5 -3 33 10 100
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/fighter/animation/randomkickend.ani" schema 1 {
+    source "character/fighter/animation/randomkickend.ani"
+    source-sha256 "5d38323b98b29a11510e2a28827d260a3cab05b564caf9046f4f534741c232f4"
+    frame 0 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 89
+        offset -236px -380px
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 95
+        offset -237px -380px
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 95
+        offset -237px -380px
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RANDOM_KICK_CHARGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 113
+        offset -285px -248px
+        scale -1 -1
+        damagebox 25 -5 50 33 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 114
+        offset -212px -395px
+        damagebox 18 -5 47 38 10 56
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -244px -385px
+        damagebox 20 -5 -1 47 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RANDOM_KICK_FIN"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 60
+            field "max alpha" 178
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "createFinish" 0 0 0
+        event "offset" "start shake" 0 0 0
+    }
+    frame 6 {
+        time 240ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -244px -385px
+        damagebox 20 -5 -1 47 10 107
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -242px -385px
+        damagebox 21 -5 -1 45 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -242px -385px
+        damagebox 19 -5 1 37 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 90ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 89
+        offset -248px -380px
+        damagebox 14 -5 -1 35 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -248px -380px
+        damagebox -14 -5 -1 31 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_00.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_01.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_02.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_03.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer4" {
+        order 4
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_04.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer5" {
+        order 5
+        start-frame 6
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_05.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_06.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_07.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_08.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_09.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer10" {
+        order 10
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_11.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer11" {
+        order 11
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_12.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_13.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer13" {
+        order 13
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_14.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer14" {
+        order 14
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_15.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer15" {
+        order 15
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_16.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer16" {
+        order 16
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_17.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer17" {
+        order 17
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_18.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer18" {
+        order 18
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveend_19.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}
+
+motion "character/fighter/animation/randomkickloop.ani" schema 1 {
+    source "character/fighter/animation/randomkickloop.ani"
+    source-sha256 "6b8512ab15d95d23202f80a04d3f261ba09a79dde5e21d6ed699ec673e9591ac"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -239px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+        event "offset" "LoopEffect" 0 0 0
+        event "operation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 95
+        offset -237px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 96
+        offset -236px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+        event "offset" "preInputUsable" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 95
+        offset -237px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 94
+        offset -239px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 90
+        offset -239px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 91
+        offset -239px -380px
+        hitbox -4 -29 1 285 59 171
+        damagebox 23 -5 -1 47 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_RANDOM_KICK"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/randomkick/beatdriveloopfront_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/randomkickready.ani" schema 1 {
+    source "character/fighter/animation/randomkickready.ani"
+    source-sha256 "4eeed21f5b6e5f0550d2c0d23dc83c4aed4e7631186415645d03830beeaa321c"
+    frame 0 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 4
+        offset -248px -380px
+        damagebox -22 -5 -2 38 10 104
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_FT_VO_RANDOM_KICK_01"
+        event "operation" 1
+    }
+    frame 1 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 70
+        offset -239px -380px
+        damagebox -2 -5 -2 32 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 96ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 54
+        offset -248px -380px
+        damagebox -16 -5 -2 38 10 86
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RANDOM_KICK_READY"
+    }
+    frame 3 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -248px -380px
+        damagebox -14 -5 -2 38 10 82
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 55
+        offset -248px -380px
+        damagebox -14 -5 -2 38 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "StartMoveAtReadyAni" 0 0 0
+    }
+    frame 5 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 95
+        offset -239px -380px
+        damagebox 24 -5 -2 26 10 102
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 48ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 96
+        offset -239px -380px
+        damagebox 24 -5 -2 40 10 102
+        event "damage type" "SUPERARMOR"
+        event "offset" "loopFrontEffectOnce" 0 0 0
+    }
+}

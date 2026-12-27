@@ -1,0 +1,1937 @@
+namespace extension
+
+motion "character/gunner/atanimation/atkillpointvpdash_body.ani" schema 1 {
+    source "character/gunner/atanimation/atkillpointvpdash_body.ani"
+    source-sha256 "54d4ed01a5a32202a144c61bc2247446a81560b75752aa3c49eef9bf4ce79767"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -340 -50 -15 404 100 159
+        damagebox -70 -9 10 111 18 78
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_RUSH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 150
+            field "out time" 300
+            field "max alpha" 130
+            field "rgb" 130 0 0
+            field "localize rgb"
+            field "china" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+        }
+        event "shake" {
+            field "time" 500
+            field "power" 10
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpdash_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpdash_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpdash_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpdash_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/atkillpointvpend_body.ani" schema 1 {
+    source "character/gunner/atanimation/atkillpointvpend_body.ani"
+    source-sha256 "9700827eb91ddcb0f14fb7213eb86e3e6ac1d0c877550ab14b08baa48498ea03"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -164px -327px
+        scale -1 1
+        hitbox -411 -48 -9 437 96 174
+        damagebox -83 -5 -6 111 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -164px -327px
+        scale -1 1
+        hitbox -411 -48 -9 437 96 174
+        damagebox -83 -5 -6 111 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -164px -327px
+        scale -1 1
+        hitbox -411 -48 -9 437 96 174
+        damagebox -83 -5 -6 111 10 67
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -164px -327px
+        scale -1 1
+        hitbox -411 -48 -9 437 96 174
+        damagebox -83 -5 -6 111 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -164px -327px
+        scale -1 1
+        hitbox -411 -48 -9 437 96 174
+        damagebox -83 -5 -6 111 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 85
+        offset -238px -327px
+        damagebox -38 -5 -8 70 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 87
+        offset -238px -327px
+        damagebox -30 -5 -8 110 10 95
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 180ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 88
+        offset -238px -327px
+        damagebox -28 -5 -8 84 10 101
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+       start-frame -1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_ack_00.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+       start-frame -1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_ront_03.ani"
+        kind create-draw-only-object-follow-parent-auto-detach-state
+        args 0 2 0
+    }
+    layer "layer13" {
+        order 13
+       start-frame -1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_ront_02.ani"
+        kind create-draw-only-object-follow-parent-auto-detach-state
+        args 0 1 0
+    }
+    layer "layer14" {
+        order 14
+       start-frame -1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_ront_09.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer15" {
+        order 15
+       start-frame -1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpend_loor_02.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/atkillpointvpstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/atkillpointvpstart_body.ani"
+    source-sha256 "a8b0db8f74bc4b55c03fc0d5a517334fcffa914cea83e6e26c8169c1e5de8b5b"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        alpha 1
+        event "rgba" 105 89 89 255
+        damagebox -32 -5 -5 79 10 121
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_VO_KILL_POINT_VP2_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        alpha 1
+        event "rgba" 141 133 133 255
+        damagebox -32 -5 -5 79 10 121
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 0ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_00.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/vp/atkillpointvpstart_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/gunner/atanimation/killpointfinishd_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointfinishd_body.ani"
+    source-sha256 "f3d73cf94962b7be8a70e854ffb226700101d8e2f9d6cf4e0fc4401a144b9947"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        damagebox -33 -5 -7 97 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_BULLET"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 52
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+        event "offset" "attack" 2 0 -1
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 60
+        offset -238px -327px
+        damagebox -42 -5 -5 107 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 56
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 11 0 -4
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 13 0 -11
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 6 0 -14
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 17 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 11 0 -7
+    }
+    frame 19 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -35 -5 -5 83 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 27
+        offset -238px -327px
+        damagebox 20 -5 -3 30 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 28
+        offset -238px -327px
+        damagebox 26 -5 -3 44 10 132
+        event "damage type" "SUPERARMOR"
+        event "offset" "playFinishShotVoice" 0 0 0
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 29
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 30
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_03"
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 26 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+        event "offset" "finish Last Attack" 0 0 0
+        event "offset" "release Finish hold" 149 0 19
+    }
+    frame 27 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 28 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 29 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 30 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 31 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 32 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 33 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 34 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 35 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_e.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_d.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_j.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_i.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_h.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_g.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_f.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_e.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 24
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_d.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 24
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_finish.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer10" {
+        order 10
+        start-frame 16
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_c.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer11" {
+        order 11
+        start-frame 14
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_b.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer12" {
+        order 12
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_smoke_a.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer13" {
+        order 13
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_c.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer14" {
+        order 14
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_b.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer15" {
+        order 15
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_eff_a.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer16" {
+        order 16
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishd_light.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+}
+
+motion "character/gunner/atanimation/killpointfinishe_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointfinishe_body.ani"
+    source-sha256 "18f99ec9603c10ca3ed9784c3a0e181b7385e18c59a265e0d18e5146e8d42c7b"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 22
+        offset -238px -327px
+        damagebox -32 -5 -7 72 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 52
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+        event "offset" "attack" 8 0 -8
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 60
+        offset -238px -327px
+        damagebox -42 -5 -5 107 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 56
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 29 0 -11
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 47 0 -23
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 57 0 -23
+    }
+    frame 15 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 41 0 -41
+    }
+    frame 17 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 18 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 19 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -35 -5 -5 83 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 27
+        offset -238px -327px
+        damagebox 20 -5 -3 30 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 28
+        offset -238px -327px
+        damagebox 26 -5 -3 44 10 132
+        event "damage type" "SUPERARMOR"
+        event "offset" "playFinishShotVoice" 0 0 0
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 29
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 30
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_03"
+        event "offset" "finish Last Attack" 0 0 0
+        event "offset" "release Finish hold" 149 0 19
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 26 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 27 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 28 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 29 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 30 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 31 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 32 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 33 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 34 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 35 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_e.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_d.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_j.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_i.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_h.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_g.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_f.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_e.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 24
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_d.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 24
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_finish.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer10" {
+        order 10
+        start-frame 16
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_c.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer11" {
+        order 11
+        start-frame 14
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_b.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer12" {
+        order 12
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_smoke_a.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer13" {
+        order 13
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_c.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer14" {
+        order 14
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_b.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer15" {
+        order 15
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/finish/killpointfinishe_eff_a.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/gunner/atanimation/killpointready_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointready_body.ani"
+    source-sha256 "e58373267eedc3edfedc5c0b9dc99c7ca179988cb9943c76d5f485af11e18165"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_01"
+        event "play sound" "KILL_POINT_BLADE_THROW"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 66
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+        damagebox -33 -5 -6 68 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "throw chain" 49 0 83
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/killpointready_chain.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/killpointready_eff_c.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/killpointready_eff_b.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/killpointready_eff_a.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/killpointtalismanfinish_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointtalismanfinish_body.ani"
+    source-sha256 "7082de35d50b0092e82d3fa11ff5cdf0eb200988cdda3189864e6a56a70d4b74"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 52
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+        event "offset" "attack" 2 0 -1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 60
+        offset -238px -327px
+        damagebox -42 -5 -5 107 10 109
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_01"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 56
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 11 0 -4
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 13 0 -11
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 6 0 -14
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_02"
+        event "offset" "attack" 11 0 -7
+    }
+    frame 14 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -32 -5 -5 85 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -35 -5 -5 83 10 119
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 27
+        offset -238px -327px
+        damagebox 20 -5 -3 30 10 128
+        event "damage type" "SUPERARMOR"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 28
+        offset -238px -327px
+        damagebox 26 -5 -3 44 10 132
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_03"
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 29
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 30
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KILL_POINT_SHOOT_03"
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+        event "offset" "finish Last Attack" 0 0 0
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 26 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 27 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 28 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 29 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 30 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 24 -5 -3 88 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_e.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_d.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_j.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_i.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_h.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_g.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer6" {
+        order 6
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_f.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer7" {
+        order 7
+        start-frame 7
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_e.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer8" {
+        order 8
+        start-frame 19
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_d.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer9" {
+        order 9
+        start-frame 19
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_finish.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer10" {
+        order 10
+        start-frame 11
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_c.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer11" {
+        order 11
+        start-frame 9
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_b.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer12" {
+        order 12
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_smoke_a.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer13" {
+        order 13
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_c.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer14" {
+        order 14
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_b.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalismand_eff_a.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/gunner/atanimation/killpointtalismanready_non_revoler_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointtalismanready_non_revoler_body.ani"
+    source-sha256 "bdd4847b817be0578930b959f9098218e3874d2995165ad03a7bbe3c65c18362"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 22
+        offset -238px -327px
+        damagebox -32 -5 -7 72 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_02"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -33 -5 -7 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_01"
+        event "play sound" "KILL_POINT_BLADE_THROW"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 66
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+        damagebox -33 -5 -6 68 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "throw chain" 49 0 83
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_chain.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_c.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 11
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_b.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_a.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+}
+
+motion "character/gunner/atanimation/killpointtalismanready_revoler_body.ani" schema 1 {
+    source "character/gunner/atanimation/killpointtalismanready_revoler_body.ani"
+    source-sha256 "6f90675d0e8d8eaa68b6bb9219c39923744adbcb0b6632c67f6e311482644aef"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        damagebox -33 -5 -7 97 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_02"
+        event "play sound" "KILL_POINT_BULLET"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -33 -5 -7 90 10 122
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_KILL_POINT_01"
+        event "play sound" "KILL_POINT_BLADE_THROW"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 66
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 67
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+        damagebox -33 -5 -6 68 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+        event "offset" "throw chain" 49 0 83
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -327px
+        damagebox -49 -5 -6 111 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_chain.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 10
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_c.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_light.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 11
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_b.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atkillpoint/talisman/killpointtalisman_eff_a.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+}

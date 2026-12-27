@@ -1,0 +1,291 @@
+namespace extension
+
+motion "character/archer/animation/acrobaticraida_body.ani" schema 1 {
+    source "character/archer/animation/acrobaticraida_body.ani"
+    source-sha256 "2a677a99efb84e4cd2e75d92b43ea61dc68626d885c3d73d3ef98c17301f38ce"
+    frame 0 {
+        time 86ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -248px -320px
+        damagebox -17 -5 13 28 10 83
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_AR_ACROBATIC_RAID"
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 1 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 80
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -10 -5 0 49 10 91
+        event "play sound" "ACROBATIC_RAID_CAST"
+        event "offset" "StarArrowEnable" 19 0 45
+    }
+    frame 2 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 81
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -13 -5 0 52 10 100
+        event "play sound" "ACROBATIC_RAID_SHOT1"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 1" 39 0 61
+        event "offset" "mist shot 1" 39 0 61
+        event "offset" "mist shot 2" 39 0 61
+    }
+    frame 3 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -19 -5 2 57 10 104
+    }
+    frame 4 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -289px -304px
+        rotation -0.8726645rad
+        damagebox -34 -5 33 71 10 53
+        event "offset" "StarArrowDisable" 0 0 47
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 5 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -181px -262px
+        scale -1 1
+        rotation 1.570796rad
+        damagebox -35 -5 43 73 10 37
+    }
+    frame 6 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -296px -301px
+        scale -1 1
+        rotation -0.8726645rad
+        damagebox -31 -5 35 70 10 55
+        event "offset" "opposite direction" 0 0 0
+    }
+    frame 7 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 85
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -41 -5 -1 52 10 92
+        event "offset" "StarArrowEnable" 16 0 45
+    }
+    frame 8 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 86
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -40 -5 0 50 10 93
+        event "play sound" "ACROBATIC_RAID_SHOT2"
+    }
+    frame 9 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 87
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -37 -5 1 53 10 109
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 2" -39 0 61
+        event "offset" "mist shot 3" -39 0 61
+        event "offset" "mist shot 4" -39 0 61
+        event "offset" "SetUpCancel" 7 0 59
+        event "offset" "OtherSkillCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 10 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -40 -5 11 67 10 92
+        event "offset" "StarArrowDisable" 0 0 47
+    }
+    frame 11 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 84
+        offset -259px -320px
+        scale -1 1
+        rotation -0.1745329rad
+        damagebox -34 -5 30 60 10 69
+    }
+    frame 12 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 28
+        offset -259px -320px
+        scale -1 1
+        rotation -0.1745329rad
+        damagebox -19 -5 12 40 10 81
+    }
+    frame 13 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 28
+        offset -248px -320px
+        scale -1 1
+        damagebox -13 -5 13 30 10 77
+    }
+    frame 14 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 28
+        offset -248px -320px
+        scale -1 1
+        damagebox -13 -5 13 32 10 79
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/acrobaticraid/acrobaticraida_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/archer/animation/acrobaticraidb_body.ani" schema 1 {
+    source "character/archer/animation/acrobaticraidb_body.ani"
+    source-sha256 "4503f55e9ef262de0785915d2cedc56ca659fa4d966cde774a7d1d7b1d87014f"
+    frame 0 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 80
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -10 -5 0 49 10 91
+        event "play sound" "ACROBATIC_RAID_CAST"
+        event "play sound" "R_AR_ACROBATIC_RAID"
+        event "offset" "StarArrowEnable" 19 0 45
+    }
+    frame 1 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 81
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -13 -5 0 52 10 100
+        event "play sound" "ACROBATIC_RAID_SHOT1"
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 1" 39 0 61
+        event "offset" "mist shot 1" 39 0 61
+        event "offset" "mist shot 2" 39 0 61
+    }
+    frame 2 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 82
+        offset -268px -314px
+        rotation -0.3490658rad
+        damagebox -19 -5 2 57 10 104
+    }
+    frame 3 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -289px -304px
+        rotation -0.8726645rad
+        damagebox -34 -5 33 71 10 53
+        event "offset" "StarArrowDisable" 0 0 47
+        event "offset" "StarArrowPreInput" 0 0 0
+    }
+    frame 4 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 111
+        offset -181px -262px
+        scale -1 1
+        rotation 1.570796rad
+        damagebox -35 -5 43 73 10 37
+    }
+    frame 5 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 110
+        offset -296px -301px
+        scale -1 1
+        rotation -0.8726645rad
+        damagebox -31 -5 35 70 10 55
+        event "offset" "opposite direction" 0 0 0
+    }
+    frame 6 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 85
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -41 -5 -1 52 10 92
+        event "offset" "StarArrowEnable" 16 0 45
+    }
+    frame 7 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 86
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -40 -5 0 50 10 93
+        event "play sound" "ACROBATIC_RAID_SHOT2"
+    }
+    frame 8 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 87
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -37 -5 1 53 10 109
+        event "shake" {
+            field "time" 60
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "real shot 2" -39 0 61
+        event "offset" "mist shot 3" -39 0 61
+        event "offset" "mist shot 4" -39 0 61
+        event "offset" "SetUpCancel" 7 0 59
+        event "offset" "OtherSkillCancel" 0 0 0
+        event "offset" "GearDriveCancel" 0 0 0
+    }
+    frame 9 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 83
+        offset -268px -314px
+        scale -1 1
+        rotation -0.3490658rad
+        damagebox -40 -5 11 67 10 92
+        event "offset" "StarArrowDisable" 0 0 47
+    }
+    frame 10 {
+        time 58ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 84
+        offset -259px -320px
+        scale -1 1
+        rotation -0.1745329rad
+        damagebox -34 -5 30 60 10 69
+    }
+    frame 11 {
+        time 10000ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 28
+        offset -258px -323px
+        scale -1 1
+        damagebox -1 -5 17 30 10 77
+        event "offset" "StarArrowDisable" 18 0 50
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/archer/effect/animation/acrobaticraid/acrobaticraidb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

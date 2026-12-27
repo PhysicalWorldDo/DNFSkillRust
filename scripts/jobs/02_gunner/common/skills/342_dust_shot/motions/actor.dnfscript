@@ -1,0 +1,417 @@
+namespace extension
+
+motion "character/gunner/animation/dustshootaslcast_body.ani" schema 1 {
+    source "character/gunner/animation/dustshootaslcast_body.ani"
+    source-sha256 "f74855fc49300808ddd7976e41ce0bcfb4ff2813edf17583a7cdceaafcdbabd8"
+    frame 0 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 46
+        offset -248px -375px
+        damagebox -3 -5 1 25 10 124
+        event "play sound" "R_GN_DUST_SHOOT_ASSAULT"
+    }
+    frame 1 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 47
+        offset -248px -375px
+        hitbox 9 -15 30 54 30 87
+        damagebox 8 -5 1 30 10 114
+    }
+    frame 2 {
+        time 52ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 49
+        offset -248px -375px
+        hitbox 9 -15 30 101 30 87
+        damagebox 8 -5 7 36 10 109
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslcast_01.ani"
+        kind no-apply-global-alpha
+        layer-id 2790
+    }
+}
+
+motion "character/gunner/animation/dustshootaslstart_body.ani" schema 1 {
+    source "character/gunner/animation/dustshootaslstart_body.ani"
+    source-sha256 "577982ab64008d58a4f23f67637d85cfe8c61b878d1506ab81185837be1e9700"
+    frame 0 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+        event "play sound" "DUST_SHOOT_ASSAULT"
+        event "offset" "createAssaultShoot" 110 0 4
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 1 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 65ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+        event "offset" "enableCancel" 0 0 0
+    }
+    frame 9 {
+        time 78ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 51
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    frame 10 {
+        time 156ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 53
+        offset -248px -375px
+        damagebox 13 -5 0 38 10 125
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_01.ani"
+        kind no-apply-global-alpha
+        layer-id 2790
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshootassault/body/dustshootaslstart_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+}
+
+motion "character/gunner/animation/dustshot_body.ani" schema 1 {
+    source "character/gunner/animation/dustshot_body.ani"
+    source-sha256 "c41203c2587a4c4430836896e4e7e73204c0cb71b252530509b68785b956f830"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 16
+        offset -248px -375px
+        damagebox -11 -5 -9 30 10 136
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 43
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+        event "play sound option" "GN_DUST_SHOOT" "PLAY_ONLY_ME"
+        event "play sound" "DUST_SHOOT"
+        event "offset" "createDustSpark" 210 0 0
+        event "offset" "createProjectTile" 106 0 73
+        event "offset" "createDummyAttackBox" 190 0 0
+        event "offset" "createOneProjectTile" 105 0 64
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 44
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 43
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+        event "offset" "createProjectTile" 93 0 75
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 44
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 189
+        offset -248px -375px
+        damagebox -19 -5 -4 52 10 124
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 190
+        offset -248px -375px
+        damagebox -17 -5 -4 51 10 121
+        event "offset" "createProjectTile" 118 0 54
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 40
+        offset -248px -375px
+        damagebox -24 -5 -4 33 10 134
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 43
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+        event "offset" "createExtraBulletDustEffect" 156 0 18
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 44
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+        event "offset" "createExtraBulletDustEffect" 132 0 -18
+        event "offset" "createOneProjectTile" 111 0 62
+    }
+    frame 10 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 45
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+    }
+    frame 11 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 13
+        offset -248px -375px
+        damagebox -24 -5 -4 46 10 134
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot01_fx02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot01_fx03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot01_fx04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot01_fx06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot03_fx03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot03_fx05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot03_fx07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot03_fx11.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot04_fx04.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot04_fx03.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot04_fx02.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_shot04_fx01.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_lastshot_fx04.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_lastshot_fx03.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer14" {
+        order 14
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_lastshot_fx02.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer15" {
+        order 15
+        start-frame 8
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_lastshot_fx01.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/dustshot/dustshot_spark.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+}

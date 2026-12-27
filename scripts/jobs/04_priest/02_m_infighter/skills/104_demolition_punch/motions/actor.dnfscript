@@ -1,0 +1,243 @@
+namespace extension
+
+motion "character/priest/animation/demolitionpunch_a_body.ani" schema 1 {
+    source "character/priest/animation/demolitionpunch_a_body.ani"
+    source-sha256 "28c112e63d47ca0b111a5e8dc43f05e9b07dbce0e394d0bb6e7b93ac9c92e87e"
+    frame 0 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 192
+        offset -222px -314px
+        hitbox -28 -35 -8 85 70 80
+        damagebox -28 -5 -4 60 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DEMOLITION_PUNCH_MOVE"
+        event "play sound" "PR_DEMOLITION_PUNCH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_a_force.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_a_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/animation/demolitionpunch_b_body.ani" schema 1 {
+    source "character/priest/animation/demolitionpunch_b_body.ani"
+    source-sha256 "1173582d130230e595615fe0efe98b6c33b7fc173ca2ff248248ea39f083bfcc"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 193
+        offset -222px -314px
+        damagebox -11 -5 -8 59 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 194
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 0 -5 -6 53 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DEMOLITION_PUNCH"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 195
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 1 -5 -6 54 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 196
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 0 -5 -6 55 10 105
+        event "damage type" "SUPERARMOR"
+        event "offset" "Demolition Exp" 111 0 149
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 195
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_shock.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_punch.ani"
+        kind add
+        layer-id 10004
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_footeffect.ani"
+        kind add
+        layer-id 10005
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_glow.ani"
+        kind add
+        layer-id 10006
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_dust3.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/demolitionpunch_b_dust2.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/priest/animation/demolitionpunchvp_a_body.ani" schema 1 {
+    source "character/priest/animation/demolitionpunchvp_a_body.ani"
+    source-sha256 "28c112e63d47ca0b111a5e8dc43f05e9b07dbce0e394d0bb6e7b93ac9c92e87e"
+    frame 0 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 192
+        offset -222px -314px
+        hitbox -28 -35 -8 85 70 80
+        damagebox -28 -5 -4 60 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DEMOLITION_PUNCH_MOVE"
+        event "play sound" "PR_DEMOLITION_PUNCH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_a_force.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_a_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/animation/demolitionpunchvp_b_body.ani" schema 1 {
+    source "character/priest/animation/demolitionpunchvp_b_body.ani"
+    source-sha256 "f8aaf5b2df86545c18bfec3e5af57ba89094499b542390f2783f707449fc9d84"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 193
+        offset -222px -314px
+        damagebox -11 -5 -8 59 10 94
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 194
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 0 -5 -6 53 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DEMOLITION_PUNCH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 100
+            field "max alpha" 25
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "apply master speed" 1
+        }
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 195
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 1 -5 -6 54 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 200ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 196
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        damagebox 0 -5 -6 55 10 105
+        event "damage type" "SUPERARMOR"
+        event "offset" "Demolition Exp" 111 0 149
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 195
+        offset -222px -314px
+        hitbox -11 -25 -6 117 50 127
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_b_punch.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_b_footeffect.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_b_dust3.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/demolitionpunch/vp/demolitionpunch_b_dust2.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}

@@ -1,0 +1,274 @@
+namespace extension
+
+motion "character/gunner/animation/soniccollide1st_body.ani" schema 1 {
+    source "character/gunner/animation/soniccollide1st_body.ani"
+    source-sha256 "74a7aaee2c87ad22a7c3e02d6c6f89caf470cd370c40eaf9100f5963c65d97ee"
+    frame 0 {
+        time 51ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 63
+        offset -248px -375px
+        rotation 0.3141592rad
+        damagebox -14 -5 4 30 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SONICCOLLIDE_1_JUMP"
+        event "operation" 1
+    }
+    frame 1 {
+        time 51ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 70
+        offset -253px -301px
+        rotation 0.6806782rad
+        damagebox -21 -5 -8 39 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 51ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 70
+        offset -253px -301px
+        rotation 0.8552111rad
+        damagebox -23 -5 -6 37 10 55
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 76ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -266px -287px
+        scale -1 1
+        rotation 2.373648rad
+        damagebox -29 -5 -21 48 10 46
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 306ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -266px -287px
+        scale -1 1
+        rotation 2.460914rad
+        damagebox -27 -5 -21 48 10 48
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SONICCOLLIDE_2_SHOT"
+        event "shake" {
+            field "time" 100
+            field "power" 12
+            field "only me" 1
+        }
+        event "offset" "Shoot Missile" 37 0 -13
+    }
+    frame 5 {
+        time 51ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -266px -287px
+        scale -1 1
+        rotation 2.565634rad
+        damagebox -27 -5 -23 46 10 50
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SONICCOLLIDE_4_TELEPORTDASH"
+        event "offset" "Draw SpeedLine" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide1st_01.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/soniccollide3rd_body.ani" schema 1 {
+    source "character/gunner/animation/soniccollide3rd_body.ani"
+    source-sha256 "282b39301ae4487799de0875f63381b514649a3a05d6ecaf997caa0c59ad55b5"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 175
+        offset -248px -375px
+        damagebox 20 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 175
+        offset -248px -375px
+        damagebox 20 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+        event "play sound" "RG_GN_SONIC_COLLIDE_02"
+        event "play sound" "SONICCOLLIDE_5_END"
+        event "offset" "Create Explosion" 70 0 0
+        event "offset" "enableCancel" 0 0 0
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 175
+        offset -248px -375px
+        damagebox 20 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 164
+        offset -248px -375px
+        damagebox -24 -5 0 40 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide3rd_02.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/soniccollide_2nd_body.ani" schema 1 {
+    source "character/gunner/animation/soniccollide_2nd_body.ani"
+    source-sha256 "6428f875b5819cb9f98d4cbeb19bf4cc2208bfd53540972c3747a09e60cefbb7"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+        damagebox 2 -5 0 41 10 63
+        event "damage type" "SUPERARMOR"
+        event "offset" "ArcDischargeStart" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+        hitbox -230 -82 -25 492 164 318
+        damagebox 2 -5 0 41 10 63
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SONICCOLLIDE_4_TELEPORTDASH_LANDING"
+        event "shake" {
+            field "time" 200
+            field "power" 20
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 128
+        offset -248px -375px
+        hitbox -230 -82 -25 492 164 318
+        damagebox 2 -5 0 41 10 63
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 240ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 177
+        offset -248px -375px
+        damagebox 22 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 176
+        offset -248px -375px
+        damagebox 20 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 175
+        offset -248px -375px
+        damagebox 20 -5 12 29 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_02.ani"
+        kind no-apply-global-alpha
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_08.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_09.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollide_2nd_03.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/soniccollidespeedline_2nd_02.ani" schema 1 {
+    source "character/gunner/animation/soniccollidespeedline_2nd_02.ani"
+    source-sha256 "d30079b4632fb49657cd78739b012183aca4fa1949428e4ad42a811ccdef24d1"
+    frame 0 {
+        time 320ms
+    }
+    frame 1 {
+        time 120ms
+    }
+    frame 2 {
+        time 40ms
+        event "offset" "Change ZPos" 0 0 320
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollidespeedline_2nd_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/soniccollide/body/soniccollidespeedline_2nd_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

@@ -1,0 +1,357 @@
+namespace extension
+
+motion "character/knight/animation/elvishjumpcharge.ani" schema 1 {
+    source "character/knight/animation/elvishjumpcharge.ani"
+    source-sha256 "8c3e8b6d8d4eed440fadd2308b8c499fb7aed045034255c7c0bd25dcf2e80a79"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -218px -382px
+        damagebox -35 -5 -5 77 10 71
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ELVISH_JUMP_PRESS"
+        event "offset" "SkillUIUXChargingInput" -32 0 53
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -218px -382px
+        damagebox -35 -5 -5 77 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -218px -382px
+        damagebox -35 -5 -5 77 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -218px -382px
+        damagebox -35 -5 -5 77 10 71
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 10000ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 130
+        offset -218px -382px
+        damagebox -30 -5 -5 73 10 74
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/elvishjumpdash.ani" schema 1 {
+    source "character/knight/animation/elvishjumpdash.ani"
+    source-sha256 "21549b0954cb420a0d1d26eb96b58f1d197a69b9e0a77d80506632a7b2586743"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -17 -20 7 84 40 87
+        damagebox -58 -5 1 100 10 72
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -17 -20 7 84 40 87
+        damagebox -58 -5 1 100 10 72
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -17 -20 7 84 40 87
+        damagebox -58 -5 1 100 10 72
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/hijumpaction_eff.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/elvishjumpgracea.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgracea.ani"
+    source-sha256 "8b33981f73299a0f9bf795cc9c19e56552bf0a51fc13b6e6c8e5104b5180a073"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -21 -5 20 34 10 91
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -15 -5 18 44 10 77
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/lv95graceoflife/elvishjumplandattackbodya_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/elvishjumpgraceb.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgraceb.ani"
+    source-sha256 "d5dae819f67e72fc7a545b55514e18ac5b4a7367003727fba4e79806bfec107a"
+    frame 0 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -21 -5 -3 58 10 65
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 66
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    frame 3 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/lv95graceoflife/elvishjumplandattackbodyb_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/lv95graceoflife/elvishjumplandattackbodyb_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/elvishjumpgracebackdash.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgracebackdash.ani"
+    source-sha256 "82461a903246a2a99a4b3f2d37e1e757a63d5b49d463f1346070c50aa446941c"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 35
+        offset -247px -382px
+        damagebox -22 -5 -3 50 10 83
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 30
+        offset -247px -373px
+        damagebox -21 -5 1 47 10 100
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 31
+        offset -247px -373px
+        damagebox -19 -5 33 43 10 70
+    }
+}
+
+motion "character/knight/animation/elvishjumpgracebnormal.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgracebnormal.ani"
+    source-sha256 "b9200a59f306e1e52586de19ca94aae59f69d59313c3fa802bcb32af7dc6d0d7"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -21 -5 -3 58 10 65
+        event "play sound" "ELVISH_DOWN"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 66
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        damagebox -21 -5 -3 59 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/lv95graceoflife/elvishjumplandattackbodybnormal_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/lv95graceoflife/elvishjumplandattackbodybnormal_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/elvishjumpgracec.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgracec.ani"
+    source-sha256 "745b0ffeaca492cf0ed46fe8e57cc38661e2291b76a6f407c6d1b63d9e800261"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -10 -5 -2 45 10 57
+        event "play sound" "ELVISH_DOWN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -10 -5 -2 45 10 57
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -385px
+        damagebox -10 -5 -2 45 10 57
+    }
+}
+
+motion "character/knight/animation/elvishjumpgracedash.ani" schema 1 {
+    source "character/knight/animation/elvishjumpgracedash.ani"
+    source-sha256 "6da66d88f39b78dc0142b9fc2f74bede875ee781f7ee49a04c016deb036d88f1"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -58 -5 1 100 10 72
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -58 -5 1 100 10 72
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        damagebox -58 -5 1 100 10 72
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/elvishjump/hijumpaction_eff.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/elvishjumplandcrach.ani" schema 1 {
+    source "character/knight/animation/elvishjumplandcrach.ani"
+    source-sha256 "4db61ebacd863ffabbf889c3e4d6333c56bc3119cad7dea34c3a8db3c6104f6b"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -255px -385px
+        hitbox -132 -62 -1 260 131 100
+        damagebox -53 -5 -2 80 10 65
+        event "interpolation" 1
+        event "play sound" "ELVISH_JUMP_LANDING"
+        event "shake" {
+            field "time" 120
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -250px -385px
+        damagebox -48 -5 -2 80 10 65
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -385px
+        damagebox -47 -5 -2 80 10 65
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -249px -382px
+        damagebox -39 -5 -5 60 10 72
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -249px -382px
+        damagebox -41 -5 -4 61 10 76
+    }
+}
+
+motion "character/knight/animation/elvishjumptargetcrash.ani" schema 1 {
+    source "character/knight/animation/elvishjumptargetcrash.ani"
+    source-sha256 "fe4590fb1a56255bd33bea43c3a5c11f59890c57566e2b3e7cdaecaff387f5fd"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -249px -382px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 180
+            field "max alpha" 153
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -382px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -249px -382px
+    }
+}

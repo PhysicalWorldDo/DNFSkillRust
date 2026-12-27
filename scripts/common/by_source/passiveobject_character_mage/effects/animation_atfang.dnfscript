@@ -1,0 +1,65 @@
+namespace extension
+
+motion "passiveobject/character/mage/animation/atfang/01.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atfang/01.[pvp].ani"
+    source-sha256 "eece760db3739f7d66c6f588f2b3c8afe78f4d93d64271cc996d06ceab219fea"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 0
+        offset -133px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 1
+        offset -244px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 2
+        offset -259px -60px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/mage/animation/atfang/atfang_sliding.[pvp].ani" schema 1 {
+    source "passiveobject/character/mage/animation/atfang/atfang_sliding.[pvp].ani"
+    source-sha256 "7dcc5d12e0bf907e401e3e7e886cdf1dca1782cf45be3ef7b9c82ddac880fe00"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 0
+        offset -133px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        event "play sound" "FANG_SHOOT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 1
+        offset -244px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Effect/ATFang/shoot.img" 2
+        offset -259px -60px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/mage/animation/atfang/01.[pvp].ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

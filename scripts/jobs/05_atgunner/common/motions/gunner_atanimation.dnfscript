@@ -1,0 +1,5624 @@
+namespace extension
+
+motion "character/gunner/atanimation/ancienttriggerready.ani" schema 1 {
+    source "character/gunner/atanimation/ancienttriggerready.ani"
+    source-sha256 "9fff7f6b5b6dcdd03cdc135f93bb1d44e1d899fecedc025eb3367ea6a5120b13"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 54
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_ATRIGGER"
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/ancienttriggerride.ani" schema 1 {
+    source "character/gunner/atanimation/ancienttriggerride.ani"
+    source-sha256 "bf6d60fb952f669f33f0b3bece5c853f129afacf7834f05fb17eb80574065e1f"
+    frame 0 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        alpha 0
+        event "rgba" 255 255 255 0
+        damagebox -23 -5 4 60 10 102
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -23 -5 4 60 10 102
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/atcastlimitover.ani" schema 1 {
+    source "character/gunner/atanimation/atcastlimitover.ani"
+    source-sha256 "12b9e5c06c303edfcffcea5b96b80a0f68bae5e9a65fbefda83e3e5474379a85"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -34 -5 -7 62 10 124
+        event "play sound" "FG_LIMITOVER"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 11
+        offset -238px -327px
+        damagebox -34 -5 -7 53 10 124
+        event "play sound" "GPUNCH_OUT"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -37 -5 -7 56 10 124
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -35 -5 -7 54 10 124
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -37 -5 -7 56 10 124
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -34 -5 -7 62 10 124
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/atlimitover/casting/casting_01.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/atgunner_cutout.ani" schema 1 {
+    source "character/gunner/atanimation/atgunner_cutout.ani"
+    source-sha256 "641cc5c2ebff009e4dcd972a7246992287b828a8b8e96044e6b6ee837c6f6ced"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -263px -330px
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 109
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 109
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+        damagebox -22 -5 1 150 10 111
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 110
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+        damagebox -37 -5 -3 103 10 107
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -263px -330px
+        damagebox -41 -5 -3 54 10 105
+    }
+}
+
+motion "character/gunner/atanimation/atoffsetattack_attack_medic.ani" schema 1 {
+    source "character/gunner/atanimation/atoffsetattack_attack_medic.ani"
+    source-sha256 "9fa160377dec371d59c246335d81f437806c2d2fa0f43e614f3206f585334584"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Paramedic/Avatar/Body/PM_Body0000.img" 73
+        offset -263px -330px
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Paramedic/Avatar/Body/PM_Body0000.img" 74
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+    }
+    frame 2 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Paramedic/Avatar/Body/PM_Body0000.img" 74
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+        damagebox -27 -5 -6 155 10 117
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Paramedic/Avatar/Body/PM_Body0000.img" 75
+        offset -263px -330px
+        hitbox -150 -30 0 300 60 140
+        damagebox -36 -5 -6 102 10 109
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Paramedic/Avatar/Body/PM_Body0000.img" 73
+        offset -263px -330px
+        damagebox -42 -5 -6 55 10 107
+    }
+}
+
+motion "character/gunner/atanimation/atpistolcarbineopenfirecasting_body.ani" schema 1 {
+    source "character/gunner/atanimation/atpistolcarbineopenfirecasting_body.ani"
+    source-sha256 "5996c856d71f803cd86fff9effc48b24724c066c54c8bbddc87bd1a6f0cdbf99"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -258px -320px
+        scale -1 1
+        damagebox -18 -5 32 54 10 60
+        damagebox -18 -5 12 34 10 20
+        damagebox -18 -5 -13 14 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -258px -320px
+        scale -1 1
+        damagebox -18 -5 32 54 10 60
+        damagebox -18 -5 12 34 10 20
+        damagebox -18 -5 -13 14 10 25
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -238px -327px
+        damagebox -30 -5 73 59 10 20
+        damagebox -30 -5 53 40 10 20
+        damagebox -10 -5 33 39 10 20
+        damagebox -30 -5 13 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -211px -305px
+        rotation 0.5235987rad
+        damagebox -17 -5 26 64 10 31
+        damagebox -44 -5 65 66 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 97
+        offset -308px -256px
+        scale -1 -1
+        rotation 1.396263rad
+        damagebox -41 -5 51 66 10 28
+        damagebox 16 -5 35 30 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+        event "offset" "createGrenade" 13 0 53
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -238px -300px
+        damagebox -13 -5 -6 40 10 60
+        damagebox -33 -5 54 65 10 20
+        damagebox -13 -5 -28 20 10 22
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -238px -308px
+        damagebox -30 -5 54 59 10 20
+        damagebox -30 -5 34 40 10 20
+        damagebox -10 -5 14 39 10 20
+        damagebox -30 -5 -6 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -238px -327px
+        damagebox -30 -5 73 59 10 20
+        damagebox -30 -5 53 40 10 20
+        damagebox -10 -5 33 39 10 20
+        damagebox -30 -5 13 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -211px -305px
+        rotation 0.5235987rad
+        damagebox -17 -5 26 64 10 31
+        damagebox -44 -5 65 66 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 97
+        offset -308px -256px
+        scale -1 -1
+        rotation 1.396263rad
+        damagebox -41 -5 51 66 10 28
+        damagebox 16 -5 35 30 10 60
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+        event "offset" "createGrenade" 13 0 53
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -238px -300px
+        damagebox -13 -5 -6 40 10 60
+        damagebox -33 -5 54 65 10 20
+        damagebox -13 -5 -28 20 10 22
+        event "damage type" "SUPERARMOR"
+        event "play sound" "THROW_STONE"
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -238px -308px
+        damagebox -30 -5 54 59 10 20
+        damagebox -30 -5 34 40 10 20
+        damagebox -10 -5 14 39 10 20
+        damagebox -30 -5 -6 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -238px -321px
+        damagebox -30 -5 67 59 10 20
+        damagebox -30 -5 47 40 10 20
+        damagebox -10 -5 27 39 10 20
+        damagebox -30 -5 7 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -238px -324px
+        damagebox -30 -5 70 59 10 20
+        damagebox -30 -5 50 40 10 20
+        damagebox -10 -5 30 39 10 20
+        damagebox -30 -5 10 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -238px -326px
+        damagebox -30 -5 72 59 10 20
+        damagebox -30 -5 52 40 10 20
+        damagebox -10 -5 32 39 10 20
+        damagebox -30 -5 12 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -238px -327px
+        damagebox -30 -5 73 59 10 20
+        damagebox -30 -5 53 40 10 20
+        damagebox -10 -5 33 39 10 20
+        damagebox -30 -5 13 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -238px -327px
+        damagebox -30 -5 73 59 10 20
+        damagebox -30 -5 53 40 10 20
+        damagebox -10 -5 33 39 10 20
+        damagebox -30 -5 13 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/atpistolcarbine/atpistolcarbineopenfirecasting_eff_c.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 12
+        follow actor
+        clip "character/gunner/effect/animation/atpistolcarbine/atpistolcarbineopenfirecasting_eff_b.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atpistolcarbine/atpistolcarbineopenfirecasting_eff_a.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/gunner/atanimation/attack1.ani" schema 1 {
+    source "character/gunner/atanimation/attack1.ani"
+    source-sha256 "0ebebf7a97000058693c21b84496144f38cdb3069b0ca986505ce58ac609b47b"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 21
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 106
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 22
+        offset -238px -327px
+        hitbox -5 -10 51 57 20 61
+        damagebox -12 -5 -1 29 10 115
+    }
+    frame 2 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 22
+        offset -238px -327px
+        hitbox -5 -10 51 57 20 61
+        damagebox -12 -5 -1 29 10 112
+    }
+}
+
+motion "character/gunner/atanimation/attack1shootdown.ani" schema 1 {
+    source "character/gunner/atanimation/attack1shootdown.ani"
+    source-sha256 "2ccc9aff83c55f61d2b422161ec7a4570255d29b9caa80721996fc65912bfd06"
+    frame 0 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 32
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 106
+        damagebox 13 -5 75 40 10 20
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 32
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 106
+        damagebox 13 -5 75 40 10 20
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 33
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 106
+        damagebox 13 -5 84 40 10 11
+    }
+    frame 3 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 32
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 106
+        damagebox 13 -5 75 40 10 20
+    }
+}
+
+motion "character/gunner/atanimation/attack1shootup.ani" schema 1 {
+    source "character/gunner/atanimation/attack1shootup.ani"
+    source-sha256 "204dd3f3ed7685adcb83a254a68e57e4e37e2a12b03d93de9e06f297dfd17f16"
+    frame 0 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 109
+        damagebox 11 -5 88 37 10 14
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 109
+        damagebox 11 -5 88 37 10 14
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 24
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 109
+        damagebox 11 -5 94 37 10 12
+    }
+    frame 3 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 109
+        damagebox 11 -5 88 37 10 14
+    }
+}
+
+motion "character/gunner/atanimation/attack2.ani" schema 1 {
+    source "character/gunner/atanimation/attack2.ani"
+    source-sha256 "5cc5354206d5201b1ecc35ed29d97f2ad106cc855aca32e5c36e4b9a96a1438e"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 111
+    }
+    frame 1 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 25
+        offset -238px -327px
+        damagebox -12 -5 -1 29 10 112
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 26
+        offset -238px -327px
+        damagebox 6 -5 2 32 10 116
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 27
+        offset -238px -327px
+        hitbox -2 -10 39 73 20 50
+        damagebox 19 -5 0 31 10 124
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 28
+        offset -238px -327px
+        hitbox 23 -10 52 79 20 51
+        damagebox 31 -5 2 31 10 120
+    }
+    frame 5 {
+        time 10000ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 29
+        offset -238px -327px
+        damagebox 48 -5 0 36 10 106
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikebackstep_talisman.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikebackstep_talisman.ani"
+    source-sha256 "c82b67ad3e2fd6c4b24f65c2c1cf1d45068181dabc27429c68c1720e77d5a046"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -242px -332px
+        damagebox -29 -5 -4 52 10 65
+        damagebox -29 -5 -4 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_BSTEP"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -242px -332px
+        damagebox -29 -5 -4 52 10 65
+        damagebox -29 -5 -4 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+        event "offset" "BloodySpikeBackStep" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 95
+        offset -242px -332px
+        damagebox -29 -5 -4 52 10 65
+        damagebox -29 -5 -4 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -242px -332px
+        damagebox -29 -5 -4 52 10 65
+        damagebox -29 -5 -4 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikedown.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikedown.ani"
+    source-sha256 "c73ebf3492779f5be69aba046a97378c7d993f9067c83690c034a96104e8d778"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -233px -318px
+        damagebox -24 -5 1 59 10 82
+        event "damage type" "SUPERARMOR"
+        event "play sound" "AIR_RAID_EX_DOWN"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -232px -318px
+        damagebox -22 -5 1 57 10 83
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 96
+        offset -258px -321px
+        rotation -0.6981316rad
+        hitbox -48 -50 -47 164 100 180
+        damagebox -22 -5 8 86 10 84
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -200px -249px
+        scale -1 1
+        rotation 1.570796rad
+        hitbox -111 -50 -52 227 100 235
+        damagebox -77 -5 17 100 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -318px -244px
+        rotation -2.44346rad
+        hitbox -68 -50 -52 243 100 224
+        damagebox 9 -5 29 71 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -284px -191px
+        rotation -3.665191rad
+        hitbox -90 -50 -54 270 100 247
+        damagebox 35 -5 15 111 10 58
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 108
+        offset -309px -216px
+        scale -1 1
+        rotation -1.396263rad
+        hitbox -102 -50 -44 267 100 271
+        damagebox 18 -5 16 100 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 94
+        offset -189px -324px
+        hitbox -53 -50 13 232 100 164
+        damagebox 27 -5 9 49 10 81
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -333px
+        hitbox 41 -50 -7 100 100 174
+        damagebox -40 -5 3 100 10 62
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -333px
+        damagebox -39 -5 1 94 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -333px
+        damagebox -50 -5 -50 100 10 100
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -333px
+        damagebox -41 -5 4 100 10 57
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -186px -333px
+        damagebox -40 -5 2 100 10 61
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/end_normal02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/end_dodge02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikedown_talisman.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikedown_talisman.ani"
+    source-sha256 "dfc2872cced66295a5de0d44fccde15686a023e2ea7f0104358c6a52835d33b2"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -192 -50 -16 309 100 203
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SONIC_SPIKE"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -100 -50 -7 212 100 103
+        hitbox -241 -50 34 246 100 100
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -99 -50 -9 207 100 120
+        hitbox -366 -50 26 334 100 113
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -143 -50 -8 247 100 110
+        hitbox -326 -50 60 316 100 108
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -104 -50 -32 196 100 194
+        hitbox -211 -50 61 162 100 138
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        hitbox -91 -50 -21 176 100 170
+        hitbox -194 -50 79 104 100 69
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        rotation -0.8726645rad
+        damagebox -9 -5 2 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/talisman/start_normal01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/talisman/start_red_smoke_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/talisman/start_red_smoke.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/talisman/start_dodge01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikelanding_talisman.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikelanding_talisman.ani"
+    source-sha256 "06baf38b14987a70425ce4085e44d5de12fc1bd4f1f2df3f703a7891054a900e"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -25 -5 -9 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -25 -5 -9 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -25 -5 -9 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -25 -5 -9 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+        damagebox -25 -5 -9 52 10 65
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/talisman/landing_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikelandrush.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikelandrush.ani"
+    source-sha256 "6a94b61a4ba1e109ea731ba92790547057052a00009ddba21782e8cbf46b8df3"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -174 -26 2 273 46 115
+        damagebox -58 -5 15 98 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "AIR_RAID_EX_RUSH"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -174 -26 2 273 46 115
+        damagebox -61 -5 21 100 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -174 -26 2 273 46 115
+        damagebox -63 -5 15 104 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -174 -26 2 273 46 115
+        damagebox -59 -5 20 97 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -174 -26 2 273 46 115
+        damagebox -59 -5 18 96 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        damagebox -62 -5 13 98 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        damagebox -62 -5 13 98 10 74
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/bloodyspikeup.ani" schema 1 {
+    source "character/gunner/atanimation/bloodyspikeup.ani"
+    source-sha256 "40e03ba42a5ee83b397a8bb52876d100b4732b9d62252082bbe0b6ef9b358861"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -241 -50 -78 309 100 203
+        damagebox -58 -5 15 98 10 69
+        event "damage type" "SUPERARMOR"
+        event "play sound" "AIR_RAID_EX_UP"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -134 -50 13 212 100 103
+        hitbox -247 -50 -90 246 100 100
+        damagebox -61 -5 21 100 10 64
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -144 -50 -13 207 100 120
+        hitbox -368 -50 -127 334 100 113
+        damagebox -63 -5 15 104 10 73
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -194 -50 -4 247 100 110
+        hitbox -390 -50 -113 316 100 108
+        damagebox -59 -5 20 97 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -148 -50 -64 196 100 194
+        hitbox -311 -50 -110 162 100 147
+        damagebox -59 -5 18 96 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -146 -50 -65 176 100 170
+        hitbox -250 -50 -66 104 100 69
+        damagebox -62 -5 13 98 10 74
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        damagebox -62 -5 16 98 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/start_normal01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/start_red_smoke_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/start_red_smoke.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atbloodyspike/start_dodge01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/breakpocketblockinga_body.ani" schema 1 {
+    source "character/gunner/atanimation/breakpocketblockinga_body.ani"
+    source-sha256 "f0c16f6b84d2d70abb7ed7dbb75baff4b31400d20ad5b2012a6b1a4f2bc44af0"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 306
+        offset -238px -327px
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 307
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/breakpocketblockingb_body.ani" schema 1 {
+    source "character/gunner/atanimation/breakpocketblockingb_body.ani"
+    source-sha256 "a7f947167c4bbef3bc2b947c45475ab43ed8074592355475b78908cc67286541"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 304
+        offset -238px -327px
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 305
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/breakpocketblockingc_body.ani" schema 1 {
+    source "character/gunner/atanimation/breakpocketblockingc_body.ani"
+    source-sha256 "efbbe2a370ea4965a73881d5034f2d33073073eb33a1228565ae258ad6bef253"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 308
+        offset -238px -327px
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 309
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/buff.ani" schema 1 {
+    source "character/gunner/atanimation/buff.ani"
+    source-sha256 "8f478f8396073150c177b003a154b0051750a337c244a543cc60c3ccca4f486c"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 11
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 5 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/chainpowdercasting_body.ani" schema 1 {
+    source "character/gunner/atanimation/chainpowdercasting_body.ani"
+    source-sha256 "69915cafe102cdb348907a53379ce009f1d30ff6c26271fa6fb080f5e0293299"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -35 -5 -5 83 10 119
+        event "play sound" "CHAIN_POWDER_CAST"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -32 -5 -5 79 10 120
+    }
+}
+
+motion "character/gunner/atanimation/countershootready.ani" schema 1 {
+    source "character/gunner/atanimation/countershootready.ani"
+    source-sha256 "328216b4d5f11f64b35841f8f7e0c5b9249918dac31d235d929cf9fd56144f27"
+    frame 0 {
+        time 500ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        event "play sound" "FG_REVENGER"
+    }
+}
+
+motion "character/gunner/atanimation/countershootshoot.ani" schema 1 {
+    source "character/gunner/atanimation/countershootshoot.ani"
+    source-sha256 "59580bd63101506f8ff24afd3135d319aa3d9896b55fcfcfc5e46aa6f236f759"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 60
+        offset -238px -327px
+        damagebox -16 -5 0 52 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 61
+        offset -238px -327px
+        hitbox -67 -15 15 144 30 81
+        damagebox -16 -5 0 52 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 63
+        offset -238px -327px
+        hitbox -140 -20 28 90 40 82
+        hitbox 65 -20 32 90 40 81
+        damagebox -16 -5 0 52 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 140ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 61
+        offset -238px -327px
+        hitbox -160 -20 44 108 40 66
+        hitbox 52 -20 48 110 40 65
+        damagebox -16 -5 0 52 10 91
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 61
+        offset -238px -327px
+        damagebox -16 -5 0 52 10 91
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/dash.ani" schema 1 {
+    source "character/gunner/atanimation/dash.ani"
+    source-sha256 "5970ec29d87df4a81660e9ed7c10c99321ad570113eb82d5776ea48a52ead777"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 69
+        damagebox -64 -5 0 58 10 40
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 77
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 60
+        damagebox -64 -5 0 58 10 46
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 78
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 55
+        damagebox -49 -5 0 43 10 46
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 79
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 69
+        damagebox -68 -5 0 62 10 46
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 80
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 60
+        damagebox -64 -5 0 58 10 46
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 81
+        offset -238px -327px
+        damagebox -25 -5 24 64 10 55
+        damagebox -49 -5 0 43 10 46
+    }
+}
+
+motion "character/gunner/atanimation/dashattack.ani" schema 1 {
+    source "character/gunner/atanimation/dashattack.ani"
+    source-sha256 "bbae6362de8924e97c22ebe1e92f5749f892463fecb927eaee4d4191db900e7e"
+    frame 0 {
+        time 220ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+        hitbox -47 -10 -9 124 20 33
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+        hitbox -7 -10 -2 84 20 17
+        damagebox -55 -5 0 131 10 24
+    }
+}
+
+motion "character/gunner/atanimation/ekern_duel_motion.ani" schema 1 {
+    source "character/gunner/atanimation/ekern_duel_motion.ani"
+    source-sha256 "fd90b071468b253d45631dcfc3a54c677c90fa31842eac71b69c215fb247b908"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -17 -5 0 45 10 102
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -17 -5 0 45 10 102
+    }
+}
+
+motion "character/gunner/atanimation/extrudercharge.ani" schema 1 {
+    source "character/gunner/atanimation/extrudercharge.ani"
+    source-sha256 "799d58df50d88a23997f9010db9933be070e0389442d33e83bbb54683b0d6649"
+    frame 0 {
+        time 700ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -267px -326px
+        damagebox -15 -5 0 49 10 103
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/extruderready.ani" schema 1 {
+    source "character/gunner/atanimation/extruderready.ani"
+    source-sha256 "d8816d37e9fb8a9715b37c7cb536e1423712c42e6cf5cace345869c89fde2d52"
+    frame 0 {
+        time 680ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -267px -326px
+        damagebox -15 -5 0 49 10 103
+        event "damage type" "SUPERARMOR"
+        event "offset" "SkillUIUXChargingInput" 0 0 0
+        event "play sound" "FG_EXTRUDER"
+    }
+}
+
+motion "character/gunner/atanimation/extrudershoot.ani" schema 1 {
+    source "character/gunner/atanimation/extrudershoot.ani"
+    source-sha256 "cd4113e8bbc5d92301c5fb528239968679c5486d17340d15f7502cdc672f0ce6"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -275px -326px
+        damagebox -20 -5 0 49 10 103
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_EXTRUDER_FIRE"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -274px -326px
+        damagebox -19 -5 0 49 10 103
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 14
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/flamethrower_compressedflameend_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrower_compressedflameend_body.ani"
+    source-sha256 "a53863b6ec05cf0c88b26cb4f0824fc7afd21f0376038e9bca80c3174777a8c0"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 17 -5 -4 50 10 109
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 100
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 18 -5 -4 51 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 18 -5 -4 50 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_back00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_front02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_front03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_front04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_front05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameend_front06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameendeffect_00.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+}
+
+motion "character/gunner/atanimation/flamethrower_compressedflameloop_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrower_compressedflameloop_body.ani"
+    source-sha256 "3d03e124022eb48aed3665190b7c034ececd4e09bd1add0ad9f87579586f18d1"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 16 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_back03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_back04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front08.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front09.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front10.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front11.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front12.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front13.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front14.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflameloop_front15.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/gunner/atanimation/flamethrower_compressedflamestart_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrower_compressedflamestart_body.ani"
+    source-sha256 "1f0d88e95082daadaf2271acb5ea53b1403f65038cd5cbe98265c61e7d2bb2d1"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 -7 39 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_FGUN"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -17 -5 -7 38 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 13 -5 -3 30 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 19 -5 -3 50 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 40
+        offset -238px -327px
+        damagebox 17 -5 -4 53 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 18 -5 -4 51 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflamestart_back00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrower/flamethrower_compressedflamestart_front02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunner/atanimation/flamethrowerboost_compressedflameend_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrowerboost_compressedflameend_body.ani"
+    source-sha256 "50c5eff95eee749e38bce801c56e75cc603a42b5dadc8455bbdb7d89486f1a0a"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 17 -5 -4 50 10 109
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 120
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 17 -5 -4 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 17 -5 -4 53 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameend_back00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameend_front02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameend_front03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameend_front04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameendeffect_00.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/gunner/atanimation/flamethrowerboost_compressedflameloop_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrowerboost_compressedflameloop_body.ani"
+    source-sha256 "b5af5b3bd04378bfc132571b05b9bb20598aeca5c06d5c6ca717ae071baa846d"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 18 -5 -1 51 10 106
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 18 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 18 -5 -1 51 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 18 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 18 -5 -1 51 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 18 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 18 -5 -1 51 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 18 -5 -1 50 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_back03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_back04.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front06.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front07.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front08.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front09.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front10.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front11.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front12.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front13.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front14.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflameloop_front15.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+}
+
+motion "character/gunner/atanimation/flamethrowerboost_compressedflamestart_body.ani" schema 1 {
+    source "character/gunner/atanimation/flamethrowerboost_compressedflamestart_body.ani"
+    source-sha256 "4b4fd2b79ee3c129eb3ad26e60c7a6e44d536a34727556c9363dccd38f26ecb6"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -17 -5 -7 41 10 102
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FG_FIRE"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 -7 42 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 9 -5 -3 34 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 20 -5 -3 49 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 40
+        offset -238px -327px
+        damagebox 18 -5 -4 53 10 104
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 18 -5 -4 51 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflamestart_back00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atflamethrowerboost/flamethrowerboost_compressedflamestart_front02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/g0cast.ani" schema 1 {
+    source "character/gunner/atanimation/g0cast.ani"
+    source-sha256 "be07a86a64611669930e34600ffcc920d947261fac1ac89adc44a5524b8a4484"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        event "play sound" "FG_G0"
+    }
+}
+
+motion "character/gunner/atanimation/g0lockon.ani" schema 1 {
+    source "character/gunner/atanimation/g0lockon.ani"
+    source-sha256 "f5cb9f105b07da3e9ff2bae552b27f2b563768d029f3ce713d724186cc9e5744"
+    frame 0 {
+        time 430ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/grenadeair.ani" schema 1 {
+    source "character/gunner/atanimation/grenadeair.ani"
+    source-sha256 "982a34cce359a45c8acf22c54962eb36623033f534dc744ea9361a1185734db9"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 102
+        offset -238px -327px
+        damagebox -16 -15 -5 29 30 117
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 100
+        offset -238px -327px
+        damagebox -23 -15 -5 36 30 117
+        damagebox 7 -15 -5 36 30 117
+        event "set flag" 1
+    }
+}
+
+motion "character/gunner/atanimation/jumpattack.ani" schema 1 {
+    source "character/gunner/atanimation/jumpattack.ani"
+    source-sha256 "b17b686a7c8a83984fb92debfba734feaed2022685541484c14c81f673f8d59a"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 102
+        offset -238px -327px
+        damagebox -20 -10 38 36 19 71
+    }
+}
+
+motion "character/gunner/atanimation/jumpattackend.ani" schema 1 {
+    source "character/gunner/atanimation/jumpattackend.ani"
+    source-sha256 "48af0caa0bb604a093a0800685e446dc5451ddab237aa154ac2dcc10f2c345fd"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 101
+        offset -238px -327px
+        damagebox -24 -10 37 45 21 73
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 102
+        offset -238px -327px
+        damagebox -20 -11 37 48 20 75
+    }
+}
+
+motion "character/gunner/atanimation/jumpattackready.ani" schema 1 {
+    source "character/gunner/atanimation/jumpattackready.ani"
+    source-sha256 "834f576d30bbdd575620ec54eef7d53eed2c9d450640594e76801a2452ae4d66"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 99
+        offset -238px -327px
+        damagebox -18 -9 38 31 20 72
+        damagebox 7 -9 67 32 20 20
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 100
+        offset -238px -327px
+        damagebox -18 -9 62 31 20 48
+        damagebox 7 -9 67 32 20 20
+    }
+}
+
+motion "character/gunner/atanimation/jumpattackshoot.ani" schema 1 {
+    source "character/gunner/atanimation/jumpattackshoot.ani"
+    source-sha256 "7183dd9f96bc5e0be0f961b6611d8828739b63d75973e0c17ce4db665744d7bc"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 100
+        offset -238px -327px
+        damagebox -23 -11 36 55 22 74
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 101
+        offset -238px -327px
+        damagebox -26 -11 37 55 22 73
+    }
+}
+
+motion "character/gunner/atanimation/liftshotdownattack_body.ani" schema 1 {
+    source "character/gunner/atanimation/liftshotdownattack_body.ani"
+    source-sha256 "06ce12e8203b3fba0b57c7d0128b67191acca356d70e1366845e3e55671fbef3"
+    frame 0 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 34
+        offset -238px -327px
+        damagebox 46 -5 -1 41 10 111
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 35
+        offset -238px -327px
+        damagebox 46 -5 -1 41 10 111
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 34
+        offset -238px -327px
+        damagebox 46 -5 -1 41 10 111
+    }
+}
+
+motion "character/gunner/atanimation/liftshotdownstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/liftshotdownstart_body.ani"
+    source-sha256 "3e3a57dcd638a9384121b230d33aa6b656725ce959126ee2397906644162babf"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 34
+        offset -238px -327px
+        damagebox 46 -5 -1 41 10 111
+    }
+}
+
+motion "character/gunner/atanimation/momentarythrow1.ani" schema 1 {
+    source "character/gunner/atanimation/momentarythrow1.ani"
+    source-sha256 "3d293841bd597ce38be577a5c815d7ab001b5593f7cfb8c63792b705884df0e1"
+    frame 0 {
+        time 20ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 140
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 113
+    }
+}
+
+motion "character/gunner/atanimation/momentarythrow2.ani" schema 1 {
+    source "character/gunner/atanimation/momentarythrow2.ani"
+    source-sha256 "56583c33f9fdbc46588bdb1c4461f5915dba31b5986e5d6cb65d5bc8b06a7671"
+    frame 0 {
+        time 20ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 141
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 112
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 142
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 107
+    }
+}
+
+motion "character/gunner/atanimation/move.ani" schema 1 {
+    source "character/gunner/atanimation/move.ani"
+    source-sha256 "1cceb65f28f1159c31f717b520fcaff5f6c0ff6554e051c7dbf707914f7d472f"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 68
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 69
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 70
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 71
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 72
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 73
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 74
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 75
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/multiheadshotexkick.ani" schema 1 {
+    source "character/gunner/atanimation/multiheadshotexkick.ani"
+    source-sha256 "70e30124647a1a40042918d050f8e184963734b7c72fdb519ec2c6aaa43ea8b2"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 111
+        offset -215px -327px
+        damagebox -32 -5 0 38 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_FG_MULTIHEAD"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 112
+        offset -215px -327px
+        hitbox 11 -19 16 63 38 61
+        damagebox -13 -5 -1 22 10 87
+        damagebox -33 -5 57 32 10 37
+        damagebox 1 -5 28 47 10 40
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_DOUBLEP_KICK"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 113
+        offset -215px -327px
+        hitbox 9 -19 13 66 38 122
+        damagebox -10 -5 -1 19 10 90
+        damagebox -43 -5 43 50 10 46
+        damagebox 5 -5 71 32 10 60
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 114
+        offset -215px -327px
+        hitbox -16 -19 40 89 38 82
+        damagebox -15 -5 -1 32 10 112
+        damagebox -39 -5 30 27 10 59
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 115
+        offset -215px -327px
+        damagebox -15 -5 -1 32 10 112
+        damagebox -39 -5 30 27 10 59
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 52
+        offset -215px -327px
+        damagebox 22 -5 4 32 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_kick.ani"
+        kind add
+        layer-id 10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/atanimation/multiheadshotextract.ani" schema 1 {
+    source "character/gunner/atanimation/multiheadshotextract.ani"
+    source-sha256 "3d2e9d9c3b1074dd0c5f77f96190efa3bddf7c042d718701e86956caa627fdca"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -238px -327px
+        damagebox -42 -5 0 41 10 54
+        event "play sound" "R_FG_MULTIHEAD"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 104
+        offset -238px -327px
+        hitbox -73 -40 1 147 80 56
+        damagebox -20 -5 0 43 10 62
+        event "play sound" "R_DOUBLEP_KICK"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 105
+        offset -238px -327px
+        hitbox -47 -40 21 187 80 57
+        damagebox -20 -5 5 96 10 62
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 106
+        offset -238px -327px
+        hitbox -77 -40 2 154 80 101
+        damagebox -40 -5 0 74 10 67
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 107
+        offset -238px -327px
+        hitbox -139 -40 19 189 80 73
+        damagebox -89 -5 6 113 10 56
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 104
+        offset -238px -327px
+        hitbox -73 -40 1 147 80 56
+        damagebox -20 -5 0 43 10 62
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 105
+        offset -238px -327px
+        hitbox -47 -40 21 187 80 57
+        damagebox -20 -5 5 96 10 62
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 106
+        offset -238px -327px
+        hitbox -77 -40 2 154 80 101
+        damagebox -40 -5 0 74 10 67
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 107
+        offset -238px -327px
+        hitbox -140 -40 19 190 80 73
+        damagebox -89 -5 6 113 10 56
+    }
+    frame 9 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 103
+        offset -238px -327px
+        damagebox -42 -5 0 41 10 54
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_tractback.ani"
+        kind add
+        layer-id -10000
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_tract.ani"
+        kind add
+        layer-id 10000
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_tractwhite1.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/multiheadshotex/f_tractwhite2.ani"
+        kind add
+        layer-id -10002
+    }
+}
+
+motion "character/gunner/atanimation/overcharge_autobuff.ani" schema 1 {
+    source "character/gunner/atanimation/overcharge_autobuff.ani"
+    source-sha256 "10a67d444358ce4d68b3916de7636ec2c7bda44ecbeba851255c6aea0f16c61d"
+    frame 0 {
+        time 24ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+        event "play sound" "FG_DB_REVOLVER_02"
+        event "play sound" "PCHANGE"
+        event "play sound" "OVERCHARGE_READY"
+        event "offset" "CastCastSpeed" 0 0 0
+    }
+    frame 1 {
+        time 24ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 11
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 2 {
+        time 49ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 3 {
+        time 24ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 4 {
+        time 24ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 5 {
+        time 49ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/paramaerialknee_body.ani" schema 1 {
+    source "character/gunner/atanimation/paramaerialknee_body.ani"
+    source-sha256 "f40fd5d1c5a7692f5f42505bdca10740a8d93c1c06d4adbc98b1724285d35b62"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 78
+        offset -228px -327px
+        damagebox -31 -5 1 28 10 92
+        damagebox -30 -5 94 16 10 10
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PARAMEDIC_F_VO_MROSE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 79
+        offset -228px -327px
+        hitbox 0 -15 0 67 30 68
+        damagebox -37 -5 55 38 10 32
+        damagebox -23 -5 35 46 10 20
+        damagebox -23 -5 -1 20 10 36
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 80
+        offset -228px -327px
+        hitbox 0 -15 0 100 30 150
+        damagebox -18 -5 30 26 10 60
+        damagebox -18 -5 1 12 10 29
+        damagebox 14 -5 110 20 10 20
+        damagebox 0 -5 90 20 10 20
+        damagebox -41 -5 55 22 10 22
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PARAMEDIC_F_AERIAL_KNEE"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 81
+        offset -228px -327px
+        hitbox 0 -15 0 100 30 150
+        damagebox -34 -5 55 34 10 40
+        damagebox 12 -5 115 18 10 20
+        damagebox -20 -5 35 12 10 20
+        damagebox -20 -5 1 14 10 34
+        damagebox -8 -5 95 20 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 82
+        offset -230px -327px
+        hitbox -74 -15 35 165 30 140
+        damagebox -39 -5 40 33 10 80
+        damagebox -19 -5 1 13 10 39
+        damagebox -19 -5 120 13 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 83
+        offset -231px -327px
+        hitbox -72 -15 56 151 30 109
+        damagebox -27 -5 31 17 10 40
+        damagebox -71 -5 101 20 10 22
+        damagebox -51 -5 71 57 10 20
+        damagebox -23 -5 -1 12 10 32
+        damagebox -51 -5 91 16 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 84
+        offset -231px -327px
+        hitbox -85 -15 33 166 30 147
+        damagebox -18 -5 56 29 10 36
+        damagebox -86 -5 36 80 10 20
+        damagebox -22 -5 1 16 10 35
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 85
+        offset -235px -327px
+        damagebox -25 -5 -9 30 10 100
+        damagebox -25 -5 91 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 0
+        offset -238px -327px
+        damagebox -14 -5 0 30 10 100
+        damagebox -6 -5 101 20 10 14
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/ataerialknee/ataerialkneefront.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/paramattack2end.ani" schema 1 {
+    source "character/gunner/atanimation/paramattack2end.ani"
+    source-sha256 "9f7d20b46061d1183ca1a4e59c0101d96f4c85b302a19f8a4b896aa969732506"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 34
+        offset -238px -327px
+        damagebox 53 -5 1 32 10 102
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 35
+        offset -238px -327px
+        damagebox 41 -5 1 32 10 102
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 36
+        offset -238px -327px
+        damagebox 7 -5 1 34 10 114
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/gunner/atanimation/paramattack2shootdown.ani" schema 1 {
+    source "character/gunner/atanimation/paramattack2shootdown.ani"
+    source-sha256 "b2972f8e4bd3a7e6840b2e68858947148077baa4f8c79ed26895f027ff68a8ad"
+    frame 0 {
+        time 140ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 40
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+        event "play sound" "R_PARAMEDIC_F_VO_ATK_04"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 40
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+        event "offset" "create param attack" 0 0 0
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 41
+        offset -243px -327px
+        damagebox 40 -5 0 32 10 90
+        damagebox 49 -5 90 16 10 12
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 42
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 43
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 43
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/gunner/atanimation/paramfastknee_body.ani" schema 1 {
+    source "character/gunner/atanimation/paramfastknee_body.ani"
+    source-sha256 "ebc304909038760115f82d1e26c2082368707f81f023f2108b0bc486eb954044"
+    frame 0 {
+        time 125ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 73
+        offset -238px -327px
+        damagebox 5 -5 38 34 10 60
+        damagebox 15 -5 18 14 10 20
+        damagebox 23 -5 0 14 10 18
+        event "damage type" "NORMAL"
+        event "play sound" "R_PARAMEDIC_F_VO_MROSE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 74
+        offset -238px -327px
+        hitbox 0 -15 0 200 30 150
+        damagebox 18 -5 1 40 10 108
+        event "damage type" "NORMAL"
+        event "play sound" "R_PARAMEDIC_F_FAST_KNEE"
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 75
+        offset -238px -327px
+        hitbox 0 -15 0 200 30 150
+        damagebox 9 -5 0 32 10 96
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 76
+        offset -238px -327px
+        damagebox 5 -5 0 34 10 92
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 77
+        offset -238px -327px
+        damagebox 2 -5 0 28 10 84
+        damagebox -12 -5 84 20 10 20
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atfastknee/fastknee_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atfastknee/fastknee_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/atanimation/paramliftshotend.ani" schema 1 {
+    source "character/gunner/atanimation/paramliftshotend.ani"
+    source-sha256 "8f0467a324a16c74b114ceb6d5264fbf0b509f4c3f158d6c6c89386bfda29f47"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 35
+        offset -238px -327px
+        damagebox 41 -5 1 32 10 102
+        event "damage type" "NORMAL"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 36
+        offset -238px -327px
+        damagebox 7 -5 1 34 10 114
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/gunner/atanimation/paramliftshotshootdown.ani" schema 1 {
+    source "character/gunner/atanimation/paramliftshotshootdown.ani"
+    source-sha256 "5c770d67a3eff54e95699ec85bdb1bdc817825f39b11604b0d7fb9b83419eb71"
+    frame 0 {
+        time 140ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 40
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+        event "play sound" "R_PARAMEDIC_F_VO_ATK_04"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 40
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "damage type" "NORMAL"
+        event "offset" "create param attack" 0 0 0
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 41
+        offset -243px -327px
+        damagebox 40 -5 0 32 10 90
+        damagebox 49 -5 90 16 10 12
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 42
+        offset -238px -327px
+        damagebox 50 -5 0 32 10 90
+        damagebox 59 -5 90 16 10 12
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/gunner/atanimation/paramliftshotshootup.ani" schema 1 {
+    source "character/gunner/atanimation/paramliftshotshootup.ani"
+    source-sha256 "3015e1db369cd5216b3421d61ea9cf96330a733b0fda087438bfe217fc4c6d00"
+    frame 0 {
+        time 140ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 31
+        offset -238px -327px
+        damagebox 58 -5 83 20 10 16
+        damagebox 48 -5 -1 34 10 84
+        event "damage type" "NORMAL"
+        event "play sound" "R_PARAMEDIC_F_VO_ATK_04"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 31
+        offset -238px -327px
+        damagebox 58 -5 83 20 10 16
+        damagebox 48 -5 -1 34 10 84
+        event "damage type" "NORMAL"
+        event "offset" "create param attack" 0 0 0
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 32
+        offset -238px -327px
+        damagebox 58 -5 83 20 10 16
+        damagebox 48 -5 -1 34 10 84
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 33
+        offset -238px -327px
+        damagebox 58 -5 83 20 10 16
+        damagebox 48 -5 -1 34 10 84
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/gunner/atanimation/parryingattack_nc.ani" schema 1 {
+    source "character/gunner/atanimation/parryingattack_nc.ani"
+    source-sha256 "0a88d0d456737b29401c1704605f760d165b39cea0399e1b3bfc5eca3532441f"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 26
+        offset -253px -327px
+        damagebox -8 -5 -2 32 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 28
+        offset -253px -327px
+        damagebox 15 -5 0 32 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 140ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 29
+        offset -253px -327px
+        damagebox 25 -5 0 32 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -255px -327px
+        damagebox 25 -5 0 32 10 107
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -257px -327px
+        damagebox 25 -5 0 32 10 107
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/parryingattack_p.ani" schema 1 {
+    source "character/gunner/atanimation/parryingattack_p.ani"
+    source-sha256 "a7bf1c69becbda8dc6108c8fbf5ccb943a3cf57b9494906d5be1dda4815c4957"
+    frame 0 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 73
+        offset -238px -327px
+        damagebox 5 -5 38 34 10 60
+        damagebox 15 -5 18 14 10 20
+        damagebox 23 -5 0 14 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 74
+        offset -238px -327px
+        damagebox 18 -5 1 40 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 75
+        offset -238px -327px
+        damagebox 9 -5 0 32 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 76
+        offset -238px -327px
+        damagebox 5 -5 0 34 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 77
+        offset -238px -327px
+        damagebox 2 -5 0 28 10 84
+        damagebox -12 -5 84 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/parryingattack_p_nc.ani" schema 1 {
+    source "character/gunner/atanimation/parryingattack_p_nc.ani"
+    source-sha256 "a7bf1c69becbda8dc6108c8fbf5ccb943a3cf57b9494906d5be1dda4815c4957"
+    frame 0 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 73
+        offset -238px -327px
+        damagebox 5 -5 38 34 10 60
+        damagebox 15 -5 18 14 10 20
+        damagebox 23 -5 0 14 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 74
+        offset -238px -327px
+        damagebox 18 -5 1 40 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 75
+        offset -238px -327px
+        damagebox 9 -5 0 32 10 96
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 76
+        offset -238px -327px
+        damagebox 5 -5 0 34 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 77
+        offset -238px -327px
+        damagebox 2 -5 0 28 10 84
+        damagebox -12 -5 84 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/parryingtry.ani" schema 1 {
+    source "character/gunner/atanimation/parryingtry.ani"
+    source-sha256 "49bd4555917469e392be99b16338f9261a724e9512ca5e91b487efcfd774f3d5"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 2 {
+        time 880ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+}
+
+motion "character/gunner/atanimation/parryingtry_nc.ani" schema 1 {
+    source "character/gunner/atanimation/parryingtry_nc.ani"
+    source-sha256 "5d0d60fc401826313f060b5cfaaf57f87f060d1648101bc6a5f2aebc31fd9ee7"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 64
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+}
+
+motion "character/gunner/atanimation/parryingtry_p.ani" schema 1 {
+    source "character/gunner/atanimation/parryingtry_p.ani"
+    source-sha256 "f5d932c42c78edfd04c48a37745c6ecded19510cd3169e1def6d97a814c40989"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 304
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 305
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 2 {
+        time 880ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 305
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+}
+
+motion "character/gunner/atanimation/parryingtry_p_nc.ani" schema 1 {
+    source "character/gunner/atanimation/parryingtry_p_nc.ani"
+    source-sha256 "936e3d737f6a2200224629509d1e0cc9149390e45f54c0bd09b9e23a28b133f6"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 304
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 305
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 305
+        offset -238px -327px
+        damagebox -19 -5 0 46 10 109
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbineairend_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbineairend_body.ani"
+    source-sha256 "7b64d2c3fdfa1bfddf9da109e7327fbc30f66604f465b6f45320ee78291e5d14"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_ggbodyblackair.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_ggbodyairglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_boom.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_boom_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_boom_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_boom_01_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_smoke.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_smoke_02_01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_shells.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_firea.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_fireb.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_firec.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_glow_back.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer17" {
+        order 17
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_firea_01.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer19" {
+        order 19
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_firec_01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer20" {
+        order 20
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_glow_front.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_spark.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_spark_01.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairend_spark_02.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbineairloop_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbineairloop_body.ani"
+    source-sha256 "77ef0bfe88a509567e7976289a53a67149e4fbd000f48e33f09da1bc3a78d1ad"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_ggbodyblackair.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_ggbodyairglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_boom.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_boom_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_boom_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_boom_01_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_smoke.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_smoke_02_01.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_shells.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_firea.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_fireb.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_firec.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_glow_back.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer17" {
+        order 17
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_firea_01.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer19" {
+        order 19
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_firec_01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer20" {
+        order 20
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_glow_front.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer21" {
+        order 21
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_spark.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_spark_01.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_spark_02.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairloop_spark_03.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbineairstart_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbineairstart_body.ani"
+    source-sha256 "dc25aa6830f9fcb7c538eb2e7a077b19f2fce24cb6990c89294109d1fb42bd98"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 116
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_ggbodyblackair.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_ggbodyairglow.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_boom.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_boom_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_boom_02.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_smoke.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer10" {
+        order 10
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_shells.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_firea.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer12" {
+        order 12
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_fireb.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer13" {
+        order 13
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_firec.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer14" {
+        order 14
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_glow_back.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer15" {
+        order 15
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_firea_01.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer16" {
+        order 16
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer17" {
+        order 17
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_firec_01.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer18" {
+        order 18
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_glow_front.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer19" {
+        order 19
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_spark.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer20" {
+        order 20
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_spark_01.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer21" {
+        order 21
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_spark_02.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer22" {
+        order 22
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/atair/atpistolcarbineairstart_spark_03.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbineend_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbineend_body.ani"
+    source-sha256 "197bdc1707a6113b27b1f7af3610024bae7d8da5b4151ac3ddb764b7cf20cb72"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_bodyblack_g.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_ggweapondodge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_boom.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_boom_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_boom_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_boom_01_02.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_smoke.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_smoke_02_01.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_shells.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_ggbodyglow.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_firea.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_fireb.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_firec.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_glow_back.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_firea_01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer19" {
+        order 19
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer20" {
+        order 20
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_firec_01.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer21" {
+        order 21
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_glow_front.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_spark.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_spark_01.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineend_spark_02.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbineloop_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbineloop_body.ani"
+    source-sha256 "af8b0436096593d8f1693066472d268e1824f3ac9eb35584cf946b94456e0b99"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_bodyblack_g.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_ggweapondodge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_boom.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_boom_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_boom_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_boom_01_02.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_smoke.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_smoke_02_01.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_shells.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_ggbodyglow.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_firea.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_fireb.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_firec.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_glow_back.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer18" {
+        order 18
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_firea_01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer19" {
+        order 19
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer20" {
+        order 20
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_firec_01.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer21" {
+        order 21
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_glow_front.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer22" {
+        order 22
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_spark.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer23" {
+        order 23
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_spark_01.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+    layer "layer24" {
+        order 24
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_spark_02.ani"
+        kind none-effect-add
+        layer-id 10024
+    }
+    layer "layer25" {
+        order 25
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbineloop_spark_03.ani"
+        kind none-effect-add
+        layer-id 10025
+    }
+}
+
+motion "character/gunner/atanimation/pistolcarbinestart_body.ani" schema 1 {
+    source "character/gunner/atanimation/pistolcarbinestart_body.ani"
+    source-sha256 "8ce5b08b8e0b756cbfe550a73e9393e2b0688c8d3dbc1b6f6ab36df58ba0f867"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 58
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 59
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 57
+        offset -238px -327px
+        hitbox -32 -15 -5 85 30 110
+        damagebox -16 -5 -5 32 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_bodyblack_g.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_ggweapon.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_ggweapondodge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_ggweapon_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_ggweapondodge.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_boom.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_boom_01.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_boom_02.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_smoke.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_smoke_02.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_shells.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_ggbodyglow.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_firea.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_fireb.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_firec.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+    layer "layer15" {
+        order 15
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_glow_back.ani"
+        kind none-effect-add
+        layer-id 10015
+    }
+    layer "layer16" {
+        order 16
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_firea_01.ani"
+        kind none-effect-add
+        layer-id 10016
+    }
+    layer "layer17" {
+        order 17
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_fireb_01.ani"
+        kind none-effect-add
+        layer-id 10017
+    }
+    layer "layer18" {
+        order 18
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_firec_01.ani"
+        kind none-effect-add
+        layer-id 10018
+    }
+    layer "layer19" {
+        order 19
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_glow_front.ani"
+        kind none-effect-add
+        layer-id 10019
+    }
+    layer "layer20" {
+        order 20
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_spark.ani"
+        kind none-effect-add
+        layer-id 10020
+    }
+    layer "layer21" {
+        order 21
+        start-frame 5
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_spark_01.ani"
+        kind none-effect-add
+        layer-id 10021
+    }
+    layer "layer22" {
+        order 22
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_spark_02.ani"
+        kind none-effect-add
+        layer-id 10022
+    }
+    layer "layer23" {
+        order 23
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/pistolcarbine/at/atpistolcarbinestart_spark_03.ani"
+        kind none-effect-add
+        layer-id 10023
+    }
+}
+
+motion "character/gunner/atanimation/quartermastera_body.ani" schema 1 {
+    source "character/gunner/atanimation/quartermastera_body.ani"
+    source-sha256 "e8472699d45304f8e31ca8840b040ea267efdaf7c7c23acc0138696d059b251d"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 52
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 106
+        event "play sound" "FG_QUARTERMASTER"
+        event "play sound" "QUARTERMASTER"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 53
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 54
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 55
+        offset -238px -327px
+        damagebox -34 -5 -2 79 10 105
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atquartermaster/quartermastera_hg_b.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atquartermaster/quartermastera_hg_a.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atquartermaster/quartermastera_magazine.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/atquartermaster/quartermastera_light.ani"
+        kind add
+        layer-id 10003
+    }
+}
+
+motion "character/gunner/atanimation/reload.ani" schema 1 {
+    source "character/gunner/atanimation/reload.ani"
+    source-sha256 "89abb5e8f5149f76e1e7fac4828d6e58d005baef024933e3b3ac583309ee8101"
+    frame 0 {
+        time 75ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 50 -5 -1 37 10 107
+    }
+    frame 1 {
+        time 225ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 31
+        offset -238px -327px
+        damagebox 50 -5 -1 37 10 107
+    }
+}
+
+motion "character/gunner/atanimation/reloadinhand.ani" schema 1 {
+    source "character/gunner/atanimation/reloadinhand.ani"
+    source-sha256 "8305226c057050d18637edfd591423a9089023cc35637ce2710bd52d5f81d9fe"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 4
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 5
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 6
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 7
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 4 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 8
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 7
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 8
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 7 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 5
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 8 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 4
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/rest.ani" schema 1 {
+    source "character/gunner/atanimation/rest.ani"
+    source-sha256 "2094b8ffb6eb0272a9a4fa7ce1d220f15437050dcb28ba32f2469cf9992903cf"
+    frame 0 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 0
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "loop"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 1
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 2
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 3
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 4 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 0
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 1
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 2
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 7 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 3
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 8 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 0
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 9 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 4
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "set flag" 0
+    }
+    frame 10 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 5
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 11 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 6
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 12 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 7
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "set flag" 1
+    }
+    frame 13 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 6
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+    frame 14 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 8
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "set flag" 2
+    }
+    frame 15 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 9
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "set flag" 3
+    }
+    frame 16 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 5
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+        event "set flag" 4
+    }
+    frame 17 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 4
+        offset -238px -327px
+        damagebox -13 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/revolvercriticaldamageup_autobuff.ani" schema 1 {
+    source "character/gunner/atanimation/revolvercriticaldamageup_autobuff.ani"
+    source-sha256 "6088c09a2181e826ce51b51e463f3dce4cdb3b749dd41033d54bd6f2fb06a083"
+    frame 0 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+        event "play sound" "R_FG_DB_REVOLVER"
+        event "play sound" "DEATH_BUFF"
+        event "offset" "CastCastSpeed" 0 0 0
+    }
+    frame 1 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 11
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 2 {
+        time 124ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 3 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 4 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 5 {
+        time 124ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/setrobot.ani" schema 1 {
+    source "character/gunner/atanimation/setrobot.ani"
+    source-sha256 "5648d45fd0297ac683e6791f856ae6b35bee61dcd564eb590d0642e15fa151c2"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 54
+    }
+}
+
+motion "character/gunner/atanimation/sparrowfactory2.ani" schema 1 {
+    source "character/gunner/atanimation/sparrowfactory2.ani"
+    source-sha256 "5648d45fd0297ac683e6791f856ae6b35bee61dcd564eb590d0642e15fa151c2"
+    frame 0 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 92
+        offset -238px -327px
+        damagebox -17 -5 0 41 10 54
+    }
+}
+
+motion "character/gunner/atanimation/stay.ani" schema 1 {
+    source "character/gunner/atanimation/stay.ani"
+    source-sha256 "73fcb9a2690ab78598a09a46d0fd7ffa0686bf87ee11fef075ddca5d0e7a9f8e"
+    frame 0 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 14
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+        event "loop"
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 15
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 16
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 17
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 4 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 14
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 15
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 16
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 7 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 17
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 8 {
+        time 600ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 14
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 9 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 18
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 10 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 19
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 11 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 20
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 12 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 19
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+    frame 13 {
+        time 150ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 18
+        offset -238px -327px
+        damagebox -13 -5 0 35 10 99
+    }
+}
+
+motion "character/gunner/atanimation/subweaponfrontrapid1.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponfrontrapid1.ani"
+    source-sha256 "05f74de8d68edce6da3ffe101dd968831ff96c6246e940b942afb55fab3a61fb"
+    frame 0 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 0 38 10 94
+    }
+    frame 1 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 90
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 4 -5 -1 35 10 112
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 20 -5 -1 46 10 114
+    }
+    frame 4 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 40
+        offset -238px -327px
+        damagebox 16 -5 -1 37 10 99
+    }
+    frame 5 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 41
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/subweaponfrontrapid2.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponfrontrapid2.ani"
+    source-sha256 "151b3597f130410962cc05935b67ccec63143ee27edd6525bbc5abb67a00956c"
+    frame 0 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 42
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "offset" "sub weapon after delay" 0 0 0
+        event "loop"
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 43
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/subweaponstuckdown_autobuff.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponstuckdown_autobuff.ani"
+    source-sha256 "fdcd00505791b027d65880a4a74bf94c0b4a1e57d08dc140c000f85ae5600096"
+    frame 0 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 10
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+        event "play sound" "FG_MVISION"
+        event "offset" "CastCastSpeed" 0 0 0
+    }
+    frame 1 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 11
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 2 {
+        time 124ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 3 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 4 {
+        time 62ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 12
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+    frame 5 {
+        time 124ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 13
+        offset -238px -327px
+        damagebox -31 -5 0 26 10 116
+    }
+}
+
+motion "character/gunner/atanimation/subweaponuponce1.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponuponce1.ani"
+    source-sha256 "6d4e21eece2b72b5b4ebca7d4041736997b040287f23118985381f3f9b4fd4fa"
+    frame 0 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 0 38 10 94
+    }
+    frame 1 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 90
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 4 -5 -1 35 10 112
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 20 -5 -1 46 10 114
+    }
+    frame 4 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 46
+        offset -238px -327px
+        damagebox 16 -5 -1 37 10 99
+    }
+    frame 5 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 47
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/subweaponuponce2.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponuponce2.ani"
+    source-sha256 "5794a670829f8edef0ad6cdab130d7d6c1da5708a5ef5e3e10e7eaff12576a68"
+    frame 0 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 50
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 51
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/subweaponuprapid1.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponuprapid1.ani"
+    source-sha256 "b178beaff55998d0448fc9dd183612efdfbd995aab763060c760dcc12e93449e"
+    frame 0 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 36
+        offset -238px -327px
+        damagebox -16 -5 0 38 10 94
+    }
+    frame 1 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 37
+        offset -238px -327px
+        damagebox -18 -5 0 40 10 90
+    }
+    frame 2 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 38
+        offset -238px -327px
+        damagebox 4 -5 -1 35 10 112
+    }
+    frame 3 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 39
+        offset -238px -327px
+        damagebox 20 -5 -1 46 10 114
+        event "offset" "play grab sound" 0 0 0
+    }
+    frame 4 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 46
+        offset -238px -327px
+        damagebox 16 -5 -1 37 10 99
+    }
+    frame 5 {
+        time 34ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 47
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/subweaponuprapid2.ani" schema 1 {
+    source "character/gunner/atanimation/subweaponuprapid2.ani"
+    source-sha256 "08b8f50053543848c1ecdef755eb6151daa09b5439c2fd45230bc996b5d0b9c0"
+    frame 0 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 48
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+        event "loop"
+    }
+    frame 1 {
+        time 69ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 49
+        offset -238px -327px
+        damagebox 15 -5 2 43 10 103
+    }
+}
+
+motion "character/gunner/atanimation/tayberrs_motion.ani" schema 1 {
+    source "character/gunner/atanimation/tayberrs_motion.ani"
+    source-sha256 "ef524619df1452620a368c4977e76f4293ad161bebdb8d939cd4f12aa9df71e8"
+    frame 0 {
+        time 220ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 82
+        offset -238px -327px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 83
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/twingunbladefinishfinal.ani" schema 1 {
+    source "character/gunner/atanimation/twingunbladefinishfinal.ani"
+    source-sha256 "fdb30dbb3e88738749e064698e812606d426e71174c28ac2fbdc43092af0e916"
+    frame 0 {
+        time 350ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+    }
+    frame 1 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -54 -50 80 266 100 193
+        hitbox -224 -50 17 170 100 192
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox 65 -50 -68 243 100 163
+        hitbox -103 -50 92 365 100 157
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox 87 -50 -90 167 100 291
+        hitbox -24 -50 -122 135 100 372
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+        hitbox -214 -50 -116 459 100 270
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 76
+        offset -238px -327px
+    }
+    frame 6 {
+        time 160ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 93
+        offset -238px -327px
+    }
+    frame 7 {
+        time 200ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 16
+        offset -238px -327px
+    }
+}
+
+motion "character/gunner/atanimation/twingunbladefinishrapid.ani" schema 1 {
+    source "character/gunner/atanimation/twingunbladefinishrapid.ani"
+    source-sha256 "b506a19f2948b52c7457208197f19d68d4ab623f8118a93d8414085ea8e42483"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 85
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 85
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 85
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 87
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 65
+        offset -238px -327px
+        hitbox -131 -50 8 523 100 193
+    }
+}
+
+motion "character/gunner/atanimation/twingunbladefinishstart.ani" schema 1 {
+    source "character/gunner/atanimation/twingunbladefinishstart.ani"
+    source-sha256 "d192c8b18c21c4fb2f7f5099c77237bf0a5807608055ccfeb511d231c02f6dde"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 21
+        offset -238px -327px
+        event "play sound" "FG_TWINGUN_SHOWER"
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 22
+        offset -238px -327px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 23
+        offset -238px -327px
+        hitbox -56 -50 55 325 100 124
+    }
+}
+
+motion "character/gunner/atanimation/walkshootleftback.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootleftback.ani"
+    source-sha256 "1268748fa879374a4573397435809b3e7828d9a360b917e5254b9869b7832c4e"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 136
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 135
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 134
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 133
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 132
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 131
+        offset -238px -327px
+        damagebox -17 -5 0 28 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootleftfront.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootleftfront.ani"
+    source-sha256 "b17622ca1a10330b96b9d06efcc38435ab093f520d123f2681c8a1cf6fd5b061"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 131
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 132
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 133
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 134
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 135
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 136
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootleftstay.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootleftstay.ani"
+    source-sha256 "e6be35139abe8e87d35e445579c21d66354005554ee1119788c794ab52b5d7a2"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 139
+        offset -238px -327px
+        damagebox -29 -5 0 32 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootreadyback.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootreadyback.ani"
+    source-sha256 "49cd6d4225a29b5e4cc90d75700505b817f3544f3d036387c6f28cb94d904bd4"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 124
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 123
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 122
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 121
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 120
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 119
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootreadyfront.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootreadyfront.ani"
+    source-sha256 "7ec8fd30023502a47434475863e27b4f82ad8ad8c5906278704bde9d110a6cc4"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 119
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 120
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 121
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 122
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 123
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 124
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootreadystay.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootreadystay.ani"
+    source-sha256 "c693f06146328875250e448ba9ac9c0777e3bb39ec07c8c0877dfc6918642a22"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 137
+        offset -238px -327px
+        damagebox -30 -5 0 33 10 117
+        event "damage type" "SUPERARMOR"
+        event "offset" "SkillUIUXRepeatedlyInput" 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/walkshootrightback.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootrightback.ani"
+    source-sha256 "6db7446d98ac0c336e6540ba39125b7e9b89e37394b57cea37f2d00fb61f3783"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 130
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 129
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 128
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 127
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 126
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 125
+        offset -238px -327px
+        damagebox -15 -5 0 26 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootrightfront.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootrightfront.ani"
+    source-sha256 "805388aef40cee22b2099baa669a1bf29f4b58926b367f9ecc92368dd2662c26"
+    frame 0 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 125
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+        event "loop"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 126
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 127
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 128
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 129
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 130
+        offset -238px -327px
+        damagebox -13 -5 0 24 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/walkshootrightstay.ani" schema 1 {
+    source "character/gunner/atanimation/walkshootrightstay.ani"
+    source-sha256 "68da0f9380411e19a9837d398282260d234301296f27861952bd336cd2236b24"
+    frame 0 {
+        time 100ms
+        image "Character/Gunner/ATEquipment/Avatar/skin/gg_body%04d.img" 138
+        offset -238px -327px
+        damagebox -29 -5 0 32 10 117
+        event "damage type" "SUPERARMOR"
+    }
+}

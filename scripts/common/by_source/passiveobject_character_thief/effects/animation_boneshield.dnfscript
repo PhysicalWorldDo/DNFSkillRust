@@ -1,0 +1,272 @@
+namespace extension
+
+motion "passiveobject/character/thief/animation/boneshield/appear_floor_dodge_a.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/appear_floor_dodge_a.ani"
+    source-sha256 "3c14f63b282e6fc10729b99a586430a4a9fbe5a14d31f79bf052d729a2c41378"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_dodge.img" 0
+        offset -20px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/appear_floor_dodge_b.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/appear_floor_dodge_b.ani"
+    source-sha256 "48972034d81f392e8223f6999064ecaefa0978e60734d0d0f95eb309dfccf300"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_dodge.img" 1
+        offset -20px -63px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 100ms
+    }
+    frame 2 {
+        time 100ms
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/appear_floor_none_a.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/appear_floor_none_a.ani"
+    source-sha256 "503ddb21031b2820fb552ced85f7fed277af118252f293b5fdce5d767d932f93"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_none.img" 0
+        offset -20px -63px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_none.img" 1
+        offset -20px -63px
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/appear_floor_none_b.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/appear_floor_none_b.ani"
+    source-sha256 "1c7955b3040263631a085288d91351a07ac8a2a1ed1b70e22d9af47705a4a5a2"
+    frame 0 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_none.img" 2
+        offset -20px -63px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_none.img" 3
+        offset -20px -63px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Effect/BoneShield/appear_floor_none.img" 3
+        offset -20px -63px
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/blank.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/blank.ani"
+    source-sha256 "6a05208ab12da26895f4825c8d365c58fdb0d909f8f55f9522ceff4d912f50d6"
+    frame 0 {
+        time 100ms
+    }
+    frame 1 {
+        time 100ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/boneshield/appear_floor_none_a.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/thief/animation/boneshield/appear_floor_dodge_a.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_body_rotate_dodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_body_rotate_dodge.ani"
+    source-sha256 "7b2f6234c83135d9acbdef5e63d039cad58dc8eebaf45e799fbf94c51de40cc3"
+    frame 0 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 0
+        offset -10px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 1
+        offset -10px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 2
+        offset -10px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_body_rotate_none.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_body_rotate_none.ani"
+    source-sha256 "a4185bb94f240498993db6c2418807f41783bf2c908ee17b4406c925964fbee6"
+    frame 0 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 0
+        offset -10px -75px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 1
+        offset -10px -75px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 2
+        offset -10px -75px
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_dodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_dodge.ani"
+    source-sha256 "c2e9dd5dade6ff106c1591a477354933d85896bca43640a779429d4f25b5496a"
+    frame 0 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 0
+        offset -10px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 1
+        offset -10px -90px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_dodge.img" 2
+        offset -10px -75px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_none.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_none.ani"
+    source-sha256 "ffe8ee37254ebb9df4e3e9fa9ea1789c55cce9a71acca2827e02b925609f8bc1"
+    frame 0 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 0
+        offset -10px -75px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 250ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 1
+        offset -10px -90px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 125ms
+        image "Character/Thief/Effect/BoneShield/bone_none.img" 2
+        offset -10px -75px
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_rotate_dodge.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_rotate_dodge.ani"
+    source-sha256 "5f44ceb78490e95f38762ec4d9e15663c0c308a5db549a06c8ab417f1b62294d"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_dodge.img" 0
+        offset -10px -25px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_dodge.img" 1
+        offset -10px -25px
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_dodge.img" 2
+        offset -10px -25px
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_dodge.img" 3
+        offset -10px -25px
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_dodge.img" 4
+        offset -10px -25px
+        event "interpolation" 1
+    }
+}
+
+motion "passiveobject/character/thief/animation/boneshield/bone_rotate_none.ani" schema 1 {
+    source "passiveobject/character/thief/animation/boneshield/bone_rotate_none.ani"
+    source-sha256 "3099fc9802b2584a5f02e940c07e310c714149f6fbb6ef63f20626ae851f852e"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_none.img" 0
+        offset -10px -25px
+        hitbox -18 -14 -19 36 26 -17
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_none.img" 1
+        offset -10px -25px
+        hitbox -5 -10 -17 33 27 29
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_none.img" 2
+        offset -10px -25px
+        hitbox -12 -10 -13 59 20 28
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_none.img" 3
+        offset -10px -25px
+        hitbox -10 -15 -10 41 29 32
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Effect/BoneShield/bone_rotate_none.img" 4
+        offset -10px -25px
+        hitbox -12 -14 -7 30 27 31
+        event "interpolation" 1
+    }
+}

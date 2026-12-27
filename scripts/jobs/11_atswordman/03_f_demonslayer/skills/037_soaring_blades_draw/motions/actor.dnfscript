@@ -1,0 +1,177 @@
+namespace extension
+
+motion "character/swordman/atanimation/whipswordbal1_devil.ani" schema 1 {
+    source "character/swordman/atanimation/whipswordbal1_devil.ani"
+    source-sha256 "18e2d7a9d91deadfa484b49c3314db5e5f0ef650324dbf9c4d16ad3c8f619430"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 103
+        offset -255px -379px
+        damagebox -36 -5 3 40 10 80
+        damagebox -56 -5 83 60 10 20
+        damagebox -36 -5 -6 20 10 9
+        damagebox 4 -5 -6 9 10 29
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 104
+        offset -255px -379px
+        damagebox -27 -5 -6 40 10 53
+        damagebox -47 -5 87 40 10 20
+        damagebox -27 -5 67 40 10 20
+        damagebox -47 -5 47 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WHIPSWORDBAL_READY"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 105
+        offset -255px -379px
+        hitbox 44 -25 -7 71 50 76
+        damagebox -2 -5 13 40 10 60
+        damagebox -2 -5 73 53 10 20
+        damagebox -22 -5 -6 20 10 39
+        damagebox 18 -5 -6 20 10 19
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 106
+        offset -255px -379px
+        hitbox 63 -25 -21 133 50 101
+        damagebox 22 -5 9 40 10 80
+        damagebox -18 -5 -6 20 10 15
+        damagebox 22 -5 -6 20 10 15
+        damagebox 62 -5 29 20 10 20
+        damagebox 2 -5 29 20 10 20
+        damagebox -18 -5 9 40 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 107
+        offset -255px -379px
+        hitbox 68 -25 -19 133 50 95
+        damagebox 21 -5 26 40 10 60
+        damagebox -19 -5 6 60 10 20
+        damagebox -19 -5 -7 20 10 13
+        damagebox 21 -5 -7 20 10 13
+        damagebox 61 -5 26 20 10 40
+        damagebox 1 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 107
+        offset -255px -379px
+        damagebox 21 -5 26 40 10 60
+        damagebox -19 -5 6 60 10 20
+        damagebox -19 -5 -7 20 10 13
+        damagebox 21 -5 -7 20 10 13
+        damagebox 61 -5 26 20 10 40
+        damagebox 1 -5 26 20 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_sword1_devil.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_dust_devil.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/atanimation/whipswordbal2.ani" schema 1 {
+    source "character/swordman/atanimation/whipswordbal2.ani"
+    source-sha256 "27c1baa9c28c16bec0d8276eddfa9574f29d037db684be3f1722988e1fc37830"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 108
+        offset -258px -379px
+        damagebox 17 -5 26 40 10 60
+        damagebox -23 -5 6 60 10 20
+        damagebox -23 -5 -7 20 10 13
+        damagebox 17 -5 -7 20 10 13
+        damagebox 57 -5 26 20 10 40
+        damagebox -3 -5 26 20 10 20
+        event "offset" "EnableCancelAfterDelaySnakeSwordSkills" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 108
+        offset -258px -379px
+        damagebox 17 -5 26 40 10 60
+        damagebox -23 -5 6 60 10 20
+        damagebox -23 -5 -7 20 10 13
+        damagebox 17 -5 -7 20 10 13
+        damagebox 57 -5 26 20 10 40
+        damagebox -3 -5 26 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_bottom2.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_sword2.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/swordman/atanimation/whipswordbal3.ani" schema 1 {
+    source "character/swordman/atanimation/whipswordbal3.ani"
+    source-sha256 "6c29fcdb02fa61cbf243aa26b8ce4572148debcfd57c824bde2cacb378fe8498"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 105
+        offset -260px -379px
+        damagebox -7 -5 13 40 10 60
+        damagebox -7 -5 73 53 10 20
+        damagebox -27 -5 -6 20 10 39
+        damagebox 13 -5 -6 20 10 19
+        event "play sound" "WHIPSWORDBAL_FINISH"
+        event "offset" "EnableCancelAfterDelaySnakeSwordSkills" 0 0 0
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 105
+        offset -260px -379px
+        damagebox -7 -5 13 40 10 60
+        damagebox -7 -5 73 53 10 20
+        damagebox -27 -5 -6 20 10 39
+        damagebox 13 -5 -6 20 10 19
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_bottom3.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/atwhipswordbal/bal_sword3.ani"
+        kind add
+        layer-id 10001
+    }
+}

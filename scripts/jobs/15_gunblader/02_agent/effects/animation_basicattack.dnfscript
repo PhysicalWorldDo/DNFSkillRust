@@ -1,0 +1,103 @@
+namespace extension
+
+motion "passiveobject/character/gunblader/animation/basicattack/bullet_00.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/bullet_00.ani"
+    source-sha256 "7974bcebae08b95367588df25e35bda35ebc217fd050a88ab54de83053c63088"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 2
+        offset -46px -38px
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -35 -20 -46 50 40 88
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 2
+        offset -46px -38px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+        hitbox -35 -20 -46 50 40 88
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_03.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunblader/animation/basicattack/bullet_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/basicattack/bullet_01.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/bullet_01.ani"
+    source-sha256 "141b3837548718f14d487c080aeebab0129441e53a300f4ba58bbce94a9f7f79"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 0
+        offset -42px -38px
+        scale 0.6 1
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 0
+        offset -42px -38px
+        scale 0.72 1
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/basicattack/bullet_02.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/bullet_02.ani"
+    source-sha256 "a43c4822822b43dc53a0c7410704998f667ca8b7b69c4221b90471f994cc0ccf"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 1
+        offset -46px -38px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 1
+        offset -46px -38px
+    }
+}
+
+motion "passiveobject/character/gunblader/animation/basicattack/bullet_03.ani" schema 1 {
+    source "passiveobject/character/gunblader/animation/basicattack/bullet_03.ani"
+    source-sha256 "d3998465ae697aa45dc7efbe55c70394fc6cf94639f1c3c64d7b1d2db499b59c"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 0
+        offset -46px -38px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Effect/BasicAttack/Bullet.img" 0
+        offset -46px -38px
+        scale 1.2 1
+    }
+}

@@ -1,0 +1,90 @@
+namespace extension
+
+motion "character/gunblader/animation/hopslash_body.ani" schema 1 {
+    source "character/gunblader/animation/hopslash_body.ani"
+    source-sha256 "7b3ecd7ccb17bdaf33c62075687a926a3746be0cec5314c8081db96efcf2acb6"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 30
+        offset -221px -310px
+        damagebox 8 -5 -11 35 10 98
+    }
+    frame 1 {
+        time 200ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 31
+        offset -221px -310px
+        damagebox 17 -5 -10 35 10 129
+        event "play sound" "GB_HOP_SMASH"
+        event "offset" "move" 146 0 37
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 32
+        offset -221px -310px
+        hitbox -51 -20 -18 206 40 195
+        damagebox 20 -5 -6 38 10 96
+        event "play sound" "HOP_SMASH"
+        event "play sound" "HOPSMASH_GROUND"
+        event "shake" {
+            field "time" 150
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "groundExp" 146 0 37
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 32
+        offset -221px -310px
+        hitbox -51 -20 -18 206 40 195
+        damagebox 26 -5 -6 32 10 96
+    }
+    frame 4 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 33
+        offset -221px -310px
+        hitbox -51 -20 -18 206 40 195
+        damagebox 18 -5 -6 33 10 99
+    }
+    frame 5 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 33
+        offset -221px -310px
+        hitbox -51 -20 -18 206 40 195
+        damagebox 11 -5 -6 42 10 99
+    }
+    frame 6 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox 7 -5 -6 49 10 100
+        event "offset" "CancelableFrame" 0 0 0
+        event "offset" "usable tactical offensive" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox 15 -5 -6 39 10 100
+    }
+    frame 8 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox 13 -5 -6 41 10 100
+    }
+    frame 9 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox 16 -5 -6 37 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/hopslash/attack_03.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

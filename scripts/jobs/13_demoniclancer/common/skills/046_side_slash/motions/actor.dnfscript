@@ -1,0 +1,170 @@
+namespace extension
+
+motion "character/demoniclancer/animation/sideslash_body.ani" schema 1 {
+    source "character/demoniclancer/animation/sideslash_body.ani"
+    source-sha256 "bd4418af933a4cb7cc508a9b6618857f3df46cb73316207d26d20c133a14077f"
+    frame 0 {
+        time 150ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -258px -331px
+        damagebox -36 -5 23 45 10 60
+        damagebox -42 -5 3 10 10 20
+        damagebox 4 -5 3 30 10 20
+        event "play sound" "R_DL_SIDESLASH"
+        event "play sound" "SIDESLASH_SWISH"
+        event "offset" "impactSmashOn" -35 0 136
+    }
+    frame 1 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 132
+        offset -248px -332px
+        damagebox -6 -5 25 47 10 60
+        damagebox -42 -5 5 27 10 20
+        damagebox 22 -5 5 19 10 20
+        damagebox -26 -5 25 20 10 40
+    }
+    frame 2 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 134
+        offset -252px -333px
+        hitbox -100 -30 15 320 60 120
+        damagebox -25 -5 23 62 10 40
+        damagebox 24 -5 0 13 10 23
+        damagebox -25 -5 63 80 10 20
+        damagebox -40 -5 0 20 10 23
+        event "set flag" 1
+        event "shake" {
+            field "time" 50
+            field "power" 3
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 136
+        offset -256px -333px
+        hitbox -100 -30 15 320 60 120
+        damagebox -51 -5 22 40 10 60
+        damagebox -52 -5 0 16 10 22
+        damagebox 0 -5 2 23 10 20
+        damagebox -11 -5 22 20 10 30
+        event "set flag" 2
+        event "offset" "mirage" 0 0 0
+    }
+    frame 4 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -254px -333px
+        damagebox -51 -5 22 40 10 60
+        damagebox -52 -5 0 16 10 22
+        damagebox 0 -5 2 23 10 20
+        damagebox -11 -5 22 20 10 30
+    }
+    frame 5 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -255px -333px
+        damagebox -51 -5 22 40 10 60
+        damagebox -52 -5 0 16 10 22
+        damagebox 0 -5 2 23 10 20
+        damagebox -11 -5 22 20 10 30
+        event "offset" "mirage" 0 0 0
+    }
+    frame 6 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -255px -333px
+        damagebox -51 -5 22 40 10 60
+        damagebox -52 -5 0 16 10 22
+        damagebox 0 -5 2 23 10 20
+        damagebox -11 -5 22 20 10 30
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particleback01_2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_dustback.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particleback01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_slashback.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particlefront02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particlefront01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_slashfront.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_dustfront.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particlefront02_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer9" {
+        order 9
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_particlefront01_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer10" {
+        order 10
+        start-frame 6
+        follow actor
+        clip "character/demoniclancer/effect/animation/sideslash/sideslash_slashfront_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

@@ -1,0 +1,901 @@
+namespace extension
+
+motion "character/priest/animation/doomcrush/doomcrush_dash(devil)_body.ani" schema 1 {
+    source "character/priest/animation/doomcrush/doomcrush_dash(devil)_body.ani"
+    source-sha256 "edc05aec54c3d16ec2654f340dea25b7a028f34a6a06970d84526cdee0734539"
+    frame 0 {
+        time 260ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 25
+        offset -255px -343px
+        event "play sound" "PR_DGUARDIAN_DOOMCRUSH_01"
+        event "play sound" "DOOMCRUSH_RUSH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -255px -343px
+    }
+    frame 2 {
+        time 40ms
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+        event "flash" {
+            field "in time" 0
+            field "stay time" 160
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 36
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+        event "set flag" 0
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -380 -70 -15 510 140 156
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -380 -70 -15 510 140 156
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -370 -50 -15 500 100 156
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+    }
+}
+
+motion "character/priest/animation/doomcrush_boom(human)_body.ani" schema 1 {
+    source "character/priest/animation/doomcrush_boom(human)_body.ani"
+    source-sha256 "cd2f590f1f06d3ed74d4f5f07321ca66e2ac6f8e528d85f7f957fc401e0ca032"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 159
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 160
+        offset -222px -314px
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 161
+        offset -222px -314px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 162
+        offset -222px -314px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_finish(human)_smoke03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_finish(human)_body.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_finish(human)_smoke01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_finish(human)_smoke02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/doomcrush_dash(human)_body.ani" schema 1 {
+    source "character/priest/animation/doomcrush_dash(human)_body.ani"
+    source-sha256 "4c89ebd6575bfe453fcbe4394a2650308938f0b7a8363b2d52f5a05183eaaecf"
+    frame 0 {
+        time 260ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "PR_DOOMCRUSH_01"
+        event "play sound" "DOOMCRUSH_RUSH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 133
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 40ms
+    }
+    frame 3 {
+        time 40ms
+        hitbox -400 -70 -17 510 140 145
+    }
+    frame 4 {
+        time 40ms
+        hitbox -400 -70 -17 510 140 145
+        event "set flag" 0
+    }
+    frame 5 {
+        time 40ms
+        hitbox -400 -70 -17 510 140 145
+    }
+    frame 6 {
+        time 40ms
+        hitbox -320 -70 -17 430 140 145
+    }
+    frame 7 {
+        time 40ms
+        hitbox -320 -70 -17 430 140 145
+    }
+    frame 8 {
+        time 40ms
+        hitbox -320 -70 -17 430 140 145
+    }
+    frame 9 {
+        time 80ms
+    }
+    frame 10 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_dash(human)_body.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/doomcrush_dash_body_talisman.ani" schema 1 {
+    source "character/priest/animation/doomcrush_dash_body_talisman.ani"
+    source-sha256 "d0105fd5e2f7db258e8268c9044372aafb2d5bb32a66dd97d7a10256a9d8aa94"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 160
+            field "out time" 0
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 50
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 36
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+        event "damage type" "SUPERARMOR"
+        event "set flag" 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        alpha 1
+        event "rgba" 0 0 0 255
+        hitbox -380 -70 -15 510 140 156
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -380 -70 -15 510 140 156
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -380 -70 -15 510 140 156
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        hitbox -370 -50 -15 500 100 156
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 190ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 700ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/animation/doomcrush_end_body_body.ani" schema 1 {
+    source "character/priest/animation/doomcrush_end_body_body.ani"
+    source-sha256 "5a0cc36e3757bdbcb8c582258e267f4c3ddd1bfa691969570caa7ad68113881d"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 38
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 140ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 60
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DOOMCRUSH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 500
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 1000
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Create Boom" -6 0 233
+    }
+    frame 5 {
+        time 120ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 90ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 3
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_a00.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/animation/doomcrush_end_body_charge_body.ani" schema 1 {
+    source "character/priest/animation/doomcrush_end_body_charge_body.ani"
+    source-sha256 "bb7a4a40f3ba284c7cfc6e1a595b1297b517a1248dd5112e97789ab1d3f2462f"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        event "offset" "start usable reaper" 0 0 0
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -255px -343px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -255px -343px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 60
+        offset -255px -343px
+        event "play sound" "DOOMCRUSH"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 200
+            field "out time" 500
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+        event "shake" {
+            field "time" 1000
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "Create Boom" 3 0 239
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -255px -343px
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -255px -343px
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 7 {
+        time 135ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_charge_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_charge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_charge_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_charge_a01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/doomcrush_end_body_charge_a00.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/animation/doomcrush_ready(devil)_body_talisman.ani" schema 1 {
+    source "character/priest/animation/doomcrush_ready(devil)_body_talisman.ani"
+    source-sha256 "558d0ad5cb3a1326a4f2ce73a155f8183babe7fb74dab719eb522ebf43ae82f7"
+    frame 0 {
+        time 260ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 25
+        offset -255px -343px
+        event "play sound" "PR_DGUARDIAN_DOOMCRUSH_01"
+        event "play sound" "DOOMCRUSH_RUSH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 18
+        offset -255px -343px
+    }
+}
+
+motion "character/priest/animation/doomcrush_ready(human)_body_talisman.ani" schema 1 {
+    source "character/priest/animation/doomcrush_ready(human)_body_talisman.ani"
+    source-sha256 "d8020539e1f408910217f3664a50a70f2b57c776017666ea0826cfeb37964911"
+    frame 0 {
+        time 260ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 58
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "PR_DOOMCRUSH_01"
+        event "play sound" "DOOMCRUSH_RUSH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 133
+        offset -222px -314px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+}
+
+motion "character/priest/animation/doomcrushvp02_end_body_charge_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvp02_end_body_charge_body.ani"
+    source-sha256 "d1f101ef1877fdac360d2e218cf3da1fd95ba5db7d90122ea641cc8d2be55408"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -255px -343px
+        event "offset" "start usable reaper" 0 0 0
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -255px -343px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -255px -343px
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 60
+        offset -255px -343px
+        event "play sound" "DOOMCRUSH"
+        event "flash" {
+            field "in time" 130
+            field "stay time" 200
+            field "out time" 250
+            field "max alpha" 63
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 350
+            field "power" 15
+            field "only me" 1
+        }
+        event "offset" "Create Boom" 3 0 239
+    }
+    frame 4 {
+        time 180ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -255px -343px
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 62
+        offset -255px -343px
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 7 {
+        time 135ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 61
+        offset -255px -343px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02_end_body_charge_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02_end_body_charge_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02_end_body_charge_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02_end_body_charge_a01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02_end_body_charge_a00.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/animation/doomcrushvp02casting_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvp02casting_body.ani"
+    source-sha256 "fc16be704ccfb3703c0fb376f6900df33a572ff6b4d98283d6f7018dcd31bb82"
+    frame 0 {
+        time 56ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 57
+        offset -254px -343px
+        alpha 1
+        event "rgba" 152 152 152 255
+        event "interpolation" 1
+        event "play sound" "DOOMCRUSH_CHARGING"
+        event "play sound" "R_PR_DGUARDIAN_VO_DOOM_CRUSH_VP2"
+    }
+    frame 1 {
+        time 56ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -254px -343px
+    }
+    frame 2 {
+        time 56ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 58
+        offset -254px -343px
+    }
+    frame 3 {
+        time 84ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 59
+        offset -254px -343px
+    }
+    frame 4 {
+        time 84ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 59
+        offset -254px -343px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02casting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/doomcrushvp02humanstart_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvp02humanstart_body.ani"
+    source-sha256 "2e208769572a7e130117647d80923d546cb3c9754b6cb6712f380aede5c440a9"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 10
+        offset -242px -314px
+        alpha 1
+        event "rgba" 152 152 152 255
+        event "play sound" "DEVIL_CHANGE_01"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02humanstart_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp02/doomcrushvp02humanstart_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/animation/doomcrushvpattack_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvpattack_body.ani"
+    source-sha256 "86b2a7b90f72216201dc5c8306a58c7e90b349ccb12230bb463515f20a411de5"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -256px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 160
+            field "out time" 285
+            field "max alpha" 89
+            field "rgb" 255 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 350
+            field "power" 17
+            field "only me" 1
+        }
+        event "offset" "start usable reaper" -2 0 0
+        event "offset" "Create Boom" 0 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -254px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 35
+        offset -254px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 36
+        offset -254px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 250ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -254px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+        event "offset" "usable devil fist" 0 0 0
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 37
+        offset -254px -343px
+        hitbox -231 -45 -77 520 100 363
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp/doomcrushvpattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp/doomcrushvpattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp/doomcrushvpattack_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/animation/doomcrushvpcasting_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvpcasting_body.ani"
+    source-sha256 "b29d557b30f346f2246882ccebb6fa981dd6187fa33466278db194df8b23d1b5"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 29
+        offset -254px -343px
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PR_DGUARDIAN_VO_DOOM_CRUSH_VP1"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 300
+            field "out time" 0
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 33
+        offset -254px -343px
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 34
+        offset -254px -343px
+        alpha 1
+        event "rgba" 114 114 114 255
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 150ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 34
+        offset -254px -343px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "damage type" "SUPERARMOR"
+        event "offset" "check devilguage" 0 0 0
+    }
+    frame 4 {
+        time 110ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 34
+        offset -254px -343px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Priest/Effect/AvengerAwakening/avenger.img" 34
+        offset -254px -343px
+        alpha 1
+        event "rgba" 74 74 74 255
+        event "damage type" "SUPERARMOR"
+        event "play sound" "DOOMCRUSH_DASH"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp/doomcrushvpcasting_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/doomcrush/vp/doomcrushvpcasting_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/animation/doomcrushvptransform_body.ani" schema 1 {
+    source "character/priest/animation/doomcrushvptransform_body.ani"
+    source-sha256 "18f7014e43c1bb71898b2e0c90fe73bd249233b980d49df04358dffc599e7136"
+    frame 0 {
+        time 500ms
+        image "Character/Priest/Equipment/Avatar/skin/pr_body%04d.img" 182
+        offset -242px -314px
+        event "play sound" "DEVIL_CHANGE_02"
+    }
+}

@@ -1,0 +1,261 @@
+namespace extension
+
+motion "character/knight/animation/finishattackbody.ani" schema 1 {
+    source "character/knight/animation/finishattackbody.ani"
+    source-sha256 "f1e25896df6654231f0c340e2e9e0305f75716bf2c7609bcf21e6d99d0f8ae4a"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 30
+        offset -249px -380px
+        damagebox -23 -5 8 47 10 100
+        event "play sound" "KN_FINISH_01"
+        event "play sound" "INTERCEPT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 36
+        offset -249px -380px
+        damagebox -13 -5 21 38 10 92
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -380px
+        damagebox -27 -5 19 45 10 99
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 38
+        offset -249px -380px
+        damagebox -20 -5 19 46 10 95
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+        event "set flag" 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -380px
+        damagebox -31 -5 1 60 10 92
+        event "set flag" 2
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -380px
+        hitbox -48 -60 -17 169 108 100
+        damagebox -21 -5 -5 58 10 65
+        event "play sound" "KN_FINISH_02"
+        event "play sound" "DARKSLASH_02"
+        event "set flag" 3
+        event "shake" {
+            field "time" 500
+            field "power" 3
+            field "only me" 0
+        }
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -380px
+        hitbox -48 -60 -17 169 108 100
+        damagebox -21 -5 -5 59 10 66
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -380px
+        damagebox -21 -5 -5 59 10 67
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -5 -5 59 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame -1
+        follow actor
+        clip "character/knight/effect/animation/finish/finishjumpatk_eff_a.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/finishattackdownbody.ani" schema 1 {
+    source "character/knight/animation/finishattackdownbody.ani"
+    source-sha256 "04223b11c64cfd222313d1fbd06f21da823d2daad2eed6735f36107e0fe3e812"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+        event "set flag" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -380px
+        damagebox -31 -5 1 60 10 92
+        event "set flag" 2
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -380px
+        hitbox -25 -50 -17 136 100 100
+        damagebox -21 -5 -5 58 10 65
+        event "play sound" "KN_FINISH_02"
+        event "play sound" "DARKSLASH_02"
+        event "set flag" 3
+        event "shake" {
+            field "time" 500
+            field "power" 3
+            field "only me" 0
+        }
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -380px
+        hitbox -23 -50 -17 136 100 100
+        damagebox -21 -5 -5 59 10 66
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -380px
+        damagebox -21 -5 -5 59 10 67
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -5 -5 59 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame -1
+        follow actor
+        clip "character/knight/effect/animation/finish/finishjumpatk_eff_a.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/finishattackendbody.ani" schema 1 {
+    source "character/knight/animation/finishattackendbody.ani"
+    source-sha256 "5764b747aabdfce3c2798cad2afdc241b7a7f1dfe22b0f78a2ca556c500728dd"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -380px
+        damagebox -27 -5 1 41 10 108
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -380px
+        damagebox -33 -5 -5 43 10 116
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -380px
+        damagebox -37 -5 -5 48 10 115
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -380px
+        damagebox -26 -5 -5 44 10 111
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 6
+        offset -249px -380px
+        damagebox -25 -5 -5 51 10 89
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 34
+        offset -249px -380px
+        damagebox -25 -5 -5 50 10 82
+    }
+}
+
+motion "character/knight/animation/finishattackloopbody.ani" schema 1 {
+    source "character/knight/animation/finishattackloopbody.ani"
+    source-sha256 "8df203dc855e4aaa4c519d4bca635394e33972b4ee22dd1a8e04d52ac3304b33"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -380px
+        damagebox -21 -15 -5 59 30 67
+    }
+}

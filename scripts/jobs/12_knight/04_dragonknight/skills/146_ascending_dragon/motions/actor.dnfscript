@@ -1,0 +1,781 @@
+namespace extension
+
+motion "character/knight/animation/skyrushburst_body.ani" schema 1 {
+    source "character/knight/animation/skyrushburst_body.ani"
+    source-sha256 "e986a3015e10523cb6d69509f5a745e316d862899caedad7fec3263236f7a4d4"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -206px -526px
+        event "play sound" "KN_SKYRUSH_03"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -198px -517px
+        hitbox -260 -90 0 520 180 352
+        event "shake" {
+            field "time" 300
+            field "power" 15
+            field "only me" 1
+        }
+        event "play sound" "DRAGONBURST_STONE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -198px -517px
+        hitbox -260 -90 0 520 180 352
+    }
+    frame 3 {
+        time 310ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -204px -492px
+        hitbox -260 -90 0 520 180 352
+    }
+    frame 4 {
+        time 350ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -204px -492px
+    }
+    frame 5 {
+        time 20ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -350px
+        event "shake" {
+            field "time" 100
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_27.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_23.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_22.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_21.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_20.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_19.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/skyrushburst_jumpbody.ani" schema 1 {
+    source "character/knight/animation/skyrushburst_jumpbody.ani"
+    source-sha256 "3b55c832d8fce3cedcda5bb978287a888aa77321dcb4143a8b7fa66c02a7af1b"
+    frame 0 {
+        time 80ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -355px
+        damagebox -16 -5 0 45 10 99
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SKYRUSH_02"
+        event "play sound" "DRAGON_KAISER_SWORD_UP"
+        event "flash" {
+            field "in time" 200
+            field "stay time" 600
+            field "out time" 200
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 100
+            field "power" 8
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 85
+        offset -262px -385px
+        damagebox -27 -5 0 47 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 86
+        offset -265px -385px
+        scale -1 1
+        damagebox -26 -5 0 43 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -253px -368px
+        scale -1 1
+        damagebox -24 -5 0 38 10 109
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 20ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_casting3line.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/skyrushburst_casting2twist.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/skyrushcasting1_body.ani" schema 1 {
+    source "character/knight/animation/skyrushcasting1_body.ani"
+    source-sha256 "48ae1cad0ae4a0deb8f64bd1e999dc9bb88732c33eadd1a16879d14c14149e49"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 174
+        offset -249px -382px
+        damagebox -26 -5 -4 28 10 99
+        damagebox -26 -5 -4 28 10 99
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SKYRUSH_01"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 175
+        offset -249px -382px
+        damagebox -26 -5 -4 28 10 98
+        damagebox -26 -5 -4 28 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 176
+        offset -249px -382px
+        damagebox -26 -5 -4 29 10 98
+        damagebox -26 -5 -4 29 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 176
+        offset -249px -382px
+        damagebox -26 -5 -4 29 10 98
+        damagebox -26 -5 -4 29 10 98
+        event "damage type" "SUPERARMOR"
+        event "offset" "SummonBigAstr" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 60
+        offset -249px -382px
+        damagebox -27 -5 -3 49 10 89
+        damagebox -27 -5 -3 49 10 89
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 61
+        offset -249px -382px
+        damagebox -35 -5 -3 57 10 88
+        damagebox -35 -5 -3 57 10 88
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 250ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 62
+        offset -249px -382px
+        damagebox -34 -5 -3 63 10 85
+        damagebox -34 -5 -3 63 10 85
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 63
+        offset -249px -382px
+        damagebox -23 -5 -3 109 10 77
+        damagebox -23 -5 -3 109 10 77
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 64
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 200ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 65
+        offset -249px -382px
+        damagebox -24 -5 -3 108 10 75
+        damagebox -24 -5 -3 108 10 75
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/knight/animation/skyrushcasting2_body.ani" schema 1 {
+    source "character/knight/animation/skyrushcasting2_body.ani"
+    source-sha256 "0cb0d8be9e5f5dde7011052f1870119fdc2243c29d4271dc492cc1bfe4a1f9d1"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -249px -382px
+        damagebox -20 -5 31 42 10 79
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SKYRUSH_02"
+        event "play sound" "SKYRUSH_SMASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -27 -5 3 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -249px -382px
+        damagebox -27 -5 3 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -31 -5 3 60 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "Down" 0 0 0
+    }
+    frame 4 {
+        time 1060ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+    }
+}
+
+motion "character/knight/animation/skyrushvpcastinga_body.ani" schema 1 {
+    source "character/knight/animation/skyrushvpcastinga_body.ani"
+    source-sha256 "71e7590c808205d39285ae324743b501ba9048cf7fd09933fd561e70a77675c1"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -20 -5 -3 32 10 111
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SKYRUSH_02"
+        event "play sound" "DRAGON_KAISER_SWORD_UP"
+        event "play sound" "SKYRUSH_CAST"
+        event "offset" "bottom effect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 105
+        offset -249px -382px
+        damagebox -20 -5 -3 32 10 111
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -23 -5 -3 32 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 106
+        offset -249px -382px
+        damagebox -23 -5 -3 32 10 115
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 107
+        offset -249px -382px
+        damagebox -23 -5 -3 32 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -248px -368px
+        rotation -0.1745329rad
+        damagebox -5 -5 -11 34 10 88
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 300
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "create crack" 0 0 0
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -21 -5 -3 58 10 65
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_12.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_13.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastinga_14.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+}
+
+motion "character/knight/animation/skyrushvpcastingb1_body.ani" schema 1 {
+    source "character/knight/animation/skyrushvpcastingb1_body.ani"
+    source-sha256 "fde2f86c3fc8753fd02f53794ff8e5b052c2aef4b22705748ae0fa188d3786b1"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -239px -382px
+        damagebox -17 -5 3 41 10 108
+        event "damage type" "SUPERARMOR"
+        event "offset" "jump front effect" 43 0 0
+        event "play sound" "KN_SKYRUSH_02"
+        event "play sound" "DRAGON_KAISER_SWORD_UP"
+        event "play sound" "SKYRUSH_CAST"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -239px -382px
+        damagebox -17 -5 3 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 108
+        offset -239px -382px
+        damagebox -17 -5 3 41 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -12 -5 3 41 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "vp down" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 109
+        offset -249px -382px
+        damagebox -12 -5 3 41 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb1_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb1_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb1_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb1_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb1_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}
+
+motion "character/knight/animation/skyrushvpcastingb2_body.ani" schema 1 {
+    source "character/knight/animation/skyrushvpcastingb2_body.ani"
+    source-sha256 "130f0d8158c703e42bdafde8931306ec7e86e05c04ce8c45ac567a346ee8190d"
+    frame 0 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 500
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "jump bottom effect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+        damagebox -9 -5 -3 37 10 66
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/skyrush/vp/skyrushvpcastingb2_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+}

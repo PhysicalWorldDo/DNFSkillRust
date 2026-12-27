@@ -1,0 +1,447 @@
+namespace extension
+
+motion "character/demoniclancer/animation/surroundbreak01_body.ani" schema 1 {
+    source "character/demoniclancer/animation/surroundbreak01_body.ani"
+    source-sha256 "afbdc5677eddfe2838bc87ecbf1b00ab1cfeb733321bc2b68738d6cb518e18fd"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 67
+        offset -248px -331px
+        damagebox -42 -5 -5 85 10 107
+        event "play sound" "R_DL_SURROUNDBREAK_01"
+        event "offset" "impactSmashOn" -47 0 150
+        event "offset" "SkillUIUXAdditionalInput" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 68
+        offset -248px -331px
+        damagebox -42 -5 -5 86 10 99
+    }
+    frame 2 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 69
+        offset -248px -331px
+        damagebox -43 -5 -4 111 10 99
+        event "play sound" "SURROUNDBREAK_SWISH"
+        event "set flag" 1
+    }
+    frame 3 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 70
+        offset -248px -331px
+        hitbox -168 -19 20 380 50 96
+        damagebox -54 -5 -4 100 10 98
+        event "offset" "mirage" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 71
+        offset -248px -331px
+        hitbox -168 -19 20 380 50 96
+        damagebox -49 -5 -4 95 10 101
+    }
+    frame 5 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 72
+        offset -248px -331px
+        hitbox -168 -19 20 380 50 96
+        damagebox -46 -5 -4 92 10 102
+        event "set flag" 2
+    }
+    frame 6 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 72
+        offset -248px -331px
+        hitbox -168 -19 20 380 50 96
+        damagebox -46 -5 -4 92 10 102
+    }
+    frame 7 {
+        time 300ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 72
+        offset -248px -331px
+        damagebox -46 -5 -4 92 10 102
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak01effect_atk.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak01effect_dust.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak01effect_dustrush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak01effect_rush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/surroundbreak02_body.ani" schema 1 {
+    source "character/demoniclancer/animation/surroundbreak02_body.ani"
+    source-sha256 "47222aa60311fbd72e26af871d0b64d3e0f30b461fbc3a0c407527b4bac7eab7"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 73
+        offset -248px -331px
+        damagebox -58 -5 -6 84 10 99
+        event "play sound" "R_DL_SURROUNDBREAK_02"
+        event "offset" "impactSmashOn" -5 0 132
+    }
+    frame 1 {
+        time 35ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 74
+        offset -248px -331px
+        damagebox -47 -5 -6 78 10 117
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 75
+        offset -248px -331px
+        hitbox -31 -20 -21 206 40 216
+        damagebox -43 -5 -6 86 10 102
+        event "play sound" "SURROUNDBREAK_UPPER"
+        event "set flag" 1
+        event "shake" {
+            field "time" 30
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 76
+        offset -248px -331px
+        hitbox -31 -20 -21 206 40 216
+        damagebox -43 -5 -6 83 10 96
+        event "set flag" 2
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 77
+        offset -248px -331px
+        hitbox -31 -20 -21 206 40 216
+        damagebox -43 -5 -6 81 10 97
+    }
+    frame 5 {
+        time 350ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 77
+        offset -248px -331px
+        hitbox -31 -20 -21 206 40 216
+        damagebox -43 -5 -6 81 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect1_atk3.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect1_atk1.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect1_atk2.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect1_dust.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02foot_dust.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect_dustrush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak02effect_rush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/surroundbreak03_body.ani" schema 1 {
+    source "character/demoniclancer/animation/surroundbreak03_body.ani"
+    source-sha256 "7a23fd62754bdb4e463b5417ac908cdb33715c45973c81dc8de0ad2f4f2404e8"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 143
+        offset -249px -331px
+        damagebox -56 -5 -4 76 10 92
+        event "play sound" "R_DL_SURROUNDBREAK_03"
+        event "play sound" "SURROUNDBREAK_SWISH"
+        event "offset" "impactSmashOn" -26 0 116
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 144
+        offset -239px -331px
+        damagebox -43 -5 -6 84 10 92
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 145
+        offset -228px -331px
+        damagebox -24 -5 -7 78 10 85
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 146
+        offset -228px -331px
+        damagebox -17 -5 -6 92 10 95
+        event "set flag" 1
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 147
+        offset -228px -331px
+        hitbox -23 -20 0 222 40 220
+        damagebox -32 -5 -5 91 10 100
+        event "shake" {
+            field "time" 30
+            field "power" 4
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 148
+        offset -228px -331px
+        hitbox -23 -20 0 222 40 220
+        damagebox -32 -5 -5 91 10 100
+        event "set flag" 2
+    }
+    frame 6 {
+        time 350ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 149
+        offset -228px -331px
+        damagebox -32 -5 -5 91 10 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_dustrush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_rush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03foot_dust.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_dust2.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 3
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_dust1.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_atk1.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 4
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak03effect_atk2.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+}
+
+motion "character/demoniclancer/animation/surroundbreak04_body.ani" schema 1 {
+    source "character/demoniclancer/animation/surroundbreak04_body.ani"
+    source-sha256 "e8991808151994a04e0235a24aeaa0c2610e24ad976b733cfd7424f468f226a0"
+    frame 0 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 78
+        offset -248px -331px
+        damagebox -50 -5 -6 97 10 90
+        event "play sound" "R_DL_SURROUNDBREAK_FIN"
+        event "offset" "impactSmashOn" 36 0 138
+    }
+    frame 1 {
+        time 70ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 79
+        offset -248px -331px
+        damagebox -48 -5 -6 85 10 118
+        event "play sound" "SURROUNDBREAK_STRIKE"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 56ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 80
+        offset -248px -331px
+        hitbox -47 -25 -27 280 50 260
+        damagebox -46 -5 -7 90 10 103
+        event "shake" {
+            field "time" 80
+            field "power" 7
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 56ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 81
+        offset -248px -331px
+        hitbox -47 -25 -27 280 50 260
+        damagebox -46 -5 -7 91 10 100
+    }
+    frame 4 {
+        time 56ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 82
+        offset -248px -331px
+        hitbox -47 -25 -27 280 50 260
+        damagebox -46 -5 -7 92 10 95
+    }
+    frame 5 {
+        time 56ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 82
+        offset -248px -331px
+        damagebox -46 -5 -7 92 10 95
+    }
+    frame 6 {
+        time 176ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 82
+        offset -248px -331px
+        damagebox -46 -5 -7 92 10 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_atk1.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_atk2.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_shock.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_dust2.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_dustrush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect_rush.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04effect2_dust.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/surroundbreak/surroundbreak04foot_dust.ani"
+        kind create-draw-only-object-auto-remove-state
+        args 0 0 0
+    }
+}

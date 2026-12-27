@@ -1,0 +1,76 @@
+namespace extension
+
+motion "character/swordman/atanimation/shatteredglassattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/shatteredglassattack_body.ani"
+    source-sha256 "d7f6ef0f935397835b5ac7e31ef9767d2f5ed3bb470575b766c96e12fe093f1e"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 174
+        offset -215px -381px
+        hitbox -220 -59 -4 505 118 163
+        damagebox -11 -5 -4 68 10 75
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+        event "play sound" "RG_SW_SHATTEREDGLASS_02"
+        event "play sound" "SHATTEREDGLASS_STAB"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -215px -381px
+        hitbox -220 -59 -4 505 118 163
+        damagebox -11 -5 -3 68 10 76
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 150ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -215px -381px
+        hitbox -220 -59 -4 505 118 163
+        damagebox -14 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 350ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 176
+        offset -215px -381px
+        damagebox -14 -5 -3 68 10 80
+        event "damage type" "SUPERARMOR"
+        event "offset" "DeepDuskCancle" 0 0 0
+        event "offset" "FullBodyCancle" 0 0 0
+        event "offset" "OverpaceCancle" 0 0 0
+    }
+}
+
+motion "character/swordman/atanimation/shatteredglassready_body.ani" schema 1 {
+    source "character/swordman/atanimation/shatteredglassready_body.ani"
+    source-sha256 "3e28645a3d28ff5d1e1b3d0f722e924bb948e03ebdc5bbb6f78d7485074e7dc2"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 237
+        offset -258px -378px
+        damagebox -45 -5 -7 44 10 112
+        event "damage type" "SUPERARMOR"
+        event "offset" "start opsidian cancle" 2 0 -9
+        event "play sound" "RG_SW_SHATTEREDGLASS_01"
+        event "play sound" "SHATTEREDGLASS_CAST"
+    }
+    frame 1 {
+        time 300ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 239
+        offset -255px -380px
+        damagebox -55 -5 -6 55 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 242
+        offset -250px -378px
+        damagebox -40 -5 -8 103 10 62
+        event "damage type" "SUPERARMOR"
+    }
+}

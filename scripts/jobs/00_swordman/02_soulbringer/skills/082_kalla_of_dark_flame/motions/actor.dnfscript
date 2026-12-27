@@ -1,0 +1,465 @@
+namespace legacy
+
+motion "character/swordman/animation/kallaair.ani" schema 1 {
+    source "character/swordman/animation/kallaair.ani"
+    source-sha256 "450c913e1f50be52629f020cca222733f7509cb4550549fc6df8e51f51782e99"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 112
+        offset -252px -344px
+        rotation -0.610865rad
+        damagebox -13 -5 0 51 10 82
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 113
+        offset -250px -344px
+        rotation -0.610865rad
+        damagebox 0 -5 0 58 10 84
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 114
+        offset -251px -344px
+        rotation -0.610865rad
+        damagebox 4 -5 0 60 10 64
+        event "offset" "CreateKalla" 0 0 0
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 115
+        offset -251px -344px
+        rotation -0.610865rad
+        damagebox -2 -5 0 58 10 63
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 116
+        offset -251px -344px
+        rotation -0.610865rad
+        damagebox -2 -5 0 58 10 63
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormaljumpattackeffect_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormaljumpattackeffect_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormaljumpattackeffect_kalla.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/animation/kallalandattack1.ani" schema 1 {
+    source "character/swordman/animation/kallalandattack1.ani"
+    source-sha256 "a65ea997443ceb2238fbfb80f9e58a2ad974c841e4e9a84ac376c5e4b5bc102c"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 7
+        offset -232px -333px
+        damagebox 0 -5 0 47 10 87
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 7
+        offset -232px -333px
+        damagebox 0 -5 0 47 10 87
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 8
+        offset -232px -333px
+        hitbox -9 -20 39 212 30 62
+        damagebox -1 -5 0 48 10 87
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 9
+        offset -232px -333px
+        hitbox -104 -10 22 316 30 57
+        damagebox -15 -5 0 45 10 92
+        event "offset" "CreateKalla" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 10
+        offset -232px -333px
+        hitbox -118 -10 22 316 30 57
+        damagebox -19 -5 0 47 10 94
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 11
+        offset -232px -333px
+        damagebox -19 -5 0 47 10 94
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 12
+        offset -232px -333px
+        damagebox -19 -5 0 47 10 94
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffecta_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffecta_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffecta_kalla.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/swordman/animation/kallalandattack2.ani" schema 1 {
+    source "character/swordman/animation/kallalandattack2.ani"
+    source-sha256 "10bc4260c25ec3f24d5a83cd82c9a9f5887f8a2a7f077be46b5de89d70ca5300"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 0
+        offset -232px -333px
+        damagebox -21 -5 0 38 10 103
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 1
+        offset -232px -333px
+        damagebox -21 -5 0 40 10 103
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 2
+        offset -232px -333px
+        damagebox -13 -5 0 40 10 103
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 3
+        offset -232px -333px
+        hitbox -13 -15 33 223 30 80
+        damagebox -5 -5 0 45 10 90
+        event "offset" "CreateKalla" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 4
+        offset -232px -333px
+        hitbox -2 -25 8 191 30 84
+        damagebox -1 -5 0 44 10 91
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 5
+        offset -232px -333px
+        damagebox -1 -5 0 46 10 91
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        damagebox -1 -5 0 46 10 91
+    }
+    frame 7 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 6
+        offset -232px -333px
+        damagebox -1 -5 0 46 10 91
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbback_00.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbback_01.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbback_kalla.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbfront_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbfront_kalla.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectbfront_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/swordman/animation/kallalandattack3.ani" schema 1 {
+    source "character/swordman/animation/kallalandattack3.ani"
+    source-sha256 "b86caca29f26e9fb7561050f0026b753bdb9b133a550ce358f466d08264e50a3"
+    frame 0 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 106
+        offset -232px -333px
+        damagebox -12 -5 0 37 10 95
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 107
+        offset -232px -333px
+        damagebox -17 -5 0 42 10 95
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 108
+        offset -232px -333px
+        hitbox 27 -15 10 188 30 139
+        damagebox 2 -5 0 49 10 80
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 109
+        offset -232px -333px
+        hitbox -64 -15 0 210 30 69
+        damagebox -17 -5 0 48 10 65
+        event "offset" "CreateKalla" 0 0 0
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 164
+        offset -232px -333px
+        damagebox -42 -5 0 58 10 70
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 165
+        offset -232px -333px
+        damagebox -44 -5 0 60 10 70
+    }
+    frame 6 {
+        time 150ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 165
+        offset -232px -333px
+        damagebox -44 -5 0 60 10 70
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectc_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectc_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/newghoststepnormalattackeffectc_kalla.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/swordman/animation/kallanewcastendbody_body.ani" schema 1 {
+    source "character/swordman/animation/kallanewcastendbody_body.ani"
+    source-sha256 "ae9914083945746e068cfc91e690940982e79bc5a0c1cf30438f9c74cf2a96fe"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+        event "play sound" "SM_KALRA_02"
+        event "play sound" "KALA_SUMMON"
+        event "shake" {
+            field "time" 120
+            field "power" 4
+            field "only me" 1
+        }
+        event "offset" "AppendKalla" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+    }
+    frame 3 {
+        time 216ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/kallanewcastendbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/kallanewcastendbody_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/animation/kallanewcaststartbody_body.ani" schema 1 {
+    source "character/swordman/animation/kallanewcaststartbody_body.ani"
+    source-sha256 "5c3cf80a3ee65b1dd9407ab63bb65b8093febcd401b74473f9214d1f975b9f78"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 85
+        offset -232px -333px
+        damagebox -25 -5 -5 40 10 120
+        damagebox 15 -5 -5 7 10 20
+        event "play sound" "SM_KALRA_01"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 86
+        offset -232px -333px
+        damagebox -26 -5 -5 40 10 120
+        damagebox 14 -5 -5 8 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 89
+        offset -232px -333px
+        damagebox -24 -5 -5 40 10 80
+        damagebox -4 -5 75 35 10 40
+        damagebox -24 -5 75 20 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 90
+        offset -232px -333px
+        damagebox -23 -5 -5 40 10 80
+        damagebox -3 -5 95 59 10 20
+        damagebox -23 -5 75 60 10 20
+        event "offset" "CreateKallaEffect" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 91
+        offset -232px -333px
+        damagebox -23 -5 -5 40 10 80
+        damagebox -3 -5 95 59 10 20
+        damagebox -23 -5 75 60 10 20
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 92
+        offset -232px -333px
+        damagebox -23 -5 -5 40 10 80
+        damagebox -3 -5 95 59 10 20
+        damagebox -23 -5 75 60 10 20
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 93
+        offset -232px -333px
+        damagebox -23 -5 -5 40 10 80
+        damagebox -3 -5 95 59 10 20
+        damagebox -23 -5 75 60 10 20
+    }
+    frame 7 {
+        time 900ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 93
+        offset -232px -333px
+        damagebox -23 -5 -5 40 10 80
+        damagebox -3 -5 95 59 10 20
+        damagebox -23 -5 75 60 10 20
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/kalla/new/kallanewcaststartbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

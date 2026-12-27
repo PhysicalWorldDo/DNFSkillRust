@@ -1,0 +1,423 @@
+namespace extension
+
+motion "character/thief/animation/inazmakick_hitend_body.ani" schema 1 {
+    source "character/thief/animation/inazmakick_hitend_body.ani"
+    source-sha256 "531e6ef121b0f2d6cd934a9db6dfbd414446eb69f8aa8a0e284724169fbccbb9"
+    frame 0 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -238px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "offset" "hitend start effect" -23 0 53
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -237px -327px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -236px -327px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 3 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 141
+        offset -235px -327px
+        event "image property: graphic effect" "MONOCHROME" 255 255 255
+    }
+    frame 4 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 153
+        offset -235px -310px
+    }
+    frame 5 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -259px -325px
+    }
+    frame 6 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 140
+        offset -257px -327px
+    }
+    frame 7 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -248px -303px
+    }
+    frame 8 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 146
+        offset -247px -302px
+    }
+    frame 9 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 147
+        offset -262px -316px
+        event "play sound" "LIGHTNING_ARROW_HITEND"
+    }
+    frame 10 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 52
+        offset -238px -327px
+        event "offset" "create shock wave" 2 0 0
+    }
+    frame 11 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 52
+        offset -238px -327px
+    }
+    frame 12 {
+        time 30ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 51
+        offset -238px -327px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/lightningarrow/inazmakick_hitend_smash.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 7
+        follow actor
+        clip "character/thief/effect/animation/lightningarrow/inazmakick_hitend_glow.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/inazmakickback.ani" schema 1 {
+    source "character/thief/animation/inazmakickback.ani"
+    source-sha256 "ef91da8129dfc24328a1aee655500a6a900f07ddba8d885df1745a85a7124caa"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 150
+        offset -254px -295px
+    }
+}
+
+motion "character/thief/animation/inazmakickgrab.ani" schema 1 {
+    source "character/thief/animation/inazmakickgrab.ani"
+    source-sha256 "9f502dc1a9886d171a3be45e4f714deb6b4661d53f402193737e33fac069376c"
+    frame 0 {
+        time 200ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 121
+        offset -253px -257px
+        event "play sound" "SMASHER_CATCH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 121
+        offset -253px -257px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/inazmakickgrabhit.ani"
+        kind create-draw-only-object
+        args 0 2 20
+    }
+}
+
+motion "character/thief/animation/inazmakickland.ani" schema 1 {
+    source "character/thief/animation/inazmakickland.ani"
+    source-sha256 "c29d03232e0e7ea9e30a4457ec7c84e8ccbf78ad66df75b757d70f452700b99f"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 152
+        offset -257px -297px
+        rotation -0.4363322rad
+        event "offset" "Enable To Execute HitEndSkill" 0 0 0
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 159
+        offset -287px -329px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/inazmakickland.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/thief/effect/animation/inazmakicktoe.ani"
+        kind add
+        layer-id 10002
+    }
+}
+
+motion "character/thief/animation/inazmakickmove.ani" schema 1 {
+    source "character/thief/animation/inazmakickmove.ani"
+    source-sha256 "f1673876c0609d5800ad6c9da5adac094a03e695ead73d3d185de97c54212df5"
+    frame 0 {
+        time 0ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        rotation -0.471239rad
+        event "play sound" "R_LIGHTNING_DASH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        rotation -0.471239rad
+        event "play sound" "R_TF_LIGHTNING_DASH"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 64
+        offset -238px -327px
+        rotation -0.471239rad
+        event "set flag" 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/inazmakickmove.ani"
+        kind add
+        layer-id 10000
+    }
+}
+
+motion "character/thief/animation/inazmakickslash1.ani" schema 1 {
+    source "character/thief/animation/inazmakickslash1.ani"
+    source-sha256 "89eb752eed9a6485aa1370deaeaa489a38288e0cf73e4ef1b4a621dcbe06ca5c"
+    frame 0 {
+        time 20ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 0
+        offset -35px -111px
+        rotation -0.471239rad
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "play sound" "R_LIGHTNING_DASH"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 1
+        offset -35px -111px
+        rotation -0.471239rad
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+        rotation -0.471239rad
+        event "set flag" 2
+        event "shadow" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 84
+        offset -238px -327px
+        rotation -0.471239rad
+        event "play sound" "R_TF_LIGHTNING_DASH"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 1
+        offset -35px -111px
+        rotation -0.471239rad
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "interpolation" 1
+        event "shadow" 0
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 0
+        offset -35px -111px
+        rotation -0.471239rad
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/thief/animation/inazmakickslash2.ani" schema 1 {
+    source "character/thief/animation/inazmakickslash2.ani"
+    source-sha256 "100e0835adf1e9bddfa533e977a2b0d6eb8901eeec86329ba0cb3253973602cb"
+    frame 0 {
+        time 20ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 2
+        offset -60px -130px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "play sound" "R_LIGHTNING_DASH"
+    }
+    frame 1 {
+        time 20ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 3
+        offset -60px -130px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -238px -327px
+        event "set flag" 2
+        event "shadow" 1
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 47
+        offset -238px -327px
+        event "play sound" "R_TF_LIGHTNING_DASH"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 3
+        offset -60px -130px
+        alpha 0.5019607843137255
+        event "rgba" 255 255 255 128
+        event "interpolation" 1
+        event "shadow" 0
+    }
+    frame 5 {
+        time 0ms
+        image "Character/Thief/Effect/InazmaKickBody.img" 2
+        offset -60px -130px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/thief/animation/inazmakicktry.ani" schema 1 {
+    source "character/thief/animation/inazmakicktry.ani"
+    source-sha256 "5461ae5edfbd21d675da56ebe07d1b69d8fb2c2ca97ca06585722c837dc2fa0d"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 162
+        offset -238px -327px
+        hitbox -10 -20 10 120 40 100
+        damagebox 0 -5 0 56 10 95
+        event "damage type" "SUPERARMOR"
+        event "play sound" "TF_LIGHTNING"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 163
+        offset -238px -327px
+        hitbox -10 -20 10 120 40 100
+        damagebox 0 -5 -2 47 10 100
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/thief/animation/lightningarrowgrab_body.ani" schema 1 {
+    source "character/thief/animation/lightningarrowgrab_body.ani"
+    source-sha256 "a1a463ab1f42bdfbbe9a489a0050ac9bb2670df6078bf8cce31d3141199b2965"
+    frame 0 {
+        time 35ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        hitbox -180 -50 -50 360 100 190
+        damagebox -1 -5 -5 49 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TF_VO_LIGHTNING_ARROW_VP2"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -200px -280px
+        scale -1 1
+        hitbox -180 -50 -50 360 100 190
+        damagebox -63 -5 -3 38 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_ARROW_GRAB"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 111
+        offset -238px -310px
+        hitbox -180 -50 -50 360 100 190
+        damagebox 21 -5 -4 42 10 93
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 67
+        offset -238px -327px
+        hitbox -180 -50 -50 360 100 190
+        damagebox -24 -5 -8 37 10 97
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 77
+        offset -238px -327px
+        hitbox -180 -50 -50 360 100 190
+        damagebox -20 -5 -5 42 10 102
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/thief/animation/lightningarrowgrab_body_jump.ani" schema 1 {
+    source "character/thief/animation/lightningarrowgrab_body_jump.ani"
+    source-sha256 "aae4ab129cd64ea2e445e84238764a70e7ad1c55b864c8b9f16fca4285a3e5de"
+    frame 0 {
+        time 35ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 68
+        offset -238px -327px
+        hitbox -180 -50 -50 360 100 190
+        damagebox -1 -5 -5 49 10 92
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_TF_VO_LIGHTNING_ARROW_VP2"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -200px -280px
+        scale -1 1
+        hitbox -180 -50 -50 360 100 190
+        damagebox -63 -5 -3 38 10 106
+        event "damage type" "SUPERARMOR"
+        event "play sound" "LIGHTNING_ARROW_GRAB"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -200px -280px
+        hitbox -180 -50 -50 360 100 190
+        damagebox 24 -5 -3 38 10 106
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -217px -276px
+        rotation 0.122173rad
+        hitbox -180 -50 -50 360 100 190
+        damagebox 2 -5 5 38 10 98
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 45ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 59
+        offset -217px -276px
+        rotation 0.122173rad
+        hitbox -180 -50 -50 360 100 190
+        damagebox 2 -5 5 38 10 98
+        event "damage type" "SUPERARMOR"
+    }
+}

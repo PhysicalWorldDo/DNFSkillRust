@@ -1,0 +1,517 @@
+namespace extension
+
+motion "character/gunner/atanimation/pointshootaattack_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootaattack_body.ani"
+    source-sha256 "980aa9b95bccb3a352299f02d76a27810d25fa28406dc84120d6bff6d1fc9ec9"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 166
+        offset -240px -325px
+        damagebox -20 -5 1 28 10 37
+        damagebox -14 -5 38 29 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC"
+        event "shake" {
+            field "time" 25
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot" -2 0 -2
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 165
+        offset -238px -327px
+        damagebox -18 -5 1 32 10 39
+        damagebox -12 -5 40 31 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 165
+        offset -238px -327px
+        damagebox -18 -5 1 32 10 39
+        damagebox -12 -5 40 31 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 165
+        offset -238px -327px
+        damagebox -18 -5 1 32 10 39
+        damagebox -12 -5 40 31 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atpointshoot/pointshootaattackback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootaend_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootaend_body.ani"
+    source-sha256 "e26b63f766d4369b9a025d5ef84f7d2998edc537176b46550b26eed0bf2dea8b"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 164
+        offset -238px -327px
+        damagebox -18 -5 1 40 10 39
+        damagebox -12 -5 40 31 10 20
+        event "damage type" "SUPERARMOR"
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 165
+        offset -238px -327px
+        damagebox -18 -5 1 38 10 39
+        damagebox -12 -5 40 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 165
+        offset -238px -327px
+        damagebox -18 -5 1 38 10 39
+        damagebox -12 -5 40 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 168
+        offset -238px -327px
+        damagebox -15 -5 0 28 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootastart1_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootastart1_body.ani"
+    source-sha256 "bfa040b5151d8cb2b43056094d9c4f3bfc4b5783e816125732ffd837b806c465"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 161
+        offset -238px -327px
+        damagebox -14 -5 1 32 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "create start back effect" 0 0 0
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC_HANDLING"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 162
+        offset -238px -327px
+        damagebox -15 -5 33 22 10 52
+        damagebox -5 -5 1 18 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 171
+        offset -238px -327px
+        damagebox -22 -5 0 40 10 39
+        damagebox -14 -5 39 44 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootastart2_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootastart2_body.ani"
+    source-sha256 "6b67e7792e4f2482b9880505be711775024261f9696ef12464ecae61c83f94b7"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 171
+        offset -238px -327px
+        damagebox -22 -5 0 40 10 39
+        damagebox -12 -5 39 42 10 20
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootbattack_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootbattack_body.ani"
+    source-sha256 "a3a4d3ef82d91a8d3097054fadc06da5e2bc8a3ab75712b4b7c13e7af7463b88"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 150
+        offset -241px -327px
+        damagebox -11 -5 1 40 10 88
+        damagebox -11 -5 89 18 10 20
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC"
+        event "shake" {
+            field "time" 25
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot" -3 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 151
+        offset -238px -327px
+        damagebox -11 -5 1 40 10 88
+        damagebox -11 -5 89 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 148
+        offset -238px -327px
+        damagebox -11 -5 1 40 10 88
+        damagebox -11 -5 89 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 149
+        offset -238px -327px
+        damagebox -11 -5 1 40 10 88
+        damagebox -11 -5 89 18 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atpointshoot/pointshootbattackfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootbend_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootbend_body.ani"
+    source-sha256 "7503209ae6e3694f49ae7eec4dcc904d06cb93f29cbea9a01959886c5e7e8817"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 148
+        offset -238px -327px
+        damagebox -8 -5 69 22 10 40
+        damagebox -8 -5 1 40 10 68
+        event "damage type" "SUPERARMOR"
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 149
+        offset -238px -327px
+        damagebox -8 -5 69 22 10 40
+        damagebox -8 -5 1 40 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 149
+        offset -238px -327px
+        damagebox -8 -5 69 22 10 40
+        damagebox -8 -5 1 40 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 152
+        offset -238px -327px
+        damagebox -9 -5 0 32 10 106
+        event "damage type" "SUPERARMOR"
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootbstart1_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootbstart1_body.ani"
+    source-sha256 "ad576cf9b578dc7e94fbadfbc5b69f7fcace44389d43746543866afefc417b0b"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 145
+        offset -238px -327px
+        damagebox -14 -5 0 36 10 100
+        damagebox -7 -5 100 18 10 15
+        event "damage type" "SUPERARMOR"
+        event "offset" "create start back effect" 0 0 0
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC_HANDLING"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 146
+        offset -238px -327px
+        damagebox -10 -5 0 32 10 99
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 169
+        offset -238px -327px
+        damagebox -9 -5 0 36 10 94
+        damagebox -5 -5 94 20 10 12
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootbstart2_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootbstart2_body.ani"
+    source-sha256 "9d8c96ff8089272176b74f72346b9fa93ea55769cb6cbcd0bdd70dd9963318f1"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 169
+        offset -238px -327px
+        damagebox -9 -5 0 40 10 92
+        damagebox -5 -5 91 20 10 19
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootcattack_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootcattack_body.ani"
+    source-sha256 "10223c82722e469116a53d2c2f7ac13860aa84251721368b0d298c8e1fdec474"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 158
+        offset -240px -329px
+        damagebox -18 -5 0 35 10 68
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC"
+        event "shake" {
+            field "time" 25
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "shoot" -2 0 2
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 159
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 156
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 157
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/atpointshoot/pointshootcattackfront_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootcend_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootcend_body.ani"
+    source-sha256 "b87df929e80f31352541e1144acad8f71907396d6071a3d224a33b6fcfc443dd"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 156
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+        event "offset" "start param pre input" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 157
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 157
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 160
+        offset -238px -327px
+        damagebox -18 -5 0 35 10 83
+        event "damage type" "SUPERARMOR"
+        event "offset" "end param pre input" 0 0 0
+        event "offset" "start param cancel" 0 0 0
+    }
+}
+
+motion "character/gunner/atanimation/pointshootcstart1_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootcstart1_body.ani"
+    source-sha256 "7ecf72bf2d71aab0a09998d41a3ba872cd4c0ac5cedb20a6cdb92b0e3e92f035"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 153
+        offset -238px -327px
+        damagebox -12 -5 0 34 10 100
+        damagebox -5 -5 100 20 10 11
+        event "damage type" "SUPERARMOR"
+        event "offset" "create start back effect" 0 0 0
+        event "play sound" "R_PARAMEDIC_F_POINTSHOOT_SCQC_HANDLING"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 154
+        offset -238px -327px
+        damagebox -13 -5 -1 26 10 78
+        damagebox -10 -5 77 20 10 14
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 170
+        offset -238px -327px
+        damagebox -17 -5 0 35 10 65
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootcstart2_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootcstart2_body.ani"
+    source-sha256 "350c82ffdaafd18be5c673e90ebb0f351be34b82b8f2994f477ccfd2ae81f4a0"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 170
+        offset -238px -327px
+        damagebox -15 -5 0 34 10 64
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/gunner/atanimation/pointshootreload_body.ani" schema 1 {
+    source "character/gunner/atanimation/pointshootreload_body.ani"
+    source-sha256 "3d3df4ec5a32444927ceb6b0f37087de0fff3b7163079188b326ea979c727efa"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 248
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+        event "play sound" "PARAMEDIC_F_POINTSHOOT_SCQC_END"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 249
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 250
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 251
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 252
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 252
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 253
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 254
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 254
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 254
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 255
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 255
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Gunner/ATEquipment/ParaMedic/Avatar/Body/PM_Body0000.img" 256
+        offset -238px -327px
+        damagebox -13 -5 0 31 10 94
+        damagebox -2 -5 94 17 10 20
+    }
+}

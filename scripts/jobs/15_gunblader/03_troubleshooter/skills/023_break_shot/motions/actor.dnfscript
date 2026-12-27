@@ -1,0 +1,122 @@
+namespace extension
+
+motion "character/gunblader/animation/breakshota_body.ani" schema 1 {
+    source "character/gunblader/animation/breakshota_body.ani"
+    source-sha256 "dfe96a90a11147b2caf392244197647abd37ba9f88048a05f212710e4584dc24"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 98
+        offset -221px -310px
+        damagebox -42 -5 -7 50 10 120
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 99
+        offset -221px -310px
+        damagebox -28 -5 -7 87 10 117
+        event "play sound" "R_GB_BREAKSHOT_01"
+        event "play sound" "BREAKSHOT_1SWORD"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 100
+        offset -221px -310px
+        damagebox -11 -5 -7 83 10 118
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 177
+        offset -182px -305px
+        damagebox -6 -5 -7 103 10 75
+        event "shake" {
+            field "time" 100
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "move start" 58 0 -45
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 178
+        offset -171px -303px
+        hitbox -40 -20 -13 224 40 131
+        damagebox 5 -5 -12 73 10 110
+        event "offset" "dust a" 17 0 7
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 179
+        offset -171px -303px
+        hitbox -40 -20 -13 224 40 131
+        damagebox 5 -5 -13 73 10 108
+    }
+    frame 6 {
+        time 180ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 180
+        offset -171px -303px
+        damagebox 4 -5 -13 75 10 107
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/breakshot/breakshota_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/gunblader/animation/breakshotb_body.ani" schema 1 {
+    source "character/gunblader/animation/breakshotb_body.ani"
+    source-sha256 "93c15d33ba0412aa8f841adfcb964c71cac93a05b2fc985963ea1a99ce14e7fc"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 136
+        offset -221px -310px
+        damagebox -17 -5 -7 59 10 87
+        event "play sound" "BREAKSHOT_2GUN_FIRE"
+        event "play sound" "GB_BREAKSHOT_02"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -221px -310px
+        damagebox 7 -5 -7 63 10 97
+    }
+    frame 2 {
+        time 180ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -221px -310px
+        damagebox 0 -5 -7 71 10 97
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -221px -310px
+        damagebox 6 -5 -7 63 10 97
+        event "offset" "shot gun" 129 0 78
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 167
+        offset -221px -310px
+        damagebox 6 -5 -7 63 10 97
+        event "offset" "CancelByRollingMove" 0 0 0
+        event "offset" "EnableBurnToSlash" 0 0 0
+        event "offset" "EnableCancelTheNineBarrel" 0 0 0
+    }
+    frame 5 {
+        time 300ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 168
+        offset -221px -310px
+        damagebox 7 -5 -7 62 10 97
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/breakshot/breakshotb_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

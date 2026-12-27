@@ -1,0 +1,131 @@
+namespace extension
+
+motion "character/mage/atanimation/fang_body.ani" schema 1 {
+    source "character/mage/atanimation/fang_body.ani"
+    source-sha256 "624f90466b05170d66385bf23e8f62f18b38076e305140b411ff58c3de3dd15c"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -248px -378px
+        damagebox -16 -5 -4 41 10 102
+        event "play sound" "R_MW_FANG"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 60
+        offset -248px -378px
+        damagebox -11 -5 -4 41 10 94
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 61
+        offset -248px -378px
+        damagebox -2 -5 -4 41 10 85
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 62
+        offset -248px -378px
+        damagebox 0 -5 -3 41 10 94
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -248px -378px
+        damagebox -3 -5 -2 41 10 96
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -248px -378px
+        damagebox -3 -5 -2 41 10 96
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -248px -378px
+        damagebox -3 -5 -2 41 10 96
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -248px -378px
+        damagebox -3 -5 -2 41 10 96
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfang/02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfang/01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/mage/atanimation/lv95atfang_body.ani" schema 1 {
+    source "character/mage/atanimation/lv95atfang_body.ani"
+    source-sha256 "1982420f0cca7d1c793011eaf006b042ca8479994fbbf3384a1edff63dcc6492"
+    frame 0 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 63
+        offset -248px -378px
+        damagebox 0 -5 -8 33 10 109
+        event "offset" "create Target Effect" 0 0 0
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 64
+        offset -248px -378px
+        damagebox 0 -5 -6 36 10 103
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 65
+        offset -248px -378px
+        damagebox 2 -5 -6 42 10 88
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 66
+        offset -248px -378px
+        damagebox -3 -5 -8 45 10 81
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 60
+        offset -248px -378px
+        damagebox -8 -5 -6 42 10 97
+    }
+    frame 5 {
+        time 140ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 159
+        offset -248px -378px
+        damagebox -11 -5 -5 31 10 102
+        event "play sound" "R_MW_FANG"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfang/lv95atbloodbyss/lv95atfang_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atfang/lv95atbloodbyss/lv95atfang_05.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

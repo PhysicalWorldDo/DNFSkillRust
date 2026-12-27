@@ -1,0 +1,95 @@
+namespace extension
+
+motion "character/swordman/dsanimation/hopsmash.ani" schema 1 {
+    source "character/swordman/dsanimation/hopsmash.ani"
+    source-sha256 "a5c60a1c5442813a72b98c7e4f27de48c447bcbf5854b88988812697c1625ad2"
+    frame 0 {
+        time 120ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 62
+        offset -236px -333px
+        damagebox -13 -5 0 38 10 113
+    }
+    frame 1 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 63
+        offset -236px -333px
+        damagebox -22 -5 44 51 10 60
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 122
+        offset -217px -333px
+        damagebox -11 -5 0 44 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HOP_SMASH"
+    }
+    frame 3 {
+        time 90ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        hitbox -10 -20 -2 86 40 49
+        hitbox 37 -20 -12 131 43 127
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "offset" "Cancel DarkKnight Combo" -62 0 89
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 124
+        offset -226px -333px
+        hitbox -10 -20 -2 86 40 49
+        hitbox 37 -20 -12 131 43 127
+        damagebox -16 -5 0 71 10 49
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 125
+        offset -226px -333px
+        hitbox -10 -20 -2 86 40 49
+        hitbox 37 -20 -13 136 43 80
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+        event "set flag" 65534
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 126
+        offset -226px -333px
+        hitbox -10 -20 -2 86 40 49
+        damagebox -16 -5 0 71 10 49
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 180ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 127
+        offset -226px -333px
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hopsmash_ds/sword.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/hopsmash_ds/smash.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/swordman/dsanimation/hopsmashready.ani" schema 1 {
+    source "character/swordman/dsanimation/hopsmashready.ani"
+    source-sha256 "1007d26732de8c6cd39e09f2d95ebd6def9438410edc802f092ac320979c90c3"
+    frame 0 {
+        time 400ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 61
+        offset -234px -333px
+        damagebox -15 -5 0 48 10 90
+    }
+}

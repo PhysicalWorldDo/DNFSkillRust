@@ -1,0 +1,151 @@
+namespace extension
+
+motion "character/knight/animation/shieldbreakcast_body.ani" schema 1 {
+    source "character/knight/animation/shieldbreakcast_body.ani"
+    source-sha256 "a8e0803db172dbc112041d2ed5a732f18a8cf68f54e062d02b3578c1aa9c5c6d"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 129
+        offset -249px -382px
+        damagebox -32 -5 -5 50 10 74
+        event "offset" "CreateEstrangementVP" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 130
+        offset -249px -382px
+        damagebox -42 -5 -5 60 10 74
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -249px -382px
+        damagebox -46 -5 -5 60 10 71
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -249px -382px
+        damagebox -46 -5 -5 60 10 71
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -249px -382px
+        damagebox -46 -5 -5 60 10 71
+        event "offset" "start paladin charging effect" 1 0 42
+    }
+}
+
+motion "character/knight/animation/shieldbreakend_body.ani" schema 1 {
+    source "character/knight/animation/shieldbreakend_body.ani"
+    source-sha256 "489eeaf8c8b27c6fa6bc97490f7fddf054c6eec15d7d6525afad6bc2013c0db6"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        hitbox -6 -23 0 72 46 100
+        damagebox -16 -5 -5 60 10 65
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -249px -382px
+        hitbox -7 -23 3 70 46 98
+        damagebox -8 -5 -5 40 10 72
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakend_shield.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakend_line.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakend_effect.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/endfront_dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/shieldbreakmove_body.ani" schema 1 {
+    source "character/knight/animation/shieldbreakmove_body.ani"
+    source-sha256 "9d2196451adc36273d65bbc5759e0a87b4e05d1b5a12b162c420e969c552c06f"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 131
+        offset -249px -382px
+        hitbox -51 -23 0 80 46 100
+        damagebox -46 -5 -5 60 10 71
+        event "play sound" "R_KN_SHIELD_BREAK"
+        event "play sound" "SHIELD_BREAK_DASH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 134
+        offset -249px -381px
+        hitbox -14 -23 0 80 46 100
+        damagebox -16 -5 -5 60 10 65
+        event "offset" "EnableCancelForgivenessSkills" 0 0 0
+        event "offset" "PaladinAfterDelayCancle" 0 0 0
+    }
+    frame 2 {
+        time 160ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 134
+        offset -249px -381px
+        hitbox -14 -23 0 80 46 100
+        damagebox -16 -5 -5 60 10 65
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakmove_shield.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakmove_line.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakmove_glow.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/shieldbreak/shieldbreakmove_move_loopeffect.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}

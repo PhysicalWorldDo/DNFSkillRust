@@ -1,0 +1,196 @@
+namespace extension
+
+motion "character/archer/effect/animation/massivepiercer/finisher_00.ani" schema 1 {
+    source "character/archer/effect/animation/massivepiercer/finisher_00.ani"
+    source-sha256 "042817a09b1e2f7c195c44ab8fc86a760d7c39cefad449c5061e8c4fae55a0e8"
+    frame 0 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave020_ETC.img" 2
+        offset -327px -369px
+        scale 0.36 0.36
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 50 100
+    }
+    frame 1 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave020_ETC.img" 4
+        offset -327px -369px
+        scale 0.36 0.36
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 50 100
+    }
+    frame 2 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave020_ETC.img" 6
+        offset -327px -369px
+        scale 0.36 0.36
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 50 100
+    }
+    frame 3 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave020_ETC.img" 8
+        offset -327px -369px
+        scale 0.36 0.36
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 50 100
+    }
+    frame 4 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave020_ETC.img" 10
+        offset -327px -369px
+        scale 0.36 0.36
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 50 100
+    }
+    frame 5 {
+        time 0ms
+    }
+}
+
+motion "character/archer/effect/animation/massivepiercer/finisher_01.ani" schema 1 {
+    source "character/archer/effect/animation/massivepiercer/finisher_01.ani"
+    source-sha256 "293b95ac6815bd44df0b4d22cf17b87f9356ab9a41ac13309f724ef5047d5a04"
+    frame 0 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave006_ETC.img" 1
+        offset -68px -249px
+        scale 0.37 0.37
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 100 70
+    }
+    frame 1 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave006_ETC.img" 2
+        offset -68px -249px
+        scale 0.37 0.37
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 100 70
+    }
+    frame 2 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave006_ETC.img" 3
+        offset -68px -249px
+        scale 0.37 0.37
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 100 70
+    }
+    frame 3 {
+        time 32ms
+        image "Common/CommonEffect2/Wave/Wave006_ETC.img" 4
+        offset -68px -249px
+        scale 0.37 0.37
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 30 100 70
+    }
+    frame 4 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectile_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectile_00.ani"
+    source-sha256 "5bdd2a97054508311b124bc307b68545b3a3a14bff490fd9f5e6ced610e160e2"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/MassivePiercer/ProjectileEffectA.img" 0
+        offset -305px -42px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectile_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectile_01.ani"
+    source-sha256 "d550a05a2db637637d7ee010c3a00fde47b43fdfcb62446fbd1bc1a2fde9c453"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Arrow/HunterArrow_Penetrate.img" 0
+        offset -202px -150px
+        hitbox -210 -40 -40 260 80 150
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/massivepiercer/projectile_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/massivepiercer/projectile_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectile_02.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectile_02.ani"
+    source-sha256 "abd0637b05950424db72d7f3ead851c41647196b2f734a65cf9bcec442942c84"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Base_Circle.img" 0
+        offset -256px -250px
+        scale 0.3 0.05
+        alpha 1
+        event "rgba" 167 96 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectileb_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectileb_00.ani"
+    source-sha256 "05535226b2e0fc7f1e17812d3716bf96889b5621917599608f8fa190c422546e"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/MassivePiercer/ProjectileEffectA.img" 0
+        offset -306px -42px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 10 100 100
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectileb_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectileb_01.ani"
+    source-sha256 "3a4b11e4436baf6330d9b1136c2fe57c9816581e670d2155cc7d8f3003f28707"
+    frame 0 {
+        time 60ms
+        image "Character/Archer/Effect/Arrow/HunterArrow_Penetrate.img" 0
+        offset -203px -150px
+        hitbox -210 -40 -40 260 80 150
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/massivepiercer/projectileb_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/massivepiercer/projectileb_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/massivepiercer/projectileb_02.ani" schema 1 {
+    source "passiveobject/character/archer/animation/massivepiercer/projectileb_02.ani"
+    source-sha256 "a26f4641a6639288537958cec491da7515c9936f2f2a88659876125b4aa62e16"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Base_Circle.img" 0
+        offset -259px -250px
+        scale 0.3 0.05
+        alpha 1
+        event "rgba" 167 96 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

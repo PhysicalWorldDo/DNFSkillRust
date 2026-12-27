@@ -1,0 +1,504 @@
+namespace extension
+
+motion "character/mage/animation/jumpingbearpress_vpcasting_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpcasting_body.ani"
+    source-sha256 "ed60b16bfbe5d9974e006af261054c6cc81ab31ae605e28b9e26f47e8c3ea3b5"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 48
+        offset -248px -378px
+        event "play sound" "R_WZ_VO_JUMPING_BEAR_PRESS_VP2"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 49
+        offset -248px -378px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 50
+        offset -248px -378px
+        event "play sound" "JUMPINGBEARPRESS_TOGETHER"
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 46
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpcasting_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpcasting_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpcasting_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpcasting_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpfall_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpfall_body.ani"
+    source-sha256 "257651b19ab1edff34650ca92f19869eba95f3755c3da3d8bfed5b9003e72301"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 163
+        offset -304px -274px
+        scale 1 -1
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 163
+        offset -304px -274px
+        scale 1 -1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpfall_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpfallmad_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpfallmad_body.ani"
+    source-sha256 "38f1315df1dc78c98acc30c89e5663e0965324ad8d2b5a6128c5cb8f369f56c4"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -221px
+        scale 1 -1
+        event "interpolation" 1
+        event "damage type" "NORMAL"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -221px
+        scale 1 -1
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpfallmad_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpjump_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpjump_body.ani"
+    source-sha256 "69ee51f592312905bd34df8eba527306b082502a25acb0ff9325ffbe221c2ce6"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 123
+        offset -223px -360px
+        rotation 1.047197rad
+        event "play sound" "JUMPINGBEARPRESS_TELEPORT"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 123
+        offset -222px -360px
+        rotation 1.047197rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpjump_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpjumpmad_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpjumpmad_body.ani"
+    source-sha256 "6d4e18e34aad80828dd030966f4119a15d23d0e3a60996de9fa7ae6f71b40838"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -307px
+        event "damage type" "NORMAL"
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -308px
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpjumpmad_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpjumpwait_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpjumpwait_body.ani"
+    source-sha256 "7e4070ebab6e6873afc09a15c4bf2614df6b68408e2ed8e9fb961cd79a9c5767"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -307px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "damage type" "NORMAL"
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpmadhitbody_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpmadhitbody_body.ani"
+    source-sha256 "458f286c273da4af7aeb46b121fb19a5d4390248584c1bcc42d992d70cb3b898"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 92
+        offset -248px -378px
+    }
+    frame 1 {
+        time 220ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 54
+        offset -248px -378px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 15
+        offset -248px -378px
+    }
+}
+
+motion "character/mage/animation/jumpingbearpress_vpmadhitmad_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpress_vpmadhitmad_body.ani"
+    source-sha256 "fb3e2fdfa403afbb8bdba353baf08c84da3cbe9c8b95e29f00bd66bae42a4d0a"
+    frame 0 {
+        time 240ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 46
+        offset -201px -285px
+        event "damage type" "NORMAL"
+        event "play sound" "JUMPINGBEARPRESS_LANDING"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 47
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 48
+        offset -201px -285px
+        event "damage type" "NORMAL"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpmadhitmad_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpmadhitmad_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpmadhitmad_04.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/vp/vpmadhitmad_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/mage/animation/jumpingbearpresscast_body.ani" schema 1 {
+    source "character/mage/animation/jumpingbearpresscast_body.ani"
+    source-sha256 "3090db92f1eb2efa5a1779058e63fb5b8b2dd3094193c105f71fade01b3fb11f"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 144
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_WZ_JUMPINGBEARPRESS"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "checkstart" 72 0 86
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 145
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+        event "offset" "checkend" 80 0 65
+    }
+    frame 5 {
+        time 200ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 146
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MADMADSLASH_01"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 147
+        offset -248px -378px
+        damagebox -7 -5 10 22 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/jumpingbearpresscast_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/jumpingbearpresscast_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/jumpingbearpresscast_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/animation/madfall_body.ani" schema 1 {
+    source "character/mage/animation/madfall_body.ani"
+    source-sha256 "c196e917ce6a08efae2dbe9933428bce602b4b9dca0eea17d6e8556fe069d1b9"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -240px
+        scale 1 -1
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -240px
+        scale 1 -1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/mad/madfall_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/mage/animation/madjump_body.ani" schema 1 {
+    source "character/mage/animation/madjump_body.ani"
+    source-sha256 "0c51d6f189e46034c3b3721a07420472fb5fef232c125154fe3e177ffae19fdd"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+        event "play sound" "JUMPINGBEARPRESS"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 12 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -318px
+    }
+    frame 13 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    frame 14 {
+        time 80ms
+        image "Character/Mage/Effect/EnchantressDot/Mad.img" 45
+        offset -201px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/mad/madjump_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/mad/madjump_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/jumpingbearpress/mad/madjump_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

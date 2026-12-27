@@ -1,0 +1,100 @@
+namespace extension
+
+motion "character/priest/atanimation/holyflash_body.ani" schema 1 {
+    source "character/priest/atanimation/holyflash_body.ani"
+    source-sha256 "baeabb9ceee838501110a5e198b2e60257fa8abba7d2411d88ff2d8df8f9cd75"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -21 -5 -4 38 10 107
+        event "play sound" "HOLYFLASH_CAST"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 109
+        offset -250px -290px
+        damagebox -27 -5 -4 38 10 111
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -31 -5 -2 38 10 111
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -31 -5 -4 38 10 113
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 110
+        offset -250px -290px
+        damagebox -31 -5 -4 38 10 113
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 111
+        offset -250px -290px
+        damagebox -19 -5 -4 44 10 109
+        event "offset" "shoot flash" 47 1 94
+        event "play sound" "PW_HOLYFLASH"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -19 -5 -4 40 10 109
+        event "offset" "Cancel GrandCrossCrash" 0 0 0
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -19 -5 -4 42 10 111
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -21 -5 -4 44 10 109
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 112
+        offset -250px -290px
+        damagebox -19 -5 -4 42 10 109
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 108
+        offset -250px -290px
+        damagebox -21 -5 -4 40 10 107
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholyflash/holyflash_cast01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholyflash/holyflash_cast02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atholyflash/holyflash_shot.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}

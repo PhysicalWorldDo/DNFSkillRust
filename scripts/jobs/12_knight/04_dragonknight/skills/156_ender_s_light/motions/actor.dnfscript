@@ -1,0 +1,156 @@
+namespace extension
+
+motion "character/knight/animation/lastlightcast_body.ani" schema 1 {
+    source "character/knight/animation/lastlightcast_body.ani"
+    source-sha256 "b89be89926c964e4376385409621674b22f9c3993635e6788c48f8c3d39caf06"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 170
+        offset -249px -382px
+        event "skill cutscene" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 178
+        offset -249px -382px
+        event "play sound" "LASTLIGHT_ASCEND"
+        event "play sound option" "R_KN_LASTLIGHT_01" "PLAY_MY_GLOBAL"
+        event "offset" "handUp" -10 0 122
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 179
+        offset -249px -382px
+        event "offset" "startDark" 36 0 99
+        event "offset" "startMovie" 81 0 61
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -249px -382px
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/lastlight/cast/layknightback_00.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/lastlight/cast/castping_00.ani"
+        kind create-draw-only-object
+        args -13 1 116
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/lastlight/cast/castfront_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/lastlight/cast/castdisapper_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 2
+        follow actor
+        clip "character/knight/effect/animation/lastlight/cast/castfloor_10.ani"
+        kind create-draw-only-bottom-object
+        args 0 0 0
+    }
+}
+
+motion "character/knight/animation/lastlightend_body.ani" schema 1 {
+    source "character/knight/animation/lastlightend_body.ani"
+    source-sha256 "46215a5309ee7d3ba99d524ca4cb189b1f20a1962ad32d0e31b2e4b162f6b606"
+    frame 0 {
+        time 83ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 110
+        offset -249px -382px
+    }
+    frame 1 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 111
+        offset -249px -382px
+    }
+    frame 2 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 112
+        offset -249px -382px
+    }
+    frame 3 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 4 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 5 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 6 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 7 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 8 {
+        time 55ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    frame 9 {
+        time 559ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 113
+        offset -249px -382px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "character/knight/effect/animation/lastlight/endbodydodge_01.ani"
+        kind create-draw-only-object-follow-parent
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/lastlightmovie_body.ani" schema 1 {
+    source "character/knight/animation/lastlightmovie_body.ani"
+    source-sha256 "f89ebbf1f3302b4fe1a1ff9117a6f37331822297aec084558b9069239adcbff8"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+        event "source-label" 5
+    }
+}

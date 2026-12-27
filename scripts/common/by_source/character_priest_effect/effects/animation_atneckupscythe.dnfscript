@@ -1,0 +1,116 @@
+namespace extension
+
+motion "character/priest/effect/animation/atneckupscythe/attack1_dust.ani" schema 1 {
+    source "character/priest/effect/animation/atneckupscythe/attack1_dust.ani"
+    source-sha256 "b02a97912cfca391b87f3816ca24f243503acb4f9fc5711eeff26021b6c0ecab"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 0
+        offset -340px -298px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 1
+        offset -340px -298px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 2
+        offset -340px -298px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 3
+        offset -340px -298px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 4
+        offset -340px -298px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 5
+        offset -340px -298px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Dust.img" 6
+        offset -340px -298px
+    }
+    frame 7 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atneckupscythe/attack2_floor_1.ani" schema 1 {
+    source "character/priest/effect/animation/atneckupscythe/attack2_floor_1.ani"
+    source-sha256 "6b196828613c490f51847f12d13b176f694c1bc754b393bb988fd5da01cf34e6"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 1
+        offset -240px -79px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 2
+        offset -241px -80px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 2
+        offset -241px -80px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 0ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atneckupscythe/attack2_floor_2.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}
+
+motion "character/priest/effect/animation/atneckupscythe/attack2_floor_2.ani" schema 1 {
+    source "character/priest/effect/animation/atneckupscythe/attack2_floor_2.ani"
+    source-sha256 "40c2f22dff1e631294ecd2f25f15a2053ee69a5c03812352cf6380f3751c6888"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 1
+        offset -240px -79px
+        scale 0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 2
+        offset -241px -80px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATNeckUpScythe/Floor.img" 2
+        offset -241px -80px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 0ms
+    }
+}

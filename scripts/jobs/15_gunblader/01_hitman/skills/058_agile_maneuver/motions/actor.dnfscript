@@ -1,0 +1,162 @@
+namespace extension
+
+motion "character/gunblader/animation/rapidmovea_body.ani" schema 1 {
+    source "character/gunblader/animation/rapidmovea_body.ani"
+    source-sha256 "f1c01eb54a62ef8db90453be4aa6416e64f80cdb2e18e618ad63d2bda1df8d07"
+    frame 0 {
+        time 105ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 28
+        offset -221px -303px
+        damagebox -2 -5 -5 50 10 89
+        event "play sound" "R_GB_RAPID_MOVE"
+        event "play sound" "RAPID_DASH"
+        event "play sound" "RAPIDMOVE_DASH"
+    }
+    frame 1 {
+        time 105ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 28
+        offset -221px -303px
+        damagebox -1 -5 -5 50 10 89
+    }
+    frame 2 {
+        time 105ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 28
+        offset -221px -303px
+        damagebox -1 -5 -5 50 10 89
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmovea_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmovea_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/dust.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/rapidmoveb_body.ani" schema 1 {
+    source "character/gunblader/animation/rapidmoveb_body.ani"
+    source-sha256 "133bdfe1bdd52108000af740e63af82948b13546e9a8b300f5c00bdd4132e472"
+    frame 0 {
+        time 50ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 101
+        offset -221px -310px
+        damagebox 20 -5 -6 50 10 112
+    }
+    frame 1 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -221px -310px
+        damagebox 20 -5 -7 50 10 103
+        event "play sound" "R_SPECTER5_SWORD"
+    }
+    frame 2 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 177
+        offset -196px -305px
+        hitbox -135 -40 -7 300 80 140
+        damagebox 4 -5 -7 50 10 75
+    }
+    frame 3 {
+        time 48ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 66
+        offset -221px -310px
+        hitbox -135 -40 -7 300 80 130
+        damagebox -21 -5 -9 50 10 101
+    }
+    frame 4 {
+        time 48ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 67
+        offset -221px -310px
+        hitbox -135 -40 -7 300 80 130
+        damagebox -21 -5 -9 50 10 101
+    }
+    frame 5 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -221px -310px
+        hitbox -30 -40 -20 280 80 150
+        damagebox 19 -5 -7 50 10 84
+        event "play sound" "R_SPECTER5_SMG"
+        event "offset" "startFire" 87 0 -79
+        event "offset" "usable tactical offensive" 0 0 0
+        event "offset" "CancelableFrame" 0 0 0
+    }
+    frame 6 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -221px -310px
+        hitbox -30 -40 -20 280 80 150
+        damagebox 17 -5 -7 50 10 89
+    }
+    frame 7 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        hitbox -30 -40 -20 280 80 150
+        damagebox 19 -5 -7 50 10 91
+    }
+    frame 8 {
+        time 56ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -221px -310px
+        hitbox -30 -40 -20 280 80 150
+        damagebox 19 -5 -7 50 10 91
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmoveb_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmoveb_04.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmoveb_03.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmoveb_02.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/gunblader/effect/animation/rapidmove/rapidmoveb_01.ani"
+        kind create-draw-only-object
+        args 0 4 0
+    }
+}

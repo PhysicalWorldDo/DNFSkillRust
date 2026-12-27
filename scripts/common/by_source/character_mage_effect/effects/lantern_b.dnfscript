@@ -1,0 +1,134 @@
+namespace extension
+
+motion "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bbodyglow.ani" schema 1 {
+    source "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bbodyglow.ani"
+    source-sha256 "38c1e346594ecc9404d0ea9f440ab15eed8bdadb2efa96d239a07a4c6e28e225"
+    frame 0 {
+        time 320ms
+        image "Character/Mage/Effect/Homonculous/Lantern/BodyGlow.img" 0
+        offset -40px -95px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/BodyGlow.img" 0
+        offset -40px -95px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+    }
+}
+
+motion "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosion.ani" schema 1 {
+    source "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosion.ani"
+    source-sha256 "f250c80b17700343011f84598de6a7e848bcd114ae5e456907f7947c8de9b01a"
+    frame 0 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 0
+        offset -142px -179px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 1
+        offset -142px -179px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 2
+        offset -142px -179px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 3
+        offset -142px -179px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 4
+        offset -142px -179px
+        alpha 0.7490196078431373
+        event "rgba" 255 255 255 191
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 5
+        offset -142px -179px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Mage/Effect/Homonculous/Lantern/Explosion.img" 6
+        offset -142px -179px
+        alpha 0.24705882352941178
+        event "rgba" 255 255 255 63
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosionnormal.ani" schema 1 {
+    source "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosionnormal.ani"
+    source-sha256 "861da0501b66739a30f3179cd5491e0afca5ec352c095d3c03c0e9e8768e2e78"
+    frame 0 {
+        time 560ms
+        image "Character/Mage/Effect/Homonculous/Lantern/ExplosionNormal.img" 0
+        offset -82px -112px
+        scale 1.2 1.2
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 560ms
+        image "Character/Mage/Effect/Homonculous/Lantern/ExplosionNormal.img" 0
+        offset -82px -112px
+        scale 1.1 1.1
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+}
+
+motion "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bstay.ani" schema 1 {
+    source "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bstay.ani"
+    source-sha256 "cf11a966b8988d61d060be999182432e0ec3382df3d8897a00e464c21f6097cc"
+    frame 0 {
+        time 320ms
+        image "Character/Mage/Effect/Homonculous/Lantern.img" 0
+        offset -111px -166px
+    }
+    frame 1 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bbodyglow.ani"
+        kind add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosionnormal.ani"
+        kind add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/homonculous/transformflapper/lantern/b/lantern_bexplosion.ani"
+        kind add
+        layer-id 10003
+    }
+}

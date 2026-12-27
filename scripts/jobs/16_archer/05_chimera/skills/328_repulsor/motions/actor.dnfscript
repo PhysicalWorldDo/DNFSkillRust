@@ -1,0 +1,70 @@
+namespace extension
+
+motion "character/archer/animation/repulsor_body.ani" schema 1 {
+    source "character/archer/animation/repulsor_body.ani"
+    source-sha256 "3c31e22317c7c824fa0cebb9701fc921f7b90cf010f100ce5437e2b99ec1ef6d"
+    frame 0 {
+        time 1000ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 250
+        offset -248px -320px
+        damagebox -37 -5 -1 64 10 94
+        event "offset" "PlayVoice01" 0 0 0
+        event "play sound" "R_CHIMERA_F_REPULSOR"
+    }
+}
+
+motion "character/archer/animation/repulsorcounterattack_body.ani" schema 1 {
+    source "character/archer/animation/repulsorcounterattack_body.ani"
+    source-sha256 "543c14a0197b47155cf04807ab2efd9196151737e4510913a2eadb7ac677c7e8"
+    frame 0 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 72
+        offset -267px -320px
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 71
+        offset -267px -320px
+    }
+    frame 2 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 74
+        offset -263px -320px
+        hitbox -16 -15 1 154 30 96
+        event "offset" "PlayVoice02" 0 0 0
+        event "play sound" "CHIMERA_F_REPULSOR_COUNTER"
+    }
+    frame 3 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 76
+        offset -263px -320px
+        hitbox -16 -15 1 154 30 96
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 77
+        offset -263px -320px
+        hitbox -16 -15 1 154 30 96
+    }
+    frame 5 {
+        time 250ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 78
+        offset -263px -320px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/repulsor/repulsorcounterattack_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/archer/effect/animation/repulsor/repulsorcounterattack_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

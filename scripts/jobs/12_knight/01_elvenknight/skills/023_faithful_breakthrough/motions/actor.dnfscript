@@ -1,0 +1,247 @@
+namespace extension
+
+motion "character/knight/animation/shieldchargedash.ani" schema 1 {
+    source "character/knight/animation/shieldchargedash.ani"
+    source-sha256 "acb9ed5d644cedbe4e27e4abb9fac2d27b1fd6c59decb2ed4d5e0d77e3799a34"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -57 -25 -31 215 50 241
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SHIELDCHARGE_BURST"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -50 -25 -50 187 50 240
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -50 -25 -50 234 50 243
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -50 -25 -50 197 50 234
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -50 -25 -50 200 50 228
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -249px -382px
+        hitbox -55 -25 -50 221 50 225
+        damagebox -52 -5 7 85 10 40
+        damagebox 0 -5 47 33 10 20
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dash_06.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dash_04.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dash_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dash_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dash_01.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/knight/animation/shieldchargefinish.ani" schema 1 {
+    source "character/knight/animation/shieldchargefinish.ani"
+    source-sha256 "b5dc6f82343bdb5fdcba32bef0a3ce0b00823928d6f1724d61f99a64357464cd"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 135
+        offset -249px -382px
+        damagebox -47 -5 0 80 10 60
+        damagebox 5 -5 -5 28 10 5
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 136
+        offset -249px -382px
+        damagebox -39 -5 27 60 10 40
+        damagebox -39 -5 7 52 10 20
+        damagebox 13 -5 -5 8 10 12
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -249px -382px
+        damagebox -41 -5 -4 52 10 76
+        damagebox 11 -5 32 9 10 20
+        damagebox 11 -5 -4 9 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 137
+        offset -249px -382px
+        damagebox -41 -5 -4 52 10 76
+        damagebox 11 -5 32 9 10 20
+        damagebox 11 -5 -4 9 10 16
+        event "damage type" "SUPERARMOR"
+        event "offset" "go boar" 77 0 50
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 158
+        offset -249px -382px
+        damagebox -25 -5 -5 63 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "KN_SHIELDCHARGE_02"
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 159
+        offset -249px -382px
+        damagebox -27 -5 52 76 10 20
+        damagebox -27 -5 -5 52 10 57
+        damagebox 25 -5 -5 24 10 17
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SHIELDCHARGE_PUSH"
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 0
+            field "max alpha" 229
+            field "rgb" 0 0 0
+            field "effect" "LINEARDODGE"
+            field "layer" "[bottom]"
+        }
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 400
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 160
+        offset -249px -382px
+        damagebox -26 -5 53 77 10 20
+        damagebox -26 -5 -5 52 10 58
+        damagebox 26 -5 -5 25 10 18
+        event "damage type" "SUPERARMOR"
+        event "set flag" 2
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 161
+        offset -249px -382px
+        damagebox -26 -5 53 78 10 20
+        damagebox -26 -5 -5 52 10 58
+        damagebox 26 -5 -5 26 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 162
+        offset -249px -382px
+        damagebox -26 -5 53 78 10 20
+        damagebox -26 -5 -5 52 10 58
+        damagebox 26 -5 -5 26 10 18
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dashendbody_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/endshield01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/dashendbody_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/endshield02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 5
+        follow actor
+        clip "character/knight/effect/animation/shieldcharge/endshield03.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

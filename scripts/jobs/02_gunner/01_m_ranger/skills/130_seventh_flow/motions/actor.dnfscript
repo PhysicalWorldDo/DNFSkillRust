@@ -1,0 +1,796 @@
+namespace extension
+
+motion "character/gunner/animation/seventhflow1dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow1dash.ani"
+    source-sha256 "88cc1456e786f642e3d8b49d48fc80f6febe533a1917107a0ff0e811d96e04c4"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 30
+        offset -248px -375px
+        event "play sound" "SEVENTHFLOW_MOVE_01"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+    }
+}
+
+motion "character/gunner/animation/seventhflow1shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow1shoot.ani"
+    source-sha256 "a22942282032948c539eee0e621f64e65c8c4770e2efa2093d0eff6a812b3bea"
+    frame 0 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 186
+        offset -248px -375px
+        scale -1 1
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 187
+        offset -244px -375px
+        scale -1 1
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 70
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -249px -375px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/1/1_shoot_feather_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow2dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow2dash.ani"
+    source-sha256 "8beda811e0ca03fd153cd766fef73559d4ebf759dca0f52a669d443a30f58d6a"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -271px -407px
+        rotation -0.6981316rad
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "play sound" "SEVENTHFLOW_MOVE_02"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -271px -407px
+        rotation -0.6981316rad
+        alpha 1
+        event "rgba" 160 160 160 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -271px -407px
+        rotation -0.6981316rad
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 112
+        offset -271px -407px
+        rotation -0.6981316rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/2/move/move_mult.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow2shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow2shoot.ani"
+    source-sha256 "0a378ac10fb93d34161fca8b184f219eea46b7e3ca02340e868c02cc81f381d5"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 182
+        offset -248px -375px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 183
+        offset -250px -375px
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 70
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 184
+        offset -246px -375px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 182
+        offset -248px -375px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 182
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/2/2_shoot_feather_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow3dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow3dash.ani"
+    source-sha256 "8f17c151a4968c87aa69f47132c85a88ed3619e1fc7726c470ecd107f8df7a59"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 107
+        offset -248px -375px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "SEVENTHFLOW_MOVE_03"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 107
+        offset -248px -375px
+        alpha 1
+        event "rgba" 160 160 160 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 107
+        offset -248px -375px
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 107
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/3/move/mult.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow3shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow3shoot.ani"
+    source-sha256 "1563162af887b100e6857b8735671fe08aad2a5d6f566693df02d4834c09dc16"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 136
+        offset -248px -375px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 48
+        offset -287px -375px
+        scale -1 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 49
+        offset -287px -375px
+        scale -1 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 50
+        offset -287px -375px
+        scale -1 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 70
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+        event "set flag" 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 52
+        offset -291px -375px
+        scale -1 1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/3/3_shoot_feather_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow4dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow4dash.ani"
+    source-sha256 "95d27b4e48fcf1ec6840fdab295c1e11cead28f02c8e911fc0d25834af9038f2"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "SEVENTHFLOW_MOVE_04"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+        alpha 1
+        event "rgba" 160 160 160 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/4/move/mult1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/4/move/mult1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow4shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow4shoot.ani"
+    source-sha256 "6532d91a6cbcce19b3eb256f746fae9c7a21273e27694fbb4ef601117aec2d6a"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 190
+        offset -248px -375px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 190
+        offset -248px -375px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 70
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 190
+        offset -251px -375px
+        event "set flag" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 191
+        offset -245px -375px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 192
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/4/4_shoot_feather_2.ani"
+        kind create-draw-only-object
+        args 0 10 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow5dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow5dash.ani"
+    source-sha256 "b61c77d67270102b56fcd228bc765de5a88179a0cd91b5c2663575f6b07b794e"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 202
+        offset -248px -375px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "SEVENTHFLOW_MOVE_05"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 202
+        offset -248px -375px
+        alpha 1
+        event "rgba" 160 160 160 255
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 105
+        offset -248px -375px
+        event "set flag" 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 105
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/5/move/mult1.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow5shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow5shoot.ani"
+    source-sha256 "b09c95270a7ce07c295e3203455665a0803afc30ee1572eb9bcb9a33dda936b8"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 136
+        offset -248px -375px
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 186
+        offset -248px -375px
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 187
+        offset -245px -375px
+        event "set flag" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 80
+            field "max alpha" 70
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 80
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 188
+        offset -250px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/5/5_shoot_feather_2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflow6dash.ani" schema 1 {
+    source "character/gunner/animation/seventhflow6dash.ani"
+    source-sha256 "d8fd895555fcb10d58d5e0c32f41b6485419a7216fafe157dadb65df9551cd34"
+    frame 0 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 118
+        offset -248px -431px
+        scale -1 1
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "play sound" "SEVENTHFLOW_MOVE_06"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 117
+        offset -248px -444px
+        scale -1 1
+    }
+}
+
+motion "character/gunner/animation/seventhflow6shoot.ani" schema 1 {
+    source "character/gunner/animation/seventhflow6shoot.ani"
+    source-sha256 "1b130b166963cd9b07bbd70a3fd1df2c412a76decf05e26757ffab813a95d127"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 119
+        offset -248px -452px
+        scale -1 1
+        event "play sound" "SEVENTHFLOW_SHOT_SOMERSAULT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 71
+        offset -388px -252px
+        scale 1 -1
+        rotation 1.22173rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 72
+        offset -322px -186px
+        scale 1 -1
+        rotation 0.5235987rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 73
+        offset -267px -186px
+        scale 1 -1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 74
+        offset -184px -248px
+        scale 1 -1
+        rotation -1.047197rad
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 74
+        offset -205px -314px
+        scale 1 -1
+        rotation -1.919862rad
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/feather_2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/feather_2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/6/6_feather_1.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/gunner/animation/seventhflowcast.ani" schema 1 {
+    source "character/gunner/animation/seventhflowcast.ani"
+    source-sha256 "c19a1ea724d7d7975dd2cd3e7e13e1453a4beff9f0da5d0cd74bb2cb581830c2"
+    frame 0 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 30
+        offset -248px -375px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 33
+        offset -248px -375px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 34
+        offset -248px -375px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "play sound" "GN_SEVENTHFLOW"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 0
+            field "max alpha" 255
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+        alpha 1
+        event "rgba" 104 104 104 255
+        event "interpolation" 1
+        event "flash" {
+            field "in time" 0
+            field "stay time" 60
+            field "out time" 180
+            field "max alpha" 255
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "option type" 2
+        }
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+        alpha 1
+        event "rgba" 233 233 233 255
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -248px -375px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/start/feather_5.ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/start/eye.ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "character/gunner/animation/seventhflowlast.ani" schema 1 {
+    source "character/gunner/animation/seventhflowlast.ani"
+    source-sha256 "7978cccbce4b840b497599dddf55d62a422d9eb2c9453e38e4c4b36b94e08a3e"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 75
+        offset -248px -305px
+        scale -1 1
+        event "play sound" "GN_SEVENTHFLOW_FIN"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 75
+        offset -248px -305px
+        scale -1 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 30
+        offset -248px -375px
+        scale -1 1
+        event "play sound" "SEVENTHFLOW_TURN"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 31
+        offset -248px -375px
+        scale -1 1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 32
+        offset -248px -375px
+        scale -1 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 33
+        offset -278px -376px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 35
+        offset -283px -376px
+        event "play sound" "SEVENTHFLOW_SHOT_FINISH"
+        event "set flag" 2
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 36
+        offset -276px -376px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 36
+        offset -279px -376px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 36
+        offset -278px -376px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 36
+        offset -278px -376px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 36
+        offset -278px -376px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 37
+        offset -278px -376px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Gunner/Equipment/Avatar/skin/gn_body%04d.img" 38
+        offset -278px -376px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/shoot_normal_2.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/dust(normal).ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/shoot_3.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/shoot_2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/dust_2.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer5" {
+        order 5
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/18_exp_dust_normal.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer6" {
+        order 6
+        start-frame 6
+        follow actor
+        clip "character/gunner/effect/animation/seventhflow/last/feather_2.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}

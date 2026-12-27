@@ -1,0 +1,1332 @@
+namespace extension
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_daimus.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_daimus.ani"
+    source-sha256 "e4c17c4f554edb8a37da56b11830b888339280798122bc4994625c002ee5921b"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 5
+        offset -224px -410px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 6
+        offset -224px -410px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 7
+        offset -224px -410px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 8
+        offset -224px -410px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 9
+        offset -224px -410px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 10
+        offset -224px -410px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 11
+        offset -224px -410px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 12
+        offset -224px -410px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATCallDaimus/4_daimus.img" 13
+        offset -224px -410px
+    }
+    frame 9 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_egg_front.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_egg_front.ani"
+    source-sha256 "ed6aa4c5cf5a5abb9e3e2a3a83e43f2eb96ccd13c7413d22e23c84280d3bd4bf"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+        event "play sound" "PHNOM_EXP_READY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+        event "play sound" "PHNOM_EXP"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_finish_egg.img" 0
+        offset -385px -426px
+        event "offset" "CreateExplosion" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_finish_egg.img" 1
+        offset -385px -426px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_finish_egg.img" 2
+        offset -385px -426px
+    }
+    frame 6 {
+        time 240ms
+        event "offset" "RemoveHold" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_daimus.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_gas.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_gas.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/finish_phnom_gas.ani"
+    source-sha256 "cfa7ef2619dc6d7847ab1f61f191619d84024ba1142330f6ba6163193cba960e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 8
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 9
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 0
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/loop_phnom_egg_front.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/loop_phnom_egg_front.ani"
+    source-sha256 "b60b18ff7f4f05864f7d68c6dbb2913c298853d20d077da8129358590dd2dc49"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 13
+        offset -385px -426px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/loop_phnom_gas.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/loop_phnom_gas.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/loop_phnom_gas.ani"
+    source-sha256 "44c60b085b83823f8d1d818621d9789157f6b4cb6da250195acaf95088cb6495"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 0
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 1
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 2
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 3
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 4
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 5
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 6
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 7
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 8
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 9
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_daimus.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_daimus.ani"
+    source-sha256 "1115862a9ad8a1676763492f8c675217677a60f261fd197e08af80c78402ab69"
+    frame 0 {
+        time 30ms
+    }
+    frame 1 {
+        time 30ms
+    }
+    frame 2 {
+        time 30ms
+    }
+    frame 3 {
+        time 30ms
+    }
+    frame 4 {
+        time 30ms
+    }
+    frame 5 {
+        time 30ms
+    }
+    frame 6 {
+        time 30ms
+    }
+    frame 7 {
+        time 30ms
+    }
+    frame 8 {
+        time 30ms
+    }
+    frame 9 {
+        time 30ms
+    }
+    frame 10 {
+        time 30ms
+    }
+    frame 11 {
+        time 30ms
+    }
+    frame 12 {
+        time 30ms
+    }
+    frame 13 {
+        time 30ms
+    }
+    frame 14 {
+        time 30ms
+    }
+    frame 15 {
+        time 30ms
+    }
+    frame 16 {
+        time 30ms
+    }
+    frame 17 {
+        time 30ms
+    }
+    frame 18 {
+        time 30ms
+    }
+    frame 19 {
+        time 30ms
+    }
+    frame 20 {
+        time 30ms
+    }
+    frame 21 {
+        time 30ms
+    }
+    frame 22 {
+        time 30ms
+    }
+    frame 23 {
+        time 30ms
+    }
+    frame 24 {
+        time 30ms
+    }
+    frame 25 {
+        time 30ms
+    }
+    frame 26 {
+        time 30ms
+    }
+    frame 27 {
+        time 30ms
+    }
+    frame 28 {
+        time 30ms
+    }
+    frame 29 {
+        time 30ms
+    }
+    frame 30 {
+        time 30ms
+    }
+    frame 31 {
+        time 30ms
+    }
+    frame 32 {
+        time 30ms
+    }
+    frame 33 {
+        time 30ms
+    }
+    frame 34 {
+        time 30ms
+    }
+    frame 35 {
+        time 30ms
+    }
+    frame 36 {
+        time 30ms
+    }
+    frame 37 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 0
+        offset -224px -386px
+    }
+    frame 38 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 1
+        offset -224px -396px
+    }
+    frame 39 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 2
+        offset -224px -410px
+    }
+    frame 40 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 3
+        offset -224px -410px
+    }
+    frame 41 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 4
+        offset -224px -410px
+    }
+    frame 42 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 5
+        offset -224px -410px
+    }
+    frame 43 {
+        time 60ms
+        image "Character/Swordman/Effect/ATDarkStrike/2_daimus.img" 6
+        offset -224px -410px
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_egg_back.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_egg_back.ani"
+    source-sha256 "4851b64c3771fa1abaced137653b65d8d19a8b4396a02bb4d06fd9dfee2dd35c"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 0
+        offset -385px -426px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 1
+        offset -385px -426px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 2
+        offset -385px -426px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 3
+        offset -385px -426px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 4
+        offset -385px -426px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 5
+        offset -385px -426px
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_egg_front.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_egg_front.ani"
+    source-sha256 "ae1e95f75ad3a6b1dddc4a6e8d818ffb0ad9ae3c9526d7ff483a677806ec5600"
+    frame 0 {
+        time 30ms
+        event "play sound" "PHNOM_READY"
+    }
+    frame 1 {
+        time 30ms
+    }
+    frame 2 {
+        time 30ms
+    }
+    frame 3 {
+        time 30ms
+    }
+    frame 4 {
+        time 30ms
+    }
+    frame 5 {
+        time 30ms
+        event "play sound" "PHNOM_FLY"
+    }
+    frame 6 {
+        time 30ms
+    }
+    frame 7 {
+        time 30ms
+    }
+    frame 8 {
+        time 30ms
+    }
+    frame 9 {
+        time 30ms
+    }
+    frame 10 {
+        time 30ms
+    }
+    frame 11 {
+        time 30ms
+    }
+    frame 12 {
+        time 30ms
+    }
+    frame 13 {
+        time 30ms
+    }
+    frame 14 {
+        time 30ms
+    }
+    frame 15 {
+        time 30ms
+    }
+    frame 16 {
+        time 30ms
+    }
+    frame 17 {
+        time 30ms
+    }
+    frame 18 {
+        time 30ms
+    }
+    frame 19 {
+        time 30ms
+    }
+    frame 20 {
+        time 30ms
+    }
+    frame 21 {
+        time 30ms
+    }
+    frame 22 {
+        time 30ms
+    }
+    frame 23 {
+        time 30ms
+    }
+    frame 24 {
+        time 30ms
+    }
+    frame 25 {
+        time 30ms
+    }
+    frame 26 {
+        time 30ms
+    }
+    frame 27 {
+        time 30ms
+    }
+    frame 28 {
+        time 30ms
+    }
+    frame 29 {
+        time 30ms
+    }
+    frame 30 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 6
+        offset -385px -426px
+        event "play sound" "PHNOM_CAGE"
+    }
+    frame 31 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 7
+        offset -385px -426px
+    }
+    frame 32 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 8
+        offset -385px -426px
+    }
+    frame 33 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 9
+        offset -385px -426px
+        event "play sound" "PHNOM_CAGE"
+    }
+    frame 34 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 10
+        offset -385px -426px
+    }
+    frame 35 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 11
+        offset -385px -426px
+    }
+    frame 36 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_egg.img" 12
+        offset -385px -426px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 7
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_back.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_daimus.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 29
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_egg_back.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 29
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_gas.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 8
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer5" {
+        order 5
+        start-frame 6
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect1.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer6" {
+        order 6
+        start-frame 7
+        follow actor
+        clip "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_front.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_gas.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_gas.ani"
+    source-sha256 "161b1a96cebaa17ea185c839e41c54fd69fc44ae878341d45287a92d3763a56d"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 0
+        offset -384px -427px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 1
+        offset -384px -427px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 2
+        offset -384px -427px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 3
+        offset -384px -427px
+        alpha 0.8
+        event "rgba" 255 255 255 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 4
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 5
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 6
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 7
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 8
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 9
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 0
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 1
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 2
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 3
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_gas.img" 4
+        offset -384px -427px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect1.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect1.ani"
+    source-sha256 "5f51ad22738e3d56469cd6ba5a0ec6b4a3e42d152f5e15d2f85f21478f8f350d"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 3
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 4
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 5
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -153px -366px
+        scale 0.6 0.6
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 3
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 4
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 5
+        offset -295px -110px
+        scale 0.7 -0.7
+        rotation -0.3490658rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 60ms
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -95px -261px
+        scale -0.7 -0.7
+        rotation -0.6981316rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect2.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_hiteffect2.ani"
+    source-sha256 "41664a8f524fde33c1efa758c3324a3f413a5102b4d7a044c4ee0ce49d81c895"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 3
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 4
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 5
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 3
+        offset -330px -239px
+        scale -0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 4
+        offset -330px -239px
+        scale -0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 5
+        offset -330px -239px
+        scale -0.8 0.8
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 3
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 4
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 5
+        offset -278px -115px
+        scale -0.8 0.8
+        rotation 2.094395rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 0
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 1
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_hiteffect.img" 2
+        offset -98px -348px
+        scale 0.8 0.8
+        rotation 1.047197rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_back.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_back.ani"
+    source-sha256 "367ed19d7b3c3cc2432db130b08f33905aafcd5888177f9a1375db2c72e0d75d"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 0
+        offset -386px -426px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 1
+        offset -386px -426px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 2
+        offset -386px -426px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 3
+        offset -386px -426px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 4
+        offset -386px -426px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 5
+        offset -386px -426px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 6
+        offset -386px -426px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 7
+        offset -386px -426px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 8
+        offset -386px -426px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 9
+        offset -386px -426px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 10
+        offset -386px -426px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 11
+        offset -386px -426px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 12
+        offset -386px -426px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 13
+        offset -386px -426px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 0
+        offset -386px -426px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 1
+        offset -386px -426px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 2
+        offset -386px -426px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 3
+        offset -386px -426px
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 4
+        offset -386px -426px
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 5
+        offset -386px -426px
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 6
+        offset -386px -426px
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 7
+        offset -386px -426px
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 8
+        offset -386px -426px
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 9
+        offset -386px -426px
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 10
+        offset -386px -426px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_back.img" 11
+        offset -386px -426px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 26 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_front.ani" schema 1 {
+    source "passiveobject/character/swordman/animation/atphnom/fixingphnom/start_phnom_kelkus_front.ani"
+    source-sha256 "b7f7f338a084c80dc560d212d573c7069b5294bb2582168b5bac1bf77208637e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 0
+        offset -386px -426px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 1
+        offset -386px -426px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 2
+        offset -386px -426px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 3
+        offset -386px -426px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 4
+        offset -386px -426px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 5
+        offset -386px -426px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 6
+        offset -386px -426px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 7
+        offset -386px -426px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 8
+        offset -386px -426px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 9
+        offset -386px -426px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 10
+        offset -386px -426px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 11
+        offset -386px -426px
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 12
+        offset -386px -426px
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 13
+        offset -386px -426px
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 0
+        offset -386px -426px
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 1
+        offset -386px -426px
+    }
+    frame 16 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 2
+        offset -386px -426px
+    }
+    frame 17 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 3
+        offset -386px -426px
+    }
+    frame 18 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 4
+        offset -386px -426px
+    }
+    frame 19 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 5
+        offset -386px -426px
+    }
+    frame 20 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 6
+        offset -386px -426px
+    }
+    frame 21 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 7
+        offset -386px -426px
+    }
+    frame 22 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 8
+        offset -386px -426px
+    }
+    frame 23 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 9
+        offset -386px -426px
+    }
+    frame 24 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 10
+        offset -386px -426px
+        alpha 0.6980392156862745
+        event "rgba" 255 255 255 178
+    }
+    frame 25 {
+        time 60ms
+        image "Character/Swordman/Effect/ATPhnom/phnom_kelkus_front.img" 11
+        offset -386px -426px
+        alpha 0.2980392156862745
+        event "rgba" 255 255 255 76
+    }
+    frame 26 {
+        time 60ms
+    }
+}

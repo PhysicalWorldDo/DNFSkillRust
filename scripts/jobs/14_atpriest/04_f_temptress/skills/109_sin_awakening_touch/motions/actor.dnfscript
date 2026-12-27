@@ -1,0 +1,411 @@
+namespace extension
+
+motion "character/priest/atanimation/handawakentosin_devil2human_body.ani" schema 1 {
+    source "character/priest/atanimation/handawakentosin_devil2human_body.ani"
+    source-sha256 "29833795388f1eded09e921f212cf37f5321465bd1eda7f7babc53f7278a0ce9"
+    frame 0 {
+        time 240ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 39
+        offset -250px -290px
+        damagebox 13 -5 -8 22 10 125
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization just end" -3 0 142
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_chr_outglow_end.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_chr_outglow_end_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_greedready_eff_b_e.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_greedready_eff_b_e_weapon.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_greedready_eff_d_e.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_devil2human_greedready_eff_a_e.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/handawakentosin_human2devil_body.ani" schema 1 {
+    source "character/priest/atanimation/handawakentosin_human2devil_body.ani"
+    source-sha256 "ea6793c4dad12f7d34bd07979afdffb41768405115e1229b69fe1298a86f64c2"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 107
+        offset -250px -290px
+        damagebox -9 -5 -8 38 10 118
+        event "damage type" "SUPERARMOR"
+        event "offset" "demonization" -3 0 142
+        event "offset" "demonization complete" 1 0 172
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 103
+        offset -250px -290px
+        damagebox 4 -5 -8 38 10 110
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 104
+        offset -250px -290px
+        damagebox 17 -5 -8 23 10 121
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_chr_outglow_begin.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_chr_outglow_begin_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_greedready_eff_b.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_greedready_eff_b_weapon.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_greedready_eff_d.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 0 0
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_human2devil_greedready_eff_a.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/handawakentosin_skill_body_a.ani" schema 1 {
+    source "character/priest/atanimation/handawakentosin_skill_body_a.ani"
+    source-sha256 "10e92cb9c7282766bd38c64ea02ca0df0260240b87b2c4aecc4f2641a491aaa1"
+    frame 0 {
+        time 63ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 46
+        offset -250px -290px
+        hitbox -92 -50 34 79 100 115
+        damagebox -5 -5 -9 51 10 105
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_SCYTHE"
+    }
+    frame 1 {
+        time 63ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 47
+        offset -250px -290px
+        hitbox -96 -50 -15 189 100 201
+        damagebox 9 -5 -8 52 10 108
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 63ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 48
+        offset -250px -290px
+        hitbox -97 -50 -16 294 100 203
+        damagebox 12 -5 -8 50 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 63ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 49
+        offset -250px -290px
+        hitbox -54 -50 -11 335 100 340
+        damagebox 11 -5 -8 49 10 114
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 63ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 50
+        offset -250px -290px
+        hitbox -54 -50 -11 335 100 340
+        damagebox 9 -5 -8 50 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 126ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 84
+        offset -250px -290px
+        damagebox -2 -5 -8 43 10 116
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_slash_dodge1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_slash_dodge2.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_slash_nor1.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_slash_nor2.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/handawakentosin_skill_body_b.ani" schema 1 {
+    source "character/priest/atanimation/handawakentosin_skill_body_b.ani"
+    source-sha256 "c1371c90b2205feb2af770036df848fa6dc59515b5e8a1b05f3ad0c80e4bae14"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -250px -290px
+        damagebox 16 -5 -7 22 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 41
+        offset -250px -290px
+        damagebox 15 -5 -10 29 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 15 -5 -10 29 10 129
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HOLD_GO_FINGER"
+        event "play sound" "SCUDWRATH_END"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 80
+            field "out time" 160
+            field "max alpha" 107
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "create explosion" 60 0 144
+    }
+    frame 3 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 16 -5 -10 28 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 16 -5 -10 28 10 129
+        event "damage type" "SUPERARMOR"
+        event "offset" "add sin stack" 21 0 163
+        event "offset" "cancel demon skill" 3 0 163
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 5 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -250px -290px
+        damagebox 15 -5 -7 23 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_fingerflash.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/handawakentosin_skill_absorption.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/handawakentosin_skill_body_ready.ani" schema 1 {
+    source "character/priest/atanimation/handawakentosin_skill_body_ready.ani"
+    source-sha256 "0dcd330f4928ab8691ae74e327bcc5abf6f1b03e737635f46aa105006f81e36d"
+    frame 0 {
+        time 72ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 105
+        offset -250px -290px
+        damagebox 12 -5 -9 28 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "Play Normal Sound" 0 0 0
+        event "offset" "Play Demonization Sound" 0 0 0
+    }
+    frame 1 {
+        time 108ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 106
+        offset -250px -290px
+        damagebox 12 -5 -9 26 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 72ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 103
+        offset -250px -290px
+        damagebox 3 -5 -8 39 10 113
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 135ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 45
+        offset -250px -290px
+        damagebox -26 -5 -8 55 10 110
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/priest/atanimation/vphandawakentosinabsorb_body.ani" schema 1 {
+    source "character/priest/atanimation/vphandawakentosinabsorb_body.ani"
+    source-sha256 "c49cf3a34dd2691ff862ad2514c27fd172ebcd7183bf22984ddd4ab332ad7ab4"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -250px -290px
+        damagebox 16 -5 -7 22 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 41
+        offset -250px -290px
+        damagebox 15 -5 -10 29 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 15 -5 -10 29 10 129
+        event "damage type" "SUPERARMOR"
+        event "play sound" "HOLD_GO_FINGER"
+        event "play sound" "SCUDWRATH_END"
+        event "flash" {
+            field "in time" 30
+            field "stay time" 110
+            field "out time" 100
+            field "max alpha" 167
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 240
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "create explosion" 60 0 144
+    }
+    frame 3 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 16 -5 -10 28 10 129
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 90ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 42
+        offset -250px -290px
+        damagebox 16 -5 -10 28 10 129
+        event "damage type" "SUPERARMOR"
+        event "offset" "add sin stack" 21 0 163
+        event "offset" "cancel demon skill" 3 0 163
+        event "offset" "cancel human skill" 56 0 100
+    }
+    frame 5 {
+        time 180ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 40
+        offset -250px -290px
+        damagebox 15 -5 -7 23 10 124
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/athandawakentosin/vp/vphandawakentosinabsorb_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+}

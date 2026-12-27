@@ -1,0 +1,46 @@
+namespace extension
+
+sound "FG_AIRRAID" schema 1 {
+  voice "sounds/char/gunner_f/fg_airraid.ogg"
+}
+
+sound "FG_AIR_RAID_ENLIGHTEN_01" schema 1 {
+  voice "sounds/char/gunner_f/fg_air_raid_enlighten_01.ogg"
+}
+
+sound "FG_AIR_RAID_ENLIGHTEN_02" schema 1 {
+  voice "sounds/char/gunner_f/fg_air_raid_enlighten_02.ogg"
+}
+
+sound "FG_SONIC_SPIKE" schema 1 {
+  voice "sounds/char/gunner_f/fg_sonics.ogg"
+}
+
+sound "RG_FG_AIR_RAID_ENLIGHTEN_01" schema 1 {
+  program "RG_FG_AIR_RAID_ENLIGHTEN_01"
+  choice "FG_SONIC_SPIKE" 50
+  choice "FG_AIRRAID" 50
+}
+
+sound "RG_FG_AIR_RAID_ENLIGHTEN_02" schema 1 {
+  program "RG_FG_AIR_RAID_ENLIGHTEN_01"
+  choice null 50
+  choice "R_FG_AIR_RAID_ENLIGHTEN" 50
+}
+
+sound "R_FG_AIR_RAID_ENLIGHTEN" schema 1 {
+  choice "FG_AIR_RAID_ENLIGHTEN_01" 50
+  choice "FG_AIR_RAID_ENLIGHTEN_02" 50
+}
+
+sound "SCYTHE_MASTER" schema 1 {
+  file "sounds/char/priest/weapon/scythe_master.ogg"
+}
+
+sound "SONIC_SPIKE_RUSH" schema 1 {
+  file "sounds/char/gunner_f/effect/sonic_spike_rush.ogg"
+}
+
+sound "SONIC_SPIKE_SHOT" schema 1 {
+  file "sounds/char/gunner_f/effect/sonic_spike_shot.ogg"
+}

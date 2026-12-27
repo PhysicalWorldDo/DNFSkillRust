@@ -1,0 +1,141 @@
+namespace extension
+
+motion "character/mage/animation/throwglue_ready_body.ani" schema 1 {
+    source "character/mage/animation/throwglue_ready_body.ani"
+    source-sha256 "7cf430348161eafcfc65491e694b1ebcff3a217b8a32d05b2a672960f25284c9"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 135
+        offset -248px -378px
+        damagebox -37 -5 -7 35 10 89
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 136
+        offset -248px -378px
+        damagebox -60 -5 -7 58 10 87
+        event "play sound" "WZ_STICKY"
+        event "play sound" "STICKY_READY"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -63 -5 -7 61 10 87
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -63 -5 -7 61 10 87
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -63 -5 -7 61 10 87
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -63 -5 -7 61 10 87
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 137
+        offset -248px -378px
+        damagebox -63 -5 -7 61 10 87
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_ready_backcast.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_ready_backbottle02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_ready_backbottle01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_ready_frontbubble.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/mage/animation/throwglue_shot_body.ani" schema 1 {
+    source "character/mage/animation/throwglue_shot_body.ani"
+    source-sha256 "cca05999c2b0e8ffe2d189f5c164767dacc9b360bed3164e466898345a1f4f37"
+    frame 0 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 138
+        offset -248px -378px
+        damagebox -38 -5 -7 84 10 81
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 139
+        offset -248px -378px
+        damagebox -38 -5 -7 84 10 81
+        event "play sound" "STICKY_THROW"
+        event "offset" "throw sticky trap" 48 1 57
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 140
+        offset -248px -378px
+        damagebox -38 -5 -7 84 10 81
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 141
+        offset -248px -378px
+        damagebox -38 -5 -7 84 10 81
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 142
+        offset -248px -378px
+        damagebox -41 -5 -7 84 10 80
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Mage/Equipment/Avatar/skin/mg_body%04d.img" 143
+        offset -248px -378px
+        damagebox -41 -5 -7 84 10 79
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_shot_eff01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/throwstickytrap/throwglue_shot_bubble.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

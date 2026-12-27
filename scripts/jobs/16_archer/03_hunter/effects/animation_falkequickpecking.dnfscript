@@ -1,0 +1,57 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/falkequickpecking/falkequickpeckingbody_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkequickpecking/falkequickpeckingbody_00.ani"
+    source-sha256 "7844aad1f4278e0684671d8f3a8605fe1921ed380d436cba87c2e8f708be6fe1"
+    frame 0 {
+        time 30ms
+        image "Character/Archer/Effect/Falke/Falke.img" 12
+        offset -189px -154px
+        event "play sound" "R_HUNTER_F_VO_FALKE_QUICK_PECKING"
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Archer/Effect/Falke/Falke.img" 12
+        offset -189px -154px
+        hitbox -100 -15 -50 100 30 100
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/Falke/Falke.img" 14
+        offset -190px -154px
+        hitbox -100 -15 -50 100 30 100
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/falkequickpecking/falkequickpeckingbody_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/falkequickpecking/falkequickpeckingbody_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/falkequickpecking/falkequickpeckingbody_01.ani"
+    source-sha256 "081a7c9085e2869307ec6ed9f720abcdbf3675c23fdaece4e0ffbce2881dc730"
+    frame 0 {
+        time 30ms
+        image "Character/Archer/Effect/FalkeQuickPecking/SpeedLineNormal.img" 0
+        offset -220px -97px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "loop"
+    }
+    frame 1 {
+        time 30ms
+        image "Character/Archer/Effect/FalkeQuickPecking/SpeedLineNormal.img" 0
+        offset -220px -97px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Archer/Effect/FalkeQuickPecking/SpeedLineNormal.img" 0
+        offset -217px -97px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}

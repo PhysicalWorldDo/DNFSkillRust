@@ -1,0 +1,218 @@
+namespace extension
+
+motion "character/swordman/atanimation/atshadowsnatcherattack_body.ani" schema 1 {
+    source "character/swordman/atanimation/atshadowsnatcherattack_body.ani"
+    source-sha256 "a626e35eecf67e80155612e95fbf34679ee5588e2b9539abd5ffb131f3451662"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 65
+        offset -249px -382px
+        alpha 1
+        event "rgba" 5 5 5 255
+        damagebox -10 -5 7 40 10 60
+        damagebox -30 -5 -2 20 10 49
+        damagebox 30 -5 -2 10 10 29
+        event "damage type" "UNBREAKABLE"
+        event "offset" "CreateAttackEffect" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 78
+        offset -249px -382px
+        alpha 1
+        event "rgba" 51 51 51 255
+        damagebox 11 -5 6 40 10 60
+        damagebox 31 -5 66 30 10 40
+        damagebox -9 -5 -3 20 10 29
+        damagebox 31 -5 -3 20 10 9
+        damagebox 51 -5 26 10 10 20
+        event "damage type" "UNBREAKABLE"
+        event "shake" {
+            field "time" 200
+            field "power" 5
+            field "only me" 1
+            field "only in screen" 1
+        }
+        event "offset" "SendAttackPacket" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 79
+        offset -249px -382px
+        alpha 1
+        event "rgba" 80 80 80 255
+        damagebox 11 -5 5 40 10 60
+        damagebox 31 -5 65 30 10 40
+        damagebox -9 -5 -4 20 10 29
+        damagebox 31 -5 -4 20 10 9
+        damagebox 51 -5 25 10 10 20
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -249px -382px
+        alpha 1
+        event "rgba" 120 120 120 255
+        damagebox 10 -5 4 40 10 60
+        damagebox 30 -5 64 31 10 40
+        damagebox -10 -5 -4 20 10 28
+        damagebox 50 -5 24 11 10 20
+        event "interpolation" 1
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -249px -382px
+        alpha 1
+        event "rgba" 150 150 150 255
+        damagebox 10 -5 4 40 10 60
+        damagebox 30 -5 64 31 10 40
+        damagebox -10 -5 -4 20 10 28
+        damagebox 50 -5 24 11 10 20
+        event "damage type" "UNBREAKABLE"
+        event "offset" "SpataNoctisCancel" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -249px -382px
+        alpha 1
+        event "rgba" 200 200 200 255
+        damagebox 10 -5 4 40 10 60
+        damagebox 30 -5 64 31 10 40
+        damagebox -10 -5 -4 20 10 28
+        damagebox 50 -5 24 11 10 20
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 80
+        offset -249px -382px
+        damagebox 10 -5 4 40 10 60
+        damagebox 30 -5 64 31 10 40
+        damagebox -10 -5 -4 20 10 28
+        damagebox 50 -5 24 11 10 20
+        event "damage type" "UNBREAKABLE"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 145
+        offset -249px -382px
+        damagebox -35 -5 21 40 10 40
+        damagebox -35 -5 -3 20 10 24
+        damagebox 5 -5 -3 14 10 44
+        damagebox -15 -5 61 20 10 40
+        event "damage type" "UNBREAKABLE"
+    }
+}
+
+motion "character/swordman/atanimation/atshadowsnatchercasting_body.ani" schema 1 {
+    source "character/swordman/atanimation/atshadowsnatchercasting_body.ani"
+    source-sha256 "e96693611c148ebede748704e86295a245e83bef0322d4e2b399611f6c5dc114"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 145
+        offset -249px -382px
+        damagebox -35 -15 21 40 30 40
+        damagebox -35 -15 -3 20 30 24
+        damagebox 5 -15 -3 14 30 44
+        damagebox -15 -15 61 20 30 40
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SHADOW_SNATCHER_CAST"
+        event "offset" "CreateShadowFloor" 0 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        alpha 1
+        event "rgba" 200 200 200 255
+        damagebox -24 -15 27 20 30 60
+        damagebox -44 -15 -2 20 30 29
+        damagebox -4 -15 -2 20 30 49
+        damagebox -4 -15 47 20 30 20
+        damagebox -44 -15 47 20 30 20
+        damagebox 16 -15 -2 4 30 9
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        alpha 1
+        event "rgba" 180 180 180 255
+        damagebox -24 -15 27 20 30 60
+        damagebox -44 -15 -2 20 30 29
+        damagebox -4 -15 -2 20 30 49
+        damagebox -4 -15 47 20 30 20
+        damagebox -44 -15 47 20 30 20
+        damagebox 16 -15 -2 4 30 9
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        alpha 1
+        event "rgba" 150 150 150 255
+        damagebox -24 -15 27 20 30 60
+        damagebox -44 -15 -2 20 30 29
+        damagebox -4 -15 -2 20 30 49
+        damagebox -4 -15 47 20 30 20
+        damagebox -44 -15 47 20 30 20
+        damagebox 16 -15 -2 4 30 9
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        alpha 1
+        event "rgba" 100 100 100 255
+        damagebox -24 -15 27 20 30 60
+        damagebox -44 -15 -2 20 30 29
+        damagebox -4 -15 -2 20 30 49
+        damagebox -4 -15 47 20 30 20
+        damagebox -44 -15 47 20 30 20
+        damagebox 16 -15 -2 4 30 9
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 148
+        offset -249px -382px
+        alpha 1
+        event "rgba" 70 70 70 255
+        damagebox -24 -15 27 20 30 60
+        damagebox -44 -15 -2 20 30 29
+        damagebox -4 -15 -2 20 30 49
+        damagebox -4 -15 47 20 30 20
+        damagebox -44 -15 47 20 30 20
+        damagebox 16 -15 -2 4 30 9
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/swordman/atanimation/atshadowsnatcherhide_body.ani" schema 1 {
+    source "character/swordman/atanimation/atshadowsnatcherhide_body.ani"
+    source-sha256 "66d8b54c8f52409b975687d20ba7d323e0bff81f2b5a0cd15fc08f497590763e"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -382px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "interpolation" 1
+        event "play sound" "SHADOW_SNATCHER_SHOT"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/ATEquipment/Avatar/skin/sg_body%04d.img" 175
+        offset -249px -309px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+}

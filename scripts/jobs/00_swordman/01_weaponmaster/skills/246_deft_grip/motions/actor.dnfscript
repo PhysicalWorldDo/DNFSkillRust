@@ -1,0 +1,62 @@
+namespace legacy
+
+motion "character/swordman/animation/mysticequipjump_body.ani" schema 1 {
+    source "character/swordman/animation/mysticequipjump_body.ani"
+    source-sha256 "d51208597e8defa8d6d936ac883b223cf298009cc1cd0f960c4371aed989773b"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 73
+        offset -234px -333px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 74
+        offset -234px -333px
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 70
+        offset -234px -333px
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        hitbox 5 -50 -30 390 100 170
+        hitbox 5 -50 -200 390 100 170
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        hitbox 5 -50 -30 390 100 170
+        hitbox 5 -50 -200 390 100 170
+    }
+    frame 5 {
+        time 240ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        hitbox 5 -50 -30 390 100 170
+        hitbox 5 -50 -200 390 100 170
+        event "interpolation" 1
+        event "offset" "AppendSwordOfMindScarObj" 0 0 0
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 69
+        offset -234px -333px
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 7 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "passiveobject/character/swordman/animation/mysticequip/mysticequipjump_bodyeff.ani"
+        kind add
+        layer-id 10001
+    }
+}

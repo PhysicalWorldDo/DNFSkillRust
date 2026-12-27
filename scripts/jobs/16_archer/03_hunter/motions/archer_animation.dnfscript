@@ -1,0 +1,75 @@
+namespace extension
+
+motion "character/archer/animation/finisher_body.ani" schema 1 {
+    source "character/archer/animation/finisher_body.ani"
+    source-sha256 "13772501a7b9171b6c4e20212e5586738c8947a19ea8fff9a1cf532da9328a13"
+    frame 0 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 198
+        offset -248px -320px
+        damagebox -22 -5 -3 33 10 79
+        event "offset" "enable finisher cancel by boost gear" 0 0 0
+        event "offset" "start auto move" 0 0 0
+        event "offset" "Enable MassivPiercer" 0 0 0
+    }
+    frame 1 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 199
+        offset -248px -320px
+        damagebox -24 -5 -3 35 10 76
+    }
+    frame 2 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 200
+        offset -248px -320px
+        damagebox -27 -5 -3 36 10 68
+        event "play sound" "R_HUNTER_F_RELOAD"
+        event "offset" "play load sound" 0 0 0
+    }
+    frame 3 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 201
+        offset -248px -320px
+        damagebox -26 -5 -3 33 10 71
+    }
+    frame 4 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 202
+        offset -248px -320px
+        damagebox -26 -5 -3 34 10 70
+    }
+    frame 5 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 203
+        offset -248px -320px
+        damagebox -26 -5 -3 33 10 70
+    }
+    frame 6 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 203
+        offset -248px -320px
+        damagebox -26 -5 -3 33 10 70
+    }
+    frame 7 {
+        time 32ms
+        image "Character/Archer/Equipment/Avatar/skin/AC_body%04d.img" 200
+        offset -248px -320px
+        damagebox -27 -5 -3 35 10 68
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/massivepiercer/finisher_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 3
+        follow actor
+        clip "character/archer/effect/animation/massivepiercer/finisher_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

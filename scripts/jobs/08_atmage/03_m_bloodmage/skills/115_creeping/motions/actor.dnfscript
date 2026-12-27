@@ -1,0 +1,85 @@
+namespace extension
+
+motion "character/mage/atanimation/creepingendground01_04.ani" schema 1 {
+    source "character/mage/atanimation/creepingendground01_04.ani"
+    source-sha256 "046aa3e583cf843f58177f277ec1381560c526969fb76eeeb984def17cd37b8d"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+        alpha 1
+        event "rgba" 0 0 0 255
+        event "play sound" "R_MW_CREEPING"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -247px -378px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 77
+        offset -248px -378px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcreeping/creepingendground01_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcreeping/creepingendground01_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcreeping/creepingendground01_01.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/mage/atanimation/creepingstart01_03.ani" schema 1 {
+    source "character/mage/atanimation/creepingstart01_03.ani"
+    source-sha256 "78a31ea9d231a6f6ad00c62ba351074c80c0e31b5dd0523496b9a704352f56f5"
+    frame 0 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -251px -384px
+        alpha 1
+        event "rgba" 119 119 119 255
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Mage/ATEquipment/Avatar/skin/mm_body%04d.img" 29
+        offset -250px -384px
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcreeping/creepingstart01_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/mage/effect/animation/atcreeping/creepingstart01_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

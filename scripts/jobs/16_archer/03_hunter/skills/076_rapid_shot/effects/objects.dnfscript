@@ -1,0 +1,108 @@
+namespace extension
+
+motion "passiveobject/character/archer/animation/rapidshot/arrow_00.ani" schema 1 {
+    source "passiveobject/character/archer/animation/rapidshot/arrow_00.ani"
+    source-sha256 "1f817fb9c6ad47f64c37701098482e222411ae86ef01be088d336806e50932ee"
+    frame 0 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 0
+        offset -198px -150px
+        event "loop"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 1
+        offset -198px -150px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 2
+        offset -198px -150px
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 3
+        offset -198px -150px
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 4
+        offset -198px -150px
+    }
+    frame 5 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 5
+        offset -198px -150px
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 6
+        offset -198px -150px
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 7
+        offset -198px -150px
+    }
+    frame 8 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 8
+        offset -198px -150px
+    }
+    frame 9 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 9
+        offset -198px -150px
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 10
+        offset -198px -150px
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Archer/Effect/CrackArrow/HunterCrackArrowBoltGlow.img" 11
+        offset -198px -150px
+    }
+}
+
+motion "passiveobject/character/archer/animation/rapidshot/arrow_01.ani" schema 1 {
+    source "passiveobject/character/archer/animation/rapidshot/arrow_01.ani"
+    source-sha256 "297638a71a262c73092a3dee04057176cf0d7aec147d0f17da0777709bfb1e3c"
+    frame 0 {
+        time 480ms
+        image "Character/Archer/Effect/Arrow/HunterArrow_Small.img" 0
+        offset -146px -151px
+        hitbox -63 -25 -60 56 50 130
+        hitbox -41 -15 -6 53 30 9
+        event "loop"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/archer/animation/rapidshot/arrow_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "passiveobject/character/archer/animation/rapidshot/arrow_remain.ani" schema 1 {
+    source "passiveobject/character/archer/animation/rapidshot/arrow_remain.ani"
+    source-sha256 "dd254d8d8e9f2123144a95dd4acb7948b91b55ef1411653410cf8ac0ac7ecfdb"
+    frame 0 {
+        time 480ms
+        image "Character/Archer/Effect/Arrow/HunterArrow_Small.img" 0
+        offset -147px -151px
+        event "image property: clip" -12 -10 12 20
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 0ms
+        image "Character/Archer/Effect/Arrow/HunterArrow_Small.img" 0
+        offset -147px -151px
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: clip" -12 -10 12 20
+    }
+}

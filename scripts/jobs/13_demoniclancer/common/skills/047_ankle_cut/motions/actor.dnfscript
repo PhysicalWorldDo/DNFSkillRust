@@ -1,0 +1,131 @@
+namespace extension
+
+motion "character/demoniclancer/animation/anklecut_body.ani" schema 1 {
+    source "character/demoniclancer/animation/anklecut_body.ani"
+    source-sha256 "392ed0dc827a5c4891b887b30890d12530b294a4d12d8d59a58b873ab6c66681"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 129
+        offset -258px -329px
+        damagebox -48 -5 26 54 10 60
+        damagebox -48 -5 6 16 10 20
+        damagebox -8 -5 6 38 10 20
+        event "play sound" "R_DL_SIDESLASH"
+        event "offset" "impactSmashOn" 47 0 195
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 130
+        offset -258px -329px
+        damagebox -56 -5 26 62 10 50
+        damagebox -50 -5 6 16 10 20
+        damagebox -8 -5 6 36 10 20
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 131
+        offset -259px -330px
+        damagebox -37 -5 22 45 10 60
+        damagebox -47 -5 2 20 10 20
+        damagebox -7 -5 2 45 10 20
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 132
+        offset -245px -329px
+        damagebox -3 -5 22 48 10 60
+        damagebox -43 -5 2 32 10 20
+        damagebox 24 -5 2 24 10 20
+        damagebox -23 -5 22 20 10 40
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 139
+        offset -197px -330px
+        hitbox -19 -40 -8 270 80 100
+        damagebox 46 -5 0 40 10 60
+        damagebox 86 -5 20 20 10 20
+        damagebox 26 -5 20 20 10 20
+        event "play sound" "ANKLECUT_SWISH"
+        event "shake" {
+            field "time" 10
+            field "power" 2
+            field "only me" 1
+        }
+        event "offset" "mirage" 51 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        hitbox -19 -40 -8 270 80 100
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+        event "set flag" 100
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        hitbox -19 -40 -8 270 80 100
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+    }
+    frame 7 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+        event "offset" "mirage" 51 0 0
+    }
+    frame 8 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+    }
+    frame 9 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+    }
+    frame 10 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 137
+        offset -197px -331px
+        damagebox 9 -5 20 40 10 60
+        damagebox 3 -5 0 20 10 20
+        damagebox 63 -5 0 30 10 20
+        damagebox 49 -5 20 20 10 33
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/anklecut/anklecut_effb.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 -1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/demoniclancer/effect/animation/anklecut/anklecut_effa.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}

@@ -1,0 +1,296 @@
+namespace extension
+
+motion "character/fighter/animation/wildcannonspikecast_body.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikecast_body.ani"
+    source-sha256 "d1c94aeed8e759bca0b8f49decb799ae1a5ed38e4c4cf237602fdd749bfd16b6"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 120
+        offset -248px -380px
+        damagebox -16 -5 22 42 10 67
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 120
+        offset -248px -383px
+        damagebox -16 -5 22 42 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/wildcannonspike/wildcannonspikecast_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/wildcannonspike/wildcannonspikecast_02.ani"
+        kind create-draw-only-object
+        args 0 -1 0
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikeexp.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikeexp.ani"
+    source-sha256 "9b52919a764cc3cfd1aac06b84b179487922659d33a5165b321eac0aca6b7a3c"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "Create Finish Stone" 20 0 0
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FT_WC_SPIKE_FIN"
+    }
+    frame 6 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 520ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "ReleaseGrab" 0 0 0
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikefly_body.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikefly_body.ani"
+    source-sha256 "2ba0309605a37f1d09522456999b74e21cbc4f4208fb0d8fff6d87781e55698f"
+    frame 0 {
+        time 10ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 121
+        offset -255px -363px
+        rotation -0.5235987rad
+        damagebox 4 -5 2 46 10 53
+        event "play sound" "WILD_CANNON_SPIKE_DASH"
+        event "loop"
+    }
+    frame 1 {
+        time 800ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 121
+        offset -255px -363px
+        rotation -0.5235987rad
+        hitbox -65 -15 -18 144 30 109
+        damagebox 4 -5 2 46 10 53
+        event "offset" "StartMove" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/wildcannonspike/wildcannonspikefly_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikehit.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikehit.ani"
+    source-sha256 "0d368054d4a9a64591a9db643bc8ed82eab32203e78592f9301b18c57d8bf2ed"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILD_CANNON_SPIKE_IMPACT"
+    }
+    frame 1 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikehit_body.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikehit_body.ani"
+    source-sha256 "908fddf6a79c9eae61c78cc095051d326ed975a0925993742efee89454d155be"
+    frame 0 {
+        time 120ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "FT_WC_SPIKE_FIN"
+    }
+    frame 2 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 119
+        offset -248px -380px
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikejump.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikejump.ani"
+    source-sha256 "aa3b3524878410f1c11557bdd73500a8ebd664dd31478c2815571c5d2ae1eaaa"
+    frame 0 {
+        time 200ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 120
+        offset -248px -370px
+        damagebox -16 -5 16 42 10 67
+        event "play sound" "FT_WC_SPIKE"
+    }
+    frame 1 {
+        time 10000ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 121
+        offset -248px -358px
+        hitbox -65 -25 -20 65 50 70
+        hitbox -19 -25 0 75 50 65
+        hitbox -1 -25 35 90 50 50
+        damagebox -12 -5 10 46 10 53
+        event "play sound" "WILD_CANNON_SPIKE_DASH"
+        event "offset" "StartMove" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/wildcannonspike/body_fire.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/wildcannonspike/wildcannonspikestartwave_00.ani"
+        kind create-draw-only-object
+        args -30 1 40
+    }
+}
+
+motion "character/fighter/animation/wildcannonspikeslide.ani" schema 1 {
+    source "character/fighter/animation/wildcannonspikeslide.ani"
+    source-sha256 "ef8748256f5ad09a0258ab9b7c8cc1b1e1ce7ccc9e62c5741bac8dc692fb6781"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -378px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "play sound" "WILD_CANNON_SPIKE_DEBRIS"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -382px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -378px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 2
+            field "only me" 1
+        }
+    }
+    frame 3 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -382px
+        hitbox -70 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -249px -378px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+        event "shake" {
+            field "time" 150
+            field "power" 1
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -382px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 119
+        offset -248px -380px
+        hitbox -75 -40 -15 130 80 95
+        damagebox 6 -5 0 49 10 53
+        event "damage type" "SUPERARMOR"
+    }
+}

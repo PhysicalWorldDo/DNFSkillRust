@@ -1,0 +1,91 @@
+namespace extension
+
+motion "character/thief/animation/shuriken.ani" schema 1 {
+    source "character/thief/animation/shuriken.ani"
+    source-sha256 "8c68330900e9a8295b133a99c870a295600ddadd38c298d9f30854dea4683ac9"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 78
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 97
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 79
+        offset -238px -327px
+        damagebox -3 -5 0 24 10 99
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 80
+        offset -238px -327px
+        damagebox 1 -5 -1 29 10 98
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 81
+        offset -238px -327px
+        damagebox 28 -5 0 39 10 74
+        event "play sound" "R_THIEF_THROW"
+        event "set flag" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 82
+        offset -238px -327px
+        damagebox 31 -5 0 44 10 66
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shuriken/kunai_floor_none_under.ani"
+        kind add
+        layer-id 10010
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shuriken/kunai_floor_none_upper.ani"
+        kind add
+        layer-id 10011
+    }
+}
+
+motion "character/thief/animation/shurikenjump.ani" schema 1 {
+    source "character/thief/animation/shurikenjump.ani"
+    source-sha256 "d2db2c58bd3e081168e0bbeab5d749db418c06e3b52f3f3da760a87202840961"
+    frame 0 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 53
+        offset -238px -283px
+        damagebox -20 -5 27 28 10 79
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 54
+        offset -238px -283px
+        damagebox -19 -5 43 58 10 40
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 56
+        offset -238px -283px
+        damagebox -21 -5 46 56 10 45
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Thief/Equipment/Avatar/skin/th_body%04d.img" 57
+        offset -238px -283px
+        damagebox -12 -5 36 33 10 66
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/thief/effect/animation/shuriken/kunai_air_none.ani"
+        kind add
+        layer-id 10010
+    }
+}

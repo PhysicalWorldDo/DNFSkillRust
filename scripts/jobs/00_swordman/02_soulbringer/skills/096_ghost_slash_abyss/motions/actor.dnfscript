@@ -1,0 +1,110 @@
+namespace legacy
+
+motion "character/swordman/animation/slashofhell.ani" schema 1 {
+    source "character/swordman/animation/slashofhell.ani"
+    source-sha256 "dfc30d56fe8f60dfd77a904ea8dc37d7460d5f23491cafcabb29ac35f6b6d09b"
+    frame 0 {
+        time 320ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 14
+        offset -232px -333px
+        damagebox -10 -5 0 48 10 86
+        event "play sound" "SLASH_HELL_READY"
+        event "set flag" 1
+        event "flash" {
+            field "in time" 100
+            field "stay time" 800
+            field "out time" 100
+            field "max alpha" 153
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 15
+        offset -232px -333px
+        damagebox 1 -5 0 56 10 69
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 16
+        offset -232px -333px
+        hitbox 28 -30 -9 153 60 100
+        damagebox 55 -5 0 47 10 77
+        event "damage type" "SUPERARMOR"
+        event "play sound" "SM_SLASH_HELL"
+        event "play sound" "SLASH_HELL_BURST"
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 17
+        offset -232px -333px
+        hitbox 18 -30 -9 213 60 215
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+        event "offset" "create blade" 385 -1 0
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 18
+        offset -232px -333px
+        hitbox 13 -30 -13 240 60 212
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 19
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 20
+        offset -232px -333px
+        damagebox 53 -5 0 48 10 92
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/slashofhell/slashofhell_casting_1.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/slashofhell/slashofhell_casting_4.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/slashofhell/slashofhell_casting_2.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/slashofhell/slashofhell_casting_3.ani"
+        kind create-draw-only-object
+        args 0 3 0
+    }
+}

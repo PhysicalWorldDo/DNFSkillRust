@@ -1,0 +1,241 @@
+namespace extension
+
+motion "character/priest/atanimation/crusaderisingslash_body.ani" schema 1 {
+    source "character/priest/atanimation/crusaderisingslash_body.ani"
+    source-sha256 "9482bbf66f605f6ccf405466461f349bff44212aeb09a6d048edc582ab29907d"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 39
+        offset -250px -290px
+        damagebox -12 -5 -8 46 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "PW_RISING_SLASH" "NONE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 40
+        offset -250px -290px
+        damagebox -9 -5 -3 45 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "move" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 41
+        offset -250px -290px
+        damagebox -13 -5 -4 52 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 42
+        offset -250px -290px
+        damagebox -11 -5 -7 56 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "RISING_SLASH" "NONE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 43
+        offset -250px -290px
+        hitbox -26 -25 -2 219 50 224
+        damagebox -26 -5 -6 52 10 109
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 44
+        offset -250px -290px
+        damagebox -24 -5 -6 49 10 108
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -23 -5 -5 51 10 108
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -21 -5 -6 48 10 110
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -23 -5 -7 50 10 110
+    }
+    layer "layer0" {
+        order 0
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atcrusade/crusaderisingslash_effect2.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/priest/effect/animation/atcrusade/crusaderisingslash_effect1.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/demonizationattack_basic_z_body.ani" schema 1 {
+    source "character/priest/atanimation/demonizationattack_basic_z_body.ani"
+    source-sha256 "bcf2c22a102f6b79e0f3ae3f67870c8c27b3212036ef2a480692605795fb1762"
+    frame 0 {
+        time 100ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 94
+        offset -262px -294px
+        damagebox -28 -5 -6 52 10 122
+        event "play sound" "R_PW_CUTINDASH_02"
+        event "play sound" "CUTINDASH_SWISH"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 95
+        offset -262px -294px
+        hitbox -149 -20 -5 301 40 296
+        damagebox -35 -5 -10 38 10 133
+        event "offset" "move" 59 0 156
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 96
+        offset -262px -294px
+        hitbox -166 -20 11 318 40 278
+        damagebox -49 -5 -6 36 10 123
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -262px -294px
+        hitbox -170 -20 5 322 40 280
+        damagebox -49 -5 -6 36 10 123
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -262px -294px
+        hitbox -170 -20 5 322 40 276
+        damagebox -49 -5 -6 38 10 123
+    }
+    frame 5 {
+        time 150ms
+        image "Character/Priest/Effect/ATDemonization/temptressdisarming.img" 97
+        offset -262px -294px
+        damagebox -49 -5 -6 38 10 123
+        event "offset" "cancel demon skill" 10 0 110
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdepravitysevensins/attack/demonizationattack_basic_z_eff05.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdepravitysevensins/attack/demonizationattack_basic_z_eff04.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdepravitysevensins/attack/demonizationattack_basic_z_eff03.ani"
+        kind create-draw-only-object
+        args 0 0 0
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdepravitysevensins/attack/demonizationattack_basic_z_eff02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdepravitysevensins/attack/demonizationattack_basic_z_eff01.ani"
+        kind create-draw-only-object-follow-parent-auto-remove-state
+        args 0 1 0
+    }
+}
+
+motion "character/priest/atanimation/risingslash_body.ani" schema 1 {
+    source "character/priest/atanimation/risingslash_body.ani"
+    source-sha256 "4c86cc170821a1f8d1e5f80e0cc125cc9b61f45e7d266169f15312eba7fcc9ba"
+    frame 0 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 39
+        offset -250px -290px
+        damagebox -12 -5 -8 46 10 100
+        event "damage type" "SUPERARMOR"
+        event "play sound option" "PW_RISING_SLASH" "NONE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 40
+        offset -250px -290px
+        damagebox -9 -5 -3 45 10 82
+        event "damage type" "SUPERARMOR"
+        event "offset" "move" 0 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 41
+        offset -250px -290px
+        damagebox -13 -5 -4 52 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 42
+        offset -250px -290px
+        damagebox -11 -5 -7 56 10 100
+        event "damage type" "SUPERARMOR"
+        event "offset" "add Effect" 0 0 134
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 43
+        offset -250px -290px
+        hitbox -26 -20 -2 176 40 215
+        damagebox -26 -5 -6 52 10 109
+        event "offset" "add holy flame effect" 0 0 0
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 44
+        offset -250px -290px
+        damagebox -24 -5 -6 49 10 108
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -23 -5 -5 51 10 108
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -21 -5 -6 48 10 110
+    }
+    frame 8 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 45
+        offset -250px -290px
+        damagebox -23 -5 -7 50 10 110
+    }
+}

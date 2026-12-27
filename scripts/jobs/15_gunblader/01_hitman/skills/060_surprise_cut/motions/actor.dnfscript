@@ -1,0 +1,250 @@
+namespace extension
+
+motion "character/gunblader/animation/suprisecutattacka_body.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutattacka_body.ani"
+    source-sha256 "4e259b1c492d98d00dae1acbdcdcb1f436a443fa31a41fb0954bc1808a698655"
+    frame 0 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -221px -310px
+        hitbox -66 -30 10 413 60 96
+        damagebox -9 -5 -7 50 10 92
+        event "offset" "CreateSwordStingEffect" 0 0 0
+        event "offset" "CreateLoopDustEffect" 0 1 0
+        event "offset" "CreateLoopSlashEffect" 0 -1 0
+        event "offset" "PlayStartSound" 0 0 0
+        event "offset" "__CORRECTION_ATTACK_FRAME__" 0 0 0
+    }
+    frame 1 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -221px -310px
+        damagebox -56 -5 -5 50 10 99
+    }
+    frame 2 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        damagebox -51 -5 -5 50 10 103
+    }
+}
+
+motion "character/gunblader/animation/suprisecutattacka_ilusion01.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutattacka_ilusion01.ani"
+    source-sha256 "843542fce943028b12d0c96817f2036bd7bb78429bab30f1edbc3f4d64f704e1"
+    frame 0 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -221px -310px
+        alpha 0.8
+        event "rgba" 10 255 74 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        alpha 0.8
+        event "rgba" 10 255 74 204
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        alpha 0
+        event "rgba" 10 255 74 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 45ms
+    }
+}
+
+motion "character/gunblader/animation/suprisecutattacka_ilusion02.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutattacka_ilusion02.ani"
+    source-sha256 "fa906f8793a3d1e7cc210c18b2d2786e5d593e776f285251802dd22885954000"
+    frame 0 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 89
+        offset -221px -310px
+        alpha 0.8
+        event "rgba" 10 255 74 204
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 90
+        offset -221px -310px
+        alpha 0.6
+        event "rgba" 10 255 74 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -221px -310px
+        alpha 0.6
+        event "rgba" 10 255 74 153
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 45ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 91
+        offset -221px -310px
+        alpha 0
+        event "rgba" 10 255 74 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 45ms
+    }
+}
+
+motion "character/gunblader/animation/suprisecutattackb_body.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutattackb_body.ani"
+    source-sha256 "38a3e1a590be440053e31dd2ffac59c74f80f80b638913dd38e590f779b5a68c"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -255px -313px
+        damagebox -13 -5 -3 50 10 103
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 107
+        offset -254px -313px
+        damagebox -14 -5 -4 50 10 103
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 108
+        offset -254px -313px
+        hitbox -66 -40 -16 291 80 146
+        damagebox -7 -5 -5 50 10 84
+        event "play sound" "R_CUVERINGFIRE_JUMPBACK_SMG"
+        event "shake" {
+            field "time" 240
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "StartShot" 0 1 60
+        event "offset" "CreateShootingBulletEffect" 0 0 0
+        event "offset" "CreateShootDustStayEffect" 0 1 0
+        event "offset" "CreateShootDustMoveEffect" 0 2 0
+        event "offset" "StartMove" 0 0 0
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 109
+        offset -254px -313px
+        hitbox -66 -40 -16 291 80 146
+        damagebox -8 -5 -4 50 10 89
+        event "offset" "usable tactical offensive" 0 0 0
+        event "offset" "CancelableFrame" 0 0 0
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -254px -313px
+        hitbox -66 -40 -16 291 80 146
+        damagebox -14 -5 -4 50 10 91
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 110
+        offset -254px -313px
+        damagebox -12 -5 -4 50 10 91
+    }
+}
+
+motion "character/gunblader/animation/suprisecutready_body.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutready_body.ani"
+    source-sha256 "db3b4e9574408264de5c44a9a1acc4df04cb72aabed99e45d130d37a5e9772eb"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -221px -310px
+        damagebox -56 -5 -5 50 10 95
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -221px -310px
+        damagebox -55 -5 -5 50 10 99
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        damagebox -50 -5 -5 50 10 103
+        event "play sound" "R_GB_SPECTER5"
+    }
+}
+
+motion "character/gunblader/animation/suprisecutready_ilusion.ani" schema 1 {
+    source "character/gunblader/animation/suprisecutready_ilusion.ani"
+    source-sha256 "e7fd4768cebe6a16499840db18a3dd27aee1c3ad6856677e5e7f129553f82bfe"
+    frame 0 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 86
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 87
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        alpha 1
+        event "rgba" 10 255 74 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 88
+        offset -221px -310px
+        alpha 0
+        event "rgba" 10 255 74 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 80ms
+    }
+}

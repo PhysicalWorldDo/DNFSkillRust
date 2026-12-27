@@ -1,0 +1,377 @@
+namespace extension
+
+motion "character/demoniclancer/animation/avenhuntingdescent_body.ani" schema 1 {
+    source "character/demoniclancer/animation/avenhuntingdescent_body.ani"
+    source-sha256 "2ad39b7b08b1c89c207778ba6854a508196f008d6b6323ca08b2e13474b218d3"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -319px -288px
+        rotation -0.6108651rad
+        damagebox -132 -5 1 100 10 69
+        damagebox -32 -5 -8 46 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -319px -288px
+        rotation -0.6108651rad
+        damagebox -132 -5 1 100 10 69
+        damagebox -32 -5 -8 46 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -319px -288px
+        rotation -0.6108651rad
+        damagebox -132 -5 1 100 10 69
+        damagebox -32 -5 -8 46 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -319px -288px
+        rotation -0.6108651rad
+        damagebox -132 -5 1 100 10 69
+        damagebox -32 -5 -8 46 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 10ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 37
+        offset -319px -288px
+        rotation -0.6108651rad
+        damagebox -132 -5 1 100 10 69
+        damagebox -32 -5 -8 46 10 67
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingdescent_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingdescent_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/demoniclancer/animation/avenhuntingfinish_body.ani" schema 1 {
+    source "character/demoniclancer/animation/avenhuntingfinish_body.ani"
+    source-sha256 "b703292f12d9bf5788073d4817ec4f4af08415c8fe81932f0d67542bf2f94763"
+    frame 0 {
+        time 40ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 84
+        offset -276px -331px
+        damagebox -37 -5 -6 65 10 60
+        damagebox -77 -5 -6 40 10 20
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 100
+            field "out time" 50
+            field "max alpha" 127
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 200
+            field "power" 10
+            field "only me" 1
+        }
+        event "offset" "create explosion" 29 0 5
+        event "offset" "assult usable off" 0 0 0
+        event "play sound" "AVEN_HUNTING_FINISH"
+    }
+    frame 1 {
+        time 50ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 120
+        offset -258px -331px
+        damagebox -53 -5 -6 80 10 79
+        damagebox -13 -5 73 40 10 40
+        damagebox 27 -5 -6 13 10 39
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 121
+        offset -248px -331px
+        damagebox -44 -5 -6 80 10 117
+        damagebox 36 -5 -6 13 10 37
+        event "damage type" "SUPERARMOR"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+        event "offset" "stop move" 3 0 -13
+        event "play sound" "R_DL_AVEN_HUNTING_02"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 8 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 122
+        offset -248px -331px
+        damagebox -45 -5 -6 80 10 112
+        damagebox 35 -5 -6 14 10 32
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingfinish_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingfinish_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingfinish_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/avenhuntingshoot_body.ani" schema 1 {
+    source "character/demoniclancer/animation/avenhuntingshoot_body.ani"
+    source-sha256 "96296578c53d0e18f4218d9e1a9db800294b8c88d117b5730ed3e2f994d00034"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 53
+        offset -248px -331px
+        damagebox -11 -5 22 33 10 119
+        damagebox -51 -5 61 40 10 40
+        event "damage type" "SUPERARMOR"
+        event "offset" "create small lance" 2 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 54
+        offset -248px -331px
+        damagebox -42 -5 17 80 10 78
+        damagebox -2 -5 95 40 10 40
+        event "damage type" "SUPERARMOR"
+        event "offset" "create small lance" 3 0 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 55
+        offset -248px -331px
+        damagebox 11 -5 48 31 10 80
+        damagebox -69 -5 38 40 10 10
+        damagebox -69 -5 48 80 10 40
+        event "damage type" "SUPERARMOR"
+        event "offset" "create small lance" 4 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 56
+        offset -248px -331px
+        damagebox -82 -5 83 120 10 40
+        damagebox -42 -5 43 116 10 40
+        damagebox -42 -5 36 40 10 7
+        event "damage type" "SUPERARMOR"
+        event "offset" "shoot lance" 92 0 42
+        event "offset" "assult usable" 39 0 17
+    }
+    frame 4 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 57
+        offset -253px -345px
+        damagebox -65 -5 97 86 10 40
+        damagebox -65 -5 57 80 10 40
+        damagebox -65 -5 38 40 10 19
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "play sound" "AVEN_HUNTING_THROW"
+        event "offset" "shoot add lance" 0 0 0
+    }
+    frame 5 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -265px -354px
+        damagebox -64 -5 62 80 10 80
+        damagebox -64 -5 50 40 10 12
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+    }
+    frame 6 {
+        time 80ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 58
+        offset -272px -361px
+        damagebox -71 -5 69 80 10 80
+        damagebox -71 -5 57 40 10 12
+        event "interpolation" 1
+        event "damage type" "SUPERARMOR"
+        event "offset" "create reinforce explosion" 200 1 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingshoot_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingshoot_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingshoot_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/demoniclancer/animation/avenhuntingstarta_body.ani" schema 1 {
+    source "character/demoniclancer/animation/avenhuntingstarta_body.ani"
+    source-sha256 "cd0cfdfd47bcaa30ba4a01001edf68d3ad69184502d81657b1e73943c23f6248"
+    frame 0 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -331px
+        damagebox -25 -5 7 40 10 115
+        event "damage type" "SUPERARMOR"
+        event "flash" {
+            field "in time" 100
+            field "stay time" 900
+            field "out time" 0
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+            field "only me"
+            field "apply master speed" 1
+        }
+        event "play sound" "R_DL_AVEN_HUNTING_01"
+        event "play sound" "AVEN_HUNTING_JUMP"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -333px
+        damagebox -29 -5 1 44 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "apply invincible" 0 0 0
+        event "offset" "create small lance" 0 0 0
+        event "offset" "create small lance attack box" 250 1 0
+    }
+    frame 2 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -335px
+        damagebox -29 -5 3 44 10 123
+        event "damage type" "SUPERARMOR"
+        event "offset" "create small lance" 1 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/DemonicLancer/Equipment/Avatar/skin/dl_body%04d.img" 52
+        offset -248px -333px
+        damagebox -29 -5 1 44 10 123
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingstarta_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingstarta_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/avenhuntingstarta_03.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/demoniclancer/effect/animation/avenhunting/spearforcea_00.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}

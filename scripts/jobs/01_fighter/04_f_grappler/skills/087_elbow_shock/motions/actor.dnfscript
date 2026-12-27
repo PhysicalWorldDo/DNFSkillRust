@@ -1,0 +1,148 @@
+namespace extension
+
+motion "character/fighter/animation/holdupgrabcannon.ani" schema 1 {
+    source "character/fighter/animation/holdupgrabcannon.ani"
+    source-sha256 "3f43e53a79a9727753dc3d887c4b33874d2117b6f4162560d5a9772fedc73354"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 125
+        offset -248px -380px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 72
+        offset -248px -380px
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 73
+        offset -248px -380px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 130
+        offset -288px -380px
+        event "play sound" "HOLD_UP_ELBOW_KICK"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 131
+        offset -288px -380px
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 5 {
+        time 300ms
+        image "Character/Fighter/Equipment/Avatar/skin/ft_body%04d.img" 132
+        offset -288px -380px
+        event "play sound" "R_FT_VO_FT_VO_HOLD_UP"
+        event "offset" "cancelable" 26 0 54
+        event "offset" "Create Grab Cannon" 66 0 67
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 3
+        follow actor
+        clip "character/fighter/effect/animation/holdup/holdupgrabcannonnew_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/holdupgrabnew_body.ani" schema 1 {
+    source "character/fighter/animation/holdupgrabnew_body.ani"
+    source-sha256 "166edbe6b4b5a95f533bc43d4e7e2dbeb0181e03a5d3fe46761011cda701b136"
+    frame 0 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 125
+        offset -248px -380px
+    }
+    frame 1 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 72
+        offset -248px -380px
+        event "offset" "Change Grab Target Motion" 56 0 56
+        event "play sound" "HOLD_UP_LIFT"
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 73
+        offset -248px -380px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/holdup/holdup02new_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/holdupgrabtrynew_body.ani" schema 1 {
+    source "character/fighter/animation/holdupgrabtrynew_body.ani"
+    source-sha256 "f125bc9e34fc47a470e1355f8d4bbc20694d2a3ae2ac720a40ec251aaf5a25a7"
+    frame 0 {
+        time 400ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 33
+        offset -248px -380px
+        hitbox -46 -25 0 126 50 70
+        damagebox -12 -5 0 39 10 30
+        event "play sound" "FT_BREAKING_ELBOW"
+        event "play sound" "HOLD_UP_CAST"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/holdup/holdup01new_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/fighter/animation/holduphitnew_body.ani" schema 1 {
+    source "character/fighter/animation/holduphitnew_body.ani"
+    source-sha256 "965bb855e4aef8588f2d7ebd8aa07b7e5d6d91daedaafcda655cfff51fa53079"
+    frame 0 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 72
+        offset -248px -380px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 130
+        offset -290px -380px
+        event "play sound" "HOLD_UP_ELBOW_KICK"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 131
+        offset -293px -380px
+        event "play sound" "R_FT_VO_FT_VO_HOLD_UP"
+        event "shake" {
+            field "time" 300
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "Create Shock Wave" 73 0 67
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Fighter/Equipment/Avatar/Skin/ft_body%04d.img" 132
+        offset -293px -380px
+        event "offset" "suplexCycloneCancel" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/fighter/effect/animation/holdup/holdup03new_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

@@ -1,0 +1,147 @@
+namespace extension
+
+motion "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_floor.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_floor.ani"
+    source-sha256 "814659c2e0dab426540dad1b0e4baed2602e9fe8696f16b399bc401607cc8587"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        hitbox -121 -50 -25 232 100 50
+        event "play sound" "DOWN_HEAVY"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        alpha 0.8980392156862745
+        event "rgba" 255 255 255 229
+        hitbox -122 -50 -25 238 100 49
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        alpha 0.7215686274509804
+        event "rgba" 255 255 255 184
+        hitbox -145 -50 -23 283 100 51
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        alpha 0.5490196078431373
+        event "rgba" 255 255 255 140
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        alpha 0.37254901960784315
+        event "rgba" 255 255 255 95
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/floor.img" 0
+        offset -293px -351px
+        alpha 0.2
+        event "rgba" 255 255 255 51
+    }
+    frame 6 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pa.ani"
+        kind add
+        layer-id 2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pick.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pa.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pa.ani"
+    source-sha256 "af2fa5f8e5baef2425479f65ebabfb5ff70d9149e29ecef1afe7cedb9695f996"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 0
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 1
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 2
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 3
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 4
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pa.img" 5
+        offset -209px -103px
+        event "image property: graphic effect" "LINEARDODGE"
+        event "flip type" "HORIZON"
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pick.ani" schema 1 {
+    source "passiveobject/character/gunner/animation/stylishpunisher/stylishpunisher_pick.ani"
+    source-sha256 "2c2e8c8d17160183b727ac028718e86c45888034793208e716e8cb22f8eb193d"
+    frame 0 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pick.img" 0
+        offset -241px -405px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pick.img" 1
+        offset -241px -405px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Gunner/Effect/StylishPunisher/pick.img" 1
+        offset -241px -405px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}

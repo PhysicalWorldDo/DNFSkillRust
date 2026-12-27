@@ -1,0 +1,373 @@
+namespace extension
+
+motion "character/gunblader/animation/tacticalagent_backstabattack_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_backstabattack_body.ani"
+    source-sha256 "039ae42e0847fe2a7878f6e5d04cce84770e8c194acff411cf61678c937e310a"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 75
+        offset -195px -319px
+        rotation 0.5235987rad
+        damagebox -24 -5 10 59 10 118
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 81
+        offset -264px -327px
+        rotation 0.5235987rad
+        damagebox -24 -5 10 59 10 118
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 115
+        offset -201px -288px
+        rotation 0.2617993rad
+        damagebox -42 -5 2 65 10 122
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 181
+        offset -213px -309px
+        rotation 0.1396263rad
+        damagebox -28 -5 14 51 10 110
+    }
+    frame 4 {
+        time 36ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -203px -310px
+        rotation 0.2617993rad
+        damagebox -28 -5 14 51 10 110
+    }
+    frame 5 {
+        time 80ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 49
+        offset -203px -310px
+        rotation 0.2617993rad
+        damagebox -30 -5 18 55 10 114
+        event "offset" "Normal Attack Shot" 84 0 91
+        event "play sound" "R_CONTINUOUS_FIRE"
+    }
+    frame 6 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 50
+        offset -208px -311px
+        rotation 0.2094395rad
+        damagebox -30 -5 16 55 10 112
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_06.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 4
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_02.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_01.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/backstepattack/tacticalagent_backstabattack_00.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_basicattack04_ready_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_basicattack04_ready_body.ani"
+    source-sha256 "23091426a8dc3b824f7b0012148e0fbce3ae1a6b5ccede2827941cb8d92f159a"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 75
+        offset -211px -310px
+        damagebox -3 -5 -4 63 10 101
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 76
+        offset -218px -310px
+        hitbox 0 -15 33 100 30 100
+        damagebox -15 -5 -4 55 10 121
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04_ready_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04_ready_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_basicattack04_shot_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_basicattack04_shot_body.ani"
+    source-sha256 "876cbf48f8abd49a1ec7c1e0dcb9e0b7ac55b66e973a7c16415d95b9e065f529"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 77
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 129
+        event "play sound" "R_CONTINUOUS_FIRE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 78
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 131
+        event "offset" "Normal Attack Shot" 104 0 105
+    }
+    frame 2 {
+        time 220ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 79
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 129
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_basicattack04down_shot_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_basicattack04down_shot_body.ani"
+    source-sha256 "174aceec0375f83d63d23826354baa74c7fd103b2be19d208c64de1fe17b42f3"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 160
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 129
+        event "play sound" "R_CONTINUOUS_FIRE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 161
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 131
+        event "offset" "Normal Attack Shot" 73 0 93
+    }
+    frame 2 {
+        time 220ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 162
+        offset -221px -310px
+        damagebox -11 -5 -6 55 10 129
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04down_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04down_00.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/normalattack/tacticalagent_basicattack04down_01.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_dashattack_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_dashattack_body.ani"
+    source-sha256 "488d70ede2d07baec6a68fe73878b11587313066c4dd105e49c324be414a8c89"
+    frame 0 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 31
+        offset -221px -310px
+        damagebox -15 -5 -10 77 10 101
+        event "offset" "tacticalAgentAttackEffect" 53 0 88
+        event "play sound" "R_GB_TACTICAL_AGENT"
+        event "play sound" "R_TACTICAL_AGENT_SWISH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 32
+        offset -221px -310px
+        hitbox -58 -20 -14 221 40 201
+        damagebox -13 -5 -10 79 10 101
+    }
+    frame 2 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 33
+        offset -221px -310px
+        hitbox 16 -20 -14 147 40 201
+        damagebox -17 -5 -6 79 10 99
+    }
+    frame 3 {
+        time 60ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox -17 -5 -6 79 10 99
+    }
+    frame 4 {
+        time 120ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 34
+        offset -221px -310px
+        damagebox -17 -5 -6 79 10 99
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_jumpattack01_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_jumpattack01_body.ani"
+    source-sha256 "5d282b9937ab2149ccb571cb44b019e6456cf671a3c31343614f05f98238a04e"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 50
+        offset -221px -310px
+        damagebox -22 -5 8 52 10 120
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -223px -310px
+        damagebox -22 -5 8 52 10 120
+        event "play sound" "R_CONTINUOUS_FIRE"
+        event "offset" "Normal Attack Shot" 67 0 69
+    }
+    frame 2 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -221px -310px
+        damagebox -22 -5 8 52 10 120
+    }
+    frame 3 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -221px -310px
+        damagebox -22 -5 8 52 10 120
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/jumpattack/tacticalagent_jumpattack01_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/jumpattack/tacticalagent_jumpattack01_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/jumpattack/tacticalagent_jumpattack01_00.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/gunblader/animation/tacticalagent_jumpattack02_body.ani" schema 1 {
+    source "character/gunblader/animation/tacticalagent_jumpattack02_body.ani"
+    source-sha256 "c0c3dee309fcc1f362657d5ffcfb2cdb47f785aa32043dca99572c0b833f788e"
+    frame 0 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -223px -310px
+        damagebox -22 -5 8 52 10 120
+        event "play sound" "R_CONTINUOUS_FIRE"
+        event "offset" "Normal Attack Shot" 64 0 65
+    }
+    frame 1 {
+        time 40ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -221px -310px
+        damagebox -22 -5 8 52 10 120
+    }
+    frame 2 {
+        time 100ms
+        image "Character/GunBlader/Equipment/Avatar/skin/gb_body%04d.img" 48
+        offset -221px -310px
+        damagebox -22 -5 8 52 10 120
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/gunblader/effect/animation/tacticalagent/jumpattack/tacticalagent_jumpattack02_00.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}

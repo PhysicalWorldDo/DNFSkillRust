@@ -1,0 +1,265 @@
+namespace extension
+
+motion "character/fighter/atanimation/throwweb.ani" schema 1 {
+    source "character/fighter/atanimation/throwweb.ani"
+    source-sha256 "c65955d4ae815c3fda27afadffc1e5e3426559cf73f5a4fbb6c26d76c53c73da"
+    frame 0 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -38 -5 -3 40 10 100
+        damagebox -10 -5 -6 38 10 26
+        damagebox -52 -5 34 18 10 15
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MF_NET_READY"
+    }
+    frame 1 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -38 -5 -4 40 10 101
+        damagebox -10 -5 -6 36 10 23
+        damagebox -53 -5 35 15 10 16
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -259px -329px
+        damagebox -39 -5 -4 43 10 105
+        damagebox 4 -5 -8 15 10 27
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MNET_READY"
+    }
+    frame 3 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 61
+        offset -259px -329px
+        damagebox -2 -5 1 40 10 106
+        damagebox -16 -5 66 16 10 22
+        damagebox -34 -5 -5 34 10 43
+        damagebox 35 -5 -1 21 10 46
+        damagebox 32 -5 72 28 10 15
+        event "damage type" "SUPERARMOR"
+    }
+    frame 4 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 103
+        offset -259px -329px
+        damagebox 7 -5 -1 50 10 88
+        damagebox -38 -5 -6 48 10 38
+        damagebox 55 -5 41 28 10 19
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MNET_OUT"
+        event "set flag" 1
+        event "offset" "cancelThrow" 0 0 0
+    }
+    frame 5 {
+        time 140ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 104
+        offset -259px -329px
+        damagebox 18 -5 0 42 10 87
+        damagebox -12 -5 7 32 10 38
+        damagebox -5 -5 63 26 10 23
+        damagebox -42 -5 -7 34 10 26
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MF_NET"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/ring_back_normal.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/net_back_dodge.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/ring_bfront_normal.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 5
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/net_bfront_dodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/ring_front_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/net_front_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/fighter/atanimation/throwwebdoublethrow.ani" schema 1 {
+    source "character/fighter/atanimation/throwwebdoublethrow.ani"
+    source-sha256 "0b4bf356f8a35e556c52ede643719db210f5a65768bb1afa97cf1d2fbb4b548b"
+    frame 0 {
+        time 480ms
+        image "character/fighter/atequipment/avatar/skin/fm_body%04d.img" 86
+        offset -259px -329px
+        damagebox -48 -5 -2 68 10 116
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MF_NET_READY"
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 87
+        offset -259px -329px
+        damagebox -22 -5 -2 57 10 110
+        damagebox -47 -5 -6 27 10 37
+        event "damage type" "SUPERARMOR"
+        event "set flag" 1
+    }
+    frame 2 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 88
+        offset -259px -329px
+        damagebox -9 -5 -1 52 10 104
+        damagebox 40 -5 70 38 10 24
+        damagebox -43 -5 -5 36 10 40
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NET_IN"
+    }
+    frame 3 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -259px -329px
+        hitbox 72 -15 63 50 30 40
+        hitbox 122 -25 55 80 50 80
+        hitbox 103 -35 47 190 70 140
+        damagebox -9 -5 -1 51 10 104
+        damagebox -43 -5 -4 37 10 40
+        damagebox 38 -5 70 40 10 23
+        event "damage type" "SUPERARMOR"
+        event "play sound" "MF_NET"
+    }
+    frame 4 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -259px -329px
+        hitbox 73 -15 57 50 30 40
+        hitbox 123 -25 33 80 50 60
+        hitbox 103 -35 4 100 70 85
+        hitbox 303 -45 -16 195 90 110
+        damagebox -9 -5 -1 51 10 104
+        damagebox -43 -5 -4 37 10 40
+        damagebox 38 -5 70 40 10 23
+        event "damage type" "SUPERARMOR"
+    }
+    frame 5 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -259px -329px
+        hitbox 73 -15 57 50 30 30
+        hitbox 123 -25 31 80 50 50
+        hitbox 104 -35 -7 100 70 80
+        hitbox 304 -45 -53 195 90 110
+        damagebox -9 -5 -1 51 10 104
+        damagebox -43 -5 -4 37 10 40
+        damagebox 38 -5 70 40 10 23
+        event "damage type" "SUPERARMOR"
+        event "offset" "cancelThrow" 0 0 0
+    }
+    frame 6 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 89
+        offset -259px -329px
+        damagebox -9 -5 -1 51 10 104
+        damagebox -43 -5 -4 37 10 40
+        damagebox 38 -5 70 40 10 23
+        event "damage type" "SUPERARMOR"
+    }
+    frame 7 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 107
+        offset -259px -329px
+        damagebox -40 -5 -7 58 10 107
+        event "damage type" "SUPERARMOR"
+        event "play sound" "NET_OUT"
+    }
+    frame 8 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -52 -5 -8 68 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 9 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -52 -5 -8 68 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 10 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -52 -5 -8 68 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    frame 11 {
+        time 132ms
+        image "Character/Fighter/ATEquipment/Avatar/skin/fm_body%04d.img" 108
+        offset -259px -329px
+        damagebox -52 -5 -8 68 10 105
+        event "damage type" "SUPERARMOR"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/dt_net_back_normal.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/dt_net_back_dodge.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/dt_net_front_normal.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/fighter/effect/animation/atthrowweb/dt_net_front_dodge.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}

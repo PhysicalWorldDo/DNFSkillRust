@@ -1,0 +1,128 @@
+namespace extension
+
+motion "character/knight/animation/dragonwing_heir_boostjump.ani" schema 1 {
+    source "character/knight/animation/dragonwing_heir_boostjump.ani"
+    source-sha256 "42332622d3107239f6edafee5c29f369b30b05034afc74aa4f55e048dc1d5373"
+    frame 0 {
+        time 70ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 37
+        offset -249px -382px
+        damagebox -27 -5 21 45 10 99
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_KN_HEIR_01"
+        event "play sound" "HEIR_JUMP"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/heir/heir_wingdot.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/heir/heir_line.ani"
+        kind create-draw-only-object-no-apply-speed
+        args 0 1 0
+    }
+}
+
+motion "character/knight/animation/dragonwingdash_body.ani" schema 1 {
+    source "character/knight/animation/dragonwingdash_body.ani"
+    source-sha256 "4446ed2a0722324a074fb5ec738e697a7c20763d2884ed53b072ca00fd8d3e1f"
+    frame 0 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -230px -392px
+        damagebox -33 -5 10 85 10 67
+        event "play sound" "DRAGON_WING_DASH"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -230px -392px
+        damagebox -33 -5 10 85 10 67
+    }
+    frame 2 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -230px -392px
+        damagebox -33 -5 10 85 10 67
+    }
+    frame 3 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 133
+        offset -230px -392px
+        damagebox -33 -5 10 85 10 67
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonwing/dragonwingdash_wingtop.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonwing/dragonwingdash_dashline.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/dragonwingloop_body.ani" schema 1 {
+    source "character/knight/animation/dragonwingloop_body.ani"
+    source-sha256 "e8d3cdb25cbc08fa76505a43e555f210aaf1a394215ccb5f13ceaa3b6d39febb"
+    frame 0 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -359px
+        damagebox -17 -5 8 42 10 79
+        event "play sound" "R_DRAGON_WING"
+        event "loop"
+    }
+    frame 1 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -357px
+        damagebox -17 -5 6 42 10 79
+    }
+    frame 2 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -358px
+        damagebox -17 -5 7 42 10 79
+    }
+    frame 3 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -360px
+        damagebox -17 -5 9 42 10 79
+    }
+    frame 4 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -361px
+        damagebox -17 -5 10 42 10 79
+    }
+    frame 5 {
+        time 100ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 32
+        offset -246px -360px
+        damagebox -17 -5 9 42 10 79
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/dragonwing/dragonwingloop_wingbottom.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}

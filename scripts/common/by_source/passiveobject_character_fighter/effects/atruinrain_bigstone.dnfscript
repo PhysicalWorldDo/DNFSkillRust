@@ -1,0 +1,124 @@
+namespace extension
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass01.[arr].ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass01.[arr].ani"
+    source-sha256 "230c19bcea0f99c692e5077a37a5f7a5f05fe264151cf9817f0bba1950742875"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone02.img" 0
+        offset -309px -305px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass02.[arr].ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass02.[arr].ani"
+    source-sha256 "1c18f0e7a7bb30d2d9156ebfaa21d157224ace5b5bf6b975be6dfe9feef6a3f5"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone02.img" 1
+        offset -309px -307px
+        scale 1.5 1.5
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_stone.[arr].ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_stone.[arr].ani"
+    source-sha256 "d6ad9310f4fe8bdf6a3ef1eefe8c6d20092811bd3e6e1c0f31c113b685c032aa"
+    frame 0 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 0
+        offset -398px -296px
+        hitbox -174 -60 -82 375 120 378
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass02.[arr].ani"
+        kind add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "passiveobject/character/fighter/animation/atruinrain/bigstone/stonec_pass01.[arr].ani"
+        kind add
+        layer-id 10001
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_01.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_01.ani"
+    source-sha256 "e725a5f5faca1783bfc78cac9c028779e7a0b7b17b40146b6ffc9c923e414e89"
+    frame 0 {
+        time 1000ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 1
+        offset -397px -193px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 1
+        offset -397px -193px
+        rotation 6.283184rad
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_02.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_02.ani"
+    source-sha256 "e90601cb06d9a4e3830ea80796759aef0bcd8eb734731313f3efe4317390f406"
+    frame 0 {
+        time 1000ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 2
+        offset -412px -193px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 2
+        offset -412px -193px
+        rotation -6.283184rad
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_03.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_03.ani"
+    source-sha256 "1b283791dd6a362354632a3317a64ad67fce83b98f5ecc1b228707a8fd735e3f"
+    frame 0 {
+        time 1000ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 3
+        offset -408px -193px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 3
+        offset -408px -193px
+        rotation 6.283184rad
+    }
+}
+
+motion "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_04.ani" schema 1 {
+    source "passiveobject/character/fighter/animation/atruinrain/bigstone/stonecparticle_04.ani"
+    source-sha256 "9f7b728f4b262ab6b915f053470d5f2345495a21b2349ffab7b9384785dda28a"
+    frame 0 {
+        time 1000ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 4
+        offset -390px -194px
+        event "interpolation" 1
+        event "loop"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Fighter/Effect/ATRuinRain/BigStone01.img" 4
+        offset -390px -194px
+        rotation -6.283184rad
+    }
+}

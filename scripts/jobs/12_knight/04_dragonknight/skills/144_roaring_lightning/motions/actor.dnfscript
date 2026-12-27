@@ -1,0 +1,923 @@
+namespace extension
+
+motion "character/knight/animation/disaster_breath_end_body.ani" schema 1 {
+    source "character/knight/animation/disaster_breath_end_body.ani"
+    source-sha256 "b25d6e5ececa5163f71e56fd8b6ba796e119cede070ec99641687d5bbe722481"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        event "play sound option" "KN_DISASTER_03" "PLAY_MY_GLOBAL"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        event "play sound" "STORM_BREATH_DISAPPEAR"
+        event "play sound" "DISASTER_EXP"
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_09.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_10.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_11.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_12.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathend/disaster_breathe_13.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/knight/animation/disaster_breath_loop_body.ani" schema 1 {
+    source "character/knight/animation/disaster_breath_loop_body.ani"
+    source-sha256 "347b7b7a20ae4a2a3b35bd616addaba690d73dfbfa119e0772516aed9c8837ef"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+        event "shake" {
+            field "time" 1200
+            field "power" 1
+            field "only me" 1
+        }
+        event "loop"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 2 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 4 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 5 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 6 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 7 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 8 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 9 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+        event "flash" {
+            field "in time" 0
+            field "stay time" 30
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 10 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 11 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 12 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        hitbox -141 -100 0 1437 200 300
+    }
+    frame 13 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -480px
+        hitbox -141 -100 0 1437 200 300
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_03.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_04.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_05.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_06.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_07.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_08.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_09.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_10.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_11.ani"
+        kind none-effect-add
+        layer-id 10012
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_12.ani"
+        kind none-effect-add
+        layer-id 10013
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathloop/disaster_breathe_13.ani"
+        kind none-effect-add
+        layer-id 10014
+    }
+}
+
+motion "character/knight/animation/disaster_breath_start_body.ani" schema 1 {
+    source "character/knight/animation/disaster_breath_start_body.ani"
+    source-sha256 "ee1957679a9bf312008a2929f704f0b3b26e16a12bffd6f025f0d6df9e1c8363"
+    frame 0 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -248px -480px
+        hitbox -125 -100 0 1421 200 300
+        event "play sound" "DISASTER_THUNDER_BREATH"
+    }
+    frame 1 {
+        time 70ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -253px -479px
+        hitbox -130 -100 0 1426 200 300
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_02.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_05.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_06.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_07.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_08.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer8" {
+        order 8
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_09.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer9" {
+        order 9
+        start-frame 1
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_10.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_11.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/breathstart/disaster_breathe_12.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/knight/animation/disaster_charge_body.ani" schema 1 {
+    source "character/knight/animation/disaster_charge_body.ani"
+    source-sha256 "3268427603298906c91e0e71a3ba7da01b5e249af1296e69ce44c1f51aba1d41"
+    frame 0 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -481px
+        event "play sound option" "KN_DISASTER_02" "PLAY_MY_GLOBAL"
+    }
+    frame 1 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -252px -476px
+    }
+    frame 2 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 40
+            field "out time" 0
+            field "max alpha" 63
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 4 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 5 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 6 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 30
+            field "out time" 0
+            field "max alpha" 76
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 7 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 8 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 9 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 10 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -466px
+    }
+    frame 11 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -254px -468px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 20
+            field "out time" 0
+            field "max alpha" 51
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 12 {
+        time 38ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -262px -473px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_01.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_02.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_03.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 3
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_07.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer9" {
+        order 9
+        start-frame 6
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_08.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer10" {
+        order 10
+        start-frame 9
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_09.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_10.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_11.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_12.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/charge/disaster_charge_13.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/knight/animation/disaster_jumpbody_body.ani" schema 1 {
+    source "character/knight/animation/disaster_jumpbody_body.ani"
+    source-sha256 "bbfed6476988a1fdf63fc52c010921425c60a2c9fed47c18b58525ebf117b0e6"
+    frame 0 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -246px -494px
+        event "play sound" "KN_DISASTER_01"
+        event "flash" {
+            field "in time" 0
+            field "stay time" 1500
+            field "out time" 2600
+            field "max alpha" 127
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "offset" "createTransFormEffect" 0 0 191
+    }
+    frame 1 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -246px -493px
+        event "play sound" "DISASTER_SUMMON"
+        event "offset" "landingStart" 1 0 236
+    }
+    frame 2 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -246px -489px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -246px -445px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/jump/disaster_jumpbody_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/jump/disaster_jumpbody_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/jump/disaster_jumpbody_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/disaster_landingbody_body.ani" schema 1 {
+    source "character/knight/animation/disaster_landingbody_body.ani"
+    source-sha256 "21a73451a7d45ecf2f53c601a3241066cbee4d6c5731f418118dac1de2b4dfc3"
+    frame 0 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -247px -460px
+        hitbox -233 -80 -14 233 160 134
+        event "flash" {
+            field "in time" 0
+            field "stay time" 0
+            field "out time" 200
+            field "max alpha" 102
+            field "rgb" 255 255 255
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+        event "shake" {
+            field "time" 150
+            field "power" 5
+            field "only me" 1
+        }
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -467px
+        hitbox -233 -80 -14 231 160 134
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -250px -476px
+        hitbox -233 -80 -14 237 160 134
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/landing/disaster_landingbody_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/landing/disaster_landingbody_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/landing/disaster_landingbody_01.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/knight/animation/disaster_standingbody_body.ani" schema 1 {
+    source "character/knight/animation/disaster_standingbody_body.ani"
+    source-sha256 "3b17f412dfff84778233b302015f0999cba7407921511f9c8b2a23230f276461"
+    frame 0 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -247px -460px
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -251px -467px
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 200
+        offset -250px -476px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/standing/disaster_standingbody_astrab.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/knight/effect/animation/disaster/standing/disaster_standingbody_astraf.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/knight/animation/disaster_standingcastbody_body.ani" schema 1 {
+    source "character/knight/animation/disaster_standingcastbody_body.ani"
+    source-sha256 "0d0972d1c6dbabfd9a424172cacc9ac7f335b2b6f381848ce58d2ed0e64c756e"
+    frame 0 {
+        time 24ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 6
+        offset -249px -382px
+        event "play sound" "KN_DISASTER_01"
+    }
+    frame 1 {
+        time 24ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 177
+        offset -249px -382px
+    }
+    frame 2 {
+        time 28ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 178
+        offset -249px -382px
+        event "flash" {
+            field "in time" 0
+            field "stay time" 2600
+            field "out time" 250
+            field "max alpha" 102
+            field "rgb" 0 0 0
+            field "effect" "NONE"
+            field "layer" "[bottom]"
+        }
+    }
+    frame 3 {
+        time 28ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 179
+        offset -249px -382px
+    }
+    frame 4 {
+        time 28ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 180
+        offset -249px -382px
+    }
+    frame 5 {
+        time 28ms
+        image "Character/Knight/Equipment/Avatar/skin/kn_body%04d.img" 181
+        offset -249px -382px
+    }
+    frame 6 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 45
+        offset -249px -351px
+    }
+    frame 7 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 85
+        offset -262px -401px
+    }
+    frame 8 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 86
+        offset -265px -434px
+        scale -1 1
+    }
+    frame 9 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 103
+        offset -253px -431px
+        scale -1 1
+    }
+    frame 10 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -249px -428px
+    }
+    frame 11 {
+        time 48ms
+        image "Character/knight/Equipment/Avatar/skin/kn_body%04d.img" 43
+        offset -249px -417px
+        event "play sound" "DISASTER_SUMMON"
+        event "offset" "createTransFormEffect" 0 0 191
+    }
+}

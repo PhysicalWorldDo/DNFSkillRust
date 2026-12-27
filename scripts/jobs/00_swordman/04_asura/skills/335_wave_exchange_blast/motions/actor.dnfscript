@@ -1,0 +1,312 @@
+namespace legacy
+
+motion "character/swordman/animation/end_body.ani" schema 1 {
+    source "character/swordman/animation/end_body.ani"
+    source-sha256 "3daf7a3f2508c7252c6b69a214010230e808ff135d508fb4b1298c80472c72e4"
+    frame 0 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 133
+        offset -222px -333px
+        event "play sound" "ASURA_EOP_SHOT"
+        event "shake" {
+            field "time" 250
+            field "power" 20
+            field "only me" 1
+        }
+        event "offset" "move scroll" 1 0 0
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 134
+        offset -222px -333px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 135
+        offset -222px -333px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 136
+        offset -222px -333px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 137
+        offset -222px -333px
+    }
+}
+
+motion "character/swordman/animation/startbody_01.ani" schema 1 {
+    source "character/swordman/animation/startbody_01.ani"
+    source-sha256 "ce1d6c3269fbad3061fb4998fcab15d89e29cfdec1a61d58d1b3a79edb27f892"
+    frame 0 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 175
+        offset -232px -333px
+        damagebox -31 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 176
+        offset -232px -333px
+        damagebox -31 -5 0 53 10 86
+        event "damage type" "SUPERARMOR"
+        event "play sound" "ASURA_EOP_MOVE_01"
+        event "play sound" "ASURA_EOP_CAST"
+        event "offset" "startSound" 0 0 0
+        event "offset" "start fade" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/swordman/effect/animation/explosionofpath/startbody_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/swordman/animation/tracebody_00.ani" schema 1 {
+    source "character/swordman/animation/tracebody_00.ani"
+    source-sha256 "9c25981c4321ff6163cebbd29429cd31018228675e421f503865b216c426ddb0"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        event "offset" "move" 93 -55 0
+        event "offset" "stop scroll" 0 0 0
+        event "offset" "traceBack00" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "offset" "TraceBack_01" 0 0 0
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        event "offset" "move" 287 -103 0
+        event "offset" "TraceBack_02" 4 0 -1
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "play sound" "ASURA_EOP_MOVE_01"
+    }
+    frame 4 {
+        time 80ms
+    }
+    frame 5 {
+        time 40ms
+    }
+    frame 6 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        scale -1 1
+        event "offset" "move" 15 132 0
+        event "offset" "TraceBack_06" 0 0 -1
+    }
+    frame 7 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        scale -1 1
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 8 {
+        time 40ms
+    }
+    frame 9 {
+        time 80ms
+    }
+    frame 10 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        event "offset" "move" 405 102 0
+        event "offset" "TraceBack_10" 0 0 0
+    }
+    frame 11 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "play sound" "ASURA_EOP_MOVE_02"
+    }
+    frame 12 {
+        time 40ms
+    }
+    frame 13 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        scale -1 1
+        event "offset" "move" -51 102 0
+        event "offset" "TraceBack_13" 0 0 0
+        event "offset" "startToCheckInput" 0 0 0
+    }
+    frame 14 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        scale -1 1
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 15 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        event "offset" "move" 114 -111 0
+        event "offset" "TraceBack_15" 0 0 0
+    }
+    frame 16 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "play sound" "ASURA_EOP_MOVE_03"
+    }
+    frame 17 {
+        time 40ms
+        event "offset" "TraceBack_17" 0 0 0
+    }
+    frame 18 {
+        time 80ms
+    }
+    frame 19 {
+        time 80ms
+        event "offset" "move" 327 -5 0
+        event "offset" "TraceBack_19" 0 0 0
+    }
+    frame 20 {
+        time 80ms
+    }
+    frame 21 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        scale -1 1
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "play sound" "ASURA_EOP_MOVE_END"
+    }
+    frame 22 {
+        time 80ms
+        event "offset" "endToChechkInput" 0 0 0
+    }
+}
+
+motion "character/swordman/animation/tracebodyend_00.ani" schema 1 {
+    source "character/swordman/animation/tracebodyend_00.ani"
+    source-sha256 "c27b8b2b4f765737ddd41776c3e20f287585b36602d2b373d75eca855c65f58c"
+    frame 0 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+        event "offset" "TraceEndBack" 0 0 2
+        event "offset" "createRunEffect" 0 0 0
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 178
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 4 {
+        time 40ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        alpha 0.49411764705882355
+        event "rgba" 255 255 255 126
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 177
+        offset -232px -333px
+        alpha 0.4980392156862745
+        event "rgba" 255 255 255 127
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 128
+        offset -232px -333px
+        event "offset" "stopMove" 0 0 0
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 129
+        offset -232px -333px
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 130
+        offset -232px -333px
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 131
+        offset -232px -333px
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Swordman/Equipment/Avatar/skin/sm_body%04d.img" 132
+        offset -232px -333px
+        event "offset" "finishSound" 0 0 0
+    }
+}
