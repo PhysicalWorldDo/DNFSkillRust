@@ -1,12 +1,46 @@
-# DNFSkillRust
+<a name="readme-top"></a>
+<h1 align="center">DNFSkillRust</h1>
 
-Windows x64 原生 Rust 技能试验场。双击 `DNFSkillRust.exe` 进入训练房，按 **K** 打开技能页，按 **F1** 设置资源目录和训练条件。
+<p align="center"><strong>《地下城与勇士》本地技能试验场</strong></p>
 
-68 个职业分支中有 3,468 个完整技能键，其中 2,307 个可以试炼或观察联动，1,161 个仅供查阅。另有 67 条“技能连招”目录记录，用于连招预设。多个转职可共用同一版技能，目录数量与独立实现数量分开统计。
+<p align="center">
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square">
+  <a href="Cargo.toml"><img alt="Rust 1.96+" src="https://img.shields.io/badge/Rust-1.96%2B-B24A28?style=flat-square&amp;logo=rust"></a>
+  <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-287A59?style=flat-square"></a>
+</p>
 
-## 运行与换电脑
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#练习血气之刃">试一招</a> ·
+  <a href="#操作指南">操作指南</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="#从源码构建">源码构建</a> ·
+  <a href="#技能实现">技能实现</a>
+</p>
 
-只需 EXE 和相应版本的两套 NPK。保留包文件名，文件夹可分别指定。脚本、动作索引与 NPK 路由均随程序内嵌，无需安装客户端、Rust、Node 或 Python。
+**DNFSkillRust** 是用 Rust 编写的非官方 Windows 原生应用。你可以在训练房里练习技能指令、编排连招，也可以暂停演示，观察招式如何衔接。程序内嵌技能脚本，只读加载本地图片和音效 NPK，无需启动游戏客户端。
+
+想知道血气之刃刺中沙袋和空挥时，爆炸时机有什么不同？从[第一招](#练习血气之刃)开始，换靶、调距离，再对比普通、VP1 和 VP2 三种形态。
+
+| 职业范围 | 可试炼或观察联动 | 仅供查阅 |
+| :--- | ---: | ---: |
+| 16 个大职业 · 68 个职业分支 | 2,307 条 | 1,161 条 |
+
+共 **3,468 条技能记录**，按大职业、转职和技能编号区分。多个转职可以共用同一招。另有 67 条「技能连招」预设记录，单独统计。
+
+## 快速开始
+
+> [!IMPORTANT]
+> **进入训练房需要 115us 版本的图片和音效 NPK。** 仓库不附带游戏资源，请自行合法取得。没有资源包也能[从源码构建](#从源码构建)、[查询技能和运行回放测试](#无窗口验证)。
+
+1. **准备程序。** 将 `DNFSkillRust.exe` 放在可写的文件夹里。只有源码时，先按[构建步骤](#从源码构建)生成 EXE。
+2. **选择资源。** 双击 EXE。若出现「资源目录」，为「图片 NPK」和「音效 NPK」分别选择**直接存放 NPK 文件**的文件夹，点击「保存并进入试炼」。两个文件夹可以放在不同磁盘上。
+3. **试放技能。** 首次使用默认配栏时，角色为狂战士。按 <kbd>A</kbd> 施放血气之刃，按 <kbd>K</kbd> 打开技能页。想换职业，点顶部的「切换职业 / 搜索」。
+
+<details>
+<summary><strong>默认目录、换电脑和保留配栏</strong></summary>
+
+按下面的结构放置资源即可自动识别。保留 NPK 原文件名。使用自选目录时，文件夹名称不限。
 
 ```text
 DNFSkillRust.exe
@@ -16,153 +50,237 @@ resources/
     └── SoundPacks/     音效 NPK
 ```
 
-- 默认从 EXE 旁的上述目录加载。首次启动缺包时会显示选择页。也可按 **F1 → 资源目录**，分别选择直接包含图片和音效 NPK 的文件夹，点 **保存并应用**。加载或保存失败时保留原会话。
-- 单项留空使用该项默认目录。相对路径以 EXE 所在目录为起点。同盘优先保存为相对路径，跨盘保存为绝对路径。支持中文和空格。点 **恢复默认目录** 后保存可恢复原布局。
-- 目录设置保存在程序旁的 `DNFSkillRust.paths.json`，个人配栏保存在 `DNFSkillRust.skills.json`。两者均无需随程序分发。更换 EXE 时可保留这两个文件。
-- `dnf-parity` 也读取自身同级的路径设置。开发时可设 `DNF_RESOURCE_ROOT` 指定包含两个默认子目录的资源根。CLI 的 NPK 命令可用 `--root` 显式指定资源根。
+进入试炼后可按 <kbd>F1</kbd> →「资源目录…」改选文件夹，点击「保存并应用」。留空的项目使用默认目录。加载或保存失败时，当前试炼会保留。
 
-## 操作
+程序把个人设置保存在 EXE 旁边。升级时可只替换 EXE。
 
-按 **K** 打开技能页，在顶部切换职业。拖动左侧主动技能至下方两排技能格，按 **K** 或 **Esc** 返回试炼。每个职业有独立配栏，首次启动默认使用狂战士，`A` 为血气之刃。
+| 文件 | 换电脑时怎么处理 |
+| --- | --- |
+| `DNFSkillRust.skills.json` | 想保留每个职业的技能栏、形态、连招顺序和上次选择的职业，就一起复制。 |
+| `DNFSkillRust.paths.json` | 同盘优先保存相对路径，基准是 EXE 目录。跨盘保存绝对路径，盘符变化后重新选择即可。 |
 
-| 操作 | 方法 |
-|---|---|
-| 施放技能 | 上排 `Q W E R T Y U`，下排 `A S D F G H J`。也可输入技能指令，或用鼠标左键点击、按住技能图标。 |
-| 行走和奔跑 | 按方向键行走。在 250 毫秒内连按两次同一左右方向键并按住第二次即可奔跑。奔跑时按 `X` 发动冲刺攻击。 |
-| 普攻、跳跃、关联技 | `X` 普攻，`C` 跳跃，有关联动作时单按 `Z` 使用关联动作。`Shift` 按招式用于模拟受击或柔化。悬停图标可看具体说明。 |
-| 观察待机 | 点击右上角“切换空场”查看职业专属待机动作和特效，点击“放置沙袋”恢复战斗站姿。狂战士的红黑血带仅在空场待机时出现，嗜血期间优先显示嗜血站姿。血之狂暴开启时人物持续散发血气，按住 X 进行双刀连击。 |
-| 演示、暂停和重置 | `F3` 演示当前技能，`F4` 暂停或继续，`F5` 重置场地并返回自由试炼。 |
-| 资源和冷却 | 自由试炼默认无限 MP 和无色小晶块。按 `Backspace`（退格键）刷新全部技能冷却，保留当前动作、增益和靶场状态。演示沿用原用例的资源设置。 |
-| 训练条件 | `F1` 打开设置。可切换沙袋、活动靶、锁血靶、双靶和空场，调整距离、初始 HP、适用职业的增益和阿修罗初始刻印。 |
+</details>
 
-### 技能指令
+## 练习血气之刃
 
-按 **K** 选中技能，在右侧查看指令。试炼左上角显示当前技能的指令，悬停技能图标也可查看。能独立试炼且有指令的主动技能无需装入快捷栏。已配栏的技能使用栏内形态，未配栏的技能使用当前选中的形态或默认形态，冷却和施放条件与快捷键共用。
+按 <kbd>K</kbd> →「切换职业 / 搜索」，输入 `0:3:103` 并按 <kbd>Enter</kbd>，就能直接选中狂战士的血气之刃。选择右侧的形态，点「播放演示」看一遍。已装入技能栏的招式会同步切换形态。
 
-按箭头顺序点按方向键，最后按 `Z`、`空格`、`X` 或 `C`。连续输入的相邻按键间隔最多 350 毫秒。标有“按住”时，保持方向键按下再按最后一键。方向序列支持左右镜像，优先匹配最长的指令，同长度优先匹配原方向。蓄力技可按住最后一键，松开结束蓄力。
+按 <kbd>F5</kbd> 回到自由试炼。用默认键位按 <kbd>A</kbd>，收招后按 <kbd>Backspace</kbd> 刷新冷却，再依次点按 <kbd>←</kbd> <kbd>←</kbd> <kbd>→</kbd> + <kbd>Z</kbd>。每次按键间隔不超过 350 毫秒。两种输入共用技能形态和冷却。
 
-| 狂战士示例 | 指令 |
-|---|---|
-| 嗜血 | ↑ ↓ + 空格，可按住空格蓄力 |
-| 血气之刃 | ← ← → + Z |
-| 魔狱血刹 | ↑ ↑ ↓ ↓ + Z 召剑，血剑持续期间再次输入可发动终结 |
+| 形态 | 在训练房里试什么 | 观察重点 |
+| --- | --- | --- |
+| 普通 | 对着沙袋施放，再点右上角「切换空场」试一次 | 命中时提前爆炸，空挥时到突刺末端才爆炸 |
+| VP1 | 留在空场，观察出刺和爆炸的先后 | 出刺即爆炸，范围扩大 50%，空爆后剩余冷却为 3 秒 |
+| VP2 | 按 <kbd>F1</kbd> 选「双靶」，调整目标距离 | 范围内的目标先被吸附，随后爆炸 |
+
+> [!TIP]
+> 想看原地刺击？先按 <kbd>A</kbd>，在凝剑时按住角色朝向的反方向，保持到出刺。下一次不按方向键，对比两次停下的位置。
+
+## 操作指南
+
+| 按键 | 作用 |
+| --- | --- |
+| <kbd>K</kbd> | 打开或关闭技能页，切换职业、查指令、调整技能栏 |
+| <kbd>F1</kbd> | 设置沙袋、活动靶、锁血靶、双靶或空场，调整距离、初始 HP 和职业增益 |
+| <kbd>F3</kbd> / <kbd>F4</kbd> / <kbd>F5</kbd> | 演示当前技能 / 暂停或继续 / 重置场地并回到自由试炼 |
+| <kbd>Backspace</kbd> | 自由试炼中刷新全部技能冷却，保留动作、增益和靶场状态 |
+| 方向键 | 移动。在 250 毫秒内双击 <kbd>←</kbd> 或 <kbd>→</kbd>，第二次按住可奔跑 |
+| <kbd>X</kbd> / <kbd>C</kbd> / <kbd>Z</kbd> | 普攻 / 跳跃 / 关联动作。奔跑时按 <kbd>X</kbd> 发动冲刺攻击 |
+| `Q W E R T Y U` · `A S D F G H J` | 上下两排共 14 个技能格，也可以用鼠标点击或按住图标 |
+| <kbd>V</kbd> / <kbd>Shift</kbd> | 手动演练中触发主招 / 按技能提示模拟受击或柔化 |
+
+自由试炼默认提供无限 MP 和无色小晶块。演示使用各自的预设条件。按 <kbd>F1</kbd> 调整训练条件时会重新开始自由试炼。
+
+<details>
+<summary><strong>换职业、搜索技能与配置快捷键</strong></summary>
+
+- **找职业**　顶部「切换职业 / 搜索」接受职业名、职业编号和完整技能键。唯一匹配时按回车选择。职业旁的招数只统计可配栏的主动技能。
+- **找技能**　左侧搜索框可输入中文名、原名或编号。勾选「仅可试炼」缩小范围。悬停在右侧技能名称上可查看来源和参数。
+- **放入技能栏**　拖动主动技能到下方格子，或选中技能后点「选择键位」，再点目标格。搜索框未聚焦时也可以直接按目标快捷键。
+- **调整顺序**　拖动栏内图标换位，右键移除。每个职业单独保存配栏，二次确认「恢复默认」只重置当前职业。
+
+</details>
+
+<details>
+<summary><strong>用方向指令、蓄力和空中动作施放技能</strong></summary>
+
+能独立试炼且有指令的主动技能，即使没有装入快捷栏也可以施放。先按顺序点按方向键，最后按动作键。相邻按键间隔最多 350 毫秒。「按住」表示保持方向键按下，再按动作键。
+
+| 狂战士招式 | 输入 |
+| --- | --- |
+| 嗜血 | ↑ ↓ + 空格，按住空格蓄力，松开施放 |
+| 魔狱血刹 | ↑ ↑ ↓ ↓ + Z 召剑，持续期间再次输入发动终结 |
 | 格挡 | ↓ ↓ + X |
 | 后跳 | 按住 ↓ + C |
-| 空中连斩 | 按 C 起跳，在空中连按 X，每按一次挥一刀。长按只挥一刀。 |
-| 银光落刃 | 按 C 起跳，在空中按 Z。高度足够时落地会产生冲击波。 |
+| 空中连斩 | C 起跳，空中连按 X。每按一次挥一刀，长按只挥一刀 |
+| 银光落刃 | C 起跳，空中按 Z。高度足够时会产生落地冲击波 |
 
-单键要看当前动作。例如男鬼剑士在地面按 `Z` 上挑，跳起后按 `Z` 可接银光落刃。需要关联技的招式仍可按操作说明使用 `Z`。打开技能页、切出窗口、暂停或重置会清除未完成的方向序列。仅供查阅的技能不能靠指令解锁。
+左右方向可以镜像。多条指令同时匹配时优先取最长的一条，长度相同则优先原方向。未配栏时，当前选中的技能使用所选形态，其他技能使用默认形态。切出窗口、打开技能页、暂停或重置会清空未完成的方向输入。
 
-自由试炼与技能演示共用 7142 房间的跟随镜头。角色在镜头中心左右各 50 个地图单位内活动时，背景保持不动。越过边界后镜头随人物横移，到墙边停止。跳跃高度不影响镜头。
+</details>
 
-### 配置技能栏
+<details>
+<summary><strong>编排连招、追加输入与被动演练</strong></summary>
 
-- **查找与装入**　用滚轮浏览，也可搜索中文名、原名或编号。选中技能后按目标快捷键，或点击“选择键位”再点目标格。在搜索框内输入字母只会搜索。
-- **换位与移除**　拖动栏内图标交换位置，右键清空。将新技能拖到已占用的格子会替换原技能。已装入的同一技能只占一格。恢复默认要再次点击确认，仅重置当前职业。
-- **形态和关联技**　右侧可选普通、VP 等形态，已装入的技能会同步更新。需要先用关联动作时，在技能页点选栏内技能，再返回空闲的自由试炼按 `Z`。不同格子的技能共用场上状态、资源与冷却。
-- **自选连招**　搜索“技能连招”，点“编辑连招”，拖动可用招式至右侧编号格，可交换、替换或右键移除，保留 1 至 4 招。将“技能连招”本身装到快捷键上，在自由试炼中连续按该键。各成员沿用原有前置条件和冷却，回切间隔为 1.5 秒。原版演示使用固定用例。
-- **追加与连续施放**　查看右侧操作说明，分别将前置招式和后续招式配入技能栏。有的需要在特定动作中追加，有的需要等前一招收招。也可以播放演示，观察按键顺序和时机。
-- **被动和联动演练**　选择“手动演练”，按 `V` 施放对应的主招，或直接播放演示。标有“联动”的主动技能保留原技能树分类，和被动演练一样不占用快捷键。试玩预设未提供被动开关时，只能观察其参与情况。
-- **仅供查阅**　没有试玩预设、在预设中未学、没有独立入口或缺少完整回执的项目会显示具体原因。协战师（`5:5`）缺少当前版本的职业试玩预设。角色有靶未打中与清空场地是两种条件，已复测的空场分支会单独标注。新增职业只统计模拟接触，最终伤害待核。
+打开技能页搜索「技能连招」。如果当前职业支持编排，点击「编辑连招」，将 1 至 4 个可用招式拖入编号格。点击「完成编排」→「选择键位」，把整套连招放到一个格子上。回到自由试炼，连续按这个键依次施放。
 
-配栏、形态、连招顺序和上次选择的职业保存在 EXE 同目录的 `DNFSkillRust.skills.json`。如目录不可写，程序会提示保存失败，当次运行仍可使用。程序优先读原图，缺失时使用内置的原创像素图标。
+每招仍需满足前置条件和冷却，回切间隔为 1.5 秒。「原版演示」使用固定顺序。要练习动作中的追加输入，可把前后两招分别配到不同按键，再按右侧提示练习衔接时机。
+
+被动和标有「联动」的技能不占用快捷键。若右侧显示「手动演练」，点入后按 <kbd>V</kbd> 施放对应主招，观察它触发的效果。
+
+</details>
+
+## 常见问题
+
+**启动后一直停在「资源目录」？**
+
+检查所选文件夹内能否直接看到 NPK 文件。使用默认布局时，图片选 `ImagePacks2`，音效选 `SoundPacks`，两项都不要选它们的上级目录 `115us`。同时确认包版本、文件名和 EXE 所在目录的写入权限。
+
+**为什么能搜到技能，却不能把它拖到技能栏？**
+
+先看右侧说明。「仅供查阅」会列出原因，例如试玩预设未学习该技能、缺少独立施放入口或尚未核实触发条件。标注「查阅」的职业可以浏览目录，当前试炼会保留。指令输入同样受这些条件限制。
+
+**为什么看得到动作，却听不到语音或看不到伤害？**
+
+先检查 <kbd>F1</kbd> 的「静音」和音效目录。当前回放基线仍有 265 次语音事件找不到对应声音。若目标没有受到攻击，试试调整沙袋距离。部分职业目前只记录模拟接触，最终伤害仍待核实。
 
 ## 从源码构建
 
-安装 Windows x64 Rust 稳定版（MSVC 工具链，最低版本见 `Cargo.toml`）、Visual Studio 的 C++ 生成工具和 Windows SDK。在仓库根目录用 PowerShell 执行以下命令。首次构建先按锁文件取得依赖，缓存齐全时可跳过 `cargo fetch`。
+需要 Windows x64、Rust 稳定版 MSVC 工具链（[最低版本 1.96](Cargo.toml)）、Visual Studio C++ 生成工具和 Windows SDK。构建只依赖仓库源码和 [Cargo.lock](Cargo.lock) 锁定的依赖，无需游戏客户端、PVF、NPK、Node.js 或 Python。
+
+在仓库根目录打开 PowerShell。第一次构建需要联网获取依赖，缓存齐全后可以跳过 `cargo fetch` 及其错误检查。
 
 ```powershell
 $target = 'x86_64-pc-windows-msvc'
-$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-msvc'
+$env:RUSTUP_TOOLCHAIN = "stable-$target"
 $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS = '-C target-feature=+crt-static'
+
 $work = Join-Path $PWD "out/build-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $work | Out-Null
 $env:TEMP = $env:TMP = $env:TMPDIR = $work
 $env:CARGO_TARGET_DIR = Join-Path $work 'target'
+
 cargo fetch --locked --target $target
+if ($LASTEXITCODE) { throw '获取依赖失败' }
+
 cargo build --locked --offline --target $target --release -p dnf-lab -p dnf-parity
 if ($LASTEXITCODE) { throw '构建失败' }
+
 $bin = Join-Path $env:CARGO_TARGET_DIR "$target/release"
-Copy-Item -LiteralPath "$bin/dnf-skill-lab.exe" -Destination "$work/DNFSkillRust.exe"
+Copy-Item -LiteralPath "$bin/dnf-skill-lab.exe" -Destination "$work/DNFSkillRust.exe" -ErrorAction Stop
+Get-Item -LiteralPath "$work/DNFSkillRust.exe" | Select-Object FullName, Length
 ```
 
-把生成的 `DNFSkillRust.exe` 放在上文所示位置即可。构建输入仅包括仓库源码和锁定的依赖。生成的压缩包与索引保存在 Cargo 的构建目录中，无需复制。Windows 工作流手动触发，使用 `git archive` 导出的源码独立构建和自检。
+最后一行会显示程序位置。把生成的 `DNFSkillRust.exe` 放到常用目录，按[快速开始](#快速开始)选择资源即可。脚本包、索引和资源映射已嵌入程序，无需复制构建目录。
 
-## 编辑 DNFScript
+### 无窗口验证
 
-正式文本位于 [scripts](scripts/)，使用 UTF-8 和 LF。修改后重新构建 EXE。输入、碰撞、结算和渲染仍由 Rust 处理。技能目录与历史校验摘要保存在 [dnf-catalog](crates/dnf-catalog/data/)，迁移不改写这些快照。
-
-| 位置 | 内容 |
-|---|---|
-| [system](scripts/system/)、[rooms](scripts/rooms/)、[monsters](scripts/monsters/) | 兼容预览、训练房和沙袋，使用独立的 `namespace scene` |
-| [jobs](scripts/jobs/) | 编号和英文名标识大职业、转职与技能。每个转职通过 `profession.dnfscript` 绑定完整键 |
-| [common](scripts/common/) | 跨大职业使用的定义。无法确定使用方的内容按原路径保留在 `by_source` |
-| [assets](scripts/assets/) | 基础 NPK 清单，图片与声音路由按路径、包名、偏移和长度记录 |
-| [slot-owners.tsv](scripts/slot-owners.tsv) | 每个扩展转职允许绑定的角色槽位来源，两个字段均为大职业与转职编号。变更共享关系时须核对动作、攻击和角色后同步更新 |
-| [layer-exceptions.tsv](scripts/layer-exceptions.tsv) | 原始动作中 62 个超出父动作范围的图层起点。按命名空间、动作、来源、从零开始的层序号、层名、子动作、起点和帧数核对。停用值 -1 无需登记 |
-| [unresolved.tsv](scripts/unresolved.tsv) | 逐项记录历史缺失引用，依次为命名空间、引用者、目标种类和带引号的目标 ID。声音 ID 的首尾空格有意义 |
-
-`namespace legacy` 与 `namespace extension` 对应原六职业和扩展来源，共同组成职业试炼的命名空间。每个顶层定义从行首开始。多处引用同一资源时只编辑其定义，保留完整动作路径、对象 ID 和来源字段。
-
-以[狂战士绑定](scripts/jobs/00_swordman/03_berserker/profession.dnfscript)为例，`bind "0:3:17" "0:1:17" 2` 依次表示目标键、脚本定义键和已登记的形态数。[空中连斩](scripts/jobs/00_swordman/common/skills/017_air_slash/skill.dnfscript)保留五个转职的共同部分，`for` 子块追加指定键的动作或声音。嗜魂之手在狂战士有独立定义。共享脚本不改变按完整键分派的战斗规则。职业的 `slots` 绑定可复用同一套角色动作和攻击槽位。连招预设位于 `presets`。
-
-仅将有分支依据的专属定义放到 `vp1`、`vp2`。例如[致命血陨](scripts/jobs/00_swordman/03_berserker/skills/318_fatal_blood/)的槽 410 和 411 属于 VP1，槽 268 被多种形态共用。[血气之刃](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/)的对象 20066 保留两条动作的原始顺序，增强爆炸的专属动作和子层放在 `vp2`。判断版本时同时核对 Rust 分支、完整键、对象选择、动态特效和随机声音组。一次回放只命中某个声音成员时，仍需检查整组的使用范围。
-
-[脚本构建器](crates/dnf-script/build.rs)校验重复、键与来源、形态数、扩展转职的训练角色及职业号、槽位、引用和图层范围。扩展转职必须显式绑定含 idle、move、dash、rest 和攻击的槽位。历史例外表拒绝重复、新增和失效的记录。修复历史缺失或越界后同步移除相应记录。动作按完整路径排序，通常每组不超过 64 KiB，较大的单条动作独立成组。运行时按索引解压并缓存请求过的动作。
-
-## 后台验证
-
-沿用上面的 PowerShell 环境。以下命令无需启动窗口。脚本和试炼回放可以脱离 NPK 运行。资源库与部分合成测试需要图片和音效包。
+在同一个 PowerShell 会话中执行。下面的查询和回放都能在没有游戏资源的环境中运行。
 
 ```powershell
+# 查询狂战士的血气之刃，查看技能编号、冷却、消耗与关联对象
+& "$bin/dnf-parity.exe" skill --key 0:3:103
+
+# 检查内嵌脚本、技能目录和全部试炼
 & "$bin/dnf-parity.exe" scripts
 & "$bin/dnf-parity.exe" verify-skills
 & "$bin/dnf-parity.exe" verify-trials
-cargo test --locked --offline --target $target --release -p dnf-runtime --test embedded_equivalence
+```
+
+看到 `SKILLS CATALOG OK` 和 `TRIALS OK` 表示对应检查通过。当前基线覆盖 **2,313 个试炼入口**（2,307 条技能记录和 6 个连招预设）、**2,652 个形态**和 **27 次空场检查**。回放用于发现程序行为变化。与游戏客户端的逐帧差异、未覆盖的手动分支和实际音效仍需单独核实。
+
+<details>
+<summary><strong>运行回归测试与检查本地资源</strong></summary>
+
+```powershell
+# 只跑血气之刃相关的会话测试
+cargo test --locked --offline --target $target --release -p dnf-runtime --test session blood_sword_
+
+# 检查技能规则和内嵌数据
 cargo test --locked --offline --target $target --release -p dnf-runtime --test skills
+cargo test --locked --offline --target $target --release -p dnf-runtime --test embedded_equivalence
+```
+
+[Windows x64 工作流](.github/workflows/windows.yml) 可手动触发。它在 Git 归档中构建并检查脚本、资源映射、职业绑定、命令行工具和试炼回放。若有旧版脚本快照，可将 `DNF_LEGACY_SCRIPTS_ROOT` 指向旧版 `115us` 目录，额外比对脚本定义、动作帧、事件与报告。
+
+本地有两套 NPK 时，可用 `DNF_RESOURCE_ROOT` 指定包含 `ImagePacks2` 和 `SoundPacks` 的**父目录**。以下示例假定资源放在仓库的默认位置。
+
+```powershell
+$env:DNF_RESOURCE_ROOT = Join-Path $PWD 'resources/115us'
+& "$bin/dnf-parity.exe" packs --root $env:DNF_RESOURCE_ROOT --filter character/swordman/effect/bloodsword/ --img
 cargo test --locked --offline --target $target --release -p dnf-lab --lib -- --test-threads=1
 ```
 
-`verify-trials` 和 `embedded_equivalence` 均在没有旧目录及 NPK 的情况下回放全部试炼并核对下面的基线。设置 `DNF_LEGACY_SCRIPTS_ROOT` 指向保留的旧 `115us` 目录后，`embedded_equivalence` 还会逐项对比新旧脚本、动作帧、事件与报告。CLI 的历史字段保留原有统计口径，`verify-skills --json` 中的 `skill_keys`、`trial_skill_keys` 和 `catalog_only_skill_keys` 均排除连招预设。
+`packs` 按图片路径筛选 IMG。`--img` 检查头部，`--decode` 还会解码匹配的每一帧。没有匹配项或检查失败时返回非零退出码。缺少 NPK 时，部分界面和画面测试会跳过。
 
-`dnf-parity packs` 检查图片 NPK。可用 `--filter` 按路径查找 IMG，用 `--img` 解析头部，或用 `--decode` 解析并解码全部匹配帧。后两种检查不带筛选时覆盖全部 IMG。如果没有匹配的 IMG，或有包、图像或帧检查失败，验证会以非零状态退出。错误总数与最多 12 个定位样例分别报告。
+</details>
 
-本次重构的回归基线包括 2,313 个试炼入口（含 6 个预设）、2,652 个形态、27 次空场检查和 265 次既有未解析语音事件。对比同一输入只能确认迁移前后的行为。手动分支、最终伤害、实机逐帧表现和设备出声需另行验证。
+## 技能实现
 
-### 实时试炼的 GPU 合成
+从刚才练习的血气之刃开始。它的完整技能键是 `0:3:103`。三个数字依次是大职业（男鬼剑士）、转职（狂战士）和技能编号（103）。这个键同时用于技能页搜索、命令行查询、脚本绑定和 Rust 规则分派。
 
-默认试炼在支持计算着色器且满足设备限制的硬件 Vulkan 适配器上启用 GPU 合成。设置
-`DNF_LAB_TRACE=1` 可以在 stderr 查看设备名、后端和 `GPU compositor=true`。
-设置 `DNF_LAB_CPU=1` 强制使用 CPU 参考实现，取消该环境变量即可恢复自动选择。
-DX12 等其他后端仍由 CPU 合成场景，再交给 wgpu 显示。缺失素材或超出合成器限制时，整帧回到原有绘制和诊断路径。
+在[狂战士的职业绑定](scripts/jobs/00_swordman/03_berserker/profession.dnfscript)里，可以看到两种写法。
 
-模拟、相机和动作时钟保持原来的步进。GPU 按顺序采样并混合每层，处理房间、闪屏、命中和位移，
-直接把结果写入窗口预览纹理。实时试炼无需把画面读回 CPU。只上传精灵有效区域及插值需要的边缘，
-帧末保留的精灵纹理缓存上限为 96 MiB、512 张。房间、画布、位移快照、当前帧和驱动开销另计。
-CPU 解码帧缓存上限为 512 MiB、1,024 帧。旧版血气之刃兼容模式和素材浏览器继续使用原有绘制路径。
+```text
+bind "0:3:103" "0:3:103" 3
+bind "0:3:17"  "0:1:17"  2
+```
 
-离线 `DNF_LAB_CAPTURE` 默认沿用 CPU。额外设置 `DNF_LAB_CAPTURE_GPU=1` 可读回 GPU 输出。
-设置 `DNF_LAB_CAPTURE_GPU=verify` 会在同一模拟时刻独立绘制两次，比较每个 RGBA 字节，
-并在出现差异、设备不可用或合成回退时报错。
+`bind` 后的三个参数依次是当前转职的技能键、脚本定义键和登记的形态数。血气之刃有自己的三种形态。[空中连斩](scripts/jobs/00_swordman/common/skills/017_air_slash/skill.dnfscript)由五个转职共用一份定义，其中的 `for` 块保留了剑影等转职的语音差异。
 
-### 装备武器显隐与裁切
+| 想了解什么 | 从这里读起 |
+| --- | --- |
+| 这招用了哪些动作？ | [技能定义](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/skill.dnfscript)把动作槽 `103`、`104`、`180` 分别映射到凝剑、突刺和爆炸。 |
+| 爆炸为何可以单独命中？ | [对象 20066](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/objects.dnfscript)有自己的动作和攻击定义。[VP2 专属特效](scripts/jobs/00_swordman/03_berserker/skills/103_blood_sword/vp2/)单独存放。 |
+| 何时爆炸，哪些目标会被吸附？ | [Rust 技能规则](crates/dnf-skills/src/swordman/berserker/s103_blood_sword.rs)中的 `plan` 组织动作阶段，`explosion` 处理目标位置和对象创建。 |
+| 怎样确认改动没有影响其他形态？ | 在[会话测试](crates/dnf-runtime/tests/session.rs)中搜索 `blood_sword_`，对照三种形态的命中、空挥和原地刺击。 |
 
-[公共渲染规则](crates/dnf-render/src/weapon.rs)按基础职业、人物 ANI 文件名和从零开始的动作帧号判断装备武器是否显示。[人物合成](crates/dnf-render/src/cpu.rs)只处理装备武器层（`kind 12`），保留身体、时装和技能自带的刀光。换动作或打断后直接使用当前帧的规则。
+例如，VP2 的吸附范围可以在 `explosion` 里直接读出来。当前模拟以爆炸点为中心，检查目标在 X 轴上的距离是否不超过 300、Y 轴上的距离是否不超过 150。两个条件都满足时，目标会被拉到中心，原有高度保持不变。
 
-- 男鬼剑士和女格斗家采用 115us 武器动作表中 `type weapon` 的 `code` 行。单独的 `-1` 表示全段隐藏。按装备定制的 `custom` 段与 `file` 行未套用。六职业导入资源中有 18 招、55 段动作匹配有效隐藏帧。
-- 残酷打击（`0:3:348`）在 F4–20 隐藏装备武器，F21 恢复。血气之刃（`0:3:103`）的制造、突刺、爆炸三段都隐藏装备武器。
-- 极炎·裂波剑（`0:4:99`）两种起手动作在 F7–16 带有 `clip-weapon`，只绘制脚底线以上的武器部分，F17 解除。实机采到的是雷系起手 `FireWaveLtStart_body.ani`。
+<details>
+<summary><strong>DNFScript 目录与构建规则</strong></summary>
 
-### 代码位置
+[正式脚本](scripts/)使用 UTF-8 和 LF。每个顶层定义从行首开始。修改后重新构建 EXE，运行时按索引解压并缓存用到的动作。
 
-- `dnf-core` 定义职业及技能标识、时间和几何。`dnf-catalog` 保存技能目录和操作说明。
-- `dnf-skills` 按职业组织规则，`registry.rs` 按完整的职业、转职和技能编号选择实现。
-- `dnf-sim/src/world` 管理动作、输入、命中、对象、消耗、冷却、伤害及状态。`dnf-runtime` 为窗口和回放工具提供同一套会话。
-- `dnf-script` 编译和读取内嵌脚本，`dnf-assets` 只读资源包，`dnf-render` 和 `dnf-audio` 负责画面与音效。`dnf-lab` 提供原生窗口。
-- `dnf-parity` 负责开发验证。CLI 保留旧字段 `playable_slice`，表示可进入试炼。
+| 目录或文件 | 用途 |
+| --- | --- |
+| [jobs](scripts/jobs/) · [common](scripts/common/) | 按大职业、转职和技能组织定义。跨职业共用内容保留一份，未明确归属的定义按原路径放在 `by_source`。 |
+| [system](scripts/system/) · [rooms](scripts/rooms/) · [monsters](scripts/monsters/) | 兼容预览、训练房和沙袋使用 `namespace scene`。职业试炼使用 `legacy` 和 `extension` 两个来源。 |
+| [assets](scripts/assets/) | 基础包清单和图片、声音的索引，记录文件路径、包名、偏移及长度。 |
+| [slot-owners.tsv](scripts/slot-owners.tsv) | 指定扩展转职可复用的角色槽位来源。 |
+| [layer-exceptions.tsv](scripts/layer-exceptions.tsv) · [unresolved.tsv](scripts/unresolved.tsv) | 记录已有的 62 条图层起点越界和历史缺失引用。声音 ID 的首尾空格有意义。 |
+
+[脚本构建器](crates/dnf-script/build.rs)会检查重复键、形态数、来源、角色槽位、引用和图层范围。保留完整动作路径、对象 ID 和来源字段。修复已登记的缺失引用或越界时，同步移除相应例外。
+
+</details>
+
+<details>
+<summary><strong>Rust 代码导航与渲染诊断</strong></summary>
+
+| 模块 | 职责 |
+| --- | --- |
+| [dnf-core](crates/dnf-core/) · [dnf-catalog](crates/dnf-catalog/data/) | 技能标识、时间与几何，技能目录、操作说明和指令表 |
+| [dnf-script](crates/dnf-script/) · [dnf-assets](crates/dnf-assets/) | 编译与读取内嵌脚本，按映射只读访问 NPK |
+| [dnf-skills](crates/dnf-skills/src/registry.rs) · [dnf-sim](crates/dnf-sim/src/world/) | 选择技能实现，处理输入、碰撞、命中、消耗、冷却和状态 |
+| [dnf-render](crates/dnf-render/) · [dnf-audio](crates/dnf-audio/) | 画面合成、[武器显隐与裁切](crates/dnf-render/src/weapon.rs)、声音播放 |
+| [dnf-runtime](crates/dnf-runtime/) · [dnf-lab](crates/dnf-lab/) · [dnf-parity](crates/dnf-parity/) | 原生窗口和命令行回放共用同一套试炼会话 |
+
+实时试炼在满足要求的 Vulkan 硬件上启用 [GPU 合成](crates/dnf-lab/src/scene_gpu.rs)。其他后端、素材缺失或超出合成器限制时使用 CPU 合成。设置 `DNF_LAB_TRACE=1` 可在标准错误输出中查看设备和后端，设置 `DNF_LAB_CPU=1` 可强制使用 CPU，取消该变量后恢复自动选择。
+
+[无窗口采集](crates/dnf-lab/src/app/capture/)默认使用 CPU。指定 `DNF_LAB_CAPTURE` 配置后，可额外设置 `DNF_LAB_CAPTURE_GPU=1` 读回 GPU 画面，或用 `verify` 对同一时刻的 CPU 与 GPU 画面逐字节比较 RGBA。出现差异、设备不可用或合成回退时，校验会报错。
+
+</details>
+
+## 参与改进
+
+报告技能问题时，请写明**完整技能键、形态、训练条件、按键顺序、预期结果和实际结果**。例如，比较血气之刃的爆炸时机时，请注明是命中沙袋、对着沙袋挥空，还是切到了空场。
+
+提交改动时，请附上复现步骤和运行过的测试，说明还有哪些分支未经验证。请勿提交游戏资源包、个人设置或包含本机路径的日志。
 
 ## 许可证
 
-本项目的原创代码和脚本采用 [GNU 通用公共许可证第 3 版](LICENSE)（仅此版本，`GPL-3.0-only`）。在该许可证允许的范围内，你可以使用、修改和再分发这些内容。分发程序时请保留许可声明，并按许可证要求向接收者提供对应版本的完整源码。程序不提供任何担保，适用法律另有规定的除外。
+本项目的原创代码和脚本采用 [GNU 通用公共许可证第 3 版](LICENSE)（仅此版本，`GPL-3.0-only`）。分发程序时请保留许可声明，并按许可证要求向接收者提供对应版本的完整源码。程序不提供任何担保，适用法律另有规定的除外。
 
-第三方依赖保留各自的许可证。游戏名称、商标、素材及由第三方享有权利的游戏数据归相应权利人所有，本项目的许可不授予这些内容的额外权利。图片和音效 NPK 需由使用者自行合法取得。
+第三方依赖保留各自的许可证。游戏名称、商标、素材及由第三方享有权利的游戏数据归相应权利人所有，本项目的许可不授予这些内容的额外权利。
+
+[返回顶部](#readme-top)
