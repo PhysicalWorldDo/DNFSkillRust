@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PhysicalWorldDo/DNFSkillRust/releases/latest/download/DNFSkillRust.exe"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/PhysicalWorldDo/DNFSkillRust/releases">版本记录</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#练习血气之刃">试一招</a> ·
   <a href="#操作指南">操作指南</a> ·
@@ -33,7 +35,7 @@
 > [!IMPORTANT]
 > **进入训练房需要 115us 版本的图片和音效 NPK。** 仓库不附带游戏资源，请自行合法取得。没有资源包也能[从源码构建](#从源码构建)、[查询技能和运行回放测试](#无窗口验证)。
 
-1. **准备程序。** 将 `DNFSkillRust.exe` 放在可写的文件夹里。只有源码时，先按[构建步骤](#从源码构建)生成 EXE。
+1. **准备程序。** 下载 [DNFSkillRust.exe](https://github.com/PhysicalWorldDo/DNFSkillRust/releases/latest/download/DNFSkillRust.exe)，放在可写的文件夹里。可用 PowerShell 执行 `Get-FileHash .\DNFSkillRust.exe -Algorithm SHA256`，与[同版发布页](https://github.com/PhysicalWorldDo/DNFSkillRust/releases/latest)的 `SHA256SUMS.txt` 核对。也可以[从源码构建](#从源码构建)。
 2. **选择资源。** 双击 EXE。若出现「资源目录」，为「图片 NPK」和「音效 NPK」分别选择**直接存放 NPK 文件**的文件夹，点击「保存并进入试炼」。两个文件夹可以放在不同磁盘上。
 3. **试放技能。** 首次使用默认配栏时，角色为狂战士。按 <kbd>A</kbd> 施放血气之刃，按 <kbd>K</kbd> 打开技能页。想换职业，点顶部的「切换职业 / 搜索」。
 
@@ -201,7 +203,9 @@ cargo test --locked --offline --target $target --release -p dnf-runtime --test s
 cargo test --locked --offline --target $target --release -p dnf-runtime --test embedded_equivalence
 ```
 
-[Windows x64 工作流](.github/workflows/windows.yml) 可手动触发。它在 Git 归档中构建并检查脚本、资源映射、职业绑定、命令行工具和试炼回放。若有旧版脚本快照，可将 `DNF_LEGACY_SCRIPTS_ROOT` 指向旧版 `115us` 目录，额外比对脚本定义、动作帧、事件与报告。
+[Windows x64 工作流](.github/workflows/windows.yml) 使用 Git 归档独立构建，检查脚本、资源映射、职业绑定、命令行工具和试炼回放。手动运行只生成构建产物。推送与工作区版本一致的标签（如 `v0.1.0`）后，工作流会在所有检查通过后自动发布 GitHub Release，附上 EXE、使用说明、许可证、第三方声明和 SHA-256 校验清单。
+
+若有旧版脚本快照，可将 `DNF_LEGACY_SCRIPTS_ROOT` 指向旧版 `115us` 目录，额外比对脚本定义、动作帧、事件与报告。
 
 本地有两套 NPK 时，可用 `DNF_RESOURCE_ROOT` 指定包含 `ImagePacks2` 和 `SoundPacks` 的**父目录**。以下示例假定资源放在仓库的默认位置。
 

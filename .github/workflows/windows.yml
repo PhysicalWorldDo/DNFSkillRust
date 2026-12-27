@@ -1,19 +1,31 @@
 name: Windows x64
-on: workflow_dispatch
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
 permissions:
   contents: read
+
+concurrency:
+  group: windows-x64-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: windows-2025
+    timeout-minutes: 60
     env:
       RUSTUP_TOOLCHAIN: stable-x86_64-pc-windows-msvc
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build and verify the source archive
+
+      - name: Verify version and prepare the source archive
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -21,7 +33,7 @@ jobs:
           $src = Join-Path $env:RUNNER_TEMP 'source'
           $archive = Join-Path $env:RUNNER_TEMP 'source.tar'
           New-Item -ItemType Directory -Path $src | Out-Null
-          git archive --format=tar --output=$archive HEAD
+          git -c core.autocrlf=false archive --format=tar --output=$archive HEAD
           tar -xf $archive -C $src
           Set-Location $src
           foreach ($path in 'resources','tools','crates/dnf-res-prep','import-cache','dnf-scriptc','out','local-backups') {
@@ -30,13 +42,26 @@ jobs:
           if (Select-String -Path Cargo.toml,Cargo.lock -SimpleMatch 'dnf-res-prep' -Quiet) {
             throw 'The offline importer is still part of the public workspace'
           }
+          rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal --no-self-update
+          rustc --version
+          $metadata = cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json
+          $versions = @($metadata.packages.version | Sort-Object -Unique)
+          if ($versions.Count -ne 1) { throw 'Workspace package versions differ' }
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and $env:GITHUB_REF_NAME -cne "v$($versions[0])") {
+            throw "Tag $env:GITHUB_REF_NAME does not match workspace version $($versions[0])"
+          }
+
+      - name: Build and test without game resources
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location (Join-Path $env:RUNNER_TEMP 'source')
           $target = 'x86_64-pc-windows-msvc'
           $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'target'
           cargo fetch --locked --target $target
           cargo build --locked --offline --target $target --release -p dnf-lab -p dnf-parity
           $bin = Join-Path $env:CARGO_TARGET_DIR "$target/release"
-          Copy-Item -LiteralPath "$bin/dnf-skill-lab.exe" -Destination DNFSkillRust.exe
-          Get-FileHash -LiteralPath DNFSkillRust.exe
           & "$bin/dnf-parity.exe" scripts
           & "$bin/dnf-parity.exe" verify-skills
           & "$bin/dnf-parity.exe" verify-trials
@@ -44,3 +69,93 @@ jobs:
           cargo test --locked --offline --target $target --release -p dnf-script --test profession_resources
           cargo test --locked --offline --target $target --release -p dnf-parity --bin dnf-parity
           cargo test --locked --offline --target $target --release -p dnf-runtime --test embedded_equivalence -- --nocapture --test-threads=1
+
+      - name: Collect the executable, documentation and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location (Join-Path $env:RUNNER_TEMP 'source')
+          $dist = Join-Path $env:RUNNER_TEMP 'dist'
+          New-Item -ItemType Directory -Path $dist | Out-Null
+          $exe = Join-Path $env:RUNNER_TEMP 'target/x86_64-pc-windows-msvc/release/dnf-skill-lab.exe'
+          Copy-Item -LiteralPath $exe -Destination "$dist/DNFSkillRust.exe"
+          Copy-Item -LiteralPath README.md,LICENSE -Destination $dist
+
+          $metadata = cargo metadata --locked --offline --format-version 1 --filter-platform x86_64-pc-windows-msvc | ConvertFrom-Json
+          $deps = @($metadata.packages | Where-Object source | Sort-Object name, version)
+          if (!$deps.Count) { throw 'No third-party dependencies found' }
+          $notices = & {
+              'DNFSkillRust | Windows x64 third-party dependencies (including build dependencies)'
+              'Original packages retain their own licenses. Source archives are linked below by version.'
+              'MPL-2.0 components are available under https://www.mozilla.org/MPL/2.0/ at the listed source URLs.'
+              foreach ($pkg in $deps) {
+                  $id = "$($pkg.name)/$($pkg.version)"
+                  if (!$pkg.license -or $pkg.source -ne 'registry+https://github.com/rust-lang/crates.io-index') { throw "Review $id" }
+                  ""
+                  "=== $id | $($pkg.license) ==="
+                  "Package: https://crates.io/crates/$id"
+                  "Source: https://crates.io/api/v1/crates/$id/download"
+                  $dir = Split-Path -Parent $pkg.manifest_path
+                  $files = Get-ChildItem -LiteralPath $dir -Recurse -File |
+                      Where-Object Name -Match '(?:^|[-_.])(?:licen[sc]es?|copying|copyright|notices?|ofl|ufl)(?:[-_.]|$)' |
+                      Sort-Object FullName
+                  foreach ($file in $files) {
+                      "--- $([IO.Path]::GetRelativePath($dir, $file.FullName)) ---"
+                      Get-Content -LiteralPath $file.FullName -Raw -Encoding utf8
+                  }
+              }
+          }
+          $notices | Set-Content -LiteralPath (Join-Path $dist 'THIRD-PARTY-NOTICES.txt') -Encoding utf8NoBOM
+
+          $sums = foreach ($file in Get-ChildItem -LiteralPath $dist -File | Sort-Object Name) {
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          [IO.File]::WriteAllText("$dist/SHA256SUMS.txt", ($sums -join "`n") + "`n")
+          $sums
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64
+          path: dist
+
+      - name: Verify the tag and publish the tested files
+        working-directory: dist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict SHA256SUMS.txt
+          tag="$GITHUB_REF_NAME"
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Windows x64
+
+          下载 **DNFSkillRust.exe** 放到可写目录。首次运行请选择直接存放 115us 图片与音效 NPK 的两个文件夹。游戏资源需自行合法取得。
+
+          默认使用狂战士，按 **A** 试放血气之刃，按 **K** 切换职业和调整技能栏，按 **F1** 设置训练条件。
+
+          附件包含使用说明、许可证、第三方声明和 SHA-256 校验清单。
+          NOTES
+          printf '\n[使用说明](https://github.com/%s/blob/%s/README.md) · [对应版本源码](https://github.com/%s/tree/%s)\n' "$repo" "$tag" "$repo" "$tag" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --repo "$repo" --verify-tag \
+            --title "DNFSkillRust $tag" --notes-file "$RUNNER_TEMP/notes.md" \
+            DNFSkillRust.exe README.md LICENSE THIRD-PARTY-NOTICES.txt SHA256SUMS.txt
