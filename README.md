@@ -38,8 +38,9 @@
 > **进入训练房需要 115us 版本的图片和音效 NPK。** 仓库不附带游戏资源，请自行合法取得。没有资源包也能[从源码构建](#从源码构建)、[查询技能和运行回放测试](#无窗口验证)。
 
 1. **准备程序。** 下载 [DNFSkillRust.exe](https://github.com/PhysicalWorldDo/DNFSkillRust/releases/latest/download/DNFSkillRust.exe)，放在可写的文件夹里。可用 PowerShell 执行 `Get-FileHash .\DNFSkillRust.exe -Algorithm SHA256`，与[同版发布页](https://github.com/PhysicalWorldDo/DNFSkillRust/releases/latest)的 `SHA256SUMS.txt` 核对。也可以[从源码构建](#从源码构建)。
-2. **选择资源。** 双击 EXE。若出现「资源目录」，为「图片 NPK」和「音效 NPK」分别选择**直接存放 NPK 文件**的文件夹，点击「保存并进入试炼」。两个文件夹可以放在不同磁盘上。
-3. **试放技能。** 首次使用默认配栏时，角色为狂战士。按 <kbd>A</kbd> 施放血气之刃，按 <kbd>K</kbd> 打开技能页。想换职业，点顶部的「切换职业 / 搜索」。
+2. **下载资源包。** 从[百度网盘下载 resources.7z](https://pan.baidu.com/s/1nHd5e1bT8xCTtC0HA9mY8A?pwd=c2ys)（提取码 `c2ys`），解压到与 `DNFSkillRust.exe` 同级的 `resources` 文件夹中。解压后应能看到 `resources/115us/`。已有 115us 图片和音效 NPK 可跳过此步。
+3. **启动程序。** 双击 EXE。若出现「资源目录」，为「图片 NPK」和「音效 NPK」分别选择**直接存放 NPK 文件**的文件夹，点击「保存并进入试炼」。两个文件夹可以放在不同磁盘上。
+4. **试放技能。** 首次使用默认配栏时，角色为狂战士。按 <kbd>A</kbd> 施放血气之刃，按 <kbd>K</kbd> 打开技能页。想换职业，点顶部的「切换职业 / 搜索」。
 
 <details>
 <summary><strong>默认目录、换电脑和保留配栏</strong></summary>
