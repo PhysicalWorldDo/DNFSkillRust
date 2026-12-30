@@ -130,7 +130,12 @@ impl<'a> StageView<'a> {
     ) {
         // The empty-room 123 input is refused. Its original 25223 remains
         // present throughout the observed rest animation.
-        let resting = (key == SkillKey::new(3, 3, 123) || key == roar::KEY)
+        let recovering = (key.job, key.branch) == (3, 3) && world.is_some_and(|w| {
+            let at = w.var("shiftRecovery");
+            at > 0. && w.actor().pose_since == at && w.time() - at < 300.
+                && w.actor().gait == Gait::Idle
+        });
+        let resting = (key == SkillKey::new(3, 3, 123) || key == roar::KEY || recovering)
             && body.id == "character/mage/animation/rest.ani"
             || key == dragon::KEY && body.id == "character/knight/animation/rest.ani"
             // The local Rest binding has no HS-1 children. Never overlay
@@ -157,7 +162,9 @@ impl<'a> StageView<'a> {
         // Each passive_before pose is relative to (613, 255, 0), facing right.
         // Keep each ANI's local clock independent of the body's loop period.
         let draw = |view: &mut Self, object: u32, path: &str, pose, scale| {
-            if objects.iter().any(|o| o.track.object == Some(object))
+            // Stored Chasers occupy later slots alongside the initial
+            // one. Only its explicit consumption hides the first slot.
+            if (object != 25223 && objects.iter().any(|o| o.track.object == Some(object)))
                 || body.layers.iter().any(|l| l.clip == path)
             {
                 return;
@@ -269,12 +276,20 @@ impl<'a> StageView<'a> {
             ),
             _ => {}
         }
-        self.ground_layer(body, p, ms, 1.);
+        if recovering
+            && let Some(appear) = self.scripts.motion("character/mage/animation/warpondamagebmappear_body.ani")
+        {
+            // Hold the last cel without occupying an actor stage. Movement,
+            // attack and jump can replace the recovery pose immediately.
+            self.ground_layer(appear, p, 150., 1.);
+        } else {
+            self.ground_layer(body, p, ms, 1.);
+        }
         for o in &orbs[split..] {
             draw(self, o.object, o.path, o.pose, 1.);
         }
         match role {
-            (3, 3) => {
+            (3, 3) if !world.is_some_and(|w| w.flag("spentResident") || w.last_cast_start(10).is_some()) => {
                 let x = drift(
                     ms,
                     60.,

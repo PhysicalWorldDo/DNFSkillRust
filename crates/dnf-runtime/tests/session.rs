@@ -14,14 +14,20 @@ fn observed_derived_actives_replay_the_primary_without_creating_an_extra_button(
     for skill in catalog.skills().filter(|s| s.is_linked_active()) {
         let key = skill.key();
         let primary = key.profession().skill(skill.controls().primary.unwrap());
-        let mut observed = start(&key.to_string(), 0);
+        // The plain ring calls Kuruta with VP2. Compare that same
+        // member option to the direct cast, including every contact.
+        let option = if key == dnf_catalog::SkillKey::new(3, 2, 311) { 2 } else { 0 };
+        let mut observed = start(&key.to_string(), option);
         assert!(!observed.select(key, 0));
         assert!(!observed.press_skill(key, 0));
         assert!(observed.report().costs.is_empty());
         assert!(observed.report().begin.is_empty());
         observed.replay();
-        let mut direct = start(&primary.to_string(), 0);
-        direct.replay();
+        let variant = skill.demonstration_variant(catalog.find(primary).unwrap());
+        let mut direct = start(&primary.to_string(), variant);
+        // A member demonstration can extend past the ring's default
+        // preview. Compare all events through the same simulation time.
+        direct.play_to(observed.scene().until);
         let actual = observed.report();
         let expected = direct.report();
         assert!(actual.refused.is_empty(), "{key} {:?}", actual.refused);
@@ -665,8 +671,8 @@ fn slayer_air_slash_taps_and_hold_end_with_a_continuous_fall() {
 #[test]
 fn calibrated_first_contacts_use_animation_boxes_and_real_frame_durations() {
     for (key, hit, end, x) in [
-        ("1:2:1", 78., 487.5, 625.),
-        ("1:2:46", 58.5, 409.5, 643.),
+        ("1:2:1", 63.375, 458.25, 625.),
+        ("1:2:46", 43.875, 394.875, 643.),
         ("0:1:46", 63.375, 399.75, 645.),
         ("0:5:8", 107.25, 409.5, 813.),
     ] {
@@ -2527,7 +2533,8 @@ fn asura_ex_fields_respect_caps_early_input_and_parallel_infusion() {
     let r = ice.report();
     assert_eq!(r.hits.iter().filter(|h| h.2 == "attack").count(), 3);
     assert_eq!(r.hits.iter().filter(|h| h.2 == "finish").count(), 5);
-    assert_eq!(r.objects.iter().filter(|p| p.1 == 20132).count(), 1);
+    // Every VP1 pillar bursts, sharing the five-hit receiver cap above.
+    assert_eq!(r.objects.iter().filter(|p| p.1 == 20132).count(), 30);
     let mut fire = start("0:4:99", 2);
     fire.play_to(800.);
     fire.input("linked", true);
@@ -2723,16 +2730,15 @@ fn joint_slashes_can_recall_a_spirit_and_release_their_victim() {
 }
 
 #[test]
-fn swordghost_awakenings_reconcile_simultaneous_contacts_and_caster_stops() {
+fn swordghost_awakenings_preserve_interleaved_contacts_and_caster_stops() {
     let mut pair = start("0:5:337", 0);
     pair.replay();
     let r = pair.report();
     assert_eq!(r.hits.len(), 12);
-    assert_eq!(
-        (r.hits[7].0, r.hits[7].2.as_str()),
-        (r.hits[8].0, "bsattack")
-    );
-    assert_eq!(r.hits[8].2, "vsattack");
+    // All four live target windows place the spirit's fourth hit first.
+    assert_eq!(r.hits[7].2, "vsattack");
+    assert_eq!(r.hits[8].2, "bsattack");
+    assert!(r.hits[7].0 < r.hits[8].0);
     let mut solo = start("0:5:337", 1);
     solo.replay();
     assert_eq!(solo.report().hits.len(), 7);
@@ -3517,8 +3523,8 @@ fn striker_low_kicks_do_not_repay_their_own_direct_target_and_uppercut_slides() 
             s.report().costs[0].3.unwrap(),
             if v == 0 { 1800. } else { 2000. }
         );
-        // The mastery exercise polls at 5 ms instead of the direct skill's 19.5 ms.
-        assert_eq!(s.world().actor().pose.x, 766.);
+        // Mastery and the direct cast share the same motion-clock slide.
+        assert_eq!(s.world().actor().pose.x, 769.);
     }
 }
 
@@ -3600,14 +3606,14 @@ fn fighter_decoys_block_projectiles_and_suplex_only_carries_mobile_targets() {
 
 #[test]
 fn rising_fist_queues_both_air_followups_until_the_first_rising_update() {
-    for (id, hits, landing, x) in [(17, 8, 5323.5, 613.), (58, 5, 1950., 923.)] {
+    for (id, hits, landing, x) in [(17, 8, 4967.625, 613.), (58, 4, 1735.5, 928.)] {
         let mut s = start(&format!("1:2:{id}"), 0);
         s.input("linked", true);
         s.advance(78.);
         s.input("A", true);
         s.advance(6000.);
         let r = s.report();
-        assert_eq!(r.begin, vec![(0., 83), (253.5, id)]);
+        assert_eq!(r.begin, vec![(0., 83), (229.125, id)]);
         assert_eq!(r.end[0].2, "shift");
         assert_eq!(r.hits.len(), hits, "{id} {:?}", r.hits);
         assert_eq!(r.end[1].0, landing);
@@ -3625,7 +3631,7 @@ fn striker_focus_is_spent_once_and_the_two_charges_recover_in_order() {
     s.input("linked", true);
     s.advance(900.);
     assert!(!s.world().has("concentration"));
-    assert_eq!(s.report().objects, vec![(409.5, 26806), (409.5, 109128461)]);
+    assert_eq!(s.report().objects, vec![(399.75, 26806), (399.75, 109128461)]);
     assert_eq!(s.report().hits.len(), 2);
     assert_eq!(s.world().cooldown(102), 0.);
     s.input("linked", true);

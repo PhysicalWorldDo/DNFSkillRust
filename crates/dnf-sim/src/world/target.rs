@@ -2,6 +2,11 @@ use super::actor::{edge, lane, pause_left};
 use crate::Pose;
 use std::collections::BTreeMap;
 
+#[path = "target_doll.rs"]
+mod doll;
+#[path = "target_training.rs"]
+mod training;
+
 pub const BAG_HULL: [f64; 6] = [-53., -18., -1., 107., 36., 159.];
 
 #[derive(Debug, Clone)]
@@ -10,6 +15,7 @@ pub struct Target {
     pub pose: Pose,
     pub previous: Pose,
     pub hull: [f64; 6],
+    training: Option<training::Training>,
     pub start_hp: i64,
     pub hp: i64,
     pub mode: String,
@@ -28,6 +34,9 @@ pub struct Target {
     pub(super) strikes: (f64, u32),
     /// The source can outlive the caster's current action.
     pub last_contact: Option<(f64, crate::rule::Request)>,
+    /// True when this contact has its own script animation instead of
+    /// the practice room's fallback burst.
+    pub has_hit_effect: bool,
 }
 impl Target {
     pub fn new(id: String, pose: Pose, hp: i64, mode: String) -> Self {
@@ -36,6 +45,7 @@ impl Target {
             pose,
             previous: pose,
             hull: BAG_HULL,
+            training: None,
             start_hp: hp,
             hp,
             fixed: !matches!(mode.as_str(), "mobile" | "armor" | "ungrabbable"),
@@ -53,6 +63,7 @@ impl Target {
             statuses: BTreeMap::new(),
             strikes: (0., 0),
             last_contact: None,
+            has_hit_effect: false,
         }
     }
     pub fn grabbable(&self) -> bool {
@@ -85,9 +96,14 @@ impl Target {
             self.stun = 0.;
         }
         if self.freeze > 0. {
+            self.doll_pull(dt);
             self.freeze = pause_left(self.freeze, dt);
             return;
         }
+        if self.doll_step(now, dt) {
+            return;
+        }
+        self.advance_fixture(dt);
         if !self.fixed || self.external {
             let u = dt / 1000.;
             let stopped = ["grab", "overpower", "stun", "immobile", "freeze"]

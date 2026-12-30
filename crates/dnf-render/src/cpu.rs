@@ -56,6 +56,26 @@ impl RgbaCanvas {
         }
     }
 
+    /// Sample in texture coordinates, with the first texel centred on
+    /// (0.5, 0.5). Use the same alpha interpolation as a regular sprite.
+    pub fn sample_linear(&self, x: f32, y: f32) -> [u8; 4] {
+        if self.width == 0 || self.height == 0 {
+            return [0; 4];
+        }
+        sampling::bilinear(&self.rgba, self.width, self.height, x, y, false)
+            .map(|v| v.round() as u8)
+    }
+
+    /// Apply the ANI HSLCOLOURIZE operation to a composited texture.
+    /// The hue is in degrees, saturation and lightness are percentages.
+    pub fn colourize_hsl(&mut self, hue: f32, saturation: f32, lightness: f32) {
+        Shader::Hsl(hue, saturation, lightness).apply_tinted(
+            &mut self.rgba,
+            self.width as usize,
+            [1.; 3],
+        );
+    }
+
     /// A screen-color pass over an opaque room canvas.
     pub fn wash(&mut self, color: [u8; 4], blend: BlendMode) {
         let alpha = u32::from(color[3]);
@@ -244,6 +264,7 @@ fn draw_sprites_range(
 enum Output<'a> {
     Direct(&'a mut RgbaCanvas),
     Batch(&'a mut Vec<Layer>),
+    Gpu(&'a mut Vec<Layer>),
 }
 
 struct Layer {
@@ -256,6 +277,7 @@ struct Layer {
     key: Option<ImageKey>,
     clip_at_feet: bool,
     sampling: Sampling,
+    effect: Option<plan::TexelEffect>,
     prepared: OnceLock<Prepared>,
 }
 
@@ -374,18 +396,24 @@ impl Output<'_> {
             return;
         }
         let sampling = sampling.resolve(frame, image.frame.format, clip_at_feet);
+        let mut effect = None;
         if let Some(shader) = sampling.shader
             && !matches!(shader, Shader::Distort(_))
         {
-            // The decoded IMG is shared by other motions and by the unshaded body.
-            let img = Arc::make_mut(&mut image);
-            if tint == [1.; 3] {
-                shader.apply(&mut img.rgba, img.width as usize);
-            } else {
-                shader.apply_tinted(&mut img.rgba, img.width as usize, tint);
+            if matches!(self, Self::Gpu(_)) {
+                effect = plan::TexelEffect::resolve(shader, tint);
+            }
+            if effect.is_none() {
+                // CPU reference and shaders that cannot be evaluated exactly on the GPU.
+                let img = Arc::make_mut(&mut image);
+                if tint == [1.; 3] {
+                    shader.apply(&mut img.rgba, img.width as usize);
+                } else {
+                    shader.apply_tinted(&mut img.rgba, img.width as usize, tint);
+                }
+                key = None;
             }
             tint = [1.; 3];
-            key = None;
         }
         match self {
             Self::Direct(canvas) => draw_image_keyed(
@@ -402,7 +430,7 @@ impl Output<'_> {
                 Some(image.frame),
                 sampling,
             ),
-            Self::Batch(layers) => layers.push(Layer {
+            Self::Batch(layers) | Self::Gpu(layers) => layers.push(Layer {
                 image,
                 frame: frame.clone(),
                 anchor,
@@ -412,6 +440,7 @@ impl Output<'_> {
                 key,
                 clip_at_feet,
                 sampling,
+                effect,
                 prepared: OnceLock::new(),
             }),
         }
@@ -541,8 +570,8 @@ fn draw_frame(
         sampled.scale = pose.scale;
         sampled.rotation_rad = pose.angle;
         sampled.alpha = pose.alpha;
-        if draw.spectrum {
-            sampled.blend = BlendMode::Normal;
+        if let Some(blend) = draw.spectrum {
+            sampled.blend = blend;
         }
         (&sampled, pose.tint)
     } else {
@@ -582,10 +611,18 @@ fn draw_frame(
                             ))
                         })?;
                 }
-                let img =
-                    library.render_image_frame_shared(&layer.image, image.index as usize, 0)?;
-                let cache_key =
-                    premultiply_key(&layer.image, image.index as usize, tint, layer_frame.alpha);
+                let img = library.render_image_frame_shared(
+                    &layer.image,
+                    image.index as usize,
+                    layer.palette as usize,
+                )?;
+                let cache_key = premultiply_key(
+                    &layer.image,
+                    image.index as usize,
+                    layer.palette,
+                    tint,
+                    layer_frame.alpha,
+                );
                 let mut layer_sampling = sampling;
                 if equipped && matches!(sampling.shader, Some(Shader::AvatarOverlay(_))) {
                     layer_sampling.shader = Shader::read(frame);
@@ -607,8 +644,19 @@ fn draw_frame(
         if image.path.contains('%') {
             return Err(RenderError::DynamicImage(image.path.clone()));
         }
-        let img = library.render_image_frame_shared(&image.path, image.index as usize, 0)?;
-        let (pixels, key) = image_pixels(&img.rgba, image, tint, frame.alpha, monochrome_red);
+        let img = library.render_image_frame_shared(
+            &image.path,
+            image.index as usize,
+            frame.palette as usize,
+        )?;
+        let (pixels, key) = image_pixels(
+            &img.rgba,
+            image,
+            frame.palette,
+            tint,
+            frame.alpha,
+            monochrome_red,
+        );
         let image = match pixels {
             std::borrow::Cow::Borrowed(_) => img,
             std::borrow::Cow::Owned(rgba) => Arc::new(CanvasImage {
@@ -661,13 +709,14 @@ fn rx_overlay(motion_id: &str, frame: &FrameScript) -> bool {
 fn image_pixels<'a>(
     source: &'a [u8],
     image: &dnf_script::FrameImage,
+    palette: u32,
     tint: [f32; 3],
     alpha: f32,
     monochrome_red: bool,
 ) -> (std::borrow::Cow<'a, [u8]>, Option<ImageKey>) {
     use std::borrow::Cow;
     if !monochrome_red {
-        let key = premultiply_key(&image.path, image.index as usize, tint, alpha);
+        let key = premultiply_key(&image.path, image.index as usize, palette, tint, alpha);
         return (Cow::Borrowed(source), Some(key));
     }
     // MONOCHROME replaces RGB, including black pixels. The body and
@@ -1181,7 +1230,7 @@ struct ImageKey {
     premultiplied: u64,
 }
 
-fn premultiply_key(path: &str, index: usize, tint: [f32; 3], alpha: f32) -> ImageKey {
+fn premultiply_key(path: &str, index: usize, palette: u32, tint: [f32; 3], alpha: f32) -> ImageKey {
     fn mix(hash: &mut u64, bytes: &[u8]) {
         for &byte in bytes {
             *hash ^= byte as u64;
@@ -1191,6 +1240,7 @@ fn premultiply_key(path: &str, index: usize, tint: [f32; 3], alpha: f32) -> Imag
     let mut hash = 0xcbf29ce484222325u64;
     mix(&mut hash, path.as_bytes());
     mix(&mut hash, &index.to_le_bytes());
+    mix(&mut hash, &palette.to_le_bytes());
     // Animated tints change the premultiply, never the source alpha bounds.
     let source = hash;
     for channel in tint {
@@ -1583,19 +1633,26 @@ mod tests {
     }
 
     #[test]
+    fn palettes_have_independent_alpha_bounds_and_premultiplied_pixels() {
+        let key = |palette| premultiply_key("outfit.img", 1, palette, [1.; 3], 1.);
+        assert_ne!(key(0).source, key(11).source);
+        assert_ne!(key(0).premultiplied, key(11).premultiplied);
+    }
+
+    #[test]
     fn rx_mask_preserves_coverage_and_never_uses_the_body_cache_key() {
         let image = dnf_script::FrameImage {
             path: "Monster/Gunner/RX78/rx78.img".into(),
             index: 10,
         };
         let rgba = [0, 0, 0, 255, 2, 3, 4, 77, 0, 0, 0, 0];
-        let sample = |red| image_pixels(&rgba, &image, [1.; 3], 100. / 255., red);
+        let sample = |red| image_pixels(&rgba, &image, 0, [1.; 3], 100. / 255., red);
         let (body, key) = sample(false);
         let (mask, masked_key) = sample(true);
         assert_eq!(masked_key, None);
         assert_eq!(
             key,
-            Some(premultiply_key(&image.path, 10, [1.; 3], 100. / 255.))
+            Some(premultiply_key(&image.path, 10, 0, [1.; 3], 100. / 255.))
         );
         assert_eq!(body.as_ptr(), rgba.as_ptr());
         assert_eq!(mask.as_ref(), [255, 0, 0, 255, 255, 0, 0, 77, 255, 0, 0, 0]);
@@ -1928,7 +1985,7 @@ mod tests {
             1.0,
             [1.0, 0.8, 0.7],
             1.0,
-            Some(premultiply_key("test.img", 0, [1., 0.8, 0.7], 0.8)),
+            Some(premultiply_key("test.img", 0, 0, [1., 0.8, 0.7], 0.8)),
             None,
             Sampling::default(),
         );

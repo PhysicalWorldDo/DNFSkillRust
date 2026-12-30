@@ -33,13 +33,19 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     }
     detect.grab = !w.has("brand");
     let mut first = Stage::new(15).strike(detect);
-    if !substeps(w, r) {
+    let mut second = Stage::new(16).rate(1.).invincible();
+    if k.branch == 4 {
+        second.carry_layers = true;
+    } else {
+        second = second.whole();
+    }
+    if !matches!(k.branch, 4 | 5) && !substeps(w, r) {
         first = first.whole();
     }
     if k.branch == 1 {
         first = first.rate(1.055);
     }
-    Ok(vec![first, Stage::new(16).rate(1.).invincible().whole()])
+    Ok(vec![first, second])
 }
 
 pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
@@ -184,6 +190,11 @@ fn vane(w: &World, t: &Track, s: Signal<'_>, ops: &mut Vec<Command>) {
         (0, Signal::Update) if t.strike().is_some_and(|s| s.slot == "15") => {
             if let Some(i) = target {
                 ops.push(Command::Targeted(i, Strike::new(16, 1).pause(w.dt())));
+                // Only the attached uppercut and dust stop for the full hit
+                // pause. The actor finishes the attempt during those 90 ms.
+                if t.request().key.branch == 4 {
+                    ops.push(Command::PauseLayers(90.));
+                }
             }
         }
         (0, Signal::Exit) if target.is_none() => ops.push(Command::StopAfter),

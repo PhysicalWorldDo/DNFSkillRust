@@ -1,6 +1,9 @@
 use super::*;
-use crate::common::area::{gather, strongest};
+use crate::common::area::{gather, strongest_in_reach};
 use dnf_sim::world::edge;
+
+// VP2 movement spans the dash state, longer than the single pose in its ANI.
+const HELL_SLASH_DASH_MS: f64 = 80.;
 
 pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     let v = r.variant;
@@ -42,47 +45,31 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                 )
                 .frame(0, Effect::new("vphellslashstartback_00").behind())
                 .enter(Spawn::new(109129189, "").rate(speed)),
-            Stage::new(401).rate(speed).dx(d(19)),
+            Stage::new(401).rate(speed).ms(HELL_SLASH_DASH_MS),
             Stage::new(402).rate(speed),
         ];
     }
-    let scale = if v == 1 { 1.3 } else { 1. };
-    let mut charm = Spawn::new(109037669, "attack")
-        .x(90.)
-        .radius(235.)
-        .scale(scale);
+    let mut charm = Spawn::new(109037669, "")
+        .at(d(2), d(3), 0.)
+        .rate(rate(w, r.key));
     if let Some(o) = prev {
         charm = charm
             .from(o.pose)
-            .x(0.)
+            .at(0., 0., 0.)
             .on(When::Enter, Command::Local("return", 1.));
     }
-    let mut start = spirit::recall(w, Stage::new(238))
-        .enter(charm)
-        .frame(5, Effect::new("soulsword_01").at(167., 0., 0.))
-        .frame(
-            5,
-            Effect::new("soulswordforeground_00")
-                .at(167., 0., 0.)
-                .depth(2),
-        );
-    let mut end = Stage::new(if v == 1 { 277 } else { 250 })
-        .hit(if v == 1 { 180 } else { 153 }, "bsfinish")
-        .scale(scale)
-        .enter(
-            Spawn::new(109037704, "vsfinish")
-                .x(110.)
-                .radius(205.)
-                .scale(scale),
-        );
+    let mut start = spirit::recall(w, Stage::new(238)).enter(charm).on(
+        When::Marker("throw sword"),
+        Effect::new("soulswordforeground_00")
+            .at(d(0), 1., 0.)
+            .depth(2),
+    );
+    let mut end = Stage::new(if v == 1 { 277 } else { 250 }).hit(153, "bsfinish");
     if v == 1 {
         start = start.invincible();
-        end = end.invincible().enter(
-            Spawn::new(109037704, "addfinish")
-                .motion(1)
-                .x(115.)
-                .radius(220.)
-                .delay(580.),
+        end = end.invincible().on(
+            When::Marker("set add attack"),
+            Command::Install(Strike::new(180, "addfinish")),
         );
     }
     vec![start, end]
@@ -102,7 +89,8 @@ fn hidden(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             ]);
         }
         (None, 0, Signal::Exit) => {
-            if let Some(i) = strongest(w, t.value("range")) {
+            let reach = t.value("range");
+            if let Some(i) = strongest_in_reach(w, reach, reach) {
                 let p = w.targets()[i].pose;
                 out.extend([
                     Command::Local("target", (i + 1) as f64),
@@ -170,7 +158,71 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
     if t.skill() == 303 {
         return hidden(w, t, s, out);
     }
+    let d = |i| field(record(t.request().key), i);
     match (t.object, s) {
+        (None, Signal::Travel) if t.index == 1 && t.variant() == 2 => {
+            let dx = (d(19) * t.fraction().powi(2)).round();
+            out.push(Command::Position([
+                t.from.x + t.pose.dir as f64 * dx,
+                t.pose.y,
+                t.pose.z,
+            ]));
+        }
+        (None, Signal::Frame(0)) if t.index == 1 && t.variant() != 2 => {
+            // The finisher carries the spirit's contacts through the turn,
+            // including targets behind the caster. Keep a single hit per
+            // victim when the sword box also reaches the same target.
+            if let Some(finish) = w
+                .objects()
+                .iter()
+                .find(|o| o.track.origin.cast == t.origin.cast && o.track.object == Some(109037704))
+            {
+                let targets = &finish.track.targets;
+                if !targets.is_empty() {
+                    let h = Strike::new(153, "bsfinish");
+                    out.extend(targets.iter().map(|&i| Command::Targeted(i, h.clone())));
+                    out.push(Command::Install(h));
+                    out.extend(targets.iter().copied().map(Command::Remember));
+                }
+            }
+        }
+        (None, Signal::Frame(f)) if t.index == 0 && t.variant() != 2 => {
+            if marker(t, f, "throw sword").is_some() {
+                out.push(
+                    Spawn::new(109037705, "")
+                        .at(d(0), 1., 0.)
+                        .rate(t.rate)
+                        .into(),
+                );
+            }
+            if marker(t, f, "create finish").is_some() {
+                // The sword identifies the target without dealing a damage
+                // group of its own. The spirit faces back from beyond it.
+                let target = w
+                    .objects()
+                    .iter()
+                    .find(|o| {
+                        o.track.origin.cast == t.origin.cast && o.track.object == Some(109037705)
+                    })
+                    .and_then(|o| o.track.last_target)
+                    .map(|i| w.targets()[i].pose);
+                let mut p = t.pose;
+                if let Some(victim) = target {
+                    p.x = victim.x + p.dir as f64 * d(17);
+                    p.y = victim.y + 1.;
+                } else {
+                    p.x += p.dir as f64 * d(1);
+                    p.y += d(3);
+                }
+                p.dir *= -1;
+                let mut spirit = Spawn::new(109037704, "")
+                    .from(p)
+                    .motion(t.variant() as usize)
+                    .rate(t.rate);
+                spirit.stage.substep_while_idle = true;
+                out.push(spirit.into());
+            }
+        }
         (None, Signal::Update) if t.index == 0 && t.variant() != 2 => gather(
             w,
             out,
@@ -180,7 +232,23 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
             400.,
         ),
         (Some(109037669), Signal::Enter) => {
-            out.push(Effect::new("vsattack01_floor_00").depth(-3).into())
+            let mut h = spirit::strike(w, t, 0, "attack").pause(30.);
+            h.scale = if t.variant() == 1 { 1.3 } else { 1. };
+            out.push(Command::Install(h));
+            out.push(
+                Effect::new("vsattack01_floor_00")
+                    .at(0., 1., 0.)
+                    .depth(-3)
+                    .into(),
+            )
+        }
+        (Some(109037705), Signal::Enter) => {
+            out.push(Command::Install(spirit::strike(w, t, 0, "").pause(30.)))
+        }
+        (Some(109037704), Signal::Enter) => {
+            let mut h = spirit::strike(w, t, t.variant() as usize, "vsfinish").pause(70.);
+            h.scale = if t.variant() == 1 { 1.3 } else { 1. };
+            out.push(Command::Install(h));
         }
         (Some(109037669), Signal::Update) if t.value("return") > 0. => {
             let u = t.fraction().min(1.);
@@ -193,12 +261,13 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         }
         (Some(109037669), Signal::Contact(i)) => out.push(Command::Status(i, "overpower", 1600.)),
         (Some(109129189), Signal::Update) if t.value("stage") == 0. && t.elapsed >= t.limit => {
-            spirit::phase(w, t, 1, t.rate, out)
+            spirit::phase(w, t, 1, t.rate, out);
+            out.push(Command::Limit(HELL_SLASH_DASH_MS));
         }
         (Some(109129189), Signal::Update) if t.value("stage") == 1. => {
             let u = t.fraction().min(1.);
             let mut p = t.from;
-            p.x = edge(p.x + p.dir as f64 * field(record(t.request().key), 19) * u * (2. - u));
+            p.x = edge(p.x + p.dir as f64 * (d(19) * u * u).round());
             out.push(Command::Position([p.x, p.y, p.z]));
             if t.elapsed >= t.limit {
                 out.push(Command::Rebase);

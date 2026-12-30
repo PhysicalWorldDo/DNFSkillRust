@@ -80,6 +80,8 @@ pub struct FrameScript {
     pub index: u32,
     pub duration_ms: f32,
     pub images: Vec<FrameImage>,
+    /// Palette for fixed images. Avatar layers carry their own palette.
+    pub palette: u32,
     pub offset: [f32; 2],
     pub scale: [f32; 2],
     pub rotation_rad: f32,
@@ -89,6 +91,18 @@ pub struct FrameScript {
     pub attack_boxes: Vec<Box6>,
     pub damage_boxes: Vec<Box6>,
     pub events: Vec<EventScript>,
+}
+
+impl FrameScript {
+    /// Converted ANI files retain both the original short tag and the
+    /// qualified spelling. Read either without rewriting event provenance.
+    pub fn image_property(&self, name: &str) -> Option<&[Value]> {
+        self.events
+            .iter()
+            .find(|event| event.tag.strip_prefix("image property: ") == Some(name))
+            .or_else(|| self.events.iter().find(|event| event.tag == name))
+            .map(|event| event.args.as_slice())
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -129,6 +143,7 @@ pub struct CharacterLayer {
     pub kind: i32,
     pub alpha: u8,
     pub image: String,
+    pub palette: u32,
     pub effect: Option<String>,
 }
 
@@ -295,6 +310,7 @@ fn frame_from_block(block: &Block) -> Result<FrameScript, ParseError> {
     for field in &block.fields {
         match field.key.as_str() {
             "time" => {}
+            "palette" => frame.palette = u32_field(block, "palette")?.unwrap_or_default(),
             "image" => {
                 if field.values.len() != 2 {
                     return Err(ParseError::new(field.span, "image 需要路径和帧号"));
@@ -684,6 +700,7 @@ impl CharacterScript {
                         layer.image = string_field(child, "image")?
                             .ok_or_else(|| ParseError::new(field.span, "layer image 缺值"))?;
                     }
+                    "palette" => layer.palette = u32_field(child, "palette")?.unwrap_or_default(),
                     "effect" => layer.effect = string_field(child, "effect")?,
                     key => {
                         return Err(ParseError::new(

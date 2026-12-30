@@ -151,11 +151,14 @@ impl ProfessionCatalog {
         start: usize,
         seen: &mut BTreeSet<SkillKey>,
     ) -> Result<(), CatalogError> {
-        // 115us advancement slots, including Dark Knight's base branch and
-        // Paramedic even without a 7142 preset. Creator is outside this lab.
+        // 115us advancement slots plus the CN female Priest's fifth branch.
+        // Dark Knight uses branch zero. Paramedic is valid even without a
+        // 7142 preset. Creator is outside this lab.
         let valid = matches!(
             (self.job, self.branch),
-            (0 | 2 | 3 | 5 | 8 | 11 | 16, 1..=5) | (1 | 4 | 6 | 7 | 12..=15, 1..=4) | (9, 0)
+            (0 | 2 | 3 | 5 | 8 | 11 | 14 | 16, 1..=5)
+                | (1 | 4 | 6 | 7 | 12 | 13 | 15, 1..=4)
+                | (9, 0)
         );
         if !valid
             || self.slug.trim().is_empty()

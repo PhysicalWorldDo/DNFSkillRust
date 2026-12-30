@@ -1,0 +1,3537 @@
+namespace extension
+
+motion "character/priest/atanimation/atdivinecrush_body.ani" schema 1 {
+    source "character/priest/atanimation/atdivinecrush_body.ani"
+    source-sha256 "eb3994ed36e49fd8e666f7af65b13b9673a3180e74edeb88b0a9e83089d42c25"
+    frame 0 {
+        time 84ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 299
+        offset -250px -290px
+        event "damage type" "SUPERARMOR"
+        damagebox -17 -5 -4 41 10 90
+    }
+    frame 1 {
+        time 56ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 300
+        offset -250px -290px
+        event "damage type" "SUPERARMOR"
+        damagebox -24 -5 -4 50 10 68
+    }
+    frame 2 {
+        time 168ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 302
+        offset -250px -290px
+        event "damage type" "SUPERARMOR"
+        damagebox -24 -5 -4 48 10 43
+        hitbox -250 -70 0 500 140 120
+        event "play sound" "R_INFIGHTER_F_VO_DIVINE_CRUSH"
+        event "play sound" "R_INFIGHTER_F_DIVEIN_CRUSH"
+        event "shake" {
+            field "time" 150
+            field "power" 3
+            field "only me" 1
+        }
+        event "offset" "create shockwave" 0 0 0
+        event "offset" "attackbox pivot" 0 0 0
+    }
+    frame 3 {
+        time 336ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 303
+        offset -250px -290px
+        event "damage type" "SUPERARMOR"
+        damagebox -24 -5 -4 48 10 43
+        hitbox -250 -70 0 500 140 120
+        event "offset" "Aggressive CancelOffset" 0 0 0
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_00.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_00.ani"
+    source-sha256 "b009943b2e61b0db29ba440afea7dc5e6456d322d0db7b5c5ce6580161e868a5"
+    frame 0 {
+        time 800ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.25 1.25
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.25 1.25
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.25 1.25
+        alpha 0
+    }
+    frame 3 {
+        time 80ms
+        offset 0px 0px
+        scale 1.25 1.25
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_01.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_01.ani"
+    source-sha256 "a5938b2ade8e2bba3a252b49651c9737abb0e554796ae305d6ab29fae7a2e320"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 0
+        offset -213px -58px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 1
+        offset -213px -58px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 2
+        offset -213px -58px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 3
+        offset -213px -58px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 4
+        offset -213px -58px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        offset 0px 9px
+        scale 1.25 1.25
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_02.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_02.ani"
+    source-sha256 "fdf50c77b312be71b055a32721c2e4ab30ce8b1842bf3d40de4439bf9edb0bd2"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 0
+        offset -235px -61px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 1
+        offset -235px -61px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 2
+        offset -235px -61px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 3
+        offset -235px -61px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 4
+        offset -235px -61px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        offset -2px 84px
+        scale 1.25 1.25
+        blend additive
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_03.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfloor_03.ani"
+    source-sha256 "277d6b14363b9f37314beb937981763d21cab38e266171f7eac8cf91ed831342"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 0
+        offset -212px -57px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 1
+        offset -212px -57px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 2
+        offset -212px -57px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 3
+        offset -212px -57px
+        scale 1.25 1.25
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        offset 0px 9px
+        scale 1.25 1.25
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_00.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_00.ani"
+    source-sha256 "cf2a518a0111aad3baa156931f2d35170a38b096198fe6ad569bba7487e3efb8"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 0
+        offset -5px -125px
+        scale -0.8 1
+        rotation -0.2617993rad
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 1
+        offset -5px -125px
+        scale -0.8 1
+        rotation -0.2617993rad
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 2
+        offset -5px -125px
+        scale -0.8 1
+        rotation -0.2617993rad
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 3
+        offset -5px -125px
+        scale -0.8 1
+        rotation -0.2617993rad
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 4
+        offset -5px -125px
+        scale -0.8 1
+        rotation -0.2617993rad
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        offset 72px 13px
+        scale -0.8 1
+        rotation -0.2617993rad
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_01.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_01.ani"
+    source-sha256 "bcb03a554c642dd515a158c7eaf656bd0a876e1def9e681d633f4771c163a8fc"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 0
+        offset -7px -111px
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 1
+        offset -7px -111px
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 2
+        offset -7px -111px
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 3
+        offset -7px -111px
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 4
+        offset -7px -111px
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        offset 71px 28px
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_02.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_02.ani"
+    source-sha256 "6d9311bb8f84aacb7c1fef00874c760f6f0467f2ac0eb120f684b0ff935aab2d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 6
+        offset 0px -192px
+        scale -0.7289 0.656
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 7
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 8
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 9
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 10
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 11
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 12
+        offset 0px -192px
+        scale -0.656 0.5904
+        blend additive
+    }
+    frame 7 {
+        time 60ms
+        offset 58px -64px
+        scale -0.656 0.5904
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_03.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_03.ani"
+    source-sha256 "e7f0453394a531c77d0dd1717d357ce3005f84568627446d0fdc71b23bd0713d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 0
+        offset 4px -186px
+        scale 0.7289 0.656
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 1
+        offset 4px -186px
+        scale 0.656 0.5904
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 2
+        offset 4px -186px
+        scale 0.656 0.5904
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 3
+        offset 4px -186px
+        scale 0.656 0.5904
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 4
+        offset 4px -186px
+        scale 0.656 0.5904
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 5
+        offset 4px -186px
+        scale 0.656 0.5904
+        blend additive
+    }
+    frame 6 {
+        time 60ms
+        offset 6px -76px
+        scale 0.656 0.5904
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_04.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_04.ani"
+    source-sha256 "9c47616e0dfb470b464326c2b05b27a411637e78c4d17fcf809753773ae2e9c7"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 0
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 1
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 2
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 3
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 4
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 5
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 6
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 7
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 8
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 9
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 10
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 11
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 12
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 13
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 14
+        offset 56px -94px
+        scale 1.25 1.25
+    }
+    frame 15 {
+        time 80ms
+        offset 0px -3px
+        scale 1.25 1.25
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_00.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_01.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_08.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_09.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_10.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_05.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_05.ani"
+    source-sha256 "de1c9f6a32ccd701e8b7ddc6226973c01ac1cfe980fcff14715ac24d4750d813"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 0
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 1
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 2
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 3
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 4
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 5
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 6
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 7
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 8
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 9
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 10
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 11
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 12
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 13
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 14
+        offset -196px -92px
+        scale 1.053375 1.125
+    }
+    frame 15 {
+        time 80ms
+        offset 10px -7px
+        scale 1.25 1.25
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_06.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_06.ani"
+    source-sha256 "5fd39c0a888bf4bf5e3daeb120acfc9675c514881aad01b0b94823df2d55a390"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 0
+        offset -60px -13px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 1
+        offset -60px -13px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 2
+        offset -60px -13px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        offset 26px -71px
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_07.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_07.ani"
+    source-sha256 "a164f8ffac453c2a449d3cb02e63ab804d9fa5f6f9f7f69a44e15b37946de90a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 0
+        offset -30px -14px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 1
+        offset -30px -14px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 2
+        offset -30px -14px
+        rotation 1.345823rad
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        offset 54px -140px
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_08.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_08.ani"
+    source-sha256 "423135649f3936c19c45ffd9f96932f88f3a1eb272c6c8ff1be074340cc373c3"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 0
+        offset -250px -250px
+        scale 0.5784 0.6494
+        alpha 1
+        event "rgba" 0 60 255 255
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 1
+        offset -250px -250px
+        scale 0.5784 0.6494
+        alpha 1
+        event "rgba" 0 60 255 255
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -250px
+        scale 0.5784 0.6494
+        alpha 1
+        event "rgba" 0 60 255 255
+        event "interpolation" 1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -250px
+        scale 0.5784 0.6494
+        alpha 0
+        event "rgba" 0 60 255 0
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        offset 0px 0px
+        scale 0.5784 0.6494
+        alpha 1
+        event "rgba" 10 140 255 255
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_09.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_09.ani"
+    source-sha256 "eb7964ee2128f8445c62097d739f08ac8bc52076abe58b0764eb811a9ff69cd2"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 0
+        offset -250px -250px
+        scale 0.5205 0.5844
+        alpha 1
+        event "rgba" 152 211 255 255
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 1
+        offset -250px -250px
+        scale 0.5205 0.5844
+        alpha 1
+        event "rgba" 152 211 255 255
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -250px
+        scale 0.5205 0.5844
+        alpha 1
+        event "rgba" 152 211 255 255
+        event "interpolation" 1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -250px
+        scale 0.5205 0.5844
+        alpha 0
+        event "rgba" 152 211 255 0
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        offset 0px 0px
+        scale 0.5784 0.6494
+        alpha 1
+        event "rgba" 10 140 255 255
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_10.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushfront_10.ani"
+    source-sha256 "49964b05c2c932e97f75af47360a3e128c31dded0fb8610989c14a5e7f6efd4e"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 0
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 1
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 2
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 3
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 4
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 5
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 6
+        offset -257px -176px
+        scale -1.25 1.25
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 7
+        offset -257px -176px
+        scale -1.25 1.25
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 7
+        offset -257px -176px
+        scale -1.25 1.25
+        alpha 0
+    }
+    frame 9 {
+        time 80ms
+        offset 11px 70px
+        scale -1.25 1.25
+    }
+}
+
+motion "character/priest/atanimation/atdivinecrushaggresive_body.ani" schema 1 {
+    source "character/priest/atanimation/atdivinecrushaggresive_body.ani"
+    source-sha256 "ec2e7841d4b84b97561572260773700991a9a235dffd0a8f83b108fcbe83bf10"
+    frame 0 {
+        time 84ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 299
+        offset -250px -290px
+        damagebox -17 -5 -4 41 10 90
+        event "damage type" "SUPERARMOR"
+    }
+    frame 1 {
+        time 56ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 300
+        offset -250px -290px
+        damagebox -24 -5 -4 50 10 68
+        event "damage type" "SUPERARMOR"
+    }
+    frame 2 {
+        time 168ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 302
+        offset -250px -290px
+        hitbox -325 -90 0 650 180 160
+        damagebox -24 -5 -4 48 10 43
+        event "damage type" "SUPERARMOR"
+        event "play sound" "R_INFIGHTER_F_VO_TENSION_DIVINE_CRUSH"
+        event "play sound" "R_INFIGHTER_F_AGGRESIVE_DIVEIN_CRUSH"
+        event "shake" {
+            field "time" 200
+            field "power" 5
+            field "only me" 1
+        }
+        event "offset" "create shockwave" 0 0 0
+        event "offset" "attackbox pivot" 0 0 0
+    }
+    frame 3 {
+        time 336ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 303
+        offset -250px -290px
+        hitbox -325 -90 0 650 180 160
+        damagebox -24 -5 -4 48 10 43
+        event "damage type" "SUPERARMOR"
+        event "offset" "Aggressive CancelOffset" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresive_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresive_00.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresive_00.ani"
+    source-sha256 "296889f60f4ac67d4fe4d2104f3ef66112130da7d0bee35b4773b65881b8b72c"
+    frame 0 {
+        time 84ms
+        event "operation" 1
+    }
+    frame 1 {
+        time 56ms
+    }
+    frame 2 {
+        time 84ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02b.img" 0
+        offset -53px -31px
+        scale 0.8100000023841858 0.8100000023841858
+        rotation 1.3283699750900269rad
+    }
+    frame 3 {
+        time 84ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02b.img" 1
+        offset -53px -31px
+        scale 0.8100000023841858 0.8100000023841858
+        rotation 1.3283699750900269rad
+    }
+    frame 4 {
+        time 84ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02b.img" 2
+        offset -53px -31px
+        scale 0.8100000023841858 0.8100000023841858
+        rotation 1.3283699750900269rad
+    }
+    frame 5 {
+        time 28ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_00.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_00.ani"
+    source-sha256 "5067cb63fb568e808b4725e0f8e1170f08c084767626e52ceaffb7adf267d95f"
+    frame 0 {
+        time 800ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.5679999589920044 1.5679999589920044
+    }
+    frame 1 {
+        time 340ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.5679999589920044 1.5679999589920044
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01.img" 0
+        offset -229px -91px
+        scale 1.5679999589920044 1.5679999589920044
+        alpha 0
+        event "rgba" 255 255 255 0
+    }
+    frame 3 {
+        time 80ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_03.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_04.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_05.ani"
+        kind none-effect-add
+        layer-id 10005
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_06.ani"
+        kind none-effect-add
+        layer-id 10006
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_07.ani"
+        kind none-effect-add
+        layer-id 10007
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_08.ani"
+        kind none-effect-add
+        layer-id 10008
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_09.ani"
+        kind none-effect-add
+        layer-id 10009
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_10.ani"
+        kind none-effect-add
+        layer-id 10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_11.ani"
+        kind none-effect-add
+        layer-id 10011
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_01.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_01.ani"
+    source-sha256 "c2e26cf0bf86baab64f7e4ecd8fd1f4c58439f669f8aa8b8ad0ce0802a00896d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01a.img" 0
+        offset -277px -110px
+        scale 1.5679999589920044 1.5679999589920044
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01a.img" 0
+        offset -277px -110px
+        scale 1.5679999589920044 1.5679999589920044
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 180ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01a.img" 0
+        offset -277px -110px
+        scale 1.5679999589920044 1.5679999589920044
+        alpha 0.3843137254901961
+        event "rgba" 255 255 255 98
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 120ms
+        image "Character/Priest/Effect/ATDivineCrush/Crack01a.img" 0
+        offset -277px -110px
+        scale 1.5679999589920044 1.5679999589920044
+        alpha 0
+        event "rgba" 255 255 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_02.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_02.ani"
+    source-sha256 "aa7b3f071bb889ae38186c693008d5089dfcd0ca89f2d38f55e4000116945fa0"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 0
+        offset -245px -85px
+        scale 1.5119999647140503 1.5119999647140503
+        alpha 1
+        event "rgba" 107 13 0 255
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 1
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 2
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 3
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 4
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 5
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 6
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 7
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 8 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 8
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 9 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 9
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 10 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 10
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 11 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 11
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 12 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 12
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 13 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 13
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 14 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 14
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 15 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 15
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 16 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke096.img" 16
+        offset -245px -85px
+        scale 1.6799999475479126 1.6799999475479126
+        alpha 1
+        event "rgba" 217 26 0 255
+    }
+    frame 17 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_03.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_03.ani"
+    source-sha256 "5c0dfcdc5792f332a0280ed12d9a21eb696186c6e7e4d2568495a217eeb1d74d"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 0
+        offset -250px -250px
+        scale 1.0751999616622925 1.0751999616622925
+        alpha 1
+        event "rgba" 1 25 117 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 0
+        offset -250px -250px
+        scale 0.8621760010719299 0.8621760010719299
+        alpha 1
+        event "rgba" 1 25 117 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 0
+        offset -250px -250px
+        scale 1.181823968887329 1.181823968887329
+        alpha 0
+        event "rgba" 1 25 117 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_04.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_04.ani"
+    source-sha256 "25a364f69f220323d180cabbfc06999bf3896415408a0e1a027becb9987b25f1"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 5
+        offset -250px -250px
+        scale 1.0751999616622925 1.0751999616622925
+        alpha 1
+        event "rgba" 0 150 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 5
+        offset -250px -250px
+        scale 0.8621760010719299 0.8621760010719299
+        alpha 1
+        event "rgba" 0 150 255 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave05.img" 5
+        offset -250px -250px
+        scale 1.181823968887329 1.181823968887329
+        alpha 0
+        event "rgba" 0 150 255 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_05.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_05.ani"
+    source-sha256 "5b217b1526e61dad3de4fa6357fd56fa60c8f137587511673cf74ddf5b589735"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Base_Circle.img" 0
+        offset -250px -250px
+        scale 2.0160000324249268 0.6047999858856201
+        alpha 0.8
+        event "rgba" 255 36 0 204
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Base_Circle.img" 0
+        offset -250px -250px
+        scale 2.439136028289795 0.7318080067634583
+        alpha 0.16862745098039217
+        event "rgba" 255 36 0 43
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Base_Circle.img" 0
+        offset -250px -250px
+        scale 2.951200008392334 0.8853600025177002
+        alpha 0
+        event "rgba" 255 36 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_06.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_06.ani"
+    source-sha256 "cd6c219213301cca788cde80c683d745fd1d7b4d076657b7704343827a138eb2"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 0
+        offset -235px -61px
+        scale 1.177008032798767 1.177008032798767
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 1
+        offset -235px -61px
+        scale 1.2468960285186768 1.2468960285186768
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 2
+        offset -235px -61px
+        scale 1.2804960012435913 1.2804960012435913
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 3
+        offset -235px -61px
+        scale 1.2804960012435913 1.2804960012435913
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave01.img" 4
+        offset -235px -61px
+        scale 1.2804960012435913 1.2804960012435913
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_07.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_07.ani"
+    source-sha256 "e0ac2527ecd0091bcf581133e4d0eeb5ac05c1917bae9659b9978c6a412a0ae0"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 0
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 1
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 2
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 3
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 4
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave02.img" 5
+        offset -272px -77px
+        scale 1.4559999704360962 1.4559999704360962
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_08.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_08.ani"
+    source-sha256 "8d1a058fd9cd59494cf08f2debeeef92bea1777452429563ced8071f2ba2a2c1"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 0
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 1
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 2
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 3
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 4
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 5
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/ShockWave03.img" 6
+        offset -150px -60px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_09.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_09.ani"
+    source-sha256 "82e995a0b7eb751b3add8ebcc9d41eaedbce2193bde4d851b5d8ad93d40f4668"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave03.img" 6
+        offset -250px -250px
+        scale 1.1200000047683716 0.335999995470047
+        alpha 1
+        event "rgba" 10 74 255 255
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 180ms
+        image "Common/CommonEffect2/Wave/Base_Wave03.img" 7
+        offset -250px -250px
+        scale 1.1200000047683716 0.335999995470047
+        alpha 0.8470588235294118
+        event "rgba" 10 74 255 216
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Base_Wave03.img" 7
+        offset -250px -250px
+        scale 1.3552000522613525 0.4065600037574768
+        alpha 0
+        event "rgba" 10 74 255 0
+        event "image property: graphic effect" "MONOCHROME" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_10.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_10.ani"
+    source-sha256 "2ad497f546204b787527c350187bf43afbe671dcb03c6e06972ce7394447b9d8"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 0
+        offset -212px -57px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 0 100 78.04000091552734
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 1
+        offset -212px -57px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 0 100 78.04000091552734
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 2
+        offset -212px -57px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 0 100 78.04000091552734
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/WaveRing01.img" 3
+        offset -212px -57px
+        scale 1.2319999933242798 1.2319999933242798
+        event "image property: graphic effect" "LINEARDODGE"
+        event "image property: shader effect" "HSLCOLOURIZE" 0 100 78.04000091552734
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_11.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefloor_11.ani"
+    source-sha256 "6ec405413b3fed159f5007df2ba6c6b97ef741ce1778c793079aa4afbacb1193"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 0
+        offset -213px -58px
+        scale 1.3552000522613525 1.3552000522613525
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 1
+        offset -213px -58px
+        scale 1.3552000522613525 1.3552000522613525
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 2
+        offset -213px -58px
+        scale 1.3552000522613525 1.3552000522613525
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 3
+        offset -213px -58px
+        scale 1.3552000522613525 1.3552000522613525
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Wave01.img" 4
+        offset -213px -58px
+        scale 1.3552000522613525 1.3552000522613525
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_00.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_00.ani"
+    source-sha256 "5fd39c0a888bf4bf5e3daeb120acfc9675c514881aad01b0b94823df2d55a390"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 0
+        offset -60px -13px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 1
+        offset -60px -13px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/SpeedLine01.img" 2
+        offset -60px -13px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_01.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_01.ani"
+    source-sha256 "ea0f632f1bff8ad72bacd8bfbb4a2d75f6ed345663b2265ad7e75bf34b4ae40a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 0
+        offset -47px -27px
+        rotation 1.345823049545288rad
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 1
+        offset -47px -27px
+        rotation 1.345823049545288rad
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 2
+        offset -47px -27px
+        rotation 1.345823049545288rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 3
+        offset -47px -27px
+        rotation 1.345823049545288rad
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_02.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_02.ani"
+    source-sha256 "ebd55871102786f3ace63ddeda21dd880b01c46adae8ae5731d7b6a434161b13"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 0
+        offset -47px -27px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 1
+        offset -47px -27px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 2
+        offset -47px -27px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail02a.img" 3
+        offset -47px -27px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_03.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_03.ani"
+    source-sha256 "a164f8ffac453c2a449d3cb02e63ab804d9fa5f6f9f7f69a44e15b37946de90a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 0
+        offset -30px -14px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 1
+        offset -30px -14px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Trail01.img" 2
+        offset -30px -14px
+        rotation 1.345823049545288rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_04.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_04.ani"
+    source-sha256 "1241f0bfc02d38e4a4a8440fdd2c162b36cb48381c3f53a344b09b39ecd28185"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 0
+        offset -242px -196px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 1
+        offset -242px -196px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 2
+        offset -242px -196px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 3
+        offset -242px -196px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 4
+        offset -242px -196px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave03.img" 5
+        offset -242px -196px
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_05.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_05.ani"
+    source-sha256 "cf2a518a0111aad3baa156931f2d35170a38b096198fe6ad569bba7487e3efb8"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 0
+        offset -5px -125px
+        scale -0.800000011920929 1
+        rotation -0.26179930567741394rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 1
+        offset -5px -125px
+        scale -0.800000011920929 1
+        rotation -0.26179930567741394rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 2
+        offset -5px -125px
+        scale -0.800000011920929 1
+        rotation -0.26179930567741394rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 3
+        offset -5px -125px
+        scale -0.800000011920929 1
+        rotation -0.26179930567741394rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 4
+        offset -5px -125px
+        scale -0.800000011920929 1
+        rotation -0.26179930567741394rad
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_06.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_06.ani"
+    source-sha256 "bcb03a554c642dd515a158c7eaf656bd0a876e1def9e681d633f4771c163a8fc"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 0
+        offset -7px -111px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 1
+        offset -7px -111px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 2
+        offset -7px -111px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 3
+        offset -7px -111px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave01.img" 4
+        offset -7px -111px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_07.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_07.ani"
+    source-sha256 "f07cee0d9fd32053216c11058d29c02b12803c95a555cd9eeff0974622fc939a"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 0
+        offset -250px -241px
+        scale 1.013200044631958 0.8641999959945679
+        alpha 0.9529411764705882
+        event "rgba" 213 5 0 243
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 1
+        offset -250px -241px
+        scale 1.013200044631958 0.8641999959945679
+        alpha 0.9529411764705882
+        event "rgba" 213 5 0 243
+    }
+    frame 2 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -241px
+        scale 1.013200044631958 0.8641999959945679
+        alpha 0.7490196078431373
+        event "rgba" 213 5 0 191
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -241px
+        scale 1.013200044631958 0.8641999959945679
+        alpha 0
+        event "rgba" 213 5 0 0
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_08.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_08.ani"
+    source-sha256 "2e3c39fb3af31cc61bb1e6e5f14be1803ecaa846b14c4b70546c15643b57ebe5"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 0
+        offset -250px -212px
+        scale 0.701200008392334 0.49970000982284546
+        alpha 1
+        event "rgba" 255 179 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 1
+        offset -250px -212px
+        scale 0.48899999260902405 0.4171999990940094
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 120ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -212px
+        scale 0.48899999260902405 0.4171999990940094
+        alpha 0.796078431372549
+        event "rgba" 255 0 0 203
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave050.img" 2
+        offset -250px -212px
+        scale 0.48899999260902405 0.4171999990940094
+        alpha 0
+        event "rgba" 255 0 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_09.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_09.ani"
+    source-sha256 "3641027e14a3a60b2511b27d3ce1d41299726cc2af61c9e21e61e5211500642d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 6
+        offset 1px -193px
+        scale -1.1972999572753906 1.2094999551773071
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 7
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 8
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 9
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 10
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 11
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 12
+        offset 3px -200px
+        scale -0.7731000185012817 0.7731000185012817
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_10.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_10.ani"
+    source-sha256 "f778eaf69837b93eb96b1273f39f600d95d4f1f13769c716f7d908e88021417d"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 0
+        offset 14px -188px
+        scale 1.2092000246047974 1.221500039100647
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 1
+        offset 20px -198px
+        scale 0.7807999849319458 0.7807999849319458
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 2
+        offset 20px -198px
+        scale 0.7807999849319458 0.7807999849319458
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 3
+        offset 20px -198px
+        scale 0.7807999849319458 0.7807999849319458
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 4
+        offset 20px -198px
+        scale 0.7807999849319458 0.7807999849319458
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/HitWave02.img" 5
+        offset 20px -198px
+        scale 0.7807999849319458 0.7807999849319458
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_11.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_11.ani"
+    source-sha256 "c1cbb1041d019db5b2de559288fb9cf2c3cd8c5d0b8a1b929c952652b44b5f29"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Glow006.img" 0
+        offset -250px -250px
+        scale 2.299999952316284 2.299999952316284
+        alpha 0.6
+        event "rgba" 104 10 0 153
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 120ms
+        image "Common/CommonEffect2/Glow/Glow006.img" 0
+        offset -250px -250px
+        scale 1.3700000047683716 1.3700000047683716
+        alpha 0.24705882352941178
+        event "rgba" 104 10 0 63
+        event "image property: graphic effect" "LINEARDODGE"
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Glow/Glow006.img" 0
+        offset -250px -250px
+        scale 1.2330000400543213 1.2330000400543213
+        alpha 0
+        event "rgba" 104 10 0 0
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_12.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_12.ani"
+    source-sha256 "110716491c3e95b608b48ec409ce382d8be9a5eeec007333facba6f0ffe21007"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 0
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 1
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 2
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 3
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 4
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 5
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 6
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 7
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 8
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 9
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 10
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 11
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 12
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 13
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 14
+        offset -223px -96px
+        scale 1.1088000535964966 1.1088000535964966
+    }
+    frame 15 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_13.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_13.ani"
+    source-sha256 "1a97714e1859e84bc84adba0ddbadc6a12436472332669e93c33667e59744902"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 0
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 1
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 2
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 3
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 4
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 5
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 6
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 7
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 8
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 9
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 10
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 11
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 12
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 13
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone01.img" 14
+        offset 8px -73px
+        scale 1.2319999933242798 1.2319999933242798
+    }
+    frame 15 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_14.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_14.ani"
+    source-sha256 "cf499ef0e1c5e16f185083e3a43420ca7d6fa6a44fba55f97e6fda6b2dc60660"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 0
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 1
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 2
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 3
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 4
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 5
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 6
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 7
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 8
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 9
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 10
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 11
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 12
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 13
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 14
+        offset -261px -94px
+        scale -1.0171840190887451 0.9877279996871948
+    }
+    frame 15 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_15.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_15.ani"
+    source-sha256 "0190041c87769ded713635c72c402c1e74c897b1407b53756d34c84835138843"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 0
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 1
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 2
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 3
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 4 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 4
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 5 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 5
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 6 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 6
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 7 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 7
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 8 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 8
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 9 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 9
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 10 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 10
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 11 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 11
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 12 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 12
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 13 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 13
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 14 {
+        time 50ms
+        image "Character/Priest/Effect/ATDivineCrush/PTStone02.img" 14
+        offset -213px -83px
+        scale 1.130303978919983 1.0974880456924438
+    }
+    frame 15 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_16.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_16.ani"
+    source-sha256 "3e9f691097045ee2a5e53f93e7d053846a5b1199d85f1c0b0807c7ec29b8574f"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 0
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 1
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 2
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 3
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 4
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 5
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 6
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 7
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 1
+        event "rgba" 213 133 133 255
+        event "interpolation" 1
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Smoke01.img" 7
+        offset -248px -166px
+        scale -1.4455840587615967 1.3543039560317993
+        alpha 0
+        event "rgba" 213 133 133 0
+    }
+    frame 9 {
+        time 80ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_17.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_17.ani"
+    source-sha256 "cd296beaa9aa2f14648e17308b620b2672e708ad8663b635e38b10c5a8f55050"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/Hit01.img" 0
+        offset -77px -69px
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_18.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_18.ani"
+    source-sha256 "aca88b5ddabe23feb0c4d2b1a79c6d682ad008438df2bd09f0d4ebaf0cf4f1d8"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 0
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 1
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 2
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 3
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 4
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 5
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 6
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 7
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 8
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 9
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 10
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 11
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 12
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 13
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 14
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 15
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 16
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_B.img" 17
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 54 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 60ms
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_aura.ani"
+        kind none-effect-add
+        layer-id -10019
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_00.ani"
+        kind none-effect-add
+        layer-id -10018
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_01.ani"
+        kind none-effect-add
+        layer-id -10017
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_02.ani"
+        kind none-effect-add
+        layer-id -10016
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_03.ani"
+        kind none-effect-add
+        layer-id -10015
+    }
+    layer "layer5" {
+        order 5
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_04.ani"
+        kind none-effect-add
+        layer-id -10014
+    }
+    layer "layer6" {
+        order 6
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_05.ani"
+        kind none-effect-add
+        layer-id -10013
+    }
+    layer "layer7" {
+        order 7
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_06.ani"
+        kind none-effect-add
+        layer-id -10012
+    }
+    layer "layer8" {
+        order 8
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_07.ani"
+        kind none-effect-add
+        layer-id -10011
+    }
+    layer "layer9" {
+        order 9
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_08.ani"
+        kind none-effect-add
+        layer-id -10010
+    }
+    layer "layer10" {
+        order 10
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_09.ani"
+        kind none-effect-add
+        layer-id -10009
+    }
+    layer "layer11" {
+        order 11
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_10.ani"
+        kind none-effect-add
+        layer-id -10008
+    }
+    layer "layer12" {
+        order 12
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_11.ani"
+        kind none-effect-add
+        layer-id -10007
+    }
+    layer "layer13" {
+        order 13
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_12.ani"
+        kind none-effect-add
+        layer-id -10006
+    }
+    layer "layer14" {
+        order 14
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_13.ani"
+        kind none-effect-add
+        layer-id -10005
+    }
+    layer "layer15" {
+        order 15
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_14.ani"
+        kind none-effect-add
+        layer-id -10004
+    }
+    layer "layer16" {
+        order 16
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_15.ani"
+        kind none-effect-add
+        layer-id -10003
+    }
+    layer "layer17" {
+        order 17
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_16.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer18" {
+        order 18
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_17.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer19" {
+        order 19
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_19.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer20" {
+        order 20
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_20.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_19.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_19.ani"
+    source-sha256 "f1dea9b4839bf47d26059748b435eb1c7bed930310e772ae6e03319171ae0ff9"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 0
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 1
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 2
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 3
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 4
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 5
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 6
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 7
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 8
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 9
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 10
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 11
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 12
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 13
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 14
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 15
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 16
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 60ms
+        image "Common/CommonEffect2/Particle/Spark/Spark014_A.img" 17
+        offset -247px -310px
+        scale -1.0422719717025757 0.7760480046272278
+        rotation 0.08726643770933151rad
+        alpha 1
+        event "rgba" 255 0 0 255
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_20.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_20.ani"
+    source-sha256 "3590879e2d342cdb9f12bd2474345f8fdaac4d92f30afa33e1dbad9eccc8d329"
+    frame 0 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 2
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.796078431372549
+        event "rgba" 255 255 255 203
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 1 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 3
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.6941176470588235
+        event "rgba" 255 255 255 177
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 2 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 4
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 3 {
+        time 20ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 5
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 4 {
+        time 30ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 6
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 5 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 7
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 6 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 8
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 7 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 9
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 8 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 10
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 9 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 11
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 10 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 12
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 11 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 13
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 12 {
+        time 40ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 14
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 13 {
+        time 50ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 15
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 14 {
+        time 50ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 16
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 15 {
+        time 50ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 17
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 16 {
+        time 50ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 18
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 17 {
+        time 50ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 19
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 18 {
+        time 60ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 20
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 19 {
+        time 60ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 21
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 20 {
+        time 60ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 22
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 21 {
+        time 60ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 23
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 22 {
+        time 60ms
+        image "Common/CommonEffect2/Wind/Wind024.img" 24
+        offset -248px -254px
+        scale 1.5201760530471802 1.3552000522613525
+        alpha 0.592156862745098
+        event "rgba" 255 255 255 151
+        event "image property: graphic effect" "LINEARDODGE"
+    }
+    frame 23 {
+        time 60ms
+    }
+}
+
+motion "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_aura.ani" schema 1 {
+    source "character/priest/effect/animation/atdivinecrush/atdivinecrushaggresivefront_aura.ani"
+    source-sha256 "10fcc9b7b1087699b1f6c289f007dde531fd5ef715263434a49542b1160acd1b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 0
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 1
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 2
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 3
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 4
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 5
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 6
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 7
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 8
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 9
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 10
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 11
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 12 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 12
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 13 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 13
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 14 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 14
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 15 {
+        time 60ms
+        image "Character/Priest/Effect/ATDivineCrush/AGAura.img" 15
+        offset -120px -155px
+        scale 1 0.9899998903274536
+    }
+    frame 16 {
+        time 60ms
+    }
+}

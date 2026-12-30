@@ -1,5 +1,18 @@
-use crate::{CATALOG_SCHEMA, SkillCatalog};
+use crate::{CATALOG_SCHEMA, SkillCatalog, SkillRecord};
+use serde_json::{Value, json};
 use std::sync::OnceLock;
+mod assault;
+mod battlemage;
+mod brawler;
+mod elementalist;
+mod grappler;
+mod launcher;
+mod mechanic;
+mod nenmaster;
+mod ranger;
+mod spitfire;
+mod summoner;
+mod witch;
 const CATALOG_JSON: &str = include_str!("../data/six_profession_catalog.json");
 
 const BATCHES: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/batches.rs"));
@@ -22,9 +35,48 @@ pub fn six_profession_catalog() -> &'static SkillCatalog {
         return legacy_catalog();
     }
     ALL.get_or_init(|| {
-        legacy_catalog()
+        let mut catalog = legacy_catalog()
             .clone()
             .with_extensions(BATCHES)
-            .expect("embedded skill registration batches must parse and validate")
+            .expect("embedded skill registration batches must parse and validate");
+        nenmaster::register(&mut catalog);
+        brawler::register(&mut catalog);
+        grappler::register(&mut catalog);
+        ranger::register(&mut catalog);
+        launcher::register(&mut catalog);
+        mechanic::register(&mut catalog);
+        spitfire::register(&mut catalog);
+        assault::register(&mut catalog);
+        elementalist::register(&mut catalog);
+        summoner::register(&mut catalog);
+        battlemage::register(&mut catalog);
+        witch::register(&mut catalog);
+        catalog.validate().expect("invalid practice variants");
+        catalog
     })
+}
+
+fn variants<const N: usize>(s: &mut SkillRecord, notes: [&str; N], routes: [Value; N]) {
+    let controls = s.registration.as_mut().unwrap().controls.as_mut().unwrap();
+    controls.tags = (0..N)
+        .map(|v| {
+            if v == 0 {
+                "普通".into()
+            } else {
+                format!("VP{v}")
+            }
+        })
+        .collect();
+    controls.notes = notes.map(String::from).into();
+    let input = &s.cases["scenarios"][0];
+    let cases = (0..N)
+        .map(|v| {
+            let mut demo = input.clone();
+            demo["type"] = json!(format!("7142 VP {v}"));
+            demo["options"]["variant"] = json!(v);
+            demo
+        })
+        .collect();
+    s.cases["scenarios"] = Value::Array(cases);
+    s.manifest["live"] = Value::Array(routes.into());
 }

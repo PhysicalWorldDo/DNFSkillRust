@@ -1,12 +1,15 @@
 //! Read-only projection of the live world into the original training room.
 use super::*;
-mod actor;
+pub(super) mod actor;
+mod cache;
 mod death;
+pub(super) mod dojo;
 mod dragon;
 mod flash_cut;
 mod frenzy;
 mod hs1;
 mod idle;
+mod infighter;
 mod meteor;
 mod nen;
 mod phantoms;
@@ -16,6 +19,8 @@ mod rx;
 mod spectrum;
 #[cfg(test)]
 mod tests;
+use cache::Animations;
+pub(super) use cache::SceneCache;
 use dnf_runtime::{Session, convert_clip};
 use dnf_sim::{
     Clip, Pose,
@@ -25,8 +30,10 @@ use resident::Resident;
 
 struct StageView<'a> {
     scripts: &'a ScriptSet,
+    animations: Animations,
     room: &'a RoomScript,
     costume: Option<&'a CharacterScript>,
+    movement: Option<Pose>,
     sprites: Vec<SceneSprite<'a>>,
     rx_overlays: Vec<usize>,
     centered_x: Vec<std::ops::Range<usize>>,
@@ -40,8 +47,10 @@ impl<'a> StageView<'a> {
     ) -> Self {
         Self {
             scripts,
+            animations: Animations::default(),
             room,
             costume,
+            movement: None,
             sprites: Vec::with_capacity(64),
             rx_overlays: Vec::new(),
             centered_x: Vec::new(),
@@ -100,6 +109,22 @@ impl<'a> StageView<'a> {
             self.rx_overlays.push(index);
         }
     }
+    /// Depth belongs to an effect root. Authored ANI child order stays
+    /// local to its parent on both sides of the planted weapon.
+    fn foreground(
+        &mut self,
+        draws: &[(i32, &Track, Option<&str>)],
+        mut weapon: Option<SceneSprite<'a>>,
+    ) {
+        for &(depth, t, skip) in draws {
+            if depth > 1 {
+                self.sprites.extend(weapon.take());
+            }
+            self.track(t, skip);
+        }
+        self.sprites.extend(weapon);
+    }
+
     fn track(&mut self, t: &Track, separate: Option<&str>) {
         if t.frame < 0 || t.hidden || t.scale <= 0. || t.draw_alpha == 0 {
             return;
@@ -125,15 +150,18 @@ impl<'a> StageView<'a> {
             rx: rx::source(t),
         };
         let first = self.sprites.len();
-        // 7142 draws the Crown Moonlight actor at unit scale in both poses.
-        // Attached slashes in the same update retain the skill's scale.
-        let root_scale = if t.request().key == SkillKey::new(0, 2, 77)
-            && t.origin.entity == 0
+        // In 7142 the Infighter VP reach modifiers and the Crown Moonlight
+        // slashes scale attached layers, never the actor or equipped costume.
+        let key = t.request().key;
+        let priest =
+            (key.job, key.branch) == (14, 5) && m.id.starts_with("character/priest/atanimation/");
+        let moon = key == SkillKey::new(0, 2, 77)
             && matches!(
                 m.id.as_str(),
                 "character/swordman/animation/moonlightslashdemoniccrownfirstslash_body.ani"
                     | "character/swordman/animation/moonlightslashdemoniccrownsecondslash_body.ani"
-            ) {
+            );
+        let root_scale = if t.origin.entity == 0 && (moon || priest) {
             1.
         } else {
             sample.scale
@@ -213,19 +241,19 @@ impl<'a> StageView<'a> {
         };
         // CREATE DRAW ONLY is instantiated by the world on its marker frame.
         // Static ALS children inherit the parent's clock and local pose.
-        let mut layers: Vec<_> = m
-            .layers
-            .iter()
-            .filter(|l| {
-                l.start_frame >= 0
-                    && l.start_frame <= s.frame as i32
-                    && !l.kind.contains("create-draw-only")
-                    && !s.separate.is_some_and(|n| l.clip.contains(n))
-            })
-            .collect();
-        layers.sort_by_key(|l| (l.layer_id.unwrap_or(0), l.order));
+        if m.layers.is_empty() {
+            self.layer_sprite(m, root, angle_rad);
+            return;
+        }
+        let order = self.animations.layer_order(m);
         let mut body = false;
-        for layer in layers {
+        for &index in order.iter() {
+            let layer = &m.layers[index];
+            if layer.start_frame > s.frame as i32
+                || s.separate.is_some_and(|n| layer.clip.contains(n))
+            {
+                continue;
+            }
             if !body && layer.layer_id.unwrap_or(0) >= 0 {
                 self.layer_sprite(m, root, angle_rad);
                 body = true;
@@ -238,10 +266,20 @@ impl<'a> StageView<'a> {
             let Some(start) = s.clock.frames.get(layer.start_frame as usize) else {
                 continue;
             };
-            let Some(clock) = convert_clip(child, s.rate) else {
+            let Some(clock) = self.animations.clock(child, s.rate) else {
                 continue;
             };
             let mut ms = s.ms - start.start_ms;
+            // AccelDrive.act sets frame zero's delay with APPLY LAYER
+            // and APPLY AUTO LAYER. All 52 child ANIs share that blank
+            // first cel. Keep their later frame lengths intact.
+            if layer.start_frame == 0
+                && m.id
+                    == "passiveobject/character/priest/animation/acceldrive/atacceldrivefrontfinish_10.ani"
+                && let Some(first) = clock.frames.first()
+            {
+                ms += (first.end_ms - start.end_ms).max(0.);
+            }
             if clock.looped && clock.duration_ms > 0. {
                 ms = ms.rem_euclid(clock.duration_ms);
             }
@@ -276,10 +314,11 @@ impl<'a> StageView<'a> {
                 .get_or_insert_with(|| format!("{key} 缺少地面动作 {:?}", a.gait));
             return;
         };
+        let pose = self.movement.unwrap_or(a.pose);
         if nen::male_closed(w) {
-            self.ground_layer(m, a.pose, ms, 1.);
+            self.ground_layer(m, pose, ms, 1.);
         } else {
-            self.ground_pose(key, m, a.pose, ms, Some(w));
+            self.ground_pose(key, m, pose, ms, Some(w));
         }
     }
 
@@ -287,7 +326,7 @@ impl<'a> StageView<'a> {
         self.timed_layer(m, p, ms, scale, true);
     }
     fn timed_layer(&mut self, m: &'a MotionScript, p: Pose, ms: f64, scale: f64, repeat: bool) {
-        let Some(clock) = convert_clip(m, 1.) else {
+        let Some(clock) = self.animations.clock(m, 1.) else {
             self.warning
                 .get_or_insert_with(|| format!("{} 无有效帧时长", m.id));
             return;
@@ -318,18 +357,58 @@ impl<'a> StageView<'a> {
     fn footsteps(&mut self, steps: &'a footsteps::Footsteps, now: f64) {
         for dust in &steps.0 {
             let m = &dust.motion;
-            if let Some(clock) = convert_clip(m, 1.)
-                && let Some(f) = clock.frame_at(now - dust.at, false)
-            {
+            if let Some(f) = dust.clock.frame_at(now - dust.at, false) {
                 self.sprite(m, f.frame as u32, dust.pose, dust.scale, None);
             }
         }
     }
 }
 
+/// C08 and K89 show the room through the first EndTransition cell. Attack B's
+/// 21 source frames are already over, but the cast and its input lock last
+/// until state_exit. Keep the independently timed foreground and HP writes.
+pub(super) fn actor_motion_for_scene(w: &dnf_sim::world::World) -> Option<&Track> {
+    w.active().filter(|t| {
+        !(t.request().key == SkillKey::new(14, 5, 316)
+            && t.elapsed >= t.motion.clock.duration_ms
+            && t.marker(t.frame, "lock party player cutscene") == Some(&[0.][..]))
+    })
+}
+
+// Sample on the worker with the renderer's own child clocks, visibility
+// rules and separation markers. No texture lookups or GPU state are needed.
+pub(super) fn visit_track_frames(session: &Session, mut visit: impl FnMut(&MotionScript, usize)) {
+    let w = session.world();
+    let room = RoomScript {
+        view_scale: 1.,
+        ..Default::default()
+    };
+    let mut view = StageView::new(&session.media().scripts, &room, None);
+    if let Some(t) = actor_motion_for_scene(w) {
+        view.track(t, None);
+    }
+    for e in w.effects() {
+        view.track(&e.track, e.separate);
+    }
+    for o in w.objects().iter().filter(|o| !o.hidden) {
+        view.track(&o.track, None);
+    }
+    for sprite in view.sprites {
+        visit(sprite.motion, sprite.frame_index as usize);
+    }
+}
+
 pub(super) fn ground_motion(session: &Session) -> Option<&MotionScript> {
     let w = session.world();
     let a = w.actor();
+    if w.has("walkerRide") {
+        let path = match a.gait {
+            dnf_sim::world::Gait::Idle => "character/gunner/animation/atsowalkerastand_body.ani",
+            dnf_sim::world::Gait::Walk => "character/gunner/animation/atsowalkerawalk_body.ani",
+            dnf_sim::world::Gait::Run => "character/gunner/animation/atsowalkeradashloop_body.ani",
+        };
+        return session.media().scripts.motion(path);
+    }
     actor::ground(
         session.media(),
         w.selection().key,
@@ -349,6 +428,8 @@ fn sandbag_pose(
 ) -> Pose {
     let mut pose = target.pose;
     if target.fixed
+        && !target.is_skasa_training()
+        && !target.is_king_nugol()
         && matches!(target.mode.as_str(), "bag" | "lock")
         && !actor::imported(scene.key)
         && !scene.options["targets"][index]["dir"].is_number()
@@ -447,10 +528,18 @@ impl RecordedScene {
 
 impl LabApp {
     pub(super) fn refresh_session(&mut self) {
-        let pan = self
-            .trial_camera
-            .pan(&self.room, &self.practice.session, self.practice.guided);
-        self.draw_recorded(pan, None);
+        let movement = if self.gpu_scene.is_some() && self.screenshot_path.is_none() {
+            self.practice.display_pose()
+        } else {
+            None
+        };
+        let pan = self.trial_camera.pan(
+            &self.room,
+            &self.practice.session,
+            self.practice.guided,
+            movement,
+        );
+        self.draw_view(pan, None, movement, true);
     }
 
     pub(super) fn draw_recorded(
@@ -458,30 +547,58 @@ impl LabApp {
         recorded_camera: Option<camera::Pan>,
         cache: Option<&mut RecordedScene>,
     ) {
+        self.draw_view(recorded_camera, cache, None, false);
+    }
+
+    fn draw_view(
+        &mut self,
+        recorded_camera: Option<camera::Pan>,
+        cache: Option<&mut RecordedScene>,
+        movement: Option<Pose>,
+        interactive: bool,
+    ) {
         let game = &self.practice;
         let w = game.session.world();
         let a = w.actor();
+        let displayed = movement.unwrap_or(a.pose);
         let scripts = &game.session.media().scripts;
         let room_time = self.room_time_ms();
         let key = w.selection().key;
         let costume = actor::costume(scripts, key, &a.weapon);
+        self.scene_cache.bind(scripts, &self.resources);
         let mut scene = StageView::new(scripts, &self.room, costume);
+        scene.movement = movement;
+        scene.animations = std::mem::take(&mut self.scene_cache.animations);
         if costume.is_none() {
             scene.warning = Some(format!("{key} 缺少角色装扮 {}", a.weapon));
         }
         let mut view = death::View::sample(w);
+        // CN caster-side awakening ANIs carry hideMapObject / hideObject
+        // markers. Suppress room draws, never the underlying contact targets.
+        let cut_in = infighter::CutIn::sample(w);
+        if cut_in.hide_room {
+            view.black = 255;
+        }
         let (shade, flash) = flash_cut::room(w);
         view.black = view.black.max(meteor::shade(w)).max(shade);
         let landing_flash = meteor::landing_flash(w).max(flash);
         let blade_room = phantoms::room(w);
+        let decorations = self.room_npcs.for_skill(key);
+        let mut room_npcs = Vec::new();
         let mut fading_npcs = Vec::new();
         match view.black {
+            0 if cut_in.fade_room => self.push_room_npcs(decorations, &mut room_npcs, room_time),
             0 if landing_flash == 0 && !blade_room.active() => {
-                self.push_room_npcs(&mut scene.sprites, room_time)
+                self.push_room_npcs(decorations, &mut scene.sprites, room_time)
             }
             255 => {}
-            _ => self.push_room_npcs(&mut fading_npcs, room_time),
+            _ => self.push_room_npcs(decorations, &mut fading_npcs, room_time),
         }
+        let weapon = if cut_in.hide_room {
+            None
+        } else {
+            scene.infighter_weapon(&game.session)
+        };
         let idle = self.target_idle_frame(room_time);
         let mut draws = Vec::with_capacity(w.effects().len() + w.objects().len());
         for o in w.objects().iter().filter(|o| !o.hidden) {
@@ -499,51 +616,57 @@ impl LabApp {
             .targets()
             .iter()
             .enumerate()
-            .filter(|(_, t)| t.hp > 0)
+            .filter(|(_, t)| !cut_in.hide_targets && t.hp > 0)
             .map(|(i, t)| {
                 let burst = t
                     .last_contact
-                    .filter(|(_, source)| !meteor::own_impact(*source))
+                    .filter(|(_, source)| {
+                        // The grab check and Fake Twist's feint only test
+                        // contact. Their real strikes own the hit ANI.
+                        !t.has_hit_effect
+                            && source.key != SkillKey::new(14, 5, 291)
+                            && source.key != SkillKey::new(14, 5, 298)
+                            && !meteor::own_impact(*source)
+                    })
                     .map(|(time, _)| time);
-                (sandbag_pose(game.session.scene(), i, t), burst)
+                (sandbag_pose(game.session.scene(), i, t), burst, t)
             })
             .collect();
-        targets.sort_by(|(p, _), (q, _)| p.y.total_cmp(&q.y));
+        targets.sort_by(|(p, ..), (q, ..)| p.y.total_cmp(&q.y));
         let hit_anchor = targets
             .iter()
-            .filter_map(|&(pose, contact)| contact.map(|time| (time, pose)))
+            .filter_map(|&(pose, contact, _)| contact.map(|time| (time, pose)))
             .max_by(|a, b| a.0.total_cmp(&b.0));
         let behind = if view.white > 0 {
             0
         } else {
-            targets.partition_point(|(p, _)| p.y <= a.pose.y)
+            targets.partition_point(|(p, ..)| p.y <= displayed.y)
         };
-        for &(pose, _) in &targets[..behind] {
-            scene.sprite(&self.target, idle, pose, 1., None);
+        for &(pose, _, target) in &targets[..behind] {
+            scene.trial_target(w, target, pose, &self.target, idle, room_time);
         }
         scene.footsteps(&game.footsteps, w.now());
         scene.draw_spectrum(&game.session);
+        scene.infighter_copy(&game.session, &self.target, idle);
         scene.draw_actor(&game.session);
         let start = scene.sprites.len();
-        for &(pose, _) in &targets[behind..] {
-            scene.sprite(&self.target, idle, pose, 1., None);
+        for &(pose, _, target) in &targets[behind..] {
+            scene.trial_target(w, target, pose, &self.target, idle, room_time);
         }
         let mut lit_targets = if view.white > 0 {
             scene.sprites.split_off(start)
         } else {
             Vec::new()
         };
-        for &(_, t, skip) in &draws[split..] {
-            scene.track(t, skip);
-        }
+        scene.foreground(&draws[split..], weapon);
         let pan = recorded_camera.unwrap_or_else(|| {
             camera::Pan::follow(
                 &self.room,
-                entity_anchor(&self.room, a.pose.x as f32, a.pose.y as f32, 0.),
+                entity_anchor(&self.room, displayed.x as f32, displayed.y as f32, 0.),
             )
         });
         let pan = pan.shaken(&self.room, meteor::camera_shake(w));
-        for sprite in &mut fading_npcs {
+        for sprite in room_npcs.iter_mut().chain(&mut fading_npcs) {
             sprite.anchor = pan.project(sprite.anchor);
         }
         let project = |anchor| {
@@ -554,13 +677,63 @@ impl LabApp {
                 a.pose.dir,
             )
         };
+        let actor_anchor = project(entity_anchor(
+            &self.room,
+            displayed.x as f32,
+            displayed.y as f32,
+            0.,
+        ));
         for sprite in scene.sprites.iter_mut().chain(&mut lit_targets) {
             sprite.anchor = project(sprite.anchor);
             sprite.scale *= view.zoom();
+            if let Some(focus) = &cut_in.focus {
+                focus.project(sprite, actor_anchor, &self.room);
+            }
         }
         scene.center_layers();
+        let mut damage_sprites = game.damage.sprites(
+            w,
+            |x, y, z| project(entity_anchor(&self.room, x, y, z)),
+            self.room.view_scale * view.zoom(),
+            self.room.canvas,
+        );
+        if (key.job, key.branch) == (14, 5) {
+            scene.infighter_end_cover(&mut damage_sprites);
+        }
+        let gauge = match self
+            .scene_cache
+            .gauge
+            .render(w, &self.resources, self.room.canvas)
+        {
+            Ok(gauge) => gauge,
+            Err(err) => {
+                scene.warning.get_or_insert_with(|| err.to_string());
+                None
+            }
+        };
+        let mut edges = scene.infighter_screen(w);
+        edges.extend(scene.infighter_emblem(w, actor_anchor));
+        let meter_layers = scene.infighter_meter_layers(w);
+        let portrait = scene.infighter_portrait(w);
+        self.scene_cache.animations = std::mem::take(&mut scene.animations);
+        let spirit = match self.scene_cache.spirit.backdrop(
+            w,
+            &self.resources,
+            self.room.canvas,
+            actor_anchor[0],
+        ) {
+            Ok(panel) => panel,
+            Err(err) => {
+                scene.warning.get_or_insert_with(|| err.to_string());
+                None
+            }
+        };
         if let Some(previous) = cache {
-            if view != death::View::default()
+            if gauge.is_some()
+                || spirit.is_some()
+                || portrait.is_some()
+                || !damage_sprites.is_empty()
+                || view != death::View::default()
                 || blade_room.active()
                 || landing_flash != 0
                 || scene.warning.is_some()
@@ -590,6 +763,7 @@ impl LabApp {
             // reference handle partial costumes, diagnostics and retry.
             let plan = || -> Result<_, dnf_render::RenderError> {
                 let mut frame = self.background.gpu_frame(pan, view.black == 255);
+                frame.sprites(&self.resources, &room_npcs, &[])?;
                 for (color, blend) in w.screen_flashes(false) {
                     frame.wash(color, blend);
                 }
@@ -604,37 +778,52 @@ impl LabApp {
                     );
                 }
                 blade_room.paint(|color, blend| frame.wash(color, blend));
+                if let Some(panel) = &spirit {
+                    frame.overlay(panel);
+                }
                 frame.sprites(&self.resources, &scene.sprites, &scene.rx_overlays)?;
                 frame.wash([255, 255, 255, view.white], dnf_script::BlendMode::Additive);
                 frame.sprites(&self.resources, &lit_targets, &[])?;
+                frame.sprites(&self.resources, &damage_sprites, &[])?;
                 if let Some((center, age, scale)) = hit {
                     frame.burst(center, age, scale);
                 }
                 for (color, blend) in w.screen_flashes(true) {
                     frame.wash(color, blend);
                 }
+                frame.sprites(&self.resources, &edges, &[])?;
+                if let Some(gauge) = &gauge {
+                    frame.overlay_pixels(gauge.samples());
+                    frame.sprites(&self.resources, &meter_layers, &[])?;
+                }
+                frame.sprites(&self.resources, portrait.as_slice(), &[])?;
                 Ok(frame)
             };
             if let Ok(frame) = plan()
                 && frame.supported()
             {
                 self.scene_warning = scene.warning;
-                self.gpu_scene = Some(Arc::new(frame));
-                self.preview_generation = self.preview_generation.wrapping_add(1).max(1);
+                // Poll input at display cadence but only upload and composite
+                // changed work. Recording retains its explicit reuse policy.
+                if !interactive
+                    || !self
+                        .gpu_scene
+                        .as_ref()
+                        .is_some_and(|old| old.same_as(&frame))
+                {
+                    self.gpu_scene = Some(Arc::new(frame));
+                    self.preview_generation = self.preview_generation.wrapping_add(1).max(1);
+                }
                 self.error = None;
                 return;
             }
         }
         let background = || {
-            let mut canvas = if view.black == 255 {
-                RgbaCanvas::new(PREVIEW_WIDTH, PREVIEW_HEIGHT, [0, 0, 0, 255])
+            if view.black == 255 {
+                RgbaCanvas::new(self.room.canvas[0], self.room.canvas[1], [0, 0, 0, 255])
             } else {
                 self.background.frame(pan)
-            };
-            for (color, blend) in w.screen_flashes(false) {
-                canvas.wash(color, blend);
             }
-            canvas
         };
         let draw = |canvas: &mut RgbaCanvas, retry| {
             let batch = |canvas: &mut RgbaCanvas, sprites: &[SceneSprite<'_>]| {
@@ -647,6 +836,10 @@ impl LabApp {
                 }
                 Ok::<_, dnf_render::RenderError>(())
             };
+            batch(canvas, &room_npcs)?;
+            for (color, blend) in w.screen_flashes(false) {
+                canvas.wash(color, blend);
+            }
             batch(canvas, &fading_npcs)?;
             view.darken(canvas);
             if landing_flash != 0 {
@@ -656,9 +849,13 @@ impl LabApp {
                 );
             }
             blade_room.paint(|color, blend| canvas.wash(color, blend));
+            if let Some(panel) = &spirit {
+                panel.paint(canvas);
+            }
             rx::draw(canvas, &self.resources, &scene, retry)?;
             view.brighten(canvas);
-            batch(canvas, &lit_targets)
+            batch(canvas, &lit_targets)?;
+            batch(canvas, &damage_sprites)
         };
         let mut canvas = background();
         let warning = draw(&mut canvas, false).err();
@@ -674,6 +871,18 @@ impl LabApp {
         }
         for (color, blend) in w.screen_flashes(true) {
             canvas.wash(color, blend);
+        }
+        if let Err(err) = draw_sprites(&mut canvas, &self.resources, &edges) {
+            scene.warning.get_or_insert_with(|| err.to_string());
+        }
+        if let Some(gauge) = &gauge {
+            gauge.paint(&mut canvas);
+            if let Err(err) = draw_sprites(&mut canvas, &self.resources, &meter_layers) {
+                scene.warning.get_or_insert_with(|| err.to_string());
+            }
+        }
+        if let Err(err) = draw_sprites(&mut canvas, &self.resources, portrait.as_slice()) {
+            scene.warning.get_or_insert_with(|| err.to_string());
         }
         self.scene_warning = scene
             .warning

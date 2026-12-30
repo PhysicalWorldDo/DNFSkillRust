@@ -85,10 +85,15 @@ pub(crate) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
                     } else {
                         1
                     };
-                    let stage = Stage::new(3 + n)
+                    let mut stage = Stage::new(3 + n)
                         .hit(if i == 6 { 7 } else { 2 + n }, key)
                         .steer()
                         .travel(slide(0));
+                    // Asura's first moving box overlaps the rear bag by
+                    // only two units at cel 1. A 5 ms step can skip it.
+                    if k.branch == 4 && i == 0 {
+                        stage.contact_interval = 2.;
+                    }
                     if v == 0 { stage.repeat() } else { stage }
                 })
                 .collect()

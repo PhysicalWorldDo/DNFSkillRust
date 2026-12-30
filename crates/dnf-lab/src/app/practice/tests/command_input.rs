@@ -27,6 +27,156 @@ fn taps(game: &mut Practice, bar: &Bar, time: f64, keys: &[Key]) {
 }
 
 #[test]
+fn busy_and_unverified_inputs_leave_hud_messages_alone() {
+    let Some((mut g, bar)) = game() else { return };
+    taps(&mut g, &bar, 0., &[Key::A, Key::A]);
+    assert_eq!(g.session.report().refused, [(0., "busy".into())]);
+    g.consume(None, None);
+    assert!(g.message.is_empty());
+
+    g.session.advance(1500.);
+    taps(&mut g, &bar, 1.5, &[Key::A]);
+    g.consume(None, None);
+    assert_eq!(g.message, "冷却中");
+
+    g.enter(SkillKey::new(3, 5, 346), 0, false).unwrap();
+    g.notify("技能冷却已刷新");
+    assert!(!g.session.input("linked", true));
+    assert_eq!(g.session.report().refused, [(0., "unverifiedInput".into())]);
+    g.consume(None, None);
+    assert_eq!(g.message, "技能冷却已刷新");
+}
+
+#[test]
+fn held_ctrl_and_alt_allow_followups_and_keep_independent_releases() {
+    let Some((mut g, bar)) = game() else { return };
+    use egui::Modifiers;
+    let ctrl = Modifiers::CTRL | Modifiers::COMMAND;
+    let alt = Modifiers::ALT;
+    let down = |button, mods| {
+        let mut event = key(button, true);
+        if let egui::Event::Key { modifiers, .. } = &mut event {
+            *modifiers = mods;
+        }
+        event
+    };
+    // Ctrl is ignored until explicitly assigned.
+    input(
+        &mut g,
+        &bar,
+        0.,
+        vec![
+            down(Key::ControlLeft, ctrl),
+            down(Key::Q, ctrl),
+            key(Key::ControlLeft, false),
+        ],
+    );
+    assert!(g.session.world().active().is_none());
+    g.keys.bind(D, Key::ControlLeft);
+    g.keys.bind(Key::R, Key::ControlRight);
+    g.keys.bind(L, Key::AltLeft);
+    g.keys.bind(R, Key::AltRight);
+    input(
+        &mut g,
+        &bar,
+        0.1,
+        vec![
+            down(Key::ControlLeft, ctrl),
+            down(C, ctrl),
+            key(C, false),
+            key(Key::ControlLeft, false),
+        ],
+    );
+    assert_eq!(g.session.world().active().unwrap().skill(), 169);
+    assert!(!g.session.world().held("down"));
+    taps(&mut g, &bar, 1., &[F5]);
+    input(&mut g, &bar, 1.1, vec![down(Key::ControlRight, ctrl)]);
+    assert_eq!(g.session.world().active().unwrap().skill(), 23);
+    g.session.advance(350.);
+    assert!(g.charging_cast().is_some());
+    input(&mut g, &bar, 1.5, vec![key(Key::ControlLeft, false)]);
+    assert!(g.session.world().held("A"));
+    input(&mut g, &bar, 1.6, vec![key(Key::ControlRight, false)]);
+    assert!(!g.session.world().held("A"));
+    taps(&mut g, &bar, 2., &[F5]);
+    input(
+        &mut g,
+        &bar,
+        2.2,
+        vec![
+            down(Key::AltLeft, alt),
+            key(Key::AltLeft, false),
+            down(Key::AltLeft, alt),
+            key(Key::AltLeft, false),
+            down(Key::AltRight, alt),
+            down(Z, alt),
+            key(Key::AltRight, false),
+            key(Z, false),
+        ],
+    );
+    assert_eq!(g.session.world().active().unwrap().skill(), 103);
+    assert!(!g.session.world().held("right") && !g.session.world().held("A"));
+}
+
+#[test]
+fn remapped_controls_preserve_taps_chords_charges_and_slot_identity() {
+    let Some((mut g, bar)) = game() else { return };
+    use Key::{A, B, D as Right, Num1, Num2, Num3, S, W};
+    for (logical, actual) in [
+        (L, A),
+        (R, Right),
+        (U, W),
+        (D, S),
+        (Z, B),
+        (Space, Num1),
+        (C, Num2),
+        (X, Num3),
+    ] {
+        assert!(g.keys.bind(logical, actual));
+    }
+    taps(&mut g, &bar, 0., &[Z, Space, X, C]);
+    assert!(g.session.world().active().is_none());
+    input(
+        &mut g,
+        &bar,
+        0.1,
+        vec![key(A, true), key(A, false), key(A, true)],
+    );
+    assert_eq!(g.session.world().actor().gait, dnf_sim::world::Gait::Run);
+    assert!(g.session.world().held("left"));
+    let mut release = key(A, false);
+    if let egui::Event::Key { modifiers, .. } = &mut release {
+        modifiers.ctrl = true;
+    }
+    input(&mut g, &bar, 0.2, vec![release]);
+    assert!(!g.session.world().held("left"));
+    taps(&mut g, &bar, 0.3, &[Right, B]);
+    assert_eq!(g.session.world().active().unwrap().skill(), 103);
+    assert!(!g.session.world().held("A"));
+    taps(&mut g, &bar, 1., &[F5, L]); // A's original skill now belongs to left arrow.
+    assert_eq!(g.session.world().active().unwrap().skill(), 103);
+    taps(&mut g, &bar, 2., &[F5, W, S]);
+    input(&mut g, &bar, 2.1, vec![key(Num1, true)]);
+    g.session.advance(350.);
+    assert!(g.charging_cast().is_some());
+    input(&mut g, &bar, 2.5, vec![key(Space, false), key(A, false)]);
+    assert!(g.session.world().held("A"));
+    input(&mut g, &bar, 2.6, vec![key(Num1, false)]);
+    assert!(!g.session.world().held("A"));
+    g.session.advance(1300.);
+    assert!(g.session.world().has("thirst"));
+    input(
+        &mut g,
+        &bar,
+        4.,
+        vec![key(F5, true), key(S, true), key(Num2, true)],
+    );
+    assert_eq!(g.session.world().active().unwrap().skill(), 169);
+    taps(&mut g, &bar, 5., &[F5, S, S, Num3]);
+    assert_eq!(g.session.world().active().unwrap().skill(), 1);
+}
+
+#[test]
 fn commands_use_the_equipped_variant_or_current_unbound_variant_and_share_cooldown() {
     let Some((mut game, mut bar)) = game() else {
         return;
@@ -36,7 +186,10 @@ fn commands_use_the_equipped_variant_or_current_unbound_variant_and_share_cooldo
         variant: 1,
     };
     assert!(bar.bind(7, b));
-    assert_eq!(commands::label(b.key).as_deref(), Some("← ← → + Z"));
+    assert_eq!(
+        commands::label(b.key, &game.keys).as_deref(),
+        Some("← ← → + Z")
+    );
     taps(&mut game, &bar, 1., &[L, L, R, Z]);
     assert_eq!(game.session.world().active().unwrap().variant(), 1);
     assert_eq!(game.selected().key(), b.key);
@@ -67,7 +220,10 @@ fn space_holds_and_releases_thirst_without_a_shortcut_or_pause() {
     };
     bar.slots.fill(None);
     let thirst = bar.profession.skill(23);
-    assert_eq!(commands::label(thirst).as_deref(), Some("↑ ↓ + 空格"));
+    assert_eq!(
+        commands::label(thirst, &game.keys).as_deref(),
+        Some("↑ ↓ + 空格")
+    );
     taps(&mut game, &bar, 1., &[U]);
     taps(&mut game, &bar, 1.25, &[D]);
     input(&mut game, &bar, 1.5, vec![key(Space, true)]);
@@ -164,7 +320,7 @@ fn blood_majin_shortcuts_and_commands_obey_the_equipped_link() {
     let key = bar.profession.skill(345);
     let skill = six_profession_catalog().find(key).unwrap();
     let command = [L, U, R, D, Z];
-    assert!(hud::note(skill, 0, &bar).contains("↑ ↑ ↓ ↓ + Z"));
+    assert!(hud::note(skill, 0, &bar, &game.keys).contains("↑ ↑ ↓ ↓ + Z"));
     taps(&mut game, &bar, 0., &[Key::J]);
     game.consume(None, None);
     assert_eq!(game.message, "请先施放魔狱血刹");
@@ -182,7 +338,7 @@ fn blood_majin_shortcuts_and_commands_obey_the_equipped_link() {
             variant: 0,
         },
     );
-    let note = hud::note(skill, 0, &bar);
+    let note = hud::note(skill, 0, &bar, &game.keys);
     assert!(note.contains("魔狱血刹（Y）") && note.contains("按 J"));
     taps(&mut game, &bar, 3., &[F5, Key::Y]);
     game.session.advance(1000.);

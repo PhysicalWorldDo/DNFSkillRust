@@ -13,16 +13,8 @@ pub(crate) enum Shader {
     Blur,
 }
 
-fn property<'a>(frame: &'a FrameScript, tag: &str) -> Option<&'a [Value]> {
-    frame
-        .events
-        .iter()
-        .find(|e| e.tag == tag)
-        .map(|e| e.args.as_slice())
-}
-
 fn effect(frame: &FrameScript) -> Option<(&str, &[Value])> {
-    let (name, args) = property(frame, "image property: shader effect")?.split_first()?;
+    let (name, args) = frame.image_property("shader effect")?.split_first()?;
     Some((name.as_str()?, args))
 }
 
@@ -33,7 +25,7 @@ fn number(value: &Value) -> Option<f32> {
 
 impl Shader {
     pub(crate) fn read(frame: &FrameScript) -> Option<Self> {
-        if let Some([name, r, g, b]) = property(frame, "image property: graphic effect")
+        if let Some([name, r, g, b]) = frame.image_property("graphic effect")
             && name.as_str() == Some("MONOCHROME")
         {
             let byte = |v: &Value| u8::try_from(v.as_i64()?).ok();
@@ -60,7 +52,8 @@ impl Shader {
     /// Shader interpolation has its own switch, independent of ANI motion
     /// interpolation. A zero-duration next frame can still be an endpoint.
     pub(crate) fn interpolate(start: &FrameScript, end: &FrameScript, t: f32) -> Option<Self> {
-        if property(start, "image property: shader effect interpolation")?
+        if start
+            .image_property("shader effect interpolation")?
             .first()?
             .as_i64()
             != Some(1)
@@ -153,12 +146,17 @@ fn shade(pixels: &mut [u8], transform: impl Fn([u8; 3]) -> [u8; 3]) {
     }
 }
 
-fn modulate(rgb: [f64; 3], tint: [f64; 3]) -> [u8; 3] {
+pub(crate) fn modulate(rgb: [f64; 3], tint: [f64; 3]) -> [u8; 3] {
     std::array::from_fn(|i| (rgb[i] * tint[i]).round_ties_even() as u8)
 }
 
 // Fixed hue and saturation leave just 511 values of max(RGB) + min(RGB).
-fn colour_table(hue: f64, saturation: f64, lightness: f64, tint: [f64; 3]) -> [[u8; 3]; 511] {
+pub(crate) fn colour_table(
+    hue: f64,
+    saturation: f64,
+    lightness: f64,
+    tint: [f64; 3],
+) -> [[u8; 3]; 511] {
     let h = hue.rem_euclid(360.) / 60.;
     let s = (saturation / 100.).clamp(0., 1.);
     let hue_rgb =
@@ -212,5 +210,82 @@ fn blur_rows(pixels: &mut [u8], width: usize) {
                 pixel[i] = (f32::from(sum[i]) / 64.).round_ties_even() as u8;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use dnf_script::{MotionScript, ScriptSet, parse_document};
+
+    #[test]
+    fn cn_infighter_effects_keep_their_original_spelling_and_render() {
+        let scripts = ScriptSet::embedded_professions().unwrap();
+        let frames = |name: &str| &scripts.motion(name).unwrap().frames;
+        let a = frames(
+            "character/priest/effect/animation/atheavenlycombination/atheavenlycombination01hit_distort.ani",
+        );
+        assert!(a[0].events.iter().any(|e| e.tag == "shader effect"));
+        assert_eq!(Shader::read(&a[0]), Some(Shader::Distort(5.)));
+        assert_eq!(
+            Shader::interpolate(&a[0], &a[1], 0.5),
+            Some(Shader::Distort(3.5))
+        );
+        let b = frames(
+            "character/priest/effect/animation/atgiganticcannon/atgiganticcannonnewready_00.ani",
+        );
+        assert_eq!(Shader::read(&b[4]), Some(Shader::Hsl(210., 100., 100.)));
+        let c = frames("character/priest/atanimation/atacceldrive_body.ani");
+        assert_eq!(Shader::read(&c[19]), Some(Shader::Monochrome([0; 3])));
+        let d = frames("character/priest/effect/animation/atacceldrive/atacceldrive_13.ani");
+        assert_eq!(Shader::read(&d[0]), Some(Shader::Gray(0.)));
+    }
+
+    #[test]
+    fn pugnus_background_holds_the_measured_saturation_for_each_cel() {
+        let scripts = ScriptSet::embedded_professions().unwrap();
+        let layer = scripts.motion(
+            "character/priest/effect/animation/atpugnusvoluntatis/attackb/atpugnusvoluntatisattackbnew_00.ani",
+        ).unwrap();
+        for (index, cel) in layer.frames[..13].iter().enumerate() {
+            let Shader::Hs(0., saturation) = Shader::read(cel).unwrap() else {
+                panic!("wrong BG03 shader on cel {index}");
+            };
+            let source = index.saturating_sub(1).min(9) as f32 / 9.;
+            assert!((saturation / 100. - source).abs() < 1e-5);
+            assert_eq!(
+                Shader::interpolate(cel, &layer.frames[index + 1], 0.5),
+                None
+            );
+        }
+        let mut rgb = [60, 90, 150, 217];
+        Shader::read(&layer.frames[0]).unwrap().apply(&mut rgb, 1);
+        assert_eq!(rgb[0], rgb[1]);
+        assert_eq!(rgb[1], rgb[2]);
+        assert_eq!(rgb[3], 217);
+        let mut end = [60, 90, 150, 217];
+        Shader::read(&layer.frames[10]).unwrap().apply(&mut end, 1);
+        assert_eq!(end, [60, 90, 150, 217]);
+    }
+
+    #[test]
+    fn explicit_image_property_precedes_shorthand_without_matching_unrelated_tags() {
+        let doc = parse_document(
+            r#"motion "x" schema 1 {
+            frame 0 {
+                time 50ms
+                event "shader effect" "DISTORT" 5
+                event "image property: shader effect" "HS" 20 55
+            }
+            frame 1 {
+                time 50ms
+                event "ignored: shader effect" "DISTORT" 3
+            }
+        }"#,
+        )
+        .unwrap();
+        let m = MotionScript::from_block(&doc.blocks[0]).unwrap();
+        assert_eq!(Shader::read(&m.frames[0]), Some(Shader::Hs(20., 55.)));
+        assert_eq!(Shader::read(&m.frames[1]), None);
     }
 }

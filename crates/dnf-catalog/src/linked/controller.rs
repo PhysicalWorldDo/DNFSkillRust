@@ -12,6 +12,104 @@ const RADAR: SkillKey = SkillKey::new(2, 5, 372);
 const LANCE: SkillKey = SkillKey::new(13, 3, 73);
 const CHASER: SkillKey = SkillKey::new(3, 3, 320);
 const AIM: SkillKey = SkillKey::new(2, 5, 360);
+const RADAR_LOOP: &str = "character/gunner/animation/directfeedback_shotloop_body.ani";
+
+impl SkillRecord {
+    /// Resolve the primary's variant after validating the demonstration.
+    /// The imported Radar Sweep preset became VP2 when its other forms
+    /// were added. Aimed Shot itself still exposes only local scenario zero.
+    pub fn demonstration_variant(&self, primary: &SkillRecord) -> u32 {
+        if !self.has_linked_observation() {
+            return primary.controls().selected;
+        }
+        if self.key() == AIM && primary.key() == RADAR && primary.manifest["live"].is_array() {
+            2
+        } else {
+            0
+        }
+    }
+}
+
+// The nineteen chasers in the original receipt accompany the ordinary
+// twenty pokes and a finishing sweep. The other forms have distinct actions.
+pub(super) fn pierce_normal<'a>(main: &SkillRecord, rules: &'a [Value]) -> Option<&'a Value> {
+    if main.key() != PIERCE || main.manifest.get("followups").is_some() || rules.len() != 3 {
+        return None;
+    }
+    for (i, rule) in rules.iter().enumerate() {
+        let options = &main.cases["scenarios"][i]["options"];
+        let stages = rule["stages"].as_array()?;
+        let body = [
+            "randompiercestrikenewloopbody_body",
+            "randompiercestrikecp_body",
+            "randompiercestrikenewloopbody_vp2",
+        ][i];
+        let n = [5, 3, 4][i];
+        if options["variant"] != i
+            || options["level"] != main.level
+            || rule["key"] != PIERCE.to_string()
+            || rule["action"] != 35
+            || rule["level"] != main.level
+            || ["requires", "empty", "delegated", "ring", "status"]
+                .iter()
+                .any(|k| rule.get(*k).is_some())
+            || stages.len() != n
+            || stages[0]["motion"] != "character/mage/animation/randompiercestrikenewready_body.ani"
+        {
+            return None;
+        }
+        let end = if i == 2 { n } else { n - 1 };
+        let mut hits = 0;
+        for stage in &stages[1..end] {
+            let attacks = stage["attacks"].as_array()?;
+            let slot = if i == 1 { "92" } else { "12" };
+            if stage["motion"] != format!("character/mage/animation/{body}.ani")
+                || attacks.iter().any(|a| a["slot"] != slot)
+            {
+                return None;
+            }
+            hits += attacks.len();
+        }
+        if hits != [20, 2, 20][i]
+            || (i != 2
+                && (stages[end]["motion"]
+                    != "character/mage/animation/randompiercestrikenewfinishbody_body.ani"
+                    || stages[end]["attacks"].as_array()?.len() != 1
+                    || stages[end]["attacks"][0]["slot"] != "13"))
+        {
+            return None;
+        }
+    }
+    Some(&rules[0])
+}
+
+// All three forms share a loop animation. Only the ten-shot form can
+// supply the ten parent resolutions in the Aimed Shot receipt.
+pub(super) fn radar_vp2<'a>(main: &SkillRecord, rules: &'a [Value]) -> Option<&'a Value> {
+    if main.key() != RADAR || main.manifest.get("followups").is_some() || rules.len() != 3 {
+        return None;
+    }
+    for (i, rule) in rules.iter().enumerate() {
+        let options = &main.cases["scenarios"][i]["options"];
+        let burst = &rule["stages"][2];
+        let shots = burst["objects"].as_array()?;
+        if options["variant"] != i
+            || options["level"] != main.level
+            || rule["key"] != RADAR.to_string()
+            || rule["action"] != 180
+            || rule["level"] != main.level
+            || ["requires", "empty", "delegated", "ring", "status"]
+                .iter()
+                .any(|k| rule.get(*k).is_some())
+            || burst["motion"] != RADAR_LOOP
+            || shots.len() != [15, 15, 10][i]
+            || shots.iter().any(|shot| shot["id"] != 30582)
+        {
+            return None;
+        }
+    }
+    Some(&rules[2])
+}
 
 // Match the same role paths as controller_link._Route. A skill number
 // alone does not establish the controller owner's identity.
@@ -146,18 +244,16 @@ pub(super) fn matches(
             "character/mage/animation/randompiercestrikenewloopbody_body.ani",
             19,
         ),
-        RADAR => (
-            36,
-            180,
-            1,
-            168,
-            2,
-            "character/gunner/animation/directfeedback_shotloop_body.ani",
-            10,
-        ),
+        RADAR => (36, 180, 1, 168, 2, RADAR_LOOP, 10),
         _ => return false,
     };
-    let scene = &main.cases["scenarios"][0];
+    let variant = s.demonstration_variant(main) as usize;
+    let variants = if variant == 2 || (main.key() == PIERCE && m["live"].is_array()) {
+        3
+    } else {
+        1
+    };
+    let scene = &main.cases["scenarios"][variant];
     child(main.key()) == Some(s.key())
         && source(main)
         && source(s)
@@ -196,10 +292,10 @@ pub(super) fn matches(
             .iter()
             .all(|k| live.get(*k).is_none())
         && live["stages"][phase]["motion"] == motion
-        && main.scenario_count() == 1
-        && main.controls().tags.len() == 1
+        && main.scenario_count() == variants
+        && main.controls().tags.len() == variants
         && main.window_ms.is_some_and(|ms| scene["until"] == ms)
-        && scene["options"]["variant"] == 0
+        && scene["options"]["variant"] == variant
         && scene["options"]["targets"]
             .as_array()
             .is_some_and(|v| v.len() == 1 && v[0]["mode"] == "lock")
@@ -492,4 +588,67 @@ impl Receipt {
                     && s.close_seq - u.submit_seq == 3
             })
     }
+}
+
+#[test]
+fn chasers_require_the_original_poke_sequence() {
+    let catalog = crate::six_profession_catalog();
+    let Some(main) = catalog.find(PIERCE) else {
+        return;
+    };
+    let chaser = catalog.find(CHASER).unwrap();
+    assert_eq!(chaser.demonstration_variant(main), 0);
+    chaser.check_linked_primary(main).unwrap();
+    let mut swapped = main.clone();
+    swapped.manifest["live"].as_array_mut().unwrap().swap(0, 2);
+    assert!(chaser.check_linked_primary(&swapped).is_err());
+    let mut incomplete = main.clone();
+    incomplete.manifest["live"][0]["stages"][2]["attacks"]
+        .as_array_mut()
+        .unwrap()
+        .pop();
+    assert!(chaser.check_linked_primary(&incomplete).is_err());
+}
+
+#[test]
+fn aimed_shot_replays_only_the_ten_shot_radar_preset() {
+    let catalog = crate::six_profession_catalog();
+    let Some(main) = catalog.find(RADAR) else {
+        // A legacy-only catalog can be built without extension batches.
+        return;
+    };
+    let aim = catalog.find(AIM).unwrap();
+    assert_eq!(aim.demonstration_variant(main), 2);
+    aim.check_linked_primary(main).unwrap();
+
+    let mut radar = main.clone();
+    radar.cases["scenarios"][0]["options"]["x"] = 1.into();
+    aim.check_linked_primary(&radar).unwrap();
+    radar.cases["scenarios"][2]["options"]["x"] = 1.into();
+    assert!(aim.check_linked_primary(&radar).is_err());
+
+    let mut radar = main.clone();
+    radar.manifest["live"].as_array_mut().unwrap().swap(0, 2);
+    assert!(aim.check_linked_primary(&radar).is_err());
+    let mut radar = main.clone();
+    radar.cases["scenarios"][2]["options"]["variant"] = 0.into();
+    assert!(aim.check_linked_primary(&radar).is_err());
+    let mut linked = aim.clone();
+    linked.cases["scenarios"][0]["options"]["variant"] = 2.into();
+    assert!(linked.check_linked_primary(main).is_err());
+
+    // The historical single-preset registration still uses variant zero.
+    radar.manifest["live"] = radar.manifest["live"][2].take();
+    radar.cases["scenarios"] = Value::Array(vec![radar.cases["scenarios"][2].take()]);
+    let controls = radar
+        .registration
+        .as_mut()
+        .unwrap()
+        .controls
+        .as_mut()
+        .unwrap();
+    controls.tags.truncate(1);
+    controls.notes.truncate(1);
+    assert_eq!(aim.demonstration_variant(&radar), 0);
+    aim.check_linked_primary(&radar).unwrap();
 }

@@ -52,17 +52,15 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
             out.extend([
                 Command::Position([p.x, p.y, 0.]),
                 Command::Rebase,
-                Command::Local("collision", w.next_world_update()),
+                Command::Defer,
             ]);
             let wide = t.variant() == 2;
-            if wide {
-                out.push(Command::Scale(1.3));
-            }
             spirit::phase(w, t, if wide { 3 } else { 1 }, t.rate, out);
-            let h = spirit::strike(w, t, if wide { 2 } else { 1 }, "attack");
-            out.push(Command::Install(
-                h.window(w.next_world_update() - w.now() - 1e-7, f64::INFINITY),
-            ));
+            let mut h = spirit::strike(w, t, if wide { 2 } else { 1 }, "attack");
+            if wide {
+                h.scale = 1.3;
+            }
+            out.push(Command::Install(h));
             if t.variant() == 1 {
                 let mut status = Strike::new("", "").pause(0.);
                 status.sound = Some(String::new());
@@ -75,20 +73,26 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                 );
             }
         }
-        (Some(STRIKE), Signal::Update)
-            if t.value("stage") > 0.
-                && t.value("landed") == 0.
-                && w.now() + 1e-7 >= t.value("collision") =>
-        {
+        (Some(STRIKE), Signal::Update) if t.value("stage") > 0. && t.value("landed") == 0. => {
+            let scale = if t.variant() == 2 { 1.3 } else { 1. };
             out.extend([
                 Command::Local("landed", 1.),
-                Effect::new("attackfront_00").rate(1.).at(0., 1., 0.).into(),
+                Effect::new("attackfront_00")
+                    .rate(1.)
+                    .scale(scale)
+                    .at(0., 1., 0.)
+                    .into(),
                 Effect::new("attackback_00")
                     .rate(1.)
+                    .scale(scale)
                     .behind()
                     .at(0., -1., 0.)
                     .into(),
-                Effect::new("attackfloor_00").rate(1.).depth(-3).into(),
+                Effect::new("attackfloor_00")
+                    .rate(1.)
+                    .scale(scale)
+                    .depth(-3)
+                    .into(),
             ]);
         }
         (Some(MARK), Signal::Contact(i))

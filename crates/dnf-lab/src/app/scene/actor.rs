@@ -9,7 +9,7 @@ pub(super) fn imported(key: SkillKey) -> bool {
     legacy_catalog().profession(key.job, key.branch).is_some()
 }
 
-pub(super) fn costume<'a>(
+pub(in crate::app) fn costume<'a>(
     scripts: &'a ScriptSet,
     key: SkillKey,
     weapon: &str,
@@ -49,7 +49,7 @@ pub(super) fn costume<'a>(
         .or(Some(training))
 }
 
-pub(super) fn ground(
+pub(in crate::app) fn ground(
     media: &Media,
     key: SkillKey,
     gait: Gait,

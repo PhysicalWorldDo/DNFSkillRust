@@ -9,7 +9,6 @@ fn cross(w: &World, r: Request, p: Pose, back: bool) -> Spawn {
             field(m, 2),
             0.,
         )
-        .delay((19.5 - w.dt()).max(0.))
         .rate(rate(w, r.key))
         .on(
             When::Enter,
@@ -31,12 +30,14 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     let p = w.actor().pose;
     let data = |i| field(record(r.key), i);
     if r.key.id == 297 {
+        // Both starting layers are 50 px to screen right in either facing.
+        let cast_x = 50. * p.dir as f64;
         let centre = 100. + 20. * p.dir as f64;
         return vec![
             spirit::recall(w, Stage::new(255).rate(1.))
                 .enter(Effect::new("castfloor_05").depth(-3).at(0., -1., 0.))
-                .enter(Effect::new("castforeground_06").at(50., 25., 0.))
-                .enter(Effect::new("castbackground_10").behind().at(50., -35., 0.)),
+                .enter(Effect::new("castforeground_06").at(cast_x, 25., 0.))
+                .enter(Effect::new("castbackground_10").behind().at(cast_x, -35., 0.)),
             Stage::new(256)
                 .rate(1.)
                 .invincible()
@@ -53,24 +54,28 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                 .frame(4, Effect::new("endattack_03").at(0., 1., 0.)),
         ];
     }
-    let separate = spirit::active(w).is_some();
     let cue = Effect::new("spritcrossslashbsstartmove")
         .rate(1.)
         .at(0., 1., 0.);
-    let mut first = if separate {
+    let first = if let Some(ghost) = spirit::active(w) {
+        // A separated spirit trades places with the caster. Its draw lane
+        // includes a depth offset that must not move the actor up a lane.
+        let pos = ghost.pose;
+        let target = [pos.x, pos.y + ghost.value("depth"), 0.];
         spirit::recall(
             w,
             Stage::new(236)
                 .frame(3, cue)
                 .enter(Command::Local("merged", 1.)),
         )
-        .enter(cross(w, r, p, true))
+        .enter(cross(w, r, p, true).from(pos).at(0., 0., 0.))
+        .exit(Command::Position(target))
     } else {
         Stage::new(235)
             .frame(13, cue)
-            .at(19.5, Command::Trigger("outbound"))
+            .enter(cross(w, r, p, false))
+            .exit(Command::Move([data(0), 0., 0.]))
     };
-    first = first.exit(Command::Move([data(0), 0., 0.]));
     vec![
         first,
         Stage::new(237)
@@ -89,13 +94,12 @@ fn crossing(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let r = t.request();
     let d = |i| field(record(r.key), i);
     match (t.object, t.index, s) {
-        (None, 0, Signal::Trigger("outbound")) => out.push(cross(w, r, t.from, false).into()),
         (Some(id), _, Signal::Update) if t.elapsed >= t.limit => {
             if t.value("stage") == 0. {
                 out.extend([
                     Command::Position([t.value("goal"), t.pose.y, t.pose.z]),
                     Command::Rebase,
-                    Command::Local("opened", w.now() + 19.5),
+                    Command::Local("opened", w.now() + 30.),
                 ]);
                 spirit::phase(w, t, 1, t.rate, out);
             } else if id == 26809
@@ -131,14 +135,20 @@ fn crossing(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 ])));
             }
         }
-        (None, 1, Signal::Frame(1)) => out.push(Command::Install(Strike::new(152, 2).area([
-            -d(6) - d(9),
-            -d(3) / 2.,
-            0.,
-            d(6) + 2. * d(9),
-            d(3),
-            d(4),
-        ]))),
+        (None, 1, Signal::Frame(1)) => {
+            // Expand the same return slash. Reinstalling attack2 would
+            // clear targets already hit at close range during frame zero.
+            let p = t.pose;
+            let far = p.x - p.dir as f64 * d(6);
+            out.push(Command::Fields(vec![[
+                p.x.min(far) - d(9),
+                p.y - d(3) / 2.,
+                p.z,
+                p.x.max(far) + d(9),
+                p.y + d(3) / 2.,
+                p.z + d(4),
+            ]]));
+        }
         (None, 1, Signal::Frame(6)) => out.push(Command::Close),
         _ => {}
     }

@@ -1,0 +1,232 @@
+namespace extension
+
+motion "character/priest/atanimation/atonetwo_body.ani" schema 1 {
+    source "character/priest/atanimation/atonetwo_body.ani"
+    source-sha256 "47933490c01dd5653bab7f07f47b46f78ec1ae8979c94bc68ae448761116b5d5"
+    frame 0 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 223
+        offset -250px -290px
+        damagebox -14 -5 -4 35 10 105
+    }
+    frame 1 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 224
+        offset -250px -290px
+        damagebox -13 -5 -4 35 10 105
+        hitbox 10 -25 28 150 50 77
+        event "offset" "set first attack" 0 0 0
+        event "play sound" "R_INFIGHTER_F_VO_ONE_TWO"
+        event "play sound" "R_INFIGHTER_F_PUNCH_02"
+    }
+    frame 2 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 225
+        offset -250px -290px
+        damagebox -14 -5 -4 37 10 105
+        hitbox 10 -25 28 150 50 77
+        event "offset" "create attack1 spo" 130 0 80
+    }
+    frame 3 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 225
+        offset -250px -290px
+        damagebox -14 -5 -4 37 10 105
+    }
+    frame 4 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 226
+        offset -250px -290px
+        damagebox 0 -5 -4 41 10 98
+        hitbox 10 -25 28 162 50 77
+        event "offset" "set second attack" 0 0 0
+        event "play sound" "R_INFIGHTER_F_PUNCH_02"
+    }
+    frame 5 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 226
+        offset -250px -290px
+        damagebox 0 -5 -4 41 10 98
+        hitbox 10 -25 28 162 50 77
+        event "offset" "create attack2 spo" 130 0 80
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+    }
+    frame 6 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 227
+        offset -250px -290px
+        damagebox -4 -5 -4 42 10 99
+        hitbox 10 -25 28 162 50 77
+    }
+    frame 7 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 228
+        offset -250px -290px
+        damagebox -5 -5 -4 42 10 99
+    }
+    frame 8 {
+        time 78ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 228
+        offset -250px -290px
+        damagebox -5 -5 -4 42 10 99
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atonetwo/atonetwo_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/effect/animation/atonetwo/atonetwo_03.ani" schema 1 {
+    source "character/priest/effect/animation/atonetwo/atonetwo_03.ani"
+    source-sha256 "cb5c984bed186ceffb9bbab4d688e6f84b7374586830360b6b2f48855594f3be"
+    frame 0 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 0
+        offset -500px -500px
+        blend additive
+    }
+    frame 1 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 1
+        offset -500px -500px
+        blend additive
+    }
+    frame 2 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 2
+        offset -500px -500px
+        blend additive
+    }
+    frame 3 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 3
+        offset -500px -500px
+        alpha 0
+        blend additive
+    }
+    frame 4 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 4
+        offset -500px -500px
+        blend additive
+    }
+    frame 5 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 5
+        offset -500px -500px
+        blend additive
+    }
+    frame 6 {
+        time 78ms
+        image "Character/Priest/Effect/ATOneTwo/Line.img" 6
+        offset -500px -500px
+        blend additive
+    }
+    frame 7 {
+        time 0ms
+        offset 0px 0px
+    }
+}
+
+motion "passiveobject/character/priest/animation/atonetwo/atonetwo_05.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atonetwo/atonetwo_05.ani"
+    source-sha256 "21e87df7b298a3714c7544a9e7826aaca29013f9dfcd918ba85219834ddb29d9"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 0
+        offset -500px -500px
+        rotation 0.785398006439209rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 1
+        offset -500px -500px
+        rotation 0.785398006439209rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 2
+        offset -500px -500px
+        rotation 0.785398006439209rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 3
+        offset -500px -500px
+        rotation 0.785398006439209rad
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 4
+        offset -500px -500px
+        rotation 0.785398006439209rad
+        blend additive
+    }
+    frame 5 {
+        time 0ms
+    }
+}
+
+motion "passiveobject/character/priest/animation/atonetwo/atonetwo_07.ani" schema 1 {
+    source "passiveobject/character/priest/animation/atonetwo/atonetwo_07.ani"
+    source-sha256 "b91e0a154bc9ccfc70fee6a50441c5cf1fe7fcb9950bb9178b473cafd2870f0b"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 0
+        offset -500px -500px
+        scale -1 1
+        rotation 3.9793500900268555rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+        event "operation" 1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 1
+        offset -500px -500px
+        scale -1 1
+        rotation 3.9793500900268555rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 2
+        offset -500px -500px
+        scale -1 1
+        rotation 3.9793500900268555rad
+        blend additive
+        hitbox -75 -50 -75 150 100 150
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 3
+        offset -500px -500px
+        scale -1 1
+        rotation 3.9793500900268555rad
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATOneTwo/Wave02.img" 4
+        offset -500px -500px
+        scale -1 1
+        rotation 3.9793500900268555rad
+        blend additive
+    }
+    frame 5 {
+        time 0ms
+    }
+}

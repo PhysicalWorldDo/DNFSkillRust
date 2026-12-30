@@ -62,7 +62,6 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
         for (i, a) in stages.iter_mut().enumerate() {
             a.armor = true;
             a.rate = Some(rate);
-            a.contact_interval = 0.;
             a.cues
                 .extend(layers(i).into_iter().map(|e| (When::Enter, e.into())));
         }
@@ -82,7 +81,6 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     .enumerate()
     {
         let mut a = Stage::new(274 + i)
-            .whole()
             .rate(1.)
             .armor()
             .named(["call", "barrage", "descent"][i]);
@@ -168,7 +166,12 @@ fn heaven(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 out.extend(layers(3).into_iter().map(Command::from));
             }
             out.push(
-                Spawn::new(if hit { 26574 } else { 26576 }, if hit { 1 } else { 2 })
+                Spawn::new(if hit { 26574 } else { 26576 }, "")
+                    .strike(Strike::new("", if hit { 1 } else { 2 }).pause(if hit {
+                        500.
+                    } else {
+                        0.
+                    }))
                     .at(0., -1., 0.)
                     .delay(w.dt())
                     .into(),

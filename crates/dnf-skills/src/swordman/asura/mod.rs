@@ -57,7 +57,12 @@ pub(crate) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
         57 | 234 => lightning::plan(w, r),
         243 | 335 | 338 => awakening::plan(w, r),
         2 | 50 => projectile::plan(w, r, ms)?,
-        47 => vec![Stage::new(130).ms(ms), Stage::new("summon2")],
+        47 => vec![
+            Stage::new(130).ms(ms),
+            // Wave Mark exits Summon2 during its last cel, after the
+            // skill's 500 ms recovery scaled by casting speed.
+            Stage::new("summon2").ms(field(record(r.key), 0) / rate(w, r.key)),
+        ],
         52 => vec![Stage::new("buff")],
         _ => blades::plan(w, r, ms),
     })
@@ -92,9 +97,6 @@ pub(crate) fn input(w: &World, key: &str) -> Option<InputAction> {
             Some(InputAction::Apply(vec![Command::EndTimer("vajra")]))
         }
         (62, "linked") => Some(rift::link(w)),
-        (74, "jump") if w.timer("orbit").is_some() => {
-            Some(InputAction::Apply(vec![Command::EndTimer("orbit")]))
-        }
         (88, "A") if w.timer("waveEye").is_some() => {
             Some(InputAction::Apply(vec![Command::EndTimer("waveEye")]))
         }

@@ -72,13 +72,15 @@ fn trace(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             let mut p = t.from;
             p.x = x;
             p.y = y;
+            let count = multi(w, r, "attack").0;
+            let interval = field(m, 13);
             out.push(
                 Spawn::new(109063162, "attack")
                     .from(p)
                     .x(field(m, 14))
                     .frame_boxes()
-                    .life(t.limit)
-                    .pulses(multi(w, r, "attack").0, field(m, 13))
+                    .life(f64::from(count) * interval)
+                    .pulses(count, interval)
                     .into(),
             );
         }
@@ -145,13 +147,12 @@ fn god(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 out.push(Spawn::new(25631, "").at(dx, 1., 0.).into());
             }
             if t.marker(f, "start Hold").is_some() {
-                out.push(
-                    Spawn::new(JUDGMENT, "")
-                        .at(dx, 1., 0.)
-                        .life(f64::INFINITY)
-                        .strike(Strike::new("", "").pause(0.))
-                        .into(),
-                );
+                let mut judgment = Spawn::new(JUDGMENT, "")
+                    .at(dx, 1., 0.)
+                    .life(f64::INFINITY)
+                    .strike(Strike::new("", "").pause(0.));
+                judgment.stage.substep_while_idle = true;
+                out.push(judgment.into());
             }
         }
         (Some(25631), Signal::Frame(f)) => {

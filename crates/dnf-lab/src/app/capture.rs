@@ -17,11 +17,13 @@ use super::{LabApp, PREVIEW_HEIGHT, PREVIEW_WIDTH, camera, scene::RecordedScene}
 struct Capture {
     scenario: Scenario,
     room_ms: f64,
+    canvas: Option<[u32; 2]>,
     camera_pan: Option<[i32; 2]>,
     #[serde(default)]
     trial_camera: bool,
     #[serde(default)]
     continue_camera: bool,
+    trial_center_x: Option<f64>,
     times_100ns: Vec<i64>,
     output: PathBuf,
     report: PathBuf,
@@ -72,7 +74,16 @@ enum Requests {
 }
 
 impl Capture {
+    fn size(&self) -> [u32; 2] {
+        self.canvas.unwrap_or([PREVIEW_WIDTH, PREVIEW_HEIGHT])
+    }
+
     fn validate(&self) -> Result<()> {
+        let [width, height] = self.size();
+        ensure!(
+            (320..=3840).contains(&width) && height == (width * 9 + 8) / 16,
+            "房间录像需要16:9画布，宽度须在320至3840之间"
+        );
         ensure!(
             !self.trial_camera || self.camera_pan.is_none(),
             "trial_camera 和 camera_pan 不能同时使用"
@@ -81,6 +92,16 @@ impl Capture {
             !self.continue_camera || self.trial_camera,
             "continue_camera 仅适用于 trial_camera"
         );
+        if let Some(center) = self.trial_center_x {
+            ensure!(
+                self.trial_camera && !self.continue_camera,
+                "初始镜头中心只适用于新开的试玩镜头"
+            );
+            ensure!(
+                center.is_finite() && center == dnf_sim::world::edge(center),
+                "初始镜头中心超出房间范围"
+            );
+        }
         ensure!(
             self.room_ms.is_finite()
                 && !self.times_100ns.is_empty()
@@ -119,14 +140,19 @@ impl LabApp {
             }
         }
 
-        let mut app = Self::load(true, false)?;
-        let mut gpu = gpu::Readback::configured()?;
+        let dirs = dnf_assets::pack_settings::configured()?;
         let mut trial = camera::Trial::default();
-        for config in list {
-            Self::record(&mut app, config, &mut trial, gpu.as_mut())?;
-        }
-        if let Some(gpu) = gpu {
-            gpu.finish()?;
+        let mut jobs = list.into_iter().peekable();
+        while let Some(next) = jobs.peek() {
+            let size = next.size();
+            let mut app = Self::load_canvas(true, false, &dirs, size)?;
+            let mut gpu = gpu::Readback::configured(size)?;
+            while let Some(config) = jobs.next_if(|c| c.size() == size) {
+                Self::record(&mut app, config, &mut trial, gpu.as_mut())?;
+            }
+            if let Some(gpu) = gpu {
+                gpu.finish()?;
+            }
         }
         Ok(())
     }
@@ -144,7 +170,11 @@ impl LabApp {
             config.trial_camera,
             config.continue_camera,
         );
+        if let Some(center) = config.trial_center_x {
+            trial.start_at(center);
+        }
         app.practice.session = Session::new(app.practice.session.media().clone(), config.scenario)?;
+        app.practice.damage = Default::default();
         app.freeze_room_clock = true;
         app.room_time_offset_ms = config.room_ms;
         let fixed = config
@@ -160,11 +190,12 @@ impl LabApp {
                 .open(&config.output)?,
         );
         writer.write_all(if config.compact { b"RGA3" } else { b"RGA2" })?;
-        writer.write_all(&PREVIEW_WIDTH.to_le_bytes())?;
-        writer.write_all(&PREVIEW_HEIGHT.to_le_bytes())?;
-        let pitch = PREVIEW_WIDTH as usize * 4;
+        let [width, height] = app.room.canvas;
+        writer.write_all(&width.to_le_bytes())?;
+        writer.write_all(&height.to_le_bytes())?;
+        let pitch = width as usize * 4;
         let mut previous: Option<std::sync::Arc<dnf_render::RgbaCanvas>> = None;
-        let mut changed = Vec::with_capacity(PREVIEW_HEIGHT as usize);
+        let mut changed = Vec::with_capacity(height as usize);
         let mut runs = Vec::new();
         let mut cache = config.reuse_unchanged.then(RecordedScene::default);
         let mut warnings = BTreeMap::new();
@@ -181,6 +212,7 @@ impl LabApp {
                 }
                 fixed
             };
+            app.practice.damage.sync(session);
             if let Some(gpu) = gpu.as_deref_mut() {
                 gpu.draw(app, camera, cache.as_mut(), time)?;
             } else {
@@ -198,6 +230,10 @@ impl LabApp {
                 continue;
             }
             let old = previous.as_ref().map(|last| last.rgba.as_slice());
+            ensure!(
+                app.preview.width == width && app.preview.height == height,
+                "录制画布尺寸不一致"
+            );
             let rgba = &app.preview.rgba;
             if config.compact {
                 changed_runs(rgba, old, pitch, &mut runs);
@@ -226,6 +262,7 @@ impl LabApp {
         writer.flush().context("写入房间帧")?;
         let report = serde_json::json!({
             "frames": config.times_100ns.len(),
+            "canvas": [width, height],
             "renderWarnings": warnings,
             "session": app.practice.session.report(),
         });
@@ -243,6 +280,26 @@ impl LabApp {
 #[cfg(test)]
 mod tests {
     use super::{Capture, changed_runs};
+
+    #[test]
+    fn explicit_canvas_must_keep_the_room_projection_and_fit_the_readback() {
+        let root = std::env::current_dir().unwrap();
+        let parse = |size: [u32; 2]| {
+            serde_json::from_value::<Capture>(serde_json::json!({
+                "scenario": {"key":"14:5:309", "options":{}, "inputs":[], "until":1.},
+                "room_ms":0., "times_100ns":[0], "canvas":size,
+                "output":root.join("image.rga"), "report":root.join("report.json")
+            }))
+            .unwrap()
+            .validate()
+            .is_ok()
+        };
+        assert!(parse([1700, 956]));
+        assert!(parse([2560, 1440]));
+        assert!(!parse([0, 0]));
+        assert!(!parse([2560, 956]));
+        assert!(!parse([u32::MAX, u32::MAX]));
+    }
 
     #[test]
     fn capture_accepts_the_65_second_hellbenter_timeout_and_tail() {
@@ -275,6 +332,17 @@ mod tests {
         assert!(config.validate().is_err());
         config.camera_pan = None;
         config.validate().unwrap();
+        config.trial_center_x = Some(603.);
+        assert!(config.validate().is_err());
+        config.continue_camera = false;
+        config.validate().unwrap();
+        config.trial_camera = false;
+        assert!(config.validate().is_err());
+        config.trial_camera = true;
+        for x in [f64::NAN, f64::INFINITY, -100., 1800.] {
+            config.trial_center_x = Some(x);
+            assert!(config.validate().is_err());
+        }
     }
 
     #[test]

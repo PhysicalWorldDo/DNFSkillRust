@@ -24,6 +24,7 @@ pub(super) struct Footsteps(pub Vec<Dust>);
 
 pub(super) struct Dust {
     pub motion: MotionScript,
+    pub clock: dnf_sim::Clip,
     pub at: f64,
     pub pose: Pose,
     pub scale: f64,
@@ -81,8 +82,12 @@ impl Footsteps {
             let Some(motion) = dust_clip(&s.media().scripts, path) else {
                 continue;
             };
+            let Some(clock) = convert_clip(&motion, 1.) else {
+                continue;
+            };
             self.0.push(Dust {
                 motion,
+                clock,
                 at,
                 pose,
                 scale,

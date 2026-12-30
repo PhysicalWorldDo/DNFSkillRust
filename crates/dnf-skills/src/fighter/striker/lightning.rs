@@ -41,15 +41,16 @@ fn choose(w: &World, r: Request, prev: Option<&Track>) -> Option<usize> {
 }
 pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     if r.key.id == 68 {
-        return Ok(vec![
-            Stage::new(283).whole().armor().named("opener").hit(19, 1),
-        ]);
+        let mut opener = Stage::new(283).armor().named("opener").hit(19, 1);
+        if r.variant == 2 {
+            opener = opener.strike(Strike::new(19, 1).pause(50.));
+        }
+        return Ok(vec![opener]);
     }
     let target = choose(w, r, None).ok_or("noTarget")?;
     let mut stages = vec![];
     for i in 0..8 {
         let mut a = Stage::new(231 + i)
-            .whole()
             .armor()
             .hit(127 + i, i + 1)
             .on(When::Marker("stop move"), Command::Local("slide", 0.))
@@ -86,13 +87,10 @@ fn strike(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             let x = q.x - dir as f64 * field(m, 2);
             let y = q.y + if i == 0 { 0. } else { 1. };
             let z = q.z + if i == 4 { field(m, 6) } else { 0. };
-            if i < 7 {
-                out.push(Command::Interval(t.frame_start(1)));
-                if i != 5 {
-                    let mut dash = shift_fx("dasheffect01").behind().rate(1.).at(0., 1., -p.z);
-                    dash.face = Some(dir);
-                    out.push(dash.into());
-                }
+            if i < 7 && i != 5 {
+                let mut dash = shift_fx("dasheffect01").behind().rate(1.).at(0., 1., -p.z);
+                dash.face = Some(dir);
+                out.push(dash.into());
             }
             out.extend([
                 Command::Face(dir),
@@ -151,7 +149,7 @@ fn strike(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             out.push(shift_fx("hiteffect01").at(x, y + 1., z - t.pose.z).into());
             let id = if i == 7 { 109064738 } else { 109064737 };
             let key = format!("attack{}_sub", i + 1);
-            let mut wave = Spawn::new(id, &key).at(x, y - 1., z).delay(w.dt());
+            let mut wave = Spawn::new(id, &key).at(x, y - 1., z);
             if i != 7 {
                 wave = wave.motion(i).rate(t.rate);
                 if let Some(atk) = w.library().object_attack(id, i + 1) {
@@ -260,11 +258,14 @@ fn relocate(w: &World, t: &Track, out: &mut Vec<Command>) {
             Command::Local("focus", id as f64),
             Command::Local("targeted", 1.),
         ]);
-        (q.x - dir as f64 * 64., q.y)
+        let offset = if vp == 2 { 110. } else { 64. };
+        (q.x - dir as f64 * offset, q.y)
     } else {
         (t.from.x - dir as f64 * field(m, 0) * 0.5, t.from.y)
     };
-    let motion = if last {
+    let motion = if target.is_none() {
+        343
+    } else if last {
         284
     } else if index % 2 == 1 {
         199
@@ -282,7 +283,6 @@ fn relocate(w: &World, t: &Track, out: &mut Vec<Command>) {
     if target.is_none() {
         let n = sample(t, out, t.value("targeted") > 0.);
         out.extend([
-            Command::ObjectMotion("343".into(), t.rate),
             dance_fx(&format!("lightningdancereturn_front{n}")).into(),
             dance_fx(&format!("lightningdancereturn_bottom{n}"))
                 .behind()
@@ -290,7 +290,7 @@ fn relocate(w: &World, t: &Track, out: &mut Vec<Command>) {
         ]);
     }
     let (x, y) = (edge(x), lane(y));
-    if x != p.x || y != p.y {
+    if vp != 2 && (x != p.x || y != p.y) {
         // Both ends extend past the actor. Only a recoil endpoint has a Y pad.
         // The line and the B impact always face right, even on a leftward kick.
         let pad = field(m, 14);
@@ -314,6 +314,9 @@ fn relocate(w: &World, t: &Track, out: &mut Vec<Command>) {
 }
 fn dance(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let opener = t.value("step") == 0.;
+    // Launch and contact occupy one update of each dash. Keep that
+    // update out of the movement timer, separate from target hit stop.
+    let interval = (field(record(t.request().key), 10) / t.rate - w.dt()).max(w.dt());
     match s {
         Signal::Enter => out.push(Command::Local(
             "danceSeed",
@@ -347,7 +350,8 @@ fn dance(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             }
         }
         Signal::Update if opener => {
-            if t.count > 0 && t.frame >= 4 {
+            let lead = if t.variant() == 2 { 1. } else { 3. };
+            if t.count > 0 && t.elapsed + w.dt() >= t.frame_start(3) + lead * interval {
                 relocate(w, t, out);
             } else if t.count == 0 && t.variant() == 1 && t.elapsed >= t.limit {
                 out.push(Command::Cooldown(68, (t.start + 3000. - w.now()).max(0.)));
@@ -357,7 +361,10 @@ fn dance(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             if t.value("targeted") > 0. {
                 out.extend([
                     Command::Local("targeted", 0.),
-                    Command::Targeted(t.value("focus") as usize, Strike::new(19, 1)),
+                    Command::Targeted(
+                        t.value("focus") as usize,
+                        Strike::new(19, 1).pause(if t.variant() == 2 { 50. } else { 100. }),
+                    ),
                 ]);
             }
             let key = if t.value("recoil") > 0. {
@@ -366,7 +373,6 @@ fn dance(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 "toward"
             };
             let ms = t.value(key) + w.dt();
-            let interval = field(record(t.request().key), 10) / t.rate;
             out.push(Command::Local(key, ms % interval));
             if ms >= interval {
                 relocate(w, t, out);

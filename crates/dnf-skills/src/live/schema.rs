@@ -38,6 +38,10 @@ pub(crate) struct Cast {
     // silently ignored or recursively deserialized.
     #[serde(skip)]
     pub(super) empty: Option<Box<Cast>>,
+    #[serde(skip)]
+    pub(super) aggressive: Option<Box<Cast>>,
+    #[serde(skip)]
+    pub(super) measured_aggressive: bool,
 }
 
 #[derive(Deserialize)]
@@ -105,6 +109,8 @@ pub(super) struct Phase {
 #[serde(default)]
 pub(super) struct Attack {
     pub at: f64,
+    /// A unique actor ANI marker. The active region comes from its frame boxes.
+    pub at_marker: Option<String>,
     pub end: Option<f64>,
     pub slot: String,
     pub object_slot: Option<usize>,
@@ -122,7 +128,12 @@ pub(super) struct Attack {
 #[derive(Deserialize, Default)]
 #[serde(default)]
 pub(super) struct Layer {
+    #[serde(skip)]
+    pub repeat_clip: bool,
     pub at: f64,
+    /// A unique [OFFSET] on the owning actor ANI. Child effects use
+    /// their registered object's local clock instead.
+    pub at_marker: Option<String>,
     pub motion: String,
     pub rate: Option<f64>,
     pub ms: Option<f64>,
@@ -141,6 +152,8 @@ pub(super) struct Layer {
 #[derive(Deserialize)]
 pub(super) struct Object {
     pub id: u32,
+    /// ACT override for an initial hold in the object's base ANI.
+    pub first_delay: Option<f64>,
     #[serde(default)]
     pub velocity: [f64; 3],
     #[serde(default)]
@@ -166,6 +179,15 @@ fn valid_attacks(attacks: &[Attack]) -> bool {
     attacks.windows(2).all(|a| a[0].at <= a[1].at)
         && attacks.iter().all(|a| {
             a.at >= 0.
+                && a.at_marker.as_ref().is_none_or(|name| {
+                    !name.trim().is_empty()
+                        && a.at == 0.
+                        && a.end.is_none()
+                        && a.area.is_none()
+                        && a.windows.is_empty()
+                        && a.pulses.is_none()
+                        && a.interval.is_none()
+                })
                 && a.end.is_none_or(|end| end > a.at)
                 && a.pause >= 0.
                 && a.pulses != Some(0)
@@ -179,6 +201,9 @@ fn valid_attacks(attacks: &[Attack]) -> bool {
 impl Layer {
     fn valid(&self) -> bool {
         self.at >= 0.
+            && self.at_marker.as_ref().is_none_or(|name| {
+                !name.trim().is_empty() && self.at == 0. && !self.on_hit && self.hit_index.is_none()
+            })
             && (!self.target || self.on_hit)
             && positive(self.ms)
             && positive(self.rate)
@@ -192,18 +217,20 @@ impl Layer {
 impl Object {
     fn valid(&self) -> bool {
         self.layer.valid()
+            && self.first_delay.is_none_or(|ms| ms.is_finite() && ms >= 0.)
             && self.layer.hit_index.is_none()
             && self.layer.angle.is_none()
             && self.layer.replaces_draw.is_none()
             && self
                 .fx
                 .iter()
-                .all(|fx| fx.hit_index.is_none() && fx.angle.is_none())
+                .all(|fx| fx.hit_index.is_none() && fx.angle.is_none() && fx.at_marker.is_none())
             && self.valid_path()
             && self.motion_end.is_none_or(|at| at >= 0.)
             && (!self.exclude_hit || self.layer.on_hit)
             && (!self.layer.motion.trim().is_empty() || self.layer.ms.is_some())
             && valid_attacks(&self.attacks)
+            && self.attacks.iter().all(|a| a.at_marker.is_none())
             && self.fx.iter().all(Layer::valid_fx)
     }
 
@@ -213,6 +240,7 @@ impl Object {
         };
         self.valid()
             && self.id != 0
+            && self.layer.at_marker.is_none()
             && self.fx.iter().all(|fx| fx.replaces_draw.is_none())
             && !self.layer.on_hit
             && self.layer.rate.is_some()
@@ -236,6 +264,24 @@ impl Cast {
         catalog: &SkillCatalog,
     ) -> Result<Self, &'static str> {
         let mut cast = Self::decode_routes(s, variant, catalog)?;
+        if (s.key().job, s.key().branch) == (1, 1) {
+            super::nenmaster::normalize(s.skill, &mut cast)?;
+        }
+        if (s.key().job, s.key().branch) == (1, 3) {
+            super::brawler::normalize(s.skill, &mut cast)?;
+        }
+        if (s.key().job, s.key().branch) == (1, 4) {
+            super::grappler::normalize(s.skill, &mut cast)?;
+        }
+        if (s.key().job, s.key().branch) == (2, 1) {
+            super::ranger::normalize(s.skill, &mut cast)?;
+        }
+        if (s.key().job, s.key().branch) == (2, 2) {
+            super::launcher::normalize(s.skill, &mut cast)?;
+        }
+        if matches!((s.key().job,s.key().branch,s.skill),(3,1|2|4|5,18)){
+            super::elementalist::pluto(&mut cast)?;
+        }
         cast.validate_prerequisite(s, catalog)?;
         Ok(cast)
     }
@@ -254,7 +300,7 @@ impl Cast {
         }
         // An observation is never a cast, even when the source index has
         // a positive action slot or a prerequisite tries to use it as a lead.
-        if s.is_linked_active() || s.manifest["route"] == "no-cast-route" {
+        if s.has_linked_observation() || s.manifest["route"] == "no-cast-route" {
             return Err("unverified");
         }
         if s.level == 0 || s.level > s.maximum {
@@ -276,6 +322,34 @@ impl Cast {
         };
         if row.is_null() {
             return Err("unverified");
+        }
+        if let Some(other) = row.get("aggressive") {
+            // This is an alternate set of phases for the same skill/VP.
+            // It cannot change its cost, prerequisites or dispatch another skill.
+            if (s.job, s.branch) != (14, 5)
+                || !super::infighter::passive::aggressive(s.skill)
+                || row.get("empty").is_some()
+                || row.get("delegated").is_some()
+                || row.get("requires").is_some()
+                || other.as_object().is_none_or(|obj| {
+                    obj.iter().any(|(k, v)| match k.as_str() {
+                        "key" | "action" | "level" | "stages" => false,
+                        "mp" | "hp" | "cubes" | "cooldown" => row.get(k) != Some(v),
+                        _ => true,
+                    })
+                })
+            {
+                return Err("invalidRule");
+            }
+            let mut cast = Self::decode_row(s, row, catalog, true)?;
+            let mut alt = Self::decode_row(s, other, catalog, true)?;
+            alt.mp = cast.mp;
+            alt.hp = cast.hp;
+            alt.cubes = cast.cubes;
+            alt.cooldown = cast.cooldown;
+            alt.measured_aggressive = true;
+            cast.aggressive = Some(Box::new(alt));
+            return Ok(cast);
         }
         let Some(empty) = row.get("empty") else {
             return Self::decode_row(s, row, catalog, false);
@@ -532,7 +606,7 @@ pub(super) fn observed_primary<'a>(
     s: &SkillRecord,
     catalog: &'a SkillCatalog,
 ) -> Option<&'a SkillRecord> {
-    let linked = s.is_linked_active();
+    let linked = s.has_linked_observation();
     let evidence = if linked {
         &s.manifest["live_linked"]
     } else if s.kind == SkillKind::Passive && s.manifest.get("live_linked").is_none() {
@@ -550,11 +624,10 @@ pub(super) fn observed_primary<'a>(
         || evidence["level"] != s.level
         || evidence["kind"].as_str()?.trim().is_empty()
         || evidence["seq"].as_u64()? == 0
-        || c.tags.len() != 1
         || c.selected != 0
         || c.primary != Some(id)
-        || c.demo.as_deref() != Some(&[id])
-        || s.scenario_count() != 1
+        || (!linked
+            && (c.tags.len() != 1 || c.demo.as_deref() != Some(&[id]) || s.scenario_count() != 1))
     {
         return None;
     }

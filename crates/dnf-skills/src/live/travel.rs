@@ -82,6 +82,10 @@ impl Phase {
     }
 
     pub(super) fn position(&self, t: &Track) -> [f64; 3] {
+        self.position_at(t, t.elapsed)
+    }
+
+    pub(super) fn position_at(&self, t: &Track, elapsed: f64) -> [f64; 3] {
         // Starting at a later ANI frame must not advance displacement.
         let offset = if self.frame == 0 {
             0.
@@ -89,10 +93,10 @@ impl Phase {
             t.frame_start(self.frame)
         };
         let ms = self.ms.unwrap_or(t.limit - offset);
-        let at = if t.elapsed >= t.limit {
+        let at = if elapsed >= t.limit {
             ms
         } else {
-            (t.elapsed - offset).clamp(0., ms)
+            (elapsed - offset).clamp(0., ms)
         };
         let p = t.from;
         let [dx, dy, dz] = if self.travel.is_empty() {

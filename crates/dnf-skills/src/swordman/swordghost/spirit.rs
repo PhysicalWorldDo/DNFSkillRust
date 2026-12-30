@@ -47,7 +47,13 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
                 Stage::new(234).invincible(),
             ]
         }
-        293 if r.variant == 2 => vec![Stage::new(399)],
+        293 if r.variant == 2 => {
+            // The fast ready frames and the detached attack share the same
+            // update cadence, including the first tick after registration.
+            let mut ready = Stage::new(399);
+            ready.contact_interval = 4.;
+            vec![ready]
+        }
         293 if r.variant == 1 => vec![Stage::new(398).hit(212, "attack")],
         293 => vec![
             recall(w, Stage::new(246).hit(149, "attack")).enter(
@@ -107,7 +113,11 @@ fn summon(w: &World, r: Request) -> Vec<Command> {
     let data = |i| field(record(r.key), i);
     let obj = match r.key.id {
         294 | 298 | 301 => return wind::summon(w, r),
-        284 => Spawn::new(26767, "").at(data(0), -1., 0.).rate(speed),
+        284 => {
+            let mut slash = Spawn::new(26767, "").at(data(0), -1., 0.).rate(speed);
+            slash.stage.substep_while_idle = true;
+            slash
+        }
         287 => {
             let bonus = |i| {
                 if learned(w, 336) > 0 {
@@ -116,16 +126,26 @@ fn summon(w: &World, r: Request) -> Vec<Command> {
                     0.
                 }
             };
-            Spawn::new(26762, "")
+            let mut slash = Spawn::new(26762, "")
                 .at(data(0), -1., 0.)
                 .rate(speed * (1. + bonus(1)))
-                .scale(1. + bonus(0))
+                .scale(1. + bonus(0));
+            slash.stage.substep_while_idle = true;
+            slash
         }
-        293 => Spawn::new(26808, "attack")
-            .at(data(2) + 35., data(3) + 10., 0.)
-            .motion(1)
-            .scale(data(0) / 100. * 1.3)
-            .rate(speed),
+        293 => {
+            let mut moon = Spawn::new(26808, "attack")
+                .at(data(2) + 35., data(3) + 10., 0.)
+                .motion(1)
+                .scale(data(0) / 100. * 1.3)
+                .rate(speed);
+            moon.stage.substep_while_idle = true;
+            moon.stage.contact_interval = 4.;
+            if let Some(hit) = &mut moon.stage.strike {
+                hit.pause = Some(70.);
+            }
+            moon
+        }
         _ => return vec![],
     };
     vec![spirit(obj).into()]
@@ -150,44 +170,20 @@ fn rush(w: &World, t: &Track, out: &mut Vec<Command>) {
     if stage == 2 {
         return;
     }
-    let (ready, cycle) = if t.value("ready") == 0. {
-        let span = w
-            .library()
-            .object_motion(26767, 1)
-            .and_then(|p| w.library().motion(t.request().key, p, t.rate))
-            .map_or(0., |m| m.clock.duration_ms);
-        out.extend([
-            Command::Install(strike(w, t, 0, "attack")),
-            Command::Local("ready", t.limit),
-            Command::Local("cycle", span),
-        ]);
-        (t.limit, span)
-    } else {
-        (t.value("ready"), t.value("cycle"))
-    };
-    let count = t.value("runs");
-    let time = if stage == 0 {
-        t.elapsed
-    } else {
-        ready + count * cycle + t.elapsed
-    };
-    let u = (time / (ready + cycle * 2.)).min(1.);
+    // Travel includes the ready clip. In the empty-room trace the spirit
+    // covers 450 px in 120 active ms, partway through the second attack loop.
+    let u = ((t.active_ms - t.value("spawnStep")) / 120.).min(1.);
     let dx = field(record(t.request().key), 3) * t.pose.dir as f64;
     out.push(Command::Position([
-        t.from.x + dx * u * (2. - u),
+        t.from.x + (dx * u * (2. - u)).round(),
         t.from.y,
         t.from.z,
     ]));
-    if t.elapsed >= t.limit {
-        if stage == 0 || count == 0. {
-            if stage != 0 {
-                out.push(Command::Local("runs", 1.));
-            }
-            phase(w, t, 1, t.rate, out);
-        } else {
-            out.push(Command::Rebase);
-            phase(w, t, 2, 1.1, out);
-        }
+    if u >= 1. {
+        out.push(Command::Rebase);
+        phase(w, t, 2, 1.1, out);
+    } else if t.elapsed >= t.limit {
+        phase(w, t, 1, t.rate, out);
     }
 }
 pub(super) const SLASHES: [&str; 5] = [
@@ -227,6 +223,10 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
             out.push(Command::Position([x, y, 0.]));
         }
         (Some(_), Signal::Enter) if t.stage.name == "spirit" => {
+            if t.object == Some(26767) {
+                out.push(Command::Local("spawnStep", w.dt()));
+                out.push(Command::Install(strike(w, t, 0, "attack")));
+            }
             out.push(Command::Set("lastSpirit", t.origin.entity as f64))
         }
         (Some(26767), Signal::Update) => rush(w, t, out),

@@ -24,18 +24,13 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                 return vec![
                     Stage::new(346)
                         .named("shout")
-                        .whole()
-                        .rate(rate)
+                        .rate(speed(w, 0.))
                         .strike(silent(149, "")),
                 ];
             }
-            let mut s = Strike::new(10, 1);
-            if r.variant == 1 {
-                s.scale = 2.;
-            }
+            let s = Strike::new(10, 1);
             vec![
                 Stage::new(20)
-                    .whole()
                     .rate(rate)
                     .strike(s)
                     .enter(voice("FT_ONEINCH"))
@@ -45,27 +40,19 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
         80 => {
             let mut hit = Strike::new(24, 1);
             hit.stagger = Some(v(5) / 1000.);
-            vec![
-                Stage::new(if learned(w, 122) > 0 { 301 } else { 61 })
-                    .whole()
-                    .strike(hit),
-            ]
+            vec![Stage::new(if learned(w, 122) > 0 { 301 } else { 61 }).strike(hit)]
         }
         86 => vec![
             Stage::new(72)
                 .named("leap")
-                .whole()
                 .enter(Command::Local("lateral", w.y_axis() as f64))
                 .enter(Command::Local("originX", w.actor().pose.x))
                 .enter(Command::Local("originY", w.actor().pose.y)),
-            Stage::new(73)
-                .named("smash")
-                .whole()
-                .enter(Command::Extend(v(2))),
+            Stage::new(73).named("smash").enter(Command::Extend(v(2))),
         ],
         102 => {
             let double = r.variant == 2;
-            let mut a = Stage::new(208).whole().named("focus");
+            let mut a = Stage::new(208).named("focus");
             if double {
                 a = a
                     .rate(speed(w, 0.) * (1. + field(m, 3)))
@@ -77,13 +64,10 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                     .enter(Command::RemoveBuff("concentration"))
                     .enter(Command::Set("focus", 0.));
             }
-            let mut b = Stage::new(209)
-                .whole()
+            let b = Stage::new(209)
                 .named("heavyPunch")
+                .strike(silent(50, "attack1"))
                 .enter(heavy_fx("backa", double).behind());
-            if r.variant != 1 {
-                b = b.strike(silent(50, "attack1"));
-            }
             vec![a, b]
         }
         _ => unreachable!(),
@@ -94,15 +78,19 @@ fn slide_start(w: &World, t: &Track, out: &mut Vec<Command>) {
     let m = record(t.request().key);
     let v = |i| row(m, t.request().level, i);
     let forward = w.x_axis() * t.pose.dir;
+    // DashPunch_Body_95 sets the two axis speeds directly. Only the
+    // decelerations come from the level rows for this motion.
+    let neo = t.skill() == 80 && learned(w, 122) > 0;
     if forward >= 0 {
         let (speed, accel) = if forward == 0 {
             (field(m, 0), field(m, 1))
         } else {
-            (v(1), v(2))
+            (if neo { 2400. } else { v(1) }, v(2))
         };
         out.extend([Command::Local("vx", speed), Command::Local("ax", accel)]);
     }
     out.extend([
+        Command::Local("vy", if neo { 720. } else { v(3) }),
         Command::Local("lane", w.y_axis() as f64),
         Command::Local("moveStart", t.elapsed),
     ]);
@@ -112,7 +100,7 @@ fn slide(t: &Track, out: &mut Vec<Command>) {
     let v = |i| row(m, t.request().level, i);
     let time = (t.elapsed - t.value("moveStart")) * 0.001;
     let (vx, ax) = (t.value("vx"), t.value("ax"));
-    let (vy, ay) = (v(3), v(4));
+    let (vy, ay) = (t.value("vy"), v(4));
     let tx = time.min(-vx / ax);
     let ty = time.min(-vy / ay);
     let x = if vx != 0. && t.value("stopped") == 0. {
@@ -122,7 +110,11 @@ fn slide(t: &Track, out: &mut Vec<Command>) {
     } else {
         t.pose.x
     };
-    let y = t.from.y + t.value("lane") * (t.rate * (vy * ty + 0.5 * ay * ty * ty)).round();
+    let y = if t.value("stopped") > 0. {
+        t.pose.y
+    } else {
+        t.from.y + t.value("lane") * (t.rate * (vy * ty + 0.5 * ay * ty * ty)).round()
+    };
     out.push(Command::Position([x, y, t.pose.z]));
 }
 fn burst(t: &Track, out: &mut Vec<Command>) {
@@ -133,15 +125,18 @@ fn burst(t: &Track, out: &mut Vec<Command>) {
     let full = t.variant() == 1;
     let x = field(m, 5);
     let z = field(m, 6);
-    let mut wave = Spawn::new(26806, "attack1_sub").at(x, 1., z);
+    let mut wave = Spawn::new(26806, "attack1_sub")
+        .at(x, 1., z)
+        .map_hit(|s| s.pause(50.));
+    wave.stage.substep_while_idle = true;
     if full {
-        wave = wave.motion(1).scale(1.5);
+        wave = wave.scale(1.5);
     }
-    out.extend([Command::Local("sent", 1.), wave.into()]);
-    if full {
-        out.push(Effect::new("passiveobject/character/fighter/animation/dashpunchex/dashpunchexvpnewbackb_00.ani")
-            .at(x,1.,z).behind().rate(1.).scale(1.5).into());
-    }
+    out.extend([
+        Command::Local("sent", 1.),
+        Command::Local("stopped", 1.),
+        wave.into(),
+    ]);
 }
 fn heavy(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let double = t.variant() == 2;
@@ -164,17 +159,14 @@ fn heavy(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         }
         Signal::Contact(i) => {
             burst(t, out);
-            if double {
-                out.push(Command::Local("stopped", 1.));
-                if w.targets()[i].grabbable() {
-                    out.extend([
-                        Command::Status(i, "grab", 1000.),
-                        Command::Schedule(
-                            w.now() + 1000.,
-                            vec![Command::Launch(i, [400. * t.pose.dir as f64, 0., 200.])],
-                        ),
-                    ]);
-                }
+            if double && w.targets()[i].grabbable() {
+                out.extend([
+                    Command::Status(i, "grab", 1000.),
+                    Command::Schedule(
+                        w.now() + 1000.,
+                        vec![Command::Launch(i, [400. * t.pose.dir as f64, 0., 200.])],
+                    ),
+                ]);
             }
             if t.value("stacks") > 0. {
                 let [x, y, z] = t.impact;
@@ -190,6 +182,33 @@ fn heavy(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
 }
 fn inch(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     match s {
+        Signal::Frame(f) if t.variant() == 1 => {
+            // The enlarged box keeps its original centre on all three axes.
+            use dnf_sim::control::{VolumeOrigin, bounds};
+            let p = t.pose;
+            let origin = VolumeOrigin::new(p.x, p.y, p.z, p.dir);
+            let fields = t.motion.clock.frames[f as usize]
+                .attack_boxes
+                .iter()
+                .map(|b| {
+                    let mut local = b.map(f64::from);
+                    for axis in 0..3 {
+                        local[axis] -= 0.5 * local[axis + 3];
+                        local[axis + 3] *= 2.;
+                    }
+                    bounds(local, origin)
+                })
+                .collect();
+            out.push(Command::Fields(fields));
+        }
+        Signal::Enter if t.variant() == 2 => {
+            for (side, depth) in [("front", 2), ("back", -2)] {
+                let fx = Effect::new(format!(
+                    "character/fighter/effect/animation/closepunch/vp/closepunchvpcasting{side}_00.ani"
+                ));
+                out.push(fx.at(0., 0., 53.).rate(1.).depth(depth).into());
+            }
+        }
         Signal::Frame(2) if t.variant() == 2 => {
             let n = if w.has("concentration") {
                 w.var("focus")
@@ -200,9 +219,6 @@ fn inch(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 Command::Set("focus", (n + 1.).min(3.)),
                 Command::Buff("concentration", 30000.),
             ]);
-            for (side, depth) in [("front", 2), ("back", -2)] {
-                out.push(Effect::new(format!("character/fighter/effect/animation/closepunch/vp/closepunchvpcasting{side}_00.ani")).rate(1.).depth(depth).into());
-            }
         }
         Signal::Contact(i) if t.variant() == 2 => {
             if !w.targets()[i].fixed && w.targets()[i].mode != "armor" {
@@ -224,6 +240,7 @@ fn inch(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 .path("passiveobject/character/fighter/animation/closepunch/closepunch02_04.ani")
                 .scale(if enhanced { 1.7 } else { 1. });
             wave.stage.first_delay = Some(if enhanced { 153. } else { 510. });
+            wave.stage.substep_while_idle = true;
             out.push(wave.into());
         }
         Signal::Exit if t.variant() == 1 && t.count == 0 => {
@@ -260,19 +277,20 @@ fn leap(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 .depth(depth)
                 .scale(size)
             };
+            let mut impact = Spawn::new(109115275, 1)
+                .at(x, y, z)
+                .depth(-2)
+                .scale(size)
+                .map_hit(|mut s| {
+                    s.launch = Some(row(m, r.level, 1));
+                    s.pause(50.)
+                });
+            impact.stage.substep_while_idle = true;
             out.extend([
                 layer("impactbottom_00", -3, 1.).into(),
-                Spawn::new(109115275, 1)
-                    .at(x, y, z)
-                    .depth(-2)
-                    .scale(size)
-                    .map_hit(|mut s| {
-                        s.launch = Some(row(m, r.level, 1));
-                        s
-                    })
-                    .into(),
-                layer("back_02", -1, size).into(),
+                impact.into(),
                 layer("impact_01", 1, size).into(),
+                layer("back_02", -1, size).into(),
             ]);
         }
         Signal::Update if t.value("up") > 0. => {

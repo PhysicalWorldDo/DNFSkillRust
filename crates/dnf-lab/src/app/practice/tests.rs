@@ -1,6 +1,7 @@
 use super::*;
 use egui::Key;
 
+mod audio;
 mod command_input;
 
 const STATUS_KEYS: [SkillKey; 4] = [
@@ -594,6 +595,30 @@ fn dragon_uses_the_existing_unit_from_the_bar_and_the_demo() {
 }
 
 #[test]
+fn infighter_opening_buff_respects_free_practice_but_keeps_the_trial_preset() {
+    let root = resource_root();
+    if !have_test_packs(&root) {
+        return;
+    }
+    let key = SkillKey::new(14, 5, 302);
+    let mut g = Practice::load(&root, key, 0).unwrap();
+    g.enter(key, 0, false).unwrap();
+    assert!(g.session.world().has("bodySpiritBecomeOne"));
+    g.prepared = false;
+    g.restart(false).unwrap();
+    assert!(!g.session.world().has("bodySpiritBecomeOne"));
+    assert!(g.session.press_skill(key.profession().skill(299), 0));
+    g.session.advance(400.);
+    assert!(g.session.world().has("bodySpiritBecomeOne"));
+    g.restart(false).unwrap();
+    assert!(!g.session.world().has("bodySpiritBecomeOne"));
+    g.enter(key, 0, true).unwrap();
+    assert!(g.session.world().has("bodySpiritBecomeOne"));
+    g.enter(BLOOD_SWORD_KEY, 0, false).unwrap();
+    assert!(!g.session.world().has("bodySpiritBecomeOne"));
+}
+
+#[test]
 fn setup_allows_threshold_and_brand_skills_without_changing_the_demo() {
     let root = resource_root();
     if !have_test_packs(&root) {
@@ -690,7 +715,7 @@ fn practice_conditions_show_real_keys_not_the_legacy_single_skill_controls() {
     g.press(&bar, 3, Trigger::Key(Key::R)).unwrap();
     g.consume(None, None);
     assert_eq!(g.message, "先按 Z 模拟倒地");
-    assert!(hud::note(g.selected(), 0, &bar).starts_with("Z 模拟倒地，按住 R"));
+    assert!(hud::note(g.selected(), 0, &bar, &g.keys).starts_with("Z 模拟倒地，按住 R"));
     assert!(g.session.input("linked", true));
     g.session.input("linked", false);
     g.session.advance(100.);
@@ -944,6 +969,35 @@ fn key(key: Key, pressed: bool) -> egui::Event {
 }
 
 #[test]
+fn chaser_shortcut_launches_after_x_and_f3_still_runs_punto_wave() {
+    let root = resource_root();
+    if !have_test_packs(&root) {
+        return;
+    }
+    let k = SkillKey::new(3, 3, 320);
+    let mut game = Practice::load(&root, BLOOD_SWORD_KEY, 0).unwrap();
+    let b = Binding { key: k, variant: 0 };
+    assert!(game.supports(b));
+    let mut bar = Bar::preset(k.profession());
+    assert!(bar.bind(0, b));
+    game.enter(k, 0, false).unwrap();
+    assert!(game.session.input("X", true));
+    game.session.input("X", false);
+    game.session.advance(198.);
+    game.press(&bar, 0, Trigger::Key(Key::Q)).unwrap();
+    game.lift(Trigger::Key(Key::Q));
+    game.session.advance(700.);
+    assert_eq!(game.session.report().contacts.len(), 2);
+    game.restart(true).unwrap();
+    game.session.replay();
+    let r = game.session.report();
+    assert_eq!(r.begin[0].1, 66);
+    assert_eq!(r.contacts.len(), 21);
+    game.restart(false).unwrap();
+    assert!(!game.session.world().flag("spentResident"));
+}
+
+#[test]
 fn linked_active_uses_the_owner_for_v_and_f3_but_rejects_a_stale_slot() {
     let root = resource_root();
     if !have_test_packs(&root) {
@@ -1032,7 +1086,7 @@ fn passive_practice_uses_v_and_the_bar_remains_live() {
         );
         out.textures_delta.clear();
     };
-    assert!(hud::note(g.selected(), 0, &bar).contains("V 上挑"));
+    assert!(hud::note(g.selected(), 0, &bar, &g.keys).contains("V 上挑"));
     use_key(&mut g, Key::V);
     assert_eq!(g.session.world().active().map(|t| t.skill()), Some(46));
     g.session.advance(900.);

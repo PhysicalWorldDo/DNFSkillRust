@@ -176,7 +176,8 @@ fn verify_skills_reports_complete_inventory_and_runtime_split() {
     assert_eq!(value["ok"], true);
     assert_eq!(value["professions"], stats.professions);
     assert_eq!(value["skills"], stats.skills);
-    assert_eq!(value["skill_keys"], 3468);
+    // Female Infighter includes 27 active and nine passive keys.
+    assert_eq!(value["skill_keys"], 3468 + 27 + 9);
     assert_eq!(value["chain_presets"], 67);
     assert_eq!(value["active"], stats.active);
     assert_eq!(value["passive"], stats.passive);

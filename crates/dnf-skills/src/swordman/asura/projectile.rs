@@ -26,12 +26,20 @@ pub(super) fn plan(w: &World, r: Request, ms: f64) -> Result<Vec<Stage>, &'stati
             .hold(0.25, 500.)
             .enter(Effect::new(if thunder { "346" } else { "345" }).attach());
     }
+    let slash = Stage::new(if thunder { 344 } else { 343 })
+        .strike(Strike::new(if thunder { 205 } else { 204 }, "").pause(30.));
     Ok(vec![
         charge,
-        Stage::new(if thunder { 344 } else { 343 })
-            .whole()
-            .strike(Strike::new(if thunder { 205 } else { 204 }, "").pause(30.)),
+        if instant_charge(w) {
+            slash
+        } else {
+            slash.whole()
+        },
     ])
+}
+
+fn instant_charge(w: &World) -> bool {
+    learned(w, 51) > 0 && learned(w, 334) > 0
 }
 
 pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
@@ -98,17 +106,23 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                 (false, true) => 20008,
                 _ => 20019,
             };
-            if charged {
-                out.push(brands(w, 1.));
+            if charged && w.has("brand") {
+                // Insight grants one additional manifestation on top of
+                // Asura Spirit Crescent's full-charge reward.
+                out.push(brands(w, if instant_charge(w) { 2. } else { 1. }));
             }
             out.push(Command::Local("sent", 1.));
-            out.push(
-                Spawn::new(id, if charged { "ChargeAttack" } else { "attack" })
-                    .at(at[0], at[1], at[2])
-                    .map_hit(|s| s.pause(50.))
-                    .next_update()
-                    .into(),
-            );
+            let mut wave = Spawn::new(id, if charged { "ChargeAttack" } else { "attack" })
+                .at(at[0], at[1], at[2])
+                .map_hit(|s| s.pause(50.));
+            // 7142 first contact is one collision step after registration.
+            // Keep that clock after the actor returns to idle as well.
+            if instant_charge(w) {
+                wave.stage.substep_while_idle = true;
+            } else {
+                wave = wave.next_update();
+            }
+            out.push(wave.into());
         }
         (50, Some(_), Signal::Clock)
             if t.value("tail") == 0. && w.now() - t.start - w.dt() >= 500. - 1e-7 =>

@@ -69,7 +69,7 @@ impl Sampling {
         });
         Self {
             draw,
-            shader: if draw.spectrum {
+            shader: if draw.spectrum.is_some() {
                 draw.shader
             } else {
                 draw.shader.or_else(|| Shader::read(frame))

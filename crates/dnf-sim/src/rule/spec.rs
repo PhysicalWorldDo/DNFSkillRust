@@ -20,12 +20,17 @@ pub struct Plan {
     /// animation. These commands are mutually exclusive with actor stages.
     pub autonomous: Vec<Command>,
     pub cost: Cost,
+    /// Optional feedback for an exhausted skill. No cast or cost is created.
+    pub cooldown_voice: Option<&'static str>,
     pub interrupt: bool,
     pub reaction: bool,
     pub cancel_reason: &'static str,
     pub keep_facing: bool,
     pub air: bool,
     pub basic: bool,
+    /// Minimum start-to-start interval for repeating a held X.
+    /// A hit can extend recovery without delaying the next input pulse.
+    pub basic_repeat_ms: f64,
     pub parallel: bool,
     pub free: bool,
     pub weapon_pause: f64,
@@ -39,12 +44,14 @@ impl Plan {
             stages,
             autonomous: Vec::new(),
             cost: Cost::default(),
+            cooldown_voice: None,
             interrupt: false,
             reaction: false,
             cancel_reason: "chain",
             keep_facing: false,
             air: false,
             basic: false,
+            basic_repeat_ms: 0.,
             parallel: false,
             free: false,
             weapon_pause: 60.,
@@ -101,6 +108,9 @@ pub struct Strike {
     pub closed: bool,
     pub direct: Option<usize>,
     pub max_contacts: Option<u32>,
+    /// One overlap attempt per target, across all strikes with this group
+    /// in the same cast. Use different groups for successive punches.
+    pub shared_hit_group: Option<u32>,
     pub on_hit: Vec<Command>,
 }
 
@@ -137,6 +147,7 @@ impl Strike {
             closed: false,
             direct: None,
             max_contacts: None,
+            shared_hit_group: None,
             on_hit: vec![],
         }
     }
@@ -204,7 +215,7 @@ pub struct Stage {
     pub dy: f64,
     pub arc: Option<(f64, f64)>,
     pub contact_interval: f64,
-    /// Keep the object's collision cadence while the caster is idle.
+    /// Keep the object's or timer's collision cadence while the caster is idle.
     pub substep_while_idle: bool,
     pub contact_on_pose: bool,
     pub summon: bool,
@@ -225,6 +236,11 @@ pub struct Stage {
     /// This skill's shortcut may queue a follow-up on the current stage.
     pub follow_shortcut: Option<u32>,
     pub last_pose: bool,
+    /// Carry bound draws into this stage and adopt its animation rate.
+    pub carry_layers: bool,
+    /// Some dashes leave a pose at takeoff and remove the entire trail
+    /// when the actor changes motion. Some(true) also replaces its RGB.
+    pub bound_spectrum_mono: Option<bool>,
     pub manual_voice: bool,
     pub manual_media: bool,
     pub cues: Vec<(When, Command)>,
@@ -264,6 +280,8 @@ impl Stage {
             repeat: false,
             follow_shortcut: None,
             last_pose: false,
+            carry_layers: false,
+            bound_spectrum_mono: None,
             manual_voice: false,
             manual_media: false,
             cues: vec![],
@@ -731,15 +749,21 @@ pub enum Command {
     Equip(&'static str, f64),
     Begin(Box<Plan>),
     FollowUp(Box<Plan>),
+    /// Advance a queued basic through the same combo counter as a fresh X.
+    ChainBasic,
     Conclude(&'static str),
     StageCost(i64),
     Schedule(f64, Vec<Command>),
     Timeline(Box<Stage>),
+    /// On interruption, leave the stage's animation and pending time cues
+    /// running at the hand-off pose, without a body or direct contact.
+    DetachMotion { speed: f64 },
     Trigger(&'static str),
     Remember(usize),
     Dispel(usize, &'static str),
     RemoveEntity(u64),
     ClearLayers(Option<u32>),
+    PauseLayers(f64),
     PlaceLayers(u32, crate::Pose),
     /// Set opacity for a group of independent draws owned by this cast.
     LayerAlpha(u32, u8),
@@ -759,11 +783,20 @@ pub enum Command {
     Effect(Effect),
     /// A delayed draw whose anchor belongs to an earlier pose.
     EffectAt(crate::Pose, Effect),
+    /// A cast-owned background fade with its own wall-time clock, in milliseconds.
+    DimRoom {
+        alpha: u8,
+        fade_in: u32,
+        hold: u32,
+        fade_out: u32,
+    },
     Shake {
         duration: f64,
         power: f64,
     },
     Voice(String),
+    /// Stop this cast's matching resolved tag without changing the group cursor.
+    StopVoice(&'static str),
     Buff(&'static str, f64),
     RemoveBuff(&'static str),
     Branch(Box<Stage>),
@@ -831,6 +864,21 @@ pub enum Command {
     Incoming(i64),
     Cooldown(u32, f64),
     Direct(usize, String),
+    /// A repeated damage write on the same victim. Retain the first
+    /// overlap in target-local space without performing another hit test.
+    RepeatImpact {
+        target: usize,
+        key: String,
+        offset: crate::Pose,
+        effect: crate::media::HitEffect,
+    },
+    /// A linked skill's HIT BY ATTACKINFO uses the given ATK on an
+    /// existing victim. It does not replace the source's collision list.
+    DirectAttack {
+        target: usize,
+        key: String,
+        slot: String,
+    },
     RemoveObjects(u32),
     Recall(Vec<u32>),
     Object(u64, Vec<Command>),

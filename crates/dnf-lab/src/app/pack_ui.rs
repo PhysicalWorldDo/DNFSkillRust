@@ -63,7 +63,6 @@ impl Editor {
         let mut action = None;
         ui.heading(egui::RichText::new("资源目录").color(hud::GOLD).size(24.));
         ui.label("选择直接存放 115us 版 NPK 文件的两个文件夹，名称不限。");
-        ui.weak("可以粘贴完整路径，也可以填写相对于 EXE 的路径。");
         for (label, field) in [
             ("图片 NPK", &mut self.images),
             ("音效 NPK", &mut self.sounds),
@@ -71,16 +70,6 @@ impl Editor {
             ui.add_space(12.);
             ui.strong(label);
             ui.horizontal(|ui| {
-                let width = (ui.available_width() - 90.).max(100.);
-                if ui
-                    .add_sized(
-                        [width, 30.],
-                        egui::TextEdit::singleline(field).hint_text("留空使用默认目录"),
-                    )
-                    .changed()
-                {
-                    self.error = None;
-                }
                 if cfg!(windows)
                     && ui
                         .add_sized([80., 30.], egui::Button::new("浏览…"))
@@ -90,6 +79,7 @@ impl Editor {
                     *field = path.to_string_lossy().into_owned();
                     self.error = None;
                 }
+                ui.add(egui::Label::new(field.as_str()).wrap().selectable(false));
             });
         }
         ui.add_space(12.);
@@ -178,6 +168,19 @@ impl Desktop {
 }
 
 impl eframe::App for Desktop {
+    fn raw_input_hook(&mut self, _ctx: &egui::Context, input: &mut egui::RawInput) {
+        // Normalize before egui tracks repeats: Shift+/ may be reported as '?'
+        // on the press, then '/' on the release if Shift came up first.
+        for event in &mut input.events {
+            if let egui::Event::Key {
+                key, physical_key, ..
+            } = event
+            {
+                *key = keybind::event_key(*key, *physical_key);
+            }
+        }
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         if let Some(mut editor) = self.editor.take() {
             let response = editor.show(ui, &self.root, self.lab.is_some(), |label, value| {
@@ -239,13 +242,14 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn form_can_restore_defaults_and_select_a_folder_without_starting_the_game() {
+    fn paths_are_read_only_and_change_only_with_default_or_folder_selection() {
         let ctx = Context::default();
         let root = Path::new("resources/115us");
         let mut form = Editor::new(PackDirs::defaults(root), Some("未找到音效目录".into()));
         form.images = "错误目录".into();
         let rect = Rect::from_min_size(Pos2::ZERO, vec2(960., 540.));
         let mut draw = |events, target: &str| {
+            let mut action = None;
             let mut out = ctx.run_ui(
                 RawInput {
                     screen_rect: Some(rect),
@@ -253,11 +257,12 @@ mod tests {
                     ..Default::default()
                 },
                 |ui| {
-                    form.show(ui, root, false, |_, _| Some("选择的中文目录".into()));
+                    action = form.show(ui, root, false, |_, _| Some("选择的中文目录".into()));
                 },
             );
             out.textures_delta.clear();
-            out.shapes
+            let pos = out
+                .shapes
                 .iter()
                 .find_map(|s| match &s.shape {
                     egui::Shape::Text(t) if t.galley.text() == target => {
@@ -265,16 +270,17 @@ mod tests {
                     }
                     _ => None,
                 })
-                .expect("visible button")
+                .expect("visible label or button");
+            (pos, action)
         };
-        for label in ["恢复默认目录", "浏览…"] {
+        for label in ["错误目录", "恢复默认目录", "浏览…", "保存并进入试炼"] {
             if !cfg!(windows) && label == "浏览…" {
                 continue;
             }
-            let pos = draw(vec![], label);
+            let (pos, _) = draw(vec![], label);
             assert!(rect.contains(pos));
             for pressed in [true, false] {
-                draw(
+                let (_, action) = draw(
                     vec![
                         Event::PointerMoved(pos),
                         Event::PointerButton {
@@ -286,8 +292,23 @@ mod tests {
                     ],
                     label,
                 );
+                if label == "保存并进入试炼" && !pressed {
+                    assert!(matches!(action, Some(Action::Apply)));
+                } else {
+                    assert!(action.is_none());
+                }
+            }
+            if label == "错误目录" {
+                assert!(!ctx.egui_wants_keyboard_input());
+                draw(
+                    vec![Event::Text("输入".into()), Event::Paste("其他目录".into())],
+                    label,
+                );
+                draw(vec![], "未找到音效目录");
             }
         }
+        #[cfg(windows)]
+        draw(vec![], "选择的中文目录");
         assert!(form.error.is_none());
         assert_eq!(Path::new(&form.sounds), root.join("SoundPacks"));
         #[cfg(windows)]

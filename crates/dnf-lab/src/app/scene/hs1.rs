@@ -62,17 +62,29 @@ pub(super) fn sample(w: &World) -> Option<(usize, Resident)> {
     } else {
         live
     };
-    observed(
-        &route["delegated"]["hs1"],
-        start,
-        now,
-        Pose {
-            x: w.var("liveHS1X"),
-            y: w.var("liveHS1Y"),
-            z: w.var("liveHS1Z"),
-            dir: w.var("liveHS1Dir") as i32,
-        },
-    )
+    let origin = Pose {
+        x: w.var("liveHS1X"),
+        y: w.var("liveHS1Y"),
+        z: w.var("liveHS1Z"),
+        dir: w.var("liveHS1Dir") as i32,
+    };
+    let (slot, mut unit) = observed(&route["delegated"]["hs1"], start, now, origin)?;
+    if !w.flag("liveHS1Alternate") || slot == 0 {
+        return Some((slot, unit));
+    }
+    // Keep the frame markers and remap the low slot's excursion to the
+    // high one. In the left-facing sample the assistant is still turning.
+    let dir = f64::from(origin.dir);
+    let home = if unit.path == HAPPY && origin.dir < 0 {
+        -20.
+    } else {
+        45.
+    };
+    let u = (((unit.pose.x - origin.x) * dir + 55.) / 215.).clamp(0., 1.);
+    unit.pose.x = origin.x + dir * (home + (180. - home) * u);
+    unit.pose.y = origin.y - 10. + 20. * u;
+    unit.pose.z += 20. * (1. - u);
+    Some((0, unit))
 }
 
 pub(super) fn draw<'a>(

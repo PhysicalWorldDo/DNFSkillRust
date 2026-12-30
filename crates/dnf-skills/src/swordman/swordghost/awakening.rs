@@ -13,12 +13,7 @@ fn dyad(w: &World, r: Request, solo: bool) -> Spawn {
     }
     o.stage.order = 1;
     o.stage.previous_interval = true;
-    let ready = if w.custom_steps() {
-        w.next_world_update() - w.now() + 1e-7
-    } else {
-        46.
-    };
-    o.delay((ready - w.dt()).max(0.))
+    o
 }
 pub(super) fn input(w: &World, key: &str) -> Option<InputAction> {
     let mut r = w.selection();
@@ -48,29 +43,15 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     let speed = rate(w, r.key) * 1.681 / 1.605;
     let ghost = dyad(w, r, false);
     let mut a = spirit::recall(w, Stage::new(283).rate(speed).manual_voice().invincible());
-    if let Some(m) = w
-        .library()
-        .object_motion(SPIRIT, 0)
-        .and_then(|p| w.library().motion(r.key, p, ghost.stage.rate.unwrap()))
-    {
-        a.contact_interval = m
-            .clock
-            .frames
-            .iter()
-            .filter(|f| !f.attack_boxes.is_empty())
-            .map(|f| f.end_ms - f.start_ms)
-            .fold(f64::INFINITY, f64::min);
-    }
+    // A hit stops its own attacker for 30 ms. Both clocks need to
+    // advance between contacts, even within a single presentation frame.
+    a.contact_interval = 4.;
     let mut b = Stage::new(284).rate(speed).hit(187, "bsfinish").frame(
         6,
         Effect::new("ultimatespeedslashfinishbs_29").at(280., 1., 55.),
     );
     b.contact_on_pose = true;
-    if let Some(m) = w.library().motion(r.key, "284", speed)
-        && let Some(f) = m.clock.frames.get(6)
-    {
-        b.contact_interval = f.end_ms - f.start_ms;
-    }
+    b.contact_interval = 4.;
     Ok(vec![a.enter(ghost), b])
 }
 
@@ -146,8 +127,7 @@ fn paired(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 let mut blade = Spawn::new(id, "")
                     .strike(Strike::new(path, "bsattack"))
                     .at(0., 1., 0.)
-                    .rate(t.rate)
-                    .next_update();
+                    .rate(t.rate);
                 blade.stage.previous_interval = true;
                 out.push(blade.into());
             }
@@ -225,7 +205,9 @@ fn cleave(w: &World, t: &Track, f: i32, out: &mut Vec<Command>) {
             continue;
         };
         let n = multi(w, r, key).0;
-        let interval = m.clock.frames[0].end_ms / n as f64;
+        // Each seven-hit window divides the entire receiver lifetime.
+        // The final blank frame contributes to cadence but cannot hit.
+        let interval = m.clock.duration_ms / n as f64;
         out.push(
             Spawn::new(id, "")
                 .strike(Strike::new(path, key))

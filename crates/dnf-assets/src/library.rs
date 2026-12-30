@@ -10,6 +10,7 @@ use crate::mappings::Mappings;
 use crate::npk::{NpkArchive, NpkError, normalize_entry_name};
 use crate::route::PackKind;
 
+mod images;
 mod pack_dirs;
 pub use pack_dirs::PackDirs;
 pub(crate) use pack_dirs::PackFiles;
@@ -43,7 +44,7 @@ pub enum LibraryError {
     },
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct ArchiveLocation {
     pub archive: usize,
     pub entry: usize,
@@ -58,9 +59,12 @@ pub struct ResourceLibrary {
     image_lookup: HashMap<String, ArchiveLocation>,
     sound_lookup: HashMap<String, ArchiveLocation>,
     decoded_frames: Mutex<FrameCache>,
+    images: images::Images,
 }
 
-type FrameKey = (String, usize);
+// Keep the same Arc for every palette. The GPU uses this identity to
+// keep the texture resident across draws of persistent equipment.
+type FrameKey = (String, usize, usize);
 
 struct CachedFrame {
     image: Arc<CanvasImage>,
@@ -246,6 +250,7 @@ impl ResourceLibrary {
             sound_lookup,
             image_lookup,
             decoded_frames: Mutex::new(FrameCache::new(512 * 1024 * 1024)),
+            images: images::Images::default(),
         })
     }
 
@@ -266,17 +271,23 @@ impl ResourceLibrary {
     }
 
     fn image_entry(&self, path: &str) -> Result<(ArchiveLocation, &[u8]), LibraryError> {
+        let (location, archive, entry) = self.image_source(path)?;
+        Ok((location, archive.read_entry(entry)))
+    }
+
+    fn image_source(
+        &self,
+        path: &str,
+    ) -> Result<(ArchiveLocation, &NpkArchive, &crate::npk::NpkEntry), LibraryError> {
         let key = image_key(path)
             .filter(|key| !key.contains('%'))
             .ok_or_else(|| LibraryError::ImageNotFound(path.to_owned()))?;
         if let Some(&location) = self.image_lookup.get(&key) {
             let archive = &self.image_archives[location.archive];
-            return Ok((
-                location,
-                archive.read_entry(&archive.entries()[location.entry]),
-            ));
+            return Ok((location, archive, &archive.entries()[location.entry]));
         }
-        self.job_images.image(&key, self.image_archives.len())
+        self.job_images
+            .image_source(&key, self.image_archives.len())
     }
 
     pub fn find_audio(&self, name: &str) -> Option<(&[u8], &Path)> {
@@ -326,33 +337,21 @@ impl ResourceLibrary {
         frame_index: usize,
         palette_index: usize,
     ) -> Result<Arc<CanvasImage>, LibraryError> {
-        let cacheable = palette_index == 0;
-        let key = (path.to_ascii_lowercase(), frame_index);
-        if cacheable
-            && let Some(cached) = self
-                .decoded_frames
-                .lock()
-                .unwrap_or_else(|poisoned| poisoned.into_inner())
-                .get(&key)
+        let key = (path.to_ascii_lowercase(), frame_index, palette_index);
+        if let Some(cached) = self
+            .decoded_frames
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .get(&key)
         {
             return Ok(cached);
         }
-        let img = self.img_view(path)?;
-        let decoded = Arc::new(
-            img.render_frame(frame_index, palette_index)
-                .map_err(|source| LibraryError::Image {
-                    path: path.to_string(),
-                    source,
-                })?,
-        );
-        if cacheable {
-            let mut cache = self
-                .decoded_frames
-                .lock()
-                .unwrap_or_else(|poisoned| poisoned.into_inner());
-            return Ok(cache.insert(key, decoded));
-        }
-        Ok(decoded)
+        let decoded = Arc::new(self.images.render(self, path, frame_index, palette_index)?);
+        let mut cache = self
+            .decoded_frames
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        Ok(cache.insert(key, decoded))
     }
 
     pub fn decode_image_frame(
@@ -375,8 +374,42 @@ mod tests {
     use super::*;
     use crate::img::{COMPRESS_NONE, FMT_ARGB8888, FrameMeta};
 
+    #[test]
+    fn resident_totem_reuses_pixels_without_aliasing_palette_zero() {
+        let root = crate::pack_settings::resource_root();
+        let dirs = PackDirs::defaults(&root);
+        if !dirs.images.is_dir() || !dirs.sounds.is_dir() {
+            return;
+        }
+        let lib = ResourceLibrary::open_embedded(&dirs).unwrap();
+        let path = "cn/character/priest/atequipment/weapon/totem/pg_totem0000c.img";
+        if lib.locate_image(path).is_none() {
+            return;
+        }
+        assert_eq!(lib.prefetch_image_frame(path, 304, 8, 1), 0);
+        assert!(lib.decoded_frames.lock().unwrap().entries.is_empty());
+        let bytes = lib.prefetch_image_frame(path, 304, 8, 8 << 20);
+        assert!(bytes > 0);
+        let read = |palette| lib.render_image_frame_shared(path, 304, palette).unwrap();
+        let original = read(0);
+        let colored = read(8);
+        assert_eq!(colored.rgba.len(), bytes);
+        assert_eq!(lib.images.index_count(), 1);
+        assert!(!Arc::ptr_eq(&original, &colored));
+        assert_eq!(
+            colored.rgba,
+            lib.open_img(path)
+                .unwrap()
+                .render_frame(304, 8)
+                .unwrap()
+                .rgba
+        );
+        assert!(Arc::ptr_eq(&colored, &read(8)));
+        assert!(Arc::ptr_eq(&original, &read(0)));
+    }
+
     fn key(index: usize) -> FrameKey {
-        ("sample.img".into(), index)
+        ("sample.img".into(), index, 0)
     }
 
     fn frame(width: u32) -> Arc<CanvasImage> {

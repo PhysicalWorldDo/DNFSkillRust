@@ -7,11 +7,8 @@ use anyhow::{Context, Result, bail, ensure};
 use dnf_render::RgbaCanvas;
 use eframe::egui_wgpu::{WgpuSetupCreateNew, wgpu};
 
-use super::{LabApp, PREVIEW_HEIGHT, PREVIEW_WIDTH, RecordedScene, camera};
+use super::{LabApp, RecordedScene, camera};
 use crate::scene_gpu::{Compositor, Scene};
-
-const PITCH: u32 = PREVIEW_WIDTH * 4;
-const STRIDE: u32 = PITCH.next_multiple_of(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT);
 
 pub(super) struct Readback {
     device: wgpu::Device,
@@ -25,7 +22,7 @@ pub(super) struct Readback {
 }
 
 impl Readback {
-    pub(super) fn configured() -> Result<Option<Self>> {
+    pub(super) fn configured([width, height]: [u32; 2]) -> Result<Option<Self>> {
         let verify = match std::env::var("DNF_LAB_CAPTURE_GPU").as_deref() {
             Err(std::env::VarError::NotPresent) | Ok("0" | "") => return Ok(None),
             Ok("1") => false,
@@ -46,13 +43,13 @@ impl Readback {
         );
         let (device, queue) =
             pollster::block_on(adapter.request_device(&(setup.device_descriptor)(&adapter)))?;
-        let compositor = Compositor::new(&device, &info, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+        let compositor = Compositor::new(&device, &info, width, height)
             .context("无法在此设备上创建 GPU 合成器")?;
         let texture = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("capture output"),
             size: wgpu::Extent3d {
-                width: PREVIEW_WIDTH,
-                height: PREVIEW_HEIGHT,
+                width,
+                height,
                 depth_or_array_layers: 1,
             },
             mip_level_count: 1,
@@ -62,9 +59,10 @@ impl Readback {
             usage: wgpu::TextureUsages::COPY_SRC | wgpu::TextureUsages::COPY_DST,
             view_formats: &[],
         });
+        let stride = (width * 4).next_multiple_of(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT);
         let staging = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("capture readback"),
-            size: u64::from(STRIDE * PREVIEW_HEIGHT),
+            size: u64::from(stride * height),
             usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
             mapped_at_creation: false,
         });
@@ -117,8 +115,8 @@ impl Readback {
                     .position(|(a, b)| a != b)
                     .context("画布尺寸不一致")?
                     / 4;
-                let x = i % PREVIEW_WIDTH as usize;
-                let y = i / PREVIEW_WIDTH as usize;
+                let x = i % image.width as usize;
+                let y = i / image.width as usize;
                 eprintln!(
                     "GPU mismatch {} variant={} t100ns={time} rgb={rgb} alpha={alpha} peak={peak} first=({x},{y}) CPU={:?} GPU={:?}",
                     app.practice.session.scene().key,
@@ -134,6 +132,10 @@ impl Readback {
     }
 
     fn render(&mut self, scene: &Scene) -> Result<RgbaCanvas> {
+        let width = self.texture.width();
+        let height = self.texture.height();
+        let pitch = width * 4;
+        let stride = pitch.next_multiple_of(wgpu::COPY_BYTES_PER_ROW_ALIGNMENT);
         let mut encoder = self.device.create_command_encoder(&Default::default());
         self.compositor.encode(
             &self.device,
@@ -148,7 +150,7 @@ impl Readback {
                 buffer: &self.staging,
                 layout: wgpu::TexelCopyBufferLayout {
                     offset: 0,
-                    bytes_per_row: Some(STRIDE),
+                    bytes_per_row: Some(stride),
                     rows_per_image: None,
                 },
             },
@@ -166,15 +168,15 @@ impl Readback {
         })?;
         recv.try_recv().context("未收到 GPU 映射结果")??;
         let bytes = slice.get_mapped_range()?;
-        let mut rgba = Vec::with_capacity((PITCH * PREVIEW_HEIGHT) as usize);
-        for row in bytes.chunks_exact(STRIDE as usize) {
-            rgba.extend_from_slice(&row[..PITCH as usize]);
+        let mut rgba = Vec::with_capacity((pitch * height) as usize);
+        for row in bytes.chunks_exact(stride as usize) {
+            rgba.extend_from_slice(&row[..pitch as usize]);
         }
         drop(bytes);
         self.staging.unmap();
         Ok(RgbaCanvas {
-            width: PREVIEW_WIDTH,
-            height: PREVIEW_HEIGHT,
+            width,
+            height,
             rgba,
         })
     }

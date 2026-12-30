@@ -38,8 +38,11 @@ pub struct Track {
     pub last_target: Option<usize>,
     pub held: f64,
     pub count: u32,
-    /// Flight time across object motion changes, excluding hit stop.
+    /// Time outside hit stop, independent of animation speed. Actors
+    /// start each stage at zero. Objects keep it across motion changes.
     pub active_ms: f64,
+    /// Animation time per world millisecond after a body hand-off.
+    pub(super) detached_speed: Option<f64>,
     pub(super) previous_step: f64,
     pub(super) defer: bool,
     pub fields: Option<Vec<[f64; 6]>>,
@@ -70,6 +73,7 @@ pub(super) const STOP: u8 = 1;
 pub(super) const NEXT: u8 = 2;
 pub(super) const RELEASED: u8 = 4;
 pub(super) const SWUNG: u8 = 8;
+pub(super) const CHAIN_BASIC: u8 = 16;
 impl Track {
     pub fn request(&self) -> Request {
         self.origin.request
@@ -146,6 +150,7 @@ impl Track {
             held: 0.,
             count: 0,
             active_ms: 0.,
+            detached_speed: None,
             previous_step: 0.,
             defer: false,
             fields: None,

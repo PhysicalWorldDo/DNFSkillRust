@@ -1,4 +1,4 @@
-//! Constructed clocks and bindings for the targeted-only autonomous route.
+//! Constructed clocks and bindings for the autonomous route.
 use super::*;
 use crate::live::{Cast, needs_rule};
 use dnf_sim::{
@@ -328,9 +328,20 @@ fn linked_demo_must_identify_the_internal_notification() {
 }
 
 #[test]
-fn target_preset_and_every_reachable_motion_are_required_before_payment() {
+fn empty_room_still_registers_the_summons() {
+    let mut config = settings(1);
+    config.targets.clear();
+    let mut w = World::new(Arc::new(Scripts("none")), &*TRIAL, config);
+    assert!(w.input("A", true));
+    w.advance(2500.);
+    assert_eq!(
+        w.objects().iter().filter(|o| o.track.stage.summon).count(),
+        15
+    );
+}
+#[test]
+fn preset_and_every_reachable_motion_are_required_before_payment() {
     for missing in [
-        "target",
         "level",
         "truncated",
         "p04.ani",
@@ -338,9 +349,6 @@ fn target_preset_and_every_reachable_motion_are_required_before_payment() {
         "magefirespirit/animation/summon.ani",
     ] {
         let mut config = settings(1);
-        if missing == "target" {
-            config.targets.clear();
-        }
         if missing == "level" {
             config.actor.passives.remove(&47);
         }

@@ -3,6 +3,7 @@
 //! movement and hit windows advance on the animation clock.
 use super::*;
 use crate::common::cost::cost;
+use crate::fighter::jump::{GRAVITY, LIFT, REBOUND, height};
 
 fn fall() -> Stage {
     let mut a = Stage::new("character/fighter/animation/jump.ani")
@@ -31,13 +32,33 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
                 };
                 if i == 1 {
                     kick = kick.enter(Command::Cooldown(17, 0.));
+                    match w.active() {
+                        Some(t) if t.skill() == 0 && !w.has("leap") => {
+                            kick = kick
+                                .enter(Command::Local("takeoff", t.start + 100.))
+                                .enter(Command::Local("vz", LIFT));
+                        }
+                        Some(t) if t.skill() == 83 && t.stage.name == "rise" => {
+                            kick = kick
+                                .enter(Command::Local("riseStart", t.start))
+                                .enter(Command::Local("takeoff", t.start + 60.))
+                                .enter(Command::Local("z0", 100.));
+                        }
+                        _ => {
+                            kick = kick
+                                .enter(Command::Local("takeoff", w.now()))
+                                .enter(Command::Local("z0", w.actor().pose.z));
+                        }
+                    }
                 }
-                stages.extend([kick.whole().enter(Command::Local("again", 0.)), fall()]);
+                let mut recovery = fall();
+                recovery.contact_interval = 5.;
+                stages.extend([kick, recovery]);
             }
             stages
         }
         58 => {
-            let mut spin = Stage::new(24).whole().named("spin").hit(16, 1);
+            let mut spin = Stage::new(24).named("spin").hit(16, 1);
             if let Some(t) = w
                 .active()
                 .filter(|t| t.skill() == 83 && t.stage.name == "rise")
@@ -47,14 +68,18 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
                 spin = spin.enter(Command::Move([0., 0., (30. - w.actor().pose.z).max(0.)]));
             }
             for i in [1, 2] {
-                let wind = Effect::new(format!(
+                let mut wind = Effect::new(format!(
                     "character/fighter/effect/animation/whirlwindkick{i}.ani"
                 ))
                 .attach()
                 .depth(if i == 1 { -1 } else { 1 });
+                wind.group = Some(58);
+                wind.hold_last = true;
                 spin = spin.enter(wind);
             }
-            vec![spin, fall()]
+            let mut recovery = fall();
+            recovery.contact_interval = 5.;
+            vec![spin, recovery]
         }
         83 => rising(w, r),
         _ => unreachable!(),
@@ -64,14 +89,18 @@ fn rising(w: &World, r: Request) -> Vec<Stage> {
     let m = record(r.key);
     let rate = speed(w, row(m, r.level, 3));
     if r.variant == 2 {
+        let mut blast = Spawn::new(109128460, 2).pulses(4, 100.).frame_boxes();
+        blast.stage.substep_while_idle = true;
         return vec![
-            Stage::new(347).named("blast").whole().rate(rate).on(
-                When::Marker("create hurricane"),
-                Spawn::new(109128460, 2)
-                    .pulses(4, 100.)
-                    .frame_boxes()
-                    .delay(w.dt()),
-            ),
+            Stage::new(347)
+                .named("blast")
+                .rate(speed(w, 0.))
+                .strike(Strike::new(150, ""))
+                .on(
+                    When::Marker("set upper attack"),
+                    Command::Install(Strike::new(151, "").pause(80.)),
+                )
+                .on(When::Marker("create hurricane"), blast),
         ];
     }
     let scale = if r.variant == 1 { 1.5 } else { 1. };
@@ -87,7 +116,6 @@ fn rising(w: &World, r: Request) -> Vec<Stage> {
     let wscale = if r.variant == 1 { 1.5 } else { 1.1 };
     let mut gather = Stage::new(210)
         .named("gather")
-        .whole()
         .rate(rate)
         .enter(wind("1floorwind1_02", -2, 0., 1., wscale))
         .on(
@@ -105,16 +133,14 @@ fn rising(w: &World, r: Request) -> Vec<Stage> {
     let rise = Stage::new(211)
         .named("rise")
         .hit(29, 1)
-        .rate(rate * scale)
-        .enter(wind("2tornado_00", 1, 0., rate * scale, scale))
+        .rate(rate)
+        .enter(wind("2tornado_00", 1, 0., rate, scale))
         .on(When::Marker("attraction stop"), Command::Local("pull", 0.));
-    let land = Stage::new(212).named("land").whole().rate(rate).enter(wind(
-        "3tornado_00",
-        1,
-        0.,
-        rate,
-        scale,
-    ));
+    let land =
+        Stage::new(212)
+            .named("land")
+            .rate(rate)
+            .enter(wind("3tornado_00", 1, 0., rate, scale));
     vec![gather, rise, land]
 }
 fn altitude(t: &Track, z: f64) -> Command {
@@ -126,13 +152,12 @@ fn upper(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let m = record(r.key);
     let high = r.variant == 1;
     if s == Signal::Enter && t.stage.name == "land" {
-        out.push(
-            Spawn::new(26807, 2)
-                .x(50.)
-                .scale(if high { 1.5 } else { 1. })
-                .delay(w.dt())
-                .into(),
-        );
+        let mut wave = Spawn::new(26807, 2)
+            .x(50.)
+            .scale(if high { 1.5 } else { 1. })
+            .delay(w.dt());
+        wave.stage.substep_while_idle = true;
+        out.push(wave.into());
     }
     let rise = t.stage.name == "rise";
     let follow = matches!(w.selection().key.id, 17 | 58);
@@ -167,30 +192,10 @@ fn upper(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     }
     let pulses = field(m, 1);
     match s {
-        Signal::Enter => {
-            if let Some(fr) = t
-                .motion
-                .clock
-                .frames
-                .iter()
-                .rfind(|f| !f.attack_boxes.is_empty())
-            {
-                out.push(Command::Interval(fr.end_ms / (2. * pulses - 1.)));
-            }
-        }
-        Signal::Frame(f) if t.marker(f, "go to jump").is_some() => {
-            out.push(Command::Local("downward", t.elapsed))
-        }
         Signal::Clock | Signal::Update => {
-            let fall = if t.value("downward") > 0. {
-                ((t.elapsed - t.value("downward")) / (t.limit - t.value("downward")).max(1.))
-                    .min(1.)
-            } else {
-                0.
-            };
+            // Both variants stay at the apex until the landing state.
             let height = field(m, 0) * if high { 2. } else { 1. };
-            let z =
-                (height * ((w.now() - t.start) / 60.).min(1.).powi(2) * (1. - fall * fall)).round();
+            let z = (height * ((w.now() - t.start) / 60.).min(1.).powi(2)).round();
             out.push(altitude(t, z));
             if s == Signal::Update {
                 if t.value("pulses") < pulses && t.elapsed.round() >= t.value("next").floor() {
@@ -218,7 +223,14 @@ fn spin(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let from_rise = t.value("riseStart") > 0.;
     let ms = w.now() - t.value("riseStart");
     match s {
-        Signal::Button("jump") => out.push(Command::Next),
+        Signal::Button("jump") => out.extend([
+            Command::ClearLayers(Some(58)),
+            Command::Pause(0.),
+            Command::Close,
+            Command::Local("cancelSpin", 1.),
+            Command::Next,
+        ]),
+        Signal::Update if t.value("cancelSpin") > 0. => {}
         Signal::Clock if from_rise => {
             out.push(altitude(t, (100. * (ms / 60.).min(1.).powi(2)).round()))
         }
@@ -229,7 +241,7 @@ fn spin(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 Command::Local("travel", total),
                 Command::Position([
                     t.from.x + t.from.dir as f64 * distance,
-                    t.pose.y + w.y_axis() as f64 * field(m, 2) * w.dt() / 1000.,
+                    t.pose.y + w.y_axis() as f64 * field(m, 1) * t.rate * w.dt() / 1000.,
                     t.pose.z,
                 ]),
             ]);
@@ -245,75 +257,102 @@ fn spin(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         _ => {}
     }
 }
-fn stomp(t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
+fn air_walk(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
+    let r = t.request();
+    let kick = t.stage.name != "fall";
     let last = t.stage.name == "last";
+    let more = (t.index / 2 + 1) < row(record(r.key), r.level, 1) as usize;
+    let connected = t.value("connected") > 0.;
     match s {
-        Signal::Contact(i) => {
+        Signal::Enter if kick => out.push(Command::Local("connected", 0.)),
+        Signal::Enter if connected => {
+            out.extend([
+                Command::Local("takeoff", w.now()),
+                Command::Local("z0", t.pose.z),
+                Command::Local("vz", if more { REBOUND } else { 0. }),
+                Command::Seek(1),
+            ]);
+        }
+        Signal::Enter if t.pose.z > 0. => out.push(Command::Seek(12)),
+        Signal::Enter => {
+            out.extend([
+                Command::Seek(13),
+                Command::StopAfter,
+                Command::Cooldown(17, cost(w, r).cooldown),
+            ]);
+        }
+        Signal::Button("A") if !kick => {
+            out.push(if more && t.frame < 13 {
+                Command::Next
+            } else {
+                Command::Refuse("window")
+            });
+        }
+        Signal::Contact(i) if kick => {
             let name = if last { "lasthit" } else { "hit" };
             let mut effect = Effect::new(format!(
                 "character/fighter/effect/animation/stomp/{name}.ani"
             ))
             .rate(1.);
             effect.target = Some(i);
-            out.extend([effect.into(), Command::Local("connected", 1.)]);
+            out.extend([
+                effect.into(),
+                Command::Local("connected", 1.),
+                Command::Next,
+            ]);
         }
-        Signal::Enter => out.push(Command::Local("connected", 0.)),
-        Signal::Clock if t.value("connected") > 0. => {
-            out.extend([Command::Pause(0.), Command::Next])
-        }
-        Signal::Update if t.value("connected") == 0. => {
-            let windup = t.frame_start(2).min(if last { f64::INFINITY } else { 40. });
-            let height = t.from.z.max(100.);
-            let z = if t.elapsed < windup {
-                (t.from.z + (height - t.from.z) * t.elapsed / windup).round()
+        Signal::Clock if kick && connected => out.push(Command::Pause(0.)),
+        Signal::Update if t.frame < 13 => {
+            // Changing the pose never resets the arc. Only a successful
+            // stomp gives the caster another upward impulse.
+            let sec = (w.now() - t.value("takeoff")) / 1000.;
+            let v = t.value("vz");
+            let rise = t.value("riseStart");
+            let z = if rise > 0. && t.index == 0 && sec < 0. {
+                (100. * ((w.now() - rise) / 60.).min(1.).powi(2)).round()
             } else {
-                (height - 1000. * ((t.elapsed - windup) / 1000.).powi(2))
-                    .floor()
-                    .max(0.)
+                height(t.value("z0"), v, sec)
             };
             out.push(altitude(t, z));
-            if z == 0. {
-                out.push(Command::Next)
-            } else if t.elapsed >= t.limit {
-                out.push(Command::Extend(100.));
+            if !kick {
+                out.push(Command::Move([
+                    (w.x_axis() * t.pose.dir) as f64 * 143. * w.dt() / 1000.,
+                    w.y_axis() as f64 * 57. * w.dt() / 1000.,
+                    0.,
+                ]));
+            }
+            if z == 0. && sec * GRAVITY >= v {
+                if kick {
+                    out.push(Command::Next);
+                } else {
+                    out.extend([
+                        Command::Seek(13),
+                        Command::StopAfter,
+                        Command::Cooldown(17, cost(w, r).cooldown),
+                    ]);
+                }
+            } else if !kick && sec * GRAVITY >= v {
+                if t.frame < 7 {
+                    out.push(Command::Seek(7));
+                }
+                // Preserve the queued Rising Fist chain. A normal jump
+                // requires a fresh press for every additional kick.
+                if rise > 0. && more && w.held("A") {
+                    out.push(Command::Next);
+                }
             }
         }
         _ => {}
     }
 }
 fn falling(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
-    let r = t.request();
-    let stomp = t.skill() == 17;
-    let more = stomp && ((t.index + 1) / 2) < row(record(r.key), r.level, 1) as usize;
-    if s == Signal::Button("A") && stomp {
-        out.push(if more && t.frame < 13 {
-            Command::Local("again", 1.)
-        } else {
-            Command::Refuse("window")
-        });
-    }
     if s != Signal::Update || t.frame >= 13 {
         return;
     }
-    let (v, g) = if !stomp {
-        (70., 1500.)
-    } else if t.value("connected") == 0. {
-        (0., 1400.)
-    } else {
-        let g = -2. * field(record(r.key), 0);
-        (if more { (200. * g).sqrt() } else { 0. }, g)
-    };
     let sec = (w.now() - t.start) / 1000.;
-    let z = (t.from.z + (v - 0.5 * g * sec) * sec).round().max(0.);
+    let z = height(t.from.z, 80., sec);
     out.push(altitude(t, z));
-    if stomp {
-        out.push(Command::Move([
-            (w.x_axis() * t.pose.dir) as f64 * 143. * w.dt() / 1000.,
-            w.y_axis() as f64 * 57. * w.dt() / 1000.,
-            0.,
-        ]));
-    }
-    if sec * g < v {
+    if sec * GRAVITY < 80. {
         return;
     }
     if t.frame < 7 {
@@ -321,11 +360,6 @@ fn falling(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     }
     if z == 0. {
         out.extend([Command::Seek(13), Command::StopAfter]);
-        if stomp {
-            out.push(Command::Cooldown(17, cost(w, r).cooldown));
-        }
-    } else if more && (w.held("A") || t.value("again") > 0.) {
-        out.push(Command::Next);
     }
 }
 pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
@@ -336,8 +370,8 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         out.push(Command::Cooldown(17, cost(w, t.request()).cooldown));
     }
     match t.stage.name.as_str() {
+        _ if t.skill() == 17 => air_walk(w, t, s, out),
         "fall" => falling(w, t, s, out),
-        "stomp" | "last" => stomp(t, s, out),
         "spin" => spin(w, t, s, out),
         _ if t.skill() == 83 => upper(w, t, s, out),
         _ => {}

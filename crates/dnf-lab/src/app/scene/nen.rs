@@ -181,18 +181,44 @@ impl<'a> StageView<'a> {
             self.nen_layer(layer);
         }
         let resident = roar::sample(w).or_else(|| dragon::sample(w));
+        self.infighter_aura(session, false);
         let body_start = self.sprites.len();
-        if let Some(t) = w.active() {
+        if let Some(t) = actor_motion_for_scene(w) {
             self.track(t, None);
         } else if resident.is_some()
             && let Some(m) = ground_motion(session)
         {
             // The same resident is already represented by the sampled pose.
-            self.ground_layer(m, a.pose, w.time() - a.pose_since, 1.);
+            self.ground_layer(
+                m,
+                self.movement.unwrap_or(a.pose),
+                w.time() - a.pose_since,
+                1.,
+            );
         } else if a.hp > 0 {
             self.ground_actor(session);
         }
+        let key = w.selection().key;
+        if (key.job, key.branch) == (2, 3) && w.has("camouflage") {
+            // Half opacity is a practice cue. Only dim the avatar layers,
+            // retaining sampled poses and the independent HS-1 sprites.
+            for sprite in &mut self.sprites[body_start..] {
+                let frame = &sprite.motion.frames[sprite.frame_index as usize];
+                if !frame.images.iter().any(|im| im.path.contains('%')) {
+                    continue;
+                }
+                if let Some(pose) = &mut sprite.transform {
+                    pose.alpha *= 128. / 255.;
+                } else {
+                    sprite.transform = dnf_render::FrameTransform::with_instance(
+                        frame, None, [1.; 2], [false; 2], 128, false,
+                    );
+                }
+            }
+        }
         self.frenzy(w, body_start);
+        self.infighter_outline(w, body_start);
+        self.infighter_aura(session, true);
         if let Some(layer) = resident {
             self.resident_layer(layer);
         }

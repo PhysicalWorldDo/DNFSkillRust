@@ -61,7 +61,20 @@ pub(crate) fn resolve(
     bonus: f64,
     object: Option<u32>,
 ) -> Option<DamageInput> {
-    if !legacy(r.key.profession()) || r.key.profession() != w.selection().key.profession() {
+    if r.key.profession() != w.selection().key.profession() {
+        return None;
+    }
+    if (r.key.job, r.key.branch) == (14, 5) {
+        if matches!(r.key.id, 174 | 287 | 289) {
+            return if object.is_none() {
+                crate::live::infighter::basic::resolve(w, r, key)
+            } else {
+                None
+            };
+        }
+        return crate::live::infighter::damage::resolve(w, r, key, object);
+    }
+    if !legacy(r.key.profession()) {
         return None;
     }
     if (r.key.job, r.key.branch) == (1, 2) {

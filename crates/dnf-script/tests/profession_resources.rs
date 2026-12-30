@@ -1,4 +1,7 @@
-use dnf_script::{MotionScript, ScriptSet, parse_document};
+use dnf_core::SkillKey;
+use dnf_script::{MotionScript, ScriptSet, SkillScript, parse_document};
+use std::collections::BTreeSet;
+use std::fs;
 use std::path::PathBuf;
 
 #[test]
@@ -53,14 +56,82 @@ fn all_local_six_profession_motion_scripts_load() {
     }
 }
 
+// Read the directory independently of the embedded index. The branch has
+// shared bindings, UI motions and totem loops outside its skill folders.
+fn check_infighter_assets(set: &ScriptSet, ids: &BTreeSet<&str>) {
+    let mut paths = vec![
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../scripts/jobs/14_atpriest/05_f_infighter"),
+    ];
+    let mut motions = BTreeSet::new();
+    let mut bound = BTreeSet::new();
+    while let Some(dir) = paths.pop() {
+        for entry in fs::read_dir(dir).unwrap() {
+            let entry = entry.unwrap();
+            let file = entry.path();
+            if entry.file_type().unwrap().is_dir() {
+                paths.push(file);
+                continue;
+            }
+            if !file.extension().is_some_and(|s| s == "dnfscript") {
+                continue;
+            }
+            let text = fs::read_to_string(&file).unwrap();
+            let (namespace, body) = text.split_once('\n').unwrap();
+            assert_eq!(
+                namespace.trim_end(),
+                "namespace extension",
+                "{}",
+                file.display()
+            );
+            for block in parse_document(body).unwrap().blocks {
+                match block.kind.as_str() {
+                    "motion" => {
+                        let path = block.header[0].as_str().unwrap();
+                        assert!(ids.contains(path), "missing {path}");
+                        assert!(motions.insert(path.to_owned()), "duplicate {path}");
+                    }
+                    "profession" => {
+                        for f in block.fields.iter().filter(|f| f.key == "bind") {
+                            let key: SkillKey = f.values[0].as_str().unwrap().parse().unwrap();
+                            let source: SkillKey = f.values[1].as_str().unwrap().parse().unwrap();
+                            assert!(bound.insert(key), "duplicate {key}");
+                            assert_eq!(set.skills[&key].source, set.skills[&source].source);
+                        }
+                    }
+                    "skill" => {
+                        let src = SkillScript::from_block(&block).unwrap();
+                        let loaded = &set.skills[&src.key];
+                        assert_eq!(loaded.source, src.source);
+                        assert_eq!(loaded.clips, src.clips);
+                        assert_eq!(loaded.objects, src.objects);
+                        for clip in &src.clips {
+                            assert!(ids.contains(clip.as_str()), "{} missing {clip}", src.key);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+    }
+    let skills: BTreeSet<_> = set
+        .skills
+        .keys()
+        .copied()
+        .filter(|k| (k.job, k.branch) == (14, 5))
+        .collect();
+    assert_eq!(skills, bound);
+    assert_eq!(ids.len() - motions.len(), 176037);
+    assert_eq!(set.skills.len() - skills.len(), 3535);
+}
+
 #[test]
 fn job_resources_resolve_observed_paths_and_keep_legacy_keys() {
     let set = ScriptSet::embedded_professions().unwrap();
-    assert_eq!(set.motion_ids().count(), 176037);
-    assert_eq!(set.skills.len(), 3535);
     assert!(set.character("training.glove").is_some());
     assert!(set.skills.contains_key(&"0:3:103".parse().unwrap()));
-    let ids: std::collections::BTreeSet<_> = set.motion_ids().collect();
+    let ids: BTreeSet<_> = set.motion_ids().collect();
+    check_infighter_assets(&set, &ids);
     for skill in set.skills.values() {
         if skill.key.job == 0 || (skill.key.job, skill.key.branch) == (1, 2) {
             continue;

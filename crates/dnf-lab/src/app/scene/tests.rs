@@ -13,6 +13,193 @@ fn packs() -> Option<ResourceLibrary> {
     have_test_packs(&root).then(|| test_library(&root))
 }
 
+fn moving_session(step: f64) -> Session {
+    let mut sc = Scenario::new(BLOOD_SWORD_KEY, 0).unwrap();
+    sc.options = serde_json::json!({"stepMs":step,"prepared":true});
+    sc.inputs.clear();
+    let mut s = Session::new(media(), sc).unwrap();
+    s.input("right", true);
+    s.input("down", true);
+    s
+}
+
+#[test]
+fn prewarm_resolves_attached_effects_even_when_the_body_uses_a_costume() {
+    let mut sc = Scenario::new(SkillKey::new(0, 2, 77), 0).unwrap();
+    sc.options["targets"] = serde_json::json!([{"x":713,"y":255,"mode":"lock"}]);
+    let mut session = Session::new(media(), sc).unwrap();
+    for (at, slash) in [(234., "/firstslash_01.ani"), (468., "/secondslash_03.ani")] {
+        session.play_to(at);
+        let mut motions = Vec::new();
+        visit_track_frames(&session, |motion, frame| {
+            assert!(frame < motion.frames.len());
+            motions.push(motion.id.clone());
+        });
+        assert!(
+            motions.iter().any(|path| path.ends_with(slash)),
+            "{motions:?}"
+        );
+        assert!(motions.iter().any(|path| path.ends_with("_body.ani")));
+    }
+}
+
+#[test]
+fn movement_pose_follows_display_cadence_without_advancing_the_world() {
+    for step in [19.5, 4.] {
+        for hz in [60., 144., 240.] {
+            let mut s = moving_session(step);
+            let mut reference = moving_session(step);
+            let dt = 1000. / hz;
+            s.advance(2. * step);
+            reference.advance(2. * step);
+            let w = s.world();
+            let mut prior = w.tick_origin();
+            let dx = (w.actor().pose.x - prior.x) * dt / step;
+            let dy = (w.actor().pose.y - prior.y) * dt / step;
+            assert!(dx > 0. && dy > 0.);
+            for _ in 0..24 {
+                s.advance(dt);
+                reference.advance(dt);
+                let w = s.world();
+                let pose = practice::movement_pose(w).unwrap_or(w.actor().pose);
+                assert!((pose.x - prior.x - dx).abs() < 1e-7, "{step}ms @ {hz} Hz");
+                assert!((pose.y - prior.y - dy).abs() < 1e-7);
+                assert!(pose.x >= w.tick_origin().x && pose.x <= w.actor().pose.x);
+                prior = pose;
+            }
+            assert_eq!(s.world().actor().pose, reference.world().actor().pose);
+            assert_eq!(s.world().time(), reference.world().time());
+            assert_eq!(
+                serde_json::to_value(s.report()).unwrap(),
+                serde_json::to_value(reference.report()).unwrap()
+            );
+        }
+    }
+}
+
+#[test]
+fn movement_pose_updates_live_layers_and_only_reuses_complete_matching_frames() {
+    if !have_test_packs(&resource_root()) {
+        return;
+    }
+    let mut app = LabApp::load(true, true).unwrap();
+    app.freeze_room_clock = true;
+    app.practice.session = moving_session(19.5);
+    app.practice.guided = false;
+    app.practice.paused = false;
+    app.refresh_session();
+    app.practice.session.advance(43.);
+    app.refresh_session();
+    let live = app.gpu_scene.clone().unwrap();
+    let generation = app.preview_generation;
+    app.refresh_session();
+    assert_eq!(generation, app.preview_generation);
+    assert!(Arc::ptr_eq(&live, app.gpu_scene.as_ref().unwrap()));
+    let now = app.practice.session.world().now();
+    app.practice.session.advance(10.);
+    assert_eq!(now, app.practice.session.world().now());
+    app.refresh_session();
+    assert_ne!(generation, app.preview_generation);
+    let moving = app.gpu_scene.clone().unwrap();
+    assert!(!live.same_as(&moving));
+
+    app.practice.paused = true;
+    assert!(app.practice.display_pose().is_none());
+    app.refresh_session();
+    let paused = app.gpu_scene.clone().unwrap();
+    assert!(!moving.same_as(&paused));
+    app.practice.paused = false;
+    let pan = camera::Trial::default().session_pan(&app.room, &app.practice.session);
+    app.draw_recorded(Some(pan), None);
+    assert!(paused.same_as(app.gpu_scene.as_ref().unwrap()));
+    app.practice.guided = true;
+    assert!(app.practice.display_pose().is_none());
+}
+
+#[test]
+fn movement_pose_stays_monotonic_on_a_quick_diagonal_key_release() {
+    let mut s = moving_session(19.5);
+    s.advance(40.);
+    let read = |s: &Session| practice::movement_pose(s.world()).unwrap_or(s.world().actor().pose);
+    let start = read(&s);
+    s.input("down", false);
+    s.advance(1000. / 144.);
+    let mid = read(&s);
+    s.input("down", true);
+    s.advance(1000. / 144.);
+    let end = read(&s);
+    assert!(start.x < mid.x && mid.x < end.x);
+    assert!(start.y <= mid.y && mid.y <= end.y);
+    assert_eq!(s.world().now(), 39.);
+}
+
+#[test]
+fn movement_pose_drops_the_previous_step_on_stop_turn_cast_and_reset() {
+    for action in ["stop", "turn", "cast", "reset"] {
+        let mut s = moving_session(19.5);
+        s.advance(53.);
+        assert!(practice::movement_pose(s.world()).is_some());
+        match action {
+            "cast" => {
+                assert!(s.input("A", true));
+                assert!(s.world().active().is_some());
+            }
+            "reset" => s.reset(),
+            _ => {
+                s.input("down", false);
+                s.input("right", false);
+                if action == "turn" {
+                    s.input("left", true);
+                }
+            }
+        }
+        assert!(practice::movement_pose(s.world()).is_none(), "{action}");
+    }
+}
+
+#[test]
+fn scene_cache_keeps_rates_distinct_and_reuses_static_layer_order() {
+    use dnf_script::{FrameScript, LayerScript};
+    let layer = |id, order, start_frame, kind: &str| LayerScript {
+        layer_id: Some(id),
+        order,
+        start_frame,
+        kind: kind.into(),
+        ..Default::default()
+    };
+    let motion = MotionScript {
+        id: "clock.ani".into(),
+        frames: vec![FrameScript {
+            duration_ms: 120.,
+            ..Default::default()
+        }],
+        layers: vec![
+            layer(3, 0, 0, ""),
+            layer(-1, 2, 1, ""),
+            layer(-1, 1, 0, ""),
+            layer(-1, 1, 0, ""),
+            layer(-2, 0, -1, ""),
+            layer(0, 0, 0, "create-draw-only"),
+        ],
+        ..Default::default()
+    };
+    let mut cache = Animations::default();
+    let normal = cache.clock(&motion, 1.).unwrap();
+    let fast = cache.clock(&motion, 1.5).unwrap();
+    assert_eq!(normal.duration_ms, 120.);
+    assert_eq!(fast.duration_ms, 80.);
+    assert!(Arc::ptr_eq(&normal, &cache.clock(&motion, 1.).unwrap()));
+    assert!(cache.clock(&motion, 0.).is_none());
+    let order = cache.layer_order(&motion);
+    assert_eq!(&*order, &[2, 3, 1, 0]);
+    assert!(Arc::ptr_eq(&order, &cache.layer_order(&motion)));
+    let mut other = motion.clone();
+    other.frames[0].duration_ms = 50.;
+    assert_eq!(cache.clock(&other, 1.).unwrap().duration_ms, 50.);
+    cache.bind(&media().scripts);
+    assert!(!Arc::ptr_eq(&normal, &cache.clock(&motion, 1.).unwrap()));
+}
+
 fn ground_at(session: &Session, ms: f64) -> Vec<(String, u32)> {
     let room = RoomScript::default();
     let mut view = StageView::new(&session.media().scripts, &room, None);
@@ -709,6 +896,7 @@ fn local_job_bindings_composite_each_branch_in_both_directions() {
             (11, 1) => "ATAnimation/InnerBladeStay.ani",
             (11, 3) => "ATAnimation/StayDaimus.ani",
             (12, 3) => "Animation/PaladinStay.ani",
+            (14, 5) => "ATAnimation/InfighterStay.ani",
             (5 | 7 | 8 | 11 | 14, _) => "ATAnimation/Stay.ani",
             (9, 0) => "DSAnimation/Stay.ani",
             _ => "Animation/Stay.ani",
@@ -793,7 +981,7 @@ fn local_job_bindings_composite_each_branch_in_both_directions() {
             }
         }
     }
-    assert_eq!(seen.len(), 62);
+    assert_eq!(seen.len(), 63);
 }
 
 #[test]
@@ -1002,6 +1190,47 @@ fn all_six_empty_room_poses_loop_with_their_attached_layers() {
 }
 
 #[test]
+fn camouflage_only_dims_the_mechanic_avatar_until_reset() {
+    let media = media();
+    let room = RoomScript::default();
+    let key = SkillKey::new(2, 3, 43);
+    let mut scene = Scenario::new(key, 0).unwrap();
+    scene.inputs.clear();
+    let mut session = Session::new(media.clone(), scene).unwrap();
+    let inspect = |s: &Session, faded: bool| {
+        let mut view = StageView::new(&media.scripts, &room, None);
+        view.draw_actor(s);
+        let mut avatar = false;
+        for sprite in &view.sprites {
+            let f = &sprite.motion.frames[sprite.frame_index as usize];
+            let body = f.images.iter().any(|im| im.path.contains('%'));
+            avatar |= body;
+            let alpha = sprite.transform.map_or(f.alpha, |p| p.alpha);
+            if body || sprite.motion.id.contains("/hs1/") {
+                let expected = if body && faded {
+                    f.alpha * 128. / 255.
+                } else {
+                    f.alpha
+                };
+                assert!(
+                    (alpha - expected).abs() < 0.001,
+                    "{} {alpha} vs {expected}",
+                    sprite.motion.id
+                );
+            }
+        }
+        assert!(avatar);
+    };
+    inspect(&session, false);
+    assert!(session.input("A", true));
+    session.input("A", false);
+    session.advance(1000.);
+    inspect(&session, true);
+    session.reset();
+    inspect(&session, false);
+}
+
+#[test]
 fn frenzy_loops_in_combat_but_the_rest_layers_only_play_in_an_empty_room() {
     let media = media();
     let room = RoomScript {
@@ -1095,6 +1324,30 @@ fn frenzy_loops_in_combat_but_the_rest_layers_only_play_in_an_empty_room() {
 }
 
 #[test]
+fn practical_shift_recovers_on_the_last_cel_until_movement_or_timeout() {
+    let key = SkillKey::new(3, 3, 416);
+    for walk in [false, true] {
+        let mut s = Session::new(media(), Scenario::new(key, 0).unwrap()).unwrap();
+        s.play_to(255.);
+        assert!(s.world().active().is_none());
+        let recovery = |s: &Session| {
+            ground_at(s, 110.).iter().any(|(path, frame)| {
+                path.ends_with("/warpondamagebmappear_body.ani") && *frame == 1
+            })
+        };
+        assert!(recovery(&s), "{:?}", ground_at(&s, 110.));
+        if walk {
+            s.input("left", true);
+            s.advance(30.);
+            s.input("left", false);
+        } else {
+            s.advance(200.);
+        }
+        assert!(!recovery(&s));
+    }
+}
+
+#[test]
 fn thirst_overrides_the_ordinary_target_stance_until_movement() {
     let media = media();
     let mut session =
@@ -1162,6 +1415,33 @@ fn all_ground_frames_composite_from_the_local_packs() {
                     .unwrap_or_else(|e| panic!("{key} {action} frame {}: {e}", frame.frame));
                 assert!(sample.rgba.chunks_exact(4).any(|p| p[3] > 0));
             }
+        }
+    }
+}
+
+#[test]
+fn accel_drive_front_layers_honor_the_same_act_frame_zero_delay_as_their_owner() {
+    let media = media();
+    let key = SkillKey::new(14, 5, 315);
+    let mut session = Session::new(media.clone(), Scenario::new(key, 0).unwrap()).unwrap();
+    let room = RoomScript::default();
+    for (ms, frame) in [(1330., 1), (1390., 2)] {
+        session.play_to(ms);
+        let t = &session.world().objects()[0].track;
+        assert_eq!(t.object, Some(109128449));
+        assert_eq!(t.frame, frame);
+        let mut view = StageView::new(&media.scripts, &room, None);
+        view.track(t, None);
+        assert!(view.warning.is_none());
+        // The front ANI has a blank frame 0 on the root and its ALS
+        // children. The ink and shock wave must both appear at frame 1.
+        for suffix in ["frontfinish_00.ani", "frontfinish_22.ani"] {
+            let layer = view
+                .sprites
+                .iter()
+                .find(|s| s.motion.id.ends_with(suffix))
+                .unwrap();
+            assert_eq!(layer.frame_index, frame as u32, "{suffix} at {ms}");
         }
     }
 }

@@ -1,13 +1,17 @@
 //! The room and the skill page share one strip of live shortcut slots.
 mod emblems;
+pub(super) mod infighter_damage;
+mod infighter_icons;
 
 use super::{
+    keybind::Keymap,
     practice::{Practice, Trigger},
-    shortcuts::{Bar, Binding, KEYS},
+    shortcuts::{Bar, Binding},
     *,
 };
 use egui::{
-    Align2, Color32 as Color, FontId, Painter, Pos2, Rect, Sense, Stroke, StrokeKind, pos2, vec2,
+    Align2, Color32 as Color, FontId, Key, Painter, Pos2, Rect, Sense, Stroke, StrokeKind, pos2,
+    vec2,
 };
 use std::collections::HashMap;
 
@@ -19,15 +23,68 @@ pub(super) const SKY: Color = Color::from_rgb(129, 207, 239);
 pub(super) const INK: Color = Color::from_rgb(21, 24, 32);
 const GLASS: Color = Color::from_rgba_premultiplied(13, 16, 21, 232);
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum IconTone {
+    Normal,
+    Charged,
+    Disabled,
+}
+
+impl IconTone {
+    fn apply(self, rgba: &mut [u8]) {
+        match self {
+            Self::Normal => {}
+            Self::Charged => infighter_icons::tint(rgba),
+            Self::Disabled => {
+                // Linear fit to the captured S slot in K197/198, checked
+                // against K204/205. Leave the frame and shortcut text alone.
+                for p in rgba.chunks_exact_mut(4).filter(|p| p[3] != 0) {
+                    let luma = 0.299 * p[0] as f32 + 0.587 * p[1] as f32 + 0.114 * p[2] as f32;
+                    p[..3].fill((0.729 * luma).round() as u8);
+                }
+            }
+        }
+    }
+}
+
 #[derive(Default)]
 pub(super) struct Icons {
     atlases: HashMap<&'static str, Option<dnf_assets::img::ImgFile>>,
-    textures: HashMap<(&'static str, u32), Option<egui::TextureHandle>>,
+    textures: HashMap<(&'static str, u32, IconTone), Option<egui::TextureHandle>>,
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn remapped_instructions_resolve_each_original_token_once() {
+        let mut keys = Keymap::default();
+        assert!(keys.bind(Key::X, Key::C));
+        assert!(keys.bind(Key::Z, Key::A));
+        assert!(keys.bind(Key::ArrowDown, Key::S));
+        assert!(keys.bind(Key::V, Key::PageUp));
+        assert_eq!(
+            rewrite_inputs("A → Q，↓ + C，连按 X", &keys, Some("X")),
+            "X → A，S + X，连按 C"
+        );
+        assert_eq!(
+            input_text("V 演练，按住 ↓ + C，Z 转身。VP2 X-1 G-X C4 B.C MAX", &keys),
+            "PgUp 演练，按住 S + X，A 转身。VP2 X-1 G-X C4 B.C MAX"
+        );
+        assert_eq!(
+            commands::label(SkillKey::new(0, 1, 17), &keys).as_deref(),
+            Some("X 跳起后连按 C")
+        );
+        let skill = six_profession_catalog()
+            .find(SkillKey::new(3, 1, 55))
+            .unwrap();
+        let mut bar = Bar::preset(skill.key().profession());
+        bar.bind(7, Binding::default_for(skill));
+        let instructions = note(skill, 0, &bar, &keys);
+        assert!(instructions.contains("攻击键（C）或技能键（Z）"));
+        assert!(instructions.contains("跳跃键（X）"));
+    }
 
     #[test]
     fn hellbenter_shortcut_counts_down_the_sword_without_resetting_cooldown() {
@@ -121,9 +178,19 @@ impl Icons {
         lib: &ResourceLibrary,
         skill: &'static SkillRecord,
     ) -> Option<egui::TextureId> {
-        let (path, index) = (&skill.icon.0, skill.icon.1);
+        self.texture(ctx, lib, &skill.icon.0, skill.icon.1, IconTone::Normal)
+    }
+
+    fn texture(
+        &mut self,
+        ctx: &egui::Context,
+        lib: &ResourceLibrary,
+        path: &'static str,
+        index: u32,
+        tone: IconTone,
+    ) -> Option<egui::TextureId> {
         self.textures
-            .entry((path, index))
+            .entry((path, index, tone))
             .or_insert_with(|| {
                 // The UI owns its textures. Do not evict cached combat frames for icons.
                 let pixels = self
@@ -133,7 +200,8 @@ impl Icons {
                     .as_ref()
                     .and_then(|atlas| atlas.render_frame(index as usize, 0).ok())
                     .filter(|image| image.rgba.chunks_exact(4).any(|p| p[3] > 0))
-                    .map(|image| {
+                    .map(|mut image| {
+                        tone.apply(&mut image.rgba);
                         egui::ColorImage::from_rgba_unmultiplied(
                             [image.width as usize, image.height as usize],
                             &image.rgba,
@@ -141,7 +209,7 @@ impl Icons {
                     })
                     .or_else(|| emblems::image(path, index))?;
                 Some(ctx.load_texture(
-                    format!("{path}#{index}"),
+                    format!("{path}#{index}:{tone:?}"),
                     pixels,
                     egui::TextureOptions::LINEAR,
                 ))
@@ -164,6 +232,7 @@ pub(super) struct Board<'a> {
 pub(super) enum Action {
     Book,
     Settings,
+    Keys,
     Replay,
     Reset,
     Room,
@@ -182,14 +251,86 @@ pub(super) enum Edit {
     Pick(usize),
 }
 
-pub(super) fn command(s: &SkillRecord) -> Option<String> {
+pub(super) fn command(s: &SkillRecord, keys: &Keymap) -> Option<String> {
     if !shortcuts::standalone(s) {
         return None;
     }
-    super::commands::label(s.key()).map(|keys| format!("指令   {keys}"))
+    super::commands::label(s.key(), keys).map(|input| format!("指令   {input}"))
 }
 
-pub(super) fn note(s: &SkillRecord, variant: u32, bar: &Bar) -> String {
+pub(super) fn link(s: &SkillRecord, keys: &Keymap) -> Option<String> {
+    let name = s.controls().link.as_ref()?;
+    Some(format!("{}  {name}", keys.label(Key::Z)))
+}
+
+pub(super) fn input_text(text: &str, keys: &Keymap) -> String {
+    rewrite_inputs(text, keys, None)
+}
+
+// Only abbreviate on the 54 px skill icons. The hover text, command
+// instructions and equipment messages keep the full key name.
+pub(super) fn key_cap(label: &str) -> &str {
+    match label {
+        "左Shift" => "LShf",
+        "右Shift" => "RShf",
+        "左Ctrl" => "LCtl",
+        "右Ctrl" => "RCtl",
+        "左Alt" => "LAlt",
+        "右Alt" => "RAlt",
+        _ => label,
+    }
+}
+
+// Legacy notes use A for the current skill and Q for its link. Only replace
+// original key tokens, never letters in VP1, X-1, or a newly inserted key name.
+fn rewrite_inputs(text: &str, keys: &Keymap, legacy_button: Option<&str>) -> String {
+    let mut result = String::with_capacity(text.len());
+    let part_of_name = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.');
+    let mut skip_until = 0;
+    for (i, ch) in text.char_indices() {
+        if i < skip_until {
+            continue;
+        }
+        if ch == 'S'
+            && let Some(after) = text[i..].strip_prefix("Shift")
+            && !text[..i].chars().next_back().is_some_and(part_of_name)
+            && !after.chars().next().is_some_and(part_of_name)
+        {
+            result.push_str(keys.label(Key::ShiftLeft));
+            skip_until = i + "Shift".len();
+            continue;
+        }
+        let rest = &text[i + ch.len_utf8()..];
+        if ch.is_ascii_uppercase()
+            && (text[..i].chars().next_back().is_some_and(part_of_name)
+                || rest.chars().next().is_some_and(part_of_name))
+        {
+            result.push(ch);
+            continue;
+        }
+        let label = match ch {
+            '↑' => keys.label(Key::ArrowUp),
+            '↓' => keys.label(Key::ArrowDown),
+            // A right arrow between skills or inputs means "then".
+            '←' if rest.trim_start().starts_with('+') => keys.label(Key::ArrowLeft),
+            '→' if rest.trim_start().starts_with('+') => keys.label(Key::ArrowRight),
+            'A' => legacy_button.unwrap_or("A"),
+            'Q' if legacy_button.is_none() => "Q",
+            'Q' | 'Z' => keys.label(Key::Z),
+            'X' => keys.label(Key::X),
+            'C' => keys.label(Key::C),
+            'V' => keys.label(Key::V),
+            _ => {
+                result.push(ch);
+                continue;
+            }
+        };
+        result.push_str(label);
+    }
+    result
+}
+
+pub(super) fn note(s: &SkillRecord, variant: u32, bar: &Bar, keys: &Keymap) -> String {
     let key = bar.index(s.key());
     let controls = s.controls();
     let raw = controls
@@ -198,36 +339,53 @@ pub(super) fn note(s: &SkillRecord, variant: u32, bar: &Bar) -> String {
         .or_else(|| controls.notes.first())
         .map_or("", String::as_str);
     if !s.is_legacy() {
-        // These notes already use the native lab controls and may contain
-        // English names. The old single-key substitutions do not apply.
-        let instructions = if s.is_linked_active() {
+        let raw = input_text(raw, keys);
+        let mut instructions = if s.is_linked_active() {
             let Some(source) = shortcuts::demo_source(s, variant) else {
                 return "未找到对应的主动技能，暂时无法演练。".into();
             };
             // Keep the observed condition even when the owner is supplied
             // separately from the human-readable description.
+            let demo = keys.label(Key::V);
             if raw.contains(&source.name) {
-                format!("按 V {}", raw.replacen('。', "。\n", 1))
+                format!("按 {demo} {}", raw.replacen('。', "。\n", 1))
             } else {
-                format!("按 V 通过「{}」演练。\n{raw}", source.name)
+                format!("按 {demo} 通过「{}」演练。\n{raw}", source.name)
             }
         } else if let Some(rest) = raw.strip_prefix("按技能键施放。") {
             let input = match key {
-                Some(i) => format!("按 {} 施放。", KEYS[i].name()),
-                None if command(s).is_some() => "输入指令或配栏施放。".to_owned(),
+                Some(i) => format!("按 {} 施放。", keys.slot_label(i)),
+                None if command(s, keys).is_some() => "输入指令或配栏施放。".to_owned(),
                 None => "配栏后按对应快捷键施放。".to_owned(),
             };
             format!("{input}\n{rest}")
         } else {
             raw.replacen('。', "。\n", 1)
         };
-        return format!("{}\n仅统计接触次数，伤害待核。", instructions.trim());
+        for (name, button) in [
+            ("攻击键", Some(keys.label(Key::X))),
+            ("跳跃键", Some(keys.label(Key::C))),
+            ("技能键", key.map(|i| keys.slot_label(i))),
+        ] {
+            if let Some(button) = button
+                && instructions.contains(name)
+            {
+                instructions = instructions.replace(name, &format!("{name}（{button}）"));
+            }
+        }
+        return if (s.job, s.branch) == (14, 5) {
+            format!(
+                "{}\n已接入的攻击段按试炼属性结算，数值待实机复核。",
+                instructions.trim()
+            )
+        } else {
+            format!("{}\n仅统计接触次数，伤害待核。", instructions.trim())
+        };
     }
-    // Rewrite original single-button instructions without changing "MP", VP names etc.
     let button = if s.kind == SkillKind::Passive {
-        "V"
+        keys.label(Key::V)
     } else {
-        key.map_or("技能键", |i| KEYS[i].name())
+        key.map_or("技能键", |i| keys.slot_label(i))
     };
     if s.skill == 452 {
         let names = bar
@@ -239,13 +397,13 @@ pub(super) fn note(s: &SkillRecord, variant: u32, bar: &Bar) -> String {
             .join(" → ");
         return format!("依次按 {button} 施放，回切间隔 1.5 秒。\n{names}");
     }
-    let note = raw.replace('Q', "Z").replace('A', button);
+    let note = rewrite_inputs(raw, keys, Some(button));
     if s.key() == SkillKey::new(0, 3, 345) && variant == 0 {
         let sword = s.key().profession().skill(85);
         if let Some(input) = bar
             .index(sword)
-            .map(|i| KEYS[i].name().to_owned())
-            .or_else(|| super::commands::label(sword))
+            .map(|i| keys.slot_label(i).to_owned())
+            .or_else(|| super::commands::label(sword, keys))
         {
             return note.replacen("魔狱血刹", &format!("魔狱血刹（{input}）"), 1);
         }
@@ -383,19 +541,14 @@ impl Board<'_> {
         };
         self.panel(self.area(22., 22., 472., 100.), GLASS, BRASS);
         self.icon(self.area(40., 40., 64., 64.), s.key());
-        let (title_y, skill_y) = if let Some(command) = command(s) {
-            self.text(122., 101., 18., SKY, command);
+        let (title_y, skill_y) = if let Some(command) = command(s, &game.keys) {
+            self.text(122., 101., fit_size(&command, 18., 354.), SKY, command);
             (43., 73.)
         } else {
             (51., 89.)
         };
-        self.text(
-            122.,
-            title_y,
-            24.,
-            GOLD,
-            format!("{}   ·   {state}", prof.name),
-        );
+        let title = format!("{}   ·   {}", prof.name, input_text(state, &game.keys));
+        self.text(122., title_y, fit_size(&title, 24., 354.), GOLD, title);
         let skill_rect = self.area(122., skill_y - 15., 354., 30.);
         self.paint.with_clip_rect(skill_rect).text(
             skill_rect.left_center(),
@@ -404,6 +557,9 @@ impl Board<'_> {
             self.font(21.),
             PAPER,
         );
+        if (s.job, s.branch) == (14, 5) {
+            game.damage.target_panel(self, w);
+        }
         self.panel(self.area(1248., 22., 430., 100.), GLASS, BRASS);
         self.text(
             1268.,
@@ -442,6 +598,7 @@ impl Board<'_> {
         for (i, (title, act)) in [
             ("K  技能页", Action::Book),
             ("F1  设置", Action::Settings),
+            ("F2  键位", Action::Keys),
             ("F5  重置", Action::Reset),
         ]
         .into_iter()
@@ -449,14 +606,27 @@ impl Board<'_> {
         {
             if self.button(
                 ("left", i),
-                self.area(36. + 133. * i as f32, 850., 126., 42.),
+                self.area(34. + 101. * i as f32, 850., 94., 42.),
                 title,
                 i == 0,
             ) {
                 action = Some(act);
             }
         }
-        self.text(42., 918., 18., MUTED, "方向键移动     双击 ← / → 奔跑");
+        let [up, left, down, right] = [
+            Key::ArrowUp,
+            Key::ArrowLeft,
+            Key::ArrowDown,
+            Key::ArrowRight,
+        ]
+        .map(|k| game.keys.label(k));
+        if [up, left, down, right] == ["↑", "←", "↓", "→"] {
+            self.text(42., 918., 18., MUTED, "方向键移动     双击 ← / → 奔跑");
+        } else {
+            let movement =
+                format!("上{up} 左{left} 下{down} 右{right}    双击 {left} / {right} 奔跑");
+            self.text(42., 918., fit_size(&movement, 18., 381.), MUTED, movement);
+        }
         self.panel(self.area(1257., 838., 421., 104.), GLASS, BRASS);
         if self.button(
             "replay",
@@ -489,7 +659,8 @@ impl Board<'_> {
         } else {
             "K 查看指令或配置快捷键"
         };
-        self.text(1282., 918., 18., MUTED, hint);
+        let hint = input_text(hint, &game.keys);
+        self.text(1282., 918., fit_size(&hint, 18., 371.), MUTED, hint);
         let msg = error.unwrap_or(&game.message);
         if !msg.is_empty() {
             let text = self
@@ -505,6 +676,20 @@ impl Board<'_> {
         }
         action
     }
+}
+
+// Key names can grow from one glyph to e.g. "Home". Keep the panel layout
+// fixed and reduce only unusually long lines.
+pub(super) fn fit_size(text: &str, size: f32, width: f32) -> f32 {
+    let units = text
+        .chars()
+        .map(|c| match c {
+            ' ' => 0.32,
+            _ if c.is_ascii() => 0.67,
+            _ => 1.,
+        })
+        .sum::<f32>();
+    size.min(width / units)
 }
 
 impl<'a> Board<'a> {
@@ -582,8 +767,18 @@ impl<'a> Board<'a> {
         response.clicked()
     }
     pub fn icon(&mut self, rect: Rect, key: SkillKey) {
+        self.draw_icon(rect, key, IconTone::Normal);
+    }
+
+    fn draw_icon(&mut self, rect: Rect, key: SkillKey, tone: IconTone) {
         let skill = six_profession_catalog().find(key).unwrap();
-        if let Some(texture) = self.icons.get(self.ui.ctx(), self.lib, skill) {
+        let texture = if tone == IconTone::Normal {
+            self.icons.get(self.ui.ctx(), self.lib, skill)
+        } else {
+            self.icons
+                .texture(self.ui.ctx(), self.lib, &skill.icon.0, skill.icon.1, tone)
+        };
+        if let Some(texture) = texture {
             self.paint.image(
                 texture,
                 rect,
@@ -636,9 +831,10 @@ impl<'a> Board<'a> {
             Color::from_rgb(18, 18, 22),
             BRASS,
         );
-        for (i, key) in KEYS.into_iter().enumerate() {
+        for (i, &binding) in bar.slots.iter().enumerate() {
             let rect = self.slot_rect(i);
-            let binding = bar.slots[i];
+            let label = game.keys.slot_label(i);
+            let wide = label.chars().count() > 1;
             let response = self.ui.interact(
                 rect,
                 self.ui.make_persistent_id(("slot", i)),
@@ -698,18 +894,24 @@ impl<'a> Board<'a> {
             }
             self.panel(rect, Color::from_rgb(9, 12, 18), border);
             if let Some(b) = binding {
-                self.icon(rect.shrink(2.), b.key);
                 let world = game.session.world();
+                let icon = rect.shrink(2.);
+                let tone = infighter_icons::shortcut_tone(world, b.key, edit);
+                self.draw_icon(icon, b.key, tone);
                 let cd = world.cooldown(b.key.id);
                 let finish = hellbenter_seconds(world, b.key);
                 if !edit && let Some(seconds) = finish {
                     let label = Rect::from_min_size(rect.min, vec2(54., 19.) * self.scale);
                     self.paint.rect_filled(label, 2., GOLD);
                     self.center(label, 16., INK, "终结");
-                    let timer = Rect::from_min_size(
-                        rect.left_bottom() - vec2(0., 21.) * self.scale,
-                        vec2(33., 21.) * self.scale,
-                    );
+                    let timer = if wide {
+                        Rect::from_center_size(rect.center(), vec2(54., 17.) * self.scale)
+                    } else {
+                        Rect::from_min_size(
+                            rect.left_bottom() - vec2(0., 21.) * self.scale,
+                            vec2(33., 21.) * self.scale,
+                        )
+                    };
                     self.paint.rect_filled(timer, 2., GLASS);
                     self.center(timer, 15., GOLD, format!("{seconds}s"));
                 } else if !edit && cd > 0. {
@@ -720,6 +922,22 @@ impl<'a> Board<'a> {
                         23.,
                         Color::WHITE,
                         cooldown(cd),
+                    );
+                }
+                if infighter_icons::fist(b.key)
+                    && let Some(texture) = self.icons.texture(
+                        self.ui.ctx(),
+                        self.lib,
+                        &b.skill().icon.0,
+                        57,
+                        IconTone::Normal,
+                    )
+                {
+                    self.paint.image(
+                        texture,
+                        icon,
+                        Rect::from_min_max(Pos2::ZERO, pos2(1., 1.)),
+                        Color::WHITE,
                     );
                 }
                 if active || drop || hover {
@@ -734,17 +952,14 @@ impl<'a> Board<'a> {
                     let s = b.skill();
                     response.on_hover_ui_at_pointer(|ui| {
                         ui.set_max_width(300.);
-                        ui.colored_label(
-                            GOLD,
-                            format!("{}    {}    Lv.{}", key.name(), s.name, s.level),
-                        );
+                        ui.colored_label(GOLD, format!("{label}    {}    Lv.{}", s.name, s.level));
                         ui.colored_label(SKY, &s.controls().tags[b.variant as usize]);
-                        if let Some(command) = command(s) {
+                        if let Some(command) = command(s, &game.keys) {
                             ui.colored_label(SKY, command);
                         }
-                        ui.label(note(s, b.variant, bar));
-                        if let Some(link) = &s.controls().link {
-                            ui.colored_label(GOLD, format!("Z  {link}"));
+                        ui.label(note(s, b.variant, bar, &game.keys));
+                        if let Some(link) = link(s, &game.keys) {
+                            ui.colored_label(GOLD, link);
                         }
                         if let Some(seconds) = finish {
                             ui.colored_label(GOLD, format!("可再次按键终结，剩余 {seconds} 秒"));
@@ -755,15 +970,19 @@ impl<'a> Board<'a> {
                 }
             } else {
                 self.center(rect, 26., Color::from_gray(86), "+");
+                if hover && label != key_cap(label) {
+                    response.on_hover_text(label);
+                }
             }
-            let cap = Rect::from_min_max(rect.max - vec2(21., 21.) * self.scale, rect.max);
+            let cap_size = if wide { vec2(44., 18.) } else { vec2(21., 21.) };
+            let cap = Rect::from_min_max(rect.max - cap_size * self.scale, rect.max);
             self.paint
                 .rect_filled(cap, 2., Color::from_black_alpha(222));
             self.center(
                 cap,
-                18.,
+                if wide { 15. } else { 18. },
                 if hover || active { GOLD } else { PAPER },
-                key.name(),
+                key_cap(label),
             );
         }
         result

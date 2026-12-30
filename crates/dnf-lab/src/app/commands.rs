@@ -1,6 +1,7 @@
 //! Keyboard commands for free practice. Keep movement live while remembering taps.
 use super::{
     SkillKey, SkillRecord,
+    keybind::Keymap,
     shortcuts::{self, Bar, Binding},
     six_profession_catalog,
 };
@@ -10,28 +11,31 @@ use eframe::egui::Key;
 // Maximum interval between presses, in egui input time (seconds).
 const GAP: f64 = 0.35;
 
-fn arrow(code: u8) -> &'static str {
-    match code {
-        b'U' => "↑",
-        b'D' => "↓",
-        b'L' => "←",
-        b'R' => "→",
-        _ => unreachable!(),
-    }
-}
-
-pub(super) fn label(key: SkillKey) -> Option<String> {
+pub(super) fn label(key: SkillKey, keys: &Keymap) -> Option<String> {
     let code = six_profession_catalog().find(key)?.command()?;
     if (key.job, key.id) == (0, 17) {
-        return Some("C 跳起后连按 X".to_owned());
+        return Some(format!(
+            "{} 跳起后连按 {}",
+            keys.label(Key::C),
+            keys.label(Key::X)
+        ));
     }
     let (last, prefix) = code.as_bytes().split_last()?;
-    let button = match last {
-        b'Z' => "Z",
-        b'S' => "空格",
-        b'X' => "X",
-        b'C' => "C",
+    let button = keys.label(match last {
+        b'Z' => Key::Z,
+        b'S' => Key::Space,
+        b'X' => Key::X,
+        b'C' => Key::C,
         _ => return None,
+    });
+    let arrow = |code| {
+        keys.label(match code {
+            b'U' => Key::ArrowUp,
+            b'D' => Key::ArrowDown,
+            b'L' => Key::ArrowLeft,
+            b'R' => Key::ArrowRight,
+            _ => unreachable!(),
+        })
     };
     Some(match prefix {
         [] => button.to_owned(),
@@ -270,7 +274,7 @@ mod tests {
     fn air_chain_shows_both_the_jump_and_repeated_attack() {
         for branch in 1..=5 {
             assert_eq!(
-                label(SkillKey::new(0, branch, 17)).as_deref(),
+                label(SkillKey::new(0, branch, 17), &Keymap::default()).as_deref(),
                 Some("C 跳起后连按 X")
             );
         }
@@ -279,6 +283,7 @@ mod tests {
     #[test]
     fn command_table_has_qualified_active_keys_and_displayable_sequences() {
         let mut count = 0;
+        let keys = Keymap::default();
         for skill in six_profession_catalog().skills() {
             let Some(code) = skill.command() else {
                 continue;
@@ -287,10 +292,10 @@ mod tests {
             let (_, dirs) = code.as_bytes().split_last().unwrap();
             let dirs = dirs.strip_suffix(b"&").unwrap_or(dirs);
             assert!(dirs.len() <= 4 && dirs.iter().all(|d| b"UDLR".contains(d)));
-            assert!(label(skill.key()).is_some(), "{}", skill.key());
+            assert!(label(skill.key(), &keys).is_some(), "{}", skill.key());
             count += 1;
         }
         assert_eq!(count, 2336);
-        assert_eq!(label(SkillKey::new(14, 1, 30)), None);
+        assert_eq!(label(SkillKey::new(14, 1, 30), &keys), None);
     }
 }

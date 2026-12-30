@@ -145,22 +145,28 @@ fn the_wave_uses_independent_power_and_only_its_own_damage_modifiers() {
 }
 
 #[test]
-fn other_branches_keep_their_existing_wave_and_layer() {
+fn other_branches_and_asura_without_thunder_keep_the_normal_wave() {
     let media = crate::media();
     for branch in 2..=5 {
         let mut scene = Scenario::new(SkillKey::new(0, branch, 20), 0).unwrap();
         scene.options["targets"] = json!([]);
+        if branch == 4 {
+            scene.options["passives"] = json!({"230":0});
+        }
         let mut s = Session::new(media.clone(), scene).unwrap();
         s.play_to(97.5);
         let arc = &s.world().effects()[0].track;
-        let (name, object) = if branch == 4 {
-            ("/light_normalwaveslash.ani", 38008)
-        } else {
-            ("/normalwaveslash.ani", 20001)
-        };
-        assert!(arc.motion.clock.path.ends_with(name));
-        assert_eq!(arc.rate, 1.);
-        assert_eq!(s.world().objects()[0].track.object, Some(object));
+        assert!(arc.motion.clock.path.ends_with("/normalwaveslash.ani"));
+        assert_eq!(arc.rate, if branch == 5 { 1.605 } else { 1. });
+        assert_eq!(s.world().objects()[0].track.object, Some(20001));
+        if branch == 5 {
+            assert_eq!(s.world().objects()[0].track.rate, 1.);
+            s.play_to(500.);
+            let report = s.report();
+            assert!((report.releases[0].0 - 171.).abs() < 19.5);
+            assert!((report.end[0].0 - 255.).abs() < 19.5);
+            assert!(report.hits.is_empty());
+        }
     }
 }
 

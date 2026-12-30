@@ -4,13 +4,12 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     match r.key.id {
         282 => {
             let mut stages: Vec<_> = (0..3)
-                .map(|i| Stage::new(219 + i).hit(138 + i, i + 1).whole())
+                .map(|i| Stage::new(219 + i).hit(138 + i, i + 1))
                 .collect();
             if learned(w, 304) > 0 {
                 stages.push(
                     Stage::new(225)
                         .hit(144, "attack")
-                        .whole()
                         .enter(Command::Owner(linked(w, 304, None).unwrap())),
                 );
             }
@@ -21,23 +20,20 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                 .trunc()
                 / 1000.;
             vec![
-                Stage::new(210).whole().rate(speed),
-                Stage::new(211)
-                    .hit(128, "attack")
-                    .whole()
-                    .rate(speed)
-                    .frame(
-                        2,
-                        Effect::new("animation/ghostpierce/ghostpierceattack_08")
-                            .at(0., 1., 60.)
-                            .rate(1.),
-                    ),
-                Stage::new(212).whole().rate(speed),
+                Stage::new(210).rate(speed),
+                Stage::new(211).hit(128, "attack").rate(speed).enter(
+                    Effect::new("animation/ghostpierce/ghostpierceattack_08")
+                        .at(0., 1., 60.)
+                        .rate(1.),
+                ),
+                Stage::new(212).rate(speed),
             ]
         }
         290 => vec![Stage::new(215).rate(1.)],
         292 => {
             let factor = field(record(r.key), 0) / 100. * if v == 1 { 1.25 } else { 1. };
+            // The two independent ground effects receive whole percentages.
+            let ground = (factor * 100.).trunc() / 100.;
             let mut hit = Strike::new(142, "attack");
             hit.scale = factor;
             vec![
@@ -48,7 +44,7 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                         0,
                         Effect::new("animation/whiteghostslash/attackdustfront_08")
                             .rate(1.)
-                            .scale(factor)
+                            .scale(ground)
                             .at(0., 14., 0.),
                     )
                     .frame(
@@ -56,18 +52,18 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
                         Effect::new("animation/whiteghostslash/attackfloor_01")
                             .depth(-3)
                             .rate(1.)
-                            .scale(factor)
+                            .scale(ground)
                             .at(0., 14., 0.),
-                    )
-                    .frame(
-                        0,
-                        Effect::new("animation/whiteghostslash/whiteghostslashattack_06")
-                            .at(0., 8., 0.),
                     ),
             ]
         }
         295 => vec![
-            Stage::new(if v == 1 { 419 } else { 200 }).hit(125, ""),
+            if v == 1 {
+                Stage::new(419).rate(rate(w, r.key) * 1.4)
+            } else {
+                Stage::new(200)
+            }
+            .hit(125, ""),
             Stage::new(if v == 1 { 420 } else { 201 })
                 .hit(117, "attack")
                 .frame(0, Effect::new("attackeffect_01").rate(1.).at(0., 1., 0.))
@@ -125,8 +121,7 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
             } else {
                 vec![]
             };
-            let mut hit = Strike::new(164, 4).pulses(2, 30.);
-            hit.relay_repeat = true;
+            let mut hit = Strike::new(164, 4);
             hit.scale = if v == 2 { 1.35 } else { 1. };
             stages.push(
                 Stage::new(260)
@@ -146,9 +141,10 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     }
 }
 pub(super) fn surge(t: &Track, name: &str, speed: f64, accel: f64, out: &mut Vec<Command>) {
-    let (Some(start), Some(end)) = (anchor(t, name), anchor(t, "stop")) else {
+    let Some(start) = anchor(t, name) else {
         return;
     };
+    let end = anchor(t, "stop").unwrap_or(t.limit);
     if t.elapsed < start {
         return;
     }
@@ -208,26 +204,37 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         }
         (304, Signal::Update) => surge(t, "move", data(0), data(1), out),
         (304, Signal::Contact(i)) => {
+            // Each follow-up is submitted on its own clock, starting at
+            // contact. The first one lands inside the uppercut's hit stop.
             for n in 1..data(2) as u32 {
                 let mut h = Strike::new(-1, "attack").pause(0.);
                 h.sound = t.table.as_ref().and_then(|a| a.sound.clone());
-                out.push(
-                    Spawn::new(30582, "")
-                        .strike(h)
-                        .lock(i)
-                        .hide()
-                        .delay(n as f64 * data(3))
-                        .life(65.)
-                        .into(),
-                );
+                let mut hit = Spawn::new(30582, "").strike(h).lock(i).hide().life(1.);
+                hit.stage.substep_while_idle = true;
+                let mut timer = Stage::timer("upperSlash", n as f64 * data(3));
+                timer.substep_while_idle = true;
+                out.push(timer.exit(hit).timeline());
             }
         }
+        (302, Signal::Update) if matches!(t.stage.motion.as_str(), "257" | "258") => {
+            surge(t, "move", data(2), data(3), out);
+        }
+        (302, Signal::Contact(i)) if t.stage.motion == "260" && t.value("ended") == 0. => {
+            // The fourth cut submits its extra receiver before hit stop.
+            let mut h = Strike::new(-1, 4).pause(0.);
+            h.sound = t.table.as_ref().and_then(|a| a.sound.clone());
+            out.push(
+                Spawn::new(30582, "")
+                    .strike(h)
+                    .lock(i)
+                    .hide()
+                    .life(1.)
+                    .into(),
+            );
+        }
         (302, Signal::Update) if t.stage.motion == "260" => {
-            if t.variant() == 2 {
-                surge(t, "finish move", data(4) * 1.2, data(5), out);
-            } else if w.x_axis() != 0 {
-                surge(t, "finish move", data(2), data(3), out);
-            }
+            let speed = data(4) * if t.variant() == 2 { 1.2 } else { 1. };
+            surge(t, "finish move", speed, data(5), out);
             if t.value("ended") == 0. && marker(t, t.frame, "finish attack").is_some() {
                 let mut hit = Strike::new(165, "finish");
                 hit.scale = if t.variant() == 2 { 1.35 } else { 1. };

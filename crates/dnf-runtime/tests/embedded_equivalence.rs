@@ -204,7 +204,10 @@ fn embedded_trial_baseline_and_optional_legacy_replay() {
         };
         if live.get("empty").is_some() {
             let data = &skill.manifest["observation"]["empty"];
-            scene.options = data["options"].clone();
+            scene.options = live
+                .get("empty_options")
+                .unwrap_or(&data["options"])
+                .clone();
             scene.until = data["window_ms"].as_f64().unwrap();
             assert_eq!(scene.variant(), v, "{key} empty-room variant");
             let (voices, count) = replay(old.as_ref(), &new, scene, true);
@@ -231,7 +234,8 @@ fn embedded_trial_baseline_and_optional_legacy_replay() {
             empty,
             missing
         ),
-        (2307, 6, 2652, 27, 265),
+        // Aukuso's deposit, Dark Moon and the two extra Twinkle Smash variants.
+        (2318 + 26, 6, 2828 + 42, 29, 265 + 25 + 4 + 2),
         "migration baseline"
     );
     eprintln!(

@@ -7,8 +7,108 @@ use super::{
 };
 use std::sync::Arc;
 
+/// A live, already composited UI surface. Project its local pixel grid
+/// through the regular image path instead of pushing a command for every
+/// destination pixel. No decoded asset or animation cache is modified.
+pub struct CanvasLayer {
+    image: Arc<CanvasImage>,
+    anchor: [f32; 2],
+    scale: f32,
+}
+
+impl CanvasLayer {
+    pub fn new(canvas: super::RgbaCanvas, anchor: [f32; 2], scale: f32) -> Self {
+        let super::RgbaCanvas {
+            width,
+            height,
+            rgba,
+        } = canvas;
+        Self {
+            image: Arc::new(CanvasImage {
+                width,
+                height,
+                rgba,
+                frame: dnf_assets::img::FrameMeta {
+                    width,
+                    height,
+                    canvas_width: width,
+                    canvas_height: height,
+                    x: 0,
+                    y: 0,
+                    format: dnf_assets::img::FMT_ARGB8888,
+                    compress: 0,
+                },
+            }),
+            anchor,
+            scale,
+        }
+    }
+
+    fn project(&self, mut output: Output<'_>) {
+        output.image(
+            Arc::clone(&self.image),
+            &dnf_script::FrameScript {
+                alpha: 1.,
+                scale: [1.; 2],
+                ..Default::default()
+            },
+            self.anchor,
+            1.,
+            [1.; 3],
+            self.scale,
+            None,
+            false,
+            super::Sampling::default(),
+        );
+    }
+
+    pub fn paint(&self, canvas: &mut super::RgbaCanvas) {
+        self.project(Output::Direct(canvas));
+    }
+
+    pub fn layers(&self, width: u32, height: u32) -> Vec<SpriteLayer> {
+        let mut batch = Vec::with_capacity(1);
+        self.project(Output::Gpu(&mut batch));
+        let mut out = Vec::with_capacity(1);
+        for layer in batch {
+            append(&mut out, layer, width, height, false);
+        }
+        out
+    }
+}
+
+/// Alpha-preserving operations on individual source texels, before filtering.
+/// Keep floating-point color conversion and its exact rounding on the CPU.
+#[derive(Clone)]
+pub enum TexelEffect {
+    Monochrome([u8; 3]),
+    Overlay([u8; 4]),
+    Hsl(Arc<[[u8; 3]; 511]>),
+}
+
+impl TexelEffect {
+    pub(super) fn resolve(shader: Shader, tint: [f32; 3]) -> Option<Self> {
+        use crate::shader::{colour_table, modulate};
+        match shader {
+            Shader::Monochrome(rgb) => Some(Self::Monochrome(modulate(
+                rgb.map(f64::from),
+                tint.map(f64::from),
+            ))),
+            Shader::AvatarOverlay(rgba) if tint == [1.; 3] => Some(Self::Overlay(rgba)),
+            Shader::Hsl(h, s, l) => Some(Self::Hsl(Arc::new(colour_table(
+                h.into(),
+                s.into(),
+                l.into(),
+                tint.map(f64::from),
+            )))),
+            _ => None,
+        }
+    }
+}
+
 pub struct SpriteLayer {
     pub image: Arc<CanvasImage>,
+    pub effect: Option<TexelEffect>,
     /// Half-open source crop, including one texel of transparent RGB for
     /// straight bilinear samples (DODGE and displacement).
     pub crop: [u32; 4],
@@ -47,14 +147,14 @@ pub fn sprites(
         let Some(ordinary) = sprites.get(start..end) else {
             continue;
         };
-        draw_sprites_range(&mut Output::Batch(&mut layers), lib, ordinary, false)?;
+        draw_sprites_range(&mut Output::Gpu(&mut layers), lib, ordinary, false)?;
         let banded = row_workers(ordinary.len(), height) > 1;
         for layer in layers.drain(..) {
             append(&mut out, layer, width, height, banded);
         }
         if let Some(overlay) = sprites.get(end) {
             draw_sprites_range(
-                &mut Output::Batch(&mut layers),
+                &mut Output::Gpu(&mut layers),
                 lib,
                 std::slice::from_ref(overlay),
                 true,
@@ -77,12 +177,22 @@ fn append(out: &mut Vec<SpriteLayer>, layer: Layer, width: u32, height: u32, ban
         image.height,
         Some(image.frame),
     );
+    if bounds.0 >= bounds.2 || bounds.1 >= bounds.3 {
+        return;
+    }
     let crop = [
         bounds.0.saturating_sub(1),
         bounds.1.saturating_sub(1),
         bounds.2.saturating_add(1).min(image.width),
         bounds.3.saturating_add(1).min(image.height),
     ];
+    // The reference shades an uncached, full IMG. Its first sample on a row
+    // seeds all later f32 additions. Crop the upload, not that origin.
+    let bounds = if layer.effect.is_some() {
+        (0, 0, image.width, image.height)
+    } else {
+        bounds
+    };
     // The parallel CPU compositor stops at displacement layers and samples
     // them once against an unpartitioned snapshot of the full canvas.
     let distort = matches!(layer.sampling.shader, Some(Shader::Distort(_)));
@@ -119,6 +229,7 @@ fn append(out: &mut Vec<SpriteLayer>, layer: Layer, width: u32, height: u32, ban
             let pad = geometry.distort.unwrap_or(0.).abs().ceil() as u32;
             out.push(SpriteLayer {
                 image: image.clone(),
+                effect: layer.effect.clone(),
                 crop,
                 tint: layer.tint,
                 alpha: layer.frame.alpha,
@@ -169,6 +280,27 @@ mod tests {
     use dnf_script::FrameScript;
     use std::sync::OnceLock;
 
+    #[test]
+    fn live_overlay_shares_clipping_filter_and_alpha_with_the_gpu_plan() {
+        let mut pixels = super::super::RgbaCanvas::new(2, 1, [250, 80, 20, 255]);
+        pixels.rgba[4..].copy_from_slice(&[0, 40, 255, 0]);
+        let overlay = CanvasLayer::new(pixels, [-1., 1.], 2.);
+        let mut canvas = super::super::RgbaCanvas::new(4, 4, [10, 20, 30, 255]);
+        overlay.paint(&mut canvas);
+        assert_eq!(&canvas.rgba[..4], &[10, 20, 30, 255]);
+        assert_eq!(&canvas.rgba[16..20], &[190, 65, 23, 255]);
+        assert_eq!(&canvas.rgba[24..28], &[10, 20, 30, 255]);
+        let layers = overlay.layers(4, 4);
+        assert_eq!(layers.len(), 1);
+        // The standard linear sampler pads the dispatch. Coordinates
+        // outside the source are discarded on both paths.
+        assert_eq!(layers[0].rect, [0, 0, 4, 4]);
+        assert_eq!(layers[0].columns, [0.75, 1.25, 1.75, 2.25]);
+        assert!(layers[0].linear);
+        assert_eq!(layers[0].blend, BlendMode::Normal);
+        assert!(overlay.layers(0, 0).is_empty());
+    }
+
     fn fixture(scale: f32, angle: f32) -> Layer {
         let frame = FrameScript {
             alpha: 1.,
@@ -200,8 +332,88 @@ mod tests {
             key: None,
             clip_at_feet: false,
             sampling: Sampling::default().resolve(&frame, FMT_DXT1, false),
+            effect: None,
             prepared: OnceLock::new(),
             frame,
+        }
+    }
+
+    #[test]
+    fn gpu_reuses_the_original_texture_and_preserves_cpu_sample_origins() {
+        let mut src = fixture(1.6, 0.);
+        let pixels = &mut Arc::make_mut(&mut src.image).rgba;
+        pixels.fill(0);
+        pixels[4 * (62 * 13 + 17)..][..4].copy_from_slice(&[5, 130, 53, 117]);
+        let key = super::super::premultiply_key("shared-shader-test.img", 0, 0, [1.; 3], 1.);
+        let mut layers = vec![];
+        let mut emit = |out: &mut Output<'_>, shader: Option<Shader>| {
+            src.sampling.shader = shader;
+            out.image(
+                src.image.clone(),
+                &src.frame,
+                src.anchor,
+                src.facing,
+                [1.; 3],
+                src.scale,
+                Some(key),
+                false,
+                src.sampling,
+            );
+        };
+        let fill = Some(Shader::Monochrome([33, 151, 25]));
+        emit(&mut Output::Gpu(&mut layers), None);
+        emit(&mut Output::Gpu(&mut layers), fill);
+        emit(
+            &mut Output::Gpu(&mut layers),
+            Some(Shader::AvatarOverlay([1, 2, 3, 89])),
+        );
+        emit(
+            &mut Output::Gpu(&mut layers),
+            Some(Shader::Hsl(210., 100., 100.)),
+        );
+        emit(&mut Output::Batch(&mut layers), fill);
+        emit(&mut Output::Gpu(&mut layers), Some(Shader::Blur));
+        let mut plans = Vec::new();
+        for layer in layers {
+            append(&mut plans, layer, 150, 205, true);
+        }
+        assert_eq!(plans.len(), 6);
+        for p in &plans[..4] {
+            assert!(Arc::ptr_eq(&src.image, &p.image));
+            assert_eq!(p.crop, [16, 12, 19, 15]);
+        }
+        for p in &plans[1..4] {
+            assert_eq!(p.rect, plans[4].rect);
+            assert_eq!(p.rows, plans[4].rows);
+            assert_eq!(p.columns, plans[4].columns);
+        }
+        assert!(!Arc::ptr_eq(&src.image, &plans[4].image));
+        assert!(!Arc::ptr_eq(&src.image, &plans[5].image));
+        assert!(plans[4].effect.is_none() && plans[5].effect.is_none());
+    }
+
+    #[test]
+    fn deferred_colors_match_tinted_cpu_bytes_before_filtering() {
+        let tint = [0.5, 0.75, 1.];
+        // Include two half ties, both ends of the HSL table and a transparent edge.
+        for shader in [Shader::Monochrome([5, 6, 12]), Shader::Hsl(210., 85., 110.)] {
+            let effect = TexelEffect::resolve(shader, tint).unwrap();
+            let mut rgba = [5, 6, 12, 0];
+            shader.apply_tinted(&mut rgba, 1, tint);
+            assert_eq!(rgba, [5, 6, 12, 0]);
+            let mut colors: Vec<u8> = (0u16..=510)
+                .flat_map(|i| [(i / 2) as u8, i.div_ceil(2) as u8, (i / 2) as u8, 117])
+                .collect();
+            shader.apply_tinted(&mut colors, 511, tint);
+            for (i, rgba) in colors.chunks_exact(4).enumerate() {
+                let expected = match &effect {
+                    TexelEffect::Monochrome(rgb) => *rgb,
+                    TexelEffect::Hsl(table) => table[i],
+                    _ => unreachable!(),
+                };
+                assert_eq!(rgba[..3], expected);
+                assert_eq!(rgba[3], 117);
+            }
         }
     }
 
@@ -253,6 +465,7 @@ mod tests {
         );
         layer.key = Some(super::super::premultiply_key(
             "clipped-test.img",
+            0,
             0,
             [1.; 3],
             0.5,

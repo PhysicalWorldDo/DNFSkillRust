@@ -90,6 +90,18 @@ impl World {
         ]
     }
 
+    pub(super) fn dim_room(&mut self, alpha: u8, fade_in: u32, hold: u32, fade_out: u32) {
+        self.flashes.push(ScreenFlash {
+            at: self.now,
+            fade_in: f64::from(fade_in),
+            hold: f64::from(hold),
+            fade_out: f64::from(fade_out),
+            color: [0, 0, 0, alpha],
+            top: false,
+            blend: BlendMode::Normal,
+        });
+    }
+
     pub(super) fn add_flash(&mut self, marker: &Marker, rate: f64) {
         let &[
             fade_in,

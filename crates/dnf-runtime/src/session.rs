@@ -57,8 +57,24 @@ impl Session {
     pub fn scene(&self) -> &Scenario {
         &self.scene
     }
+    /// The actor's position and facing before the first input or movement.
+    pub fn initial_pose(&self) -> Pose {
+        self.initial.actor.pose
+    }
     pub fn media(&self) -> &Arc<Media> {
         &self.media
+    }
+    /// Per-hit percentage and count shown in the female infighter's skill
+    /// window. A part names a source damage key such as `attack2`. Inspecting
+    /// another variant leaves the selection and active cast untouched.
+    pub fn infighter_panel_attack(
+        &self,
+        key: SkillKey,
+        variant: u32,
+        part: &str,
+    ) -> Option<(i64, u32)> {
+        let request = self.request(key, variant)?;
+        dnf_skills::profile::infighter_panel_attack(&self.world, request, part)
     }
     pub fn input(&mut self, key: &str, down: bool) -> bool {
         self.world.input(key, down)
@@ -85,7 +101,11 @@ impl Session {
         Some(Request {
             key,
             variant,
-            level: s.level,
+            level: if (key.job, key.branch) == (14, 5) && s.kind == SkillKind::Active {
+                *self.world.actor().passives.get(&key.id)?
+            } else {
+                s.level
+            },
             linked: false,
             finish: false,
         })
@@ -95,10 +115,37 @@ impl Session {
             .is_some_and(|r| self.world.select(r))
     }
     pub fn press_skill(&mut self, key: SkillKey, variant: u32) -> bool {
-        registered(key).is_some_and(|s| s.kind == SkillKind::Active)
-            && self
-                .request(key, variant)
-                .is_some_and(|r| self.world.press_skill(r))
+        if !registered(key).is_some_and(|s| s.kind == SkillKind::Active) {
+            return false;
+        }
+        let Some(request) = self.request(key, variant) else { return false; };
+        // A parallel Chaser launch must not take over the active weapon's
+        // repeat shortcut (in particular, Punto Wave's early finisher).
+        let preserve = key == SkillKey::new(3, 3, 320) && self.world.active().is_some();
+        let before = self.world.selection();
+        let accepted = self.world.press_skill(request);
+        if preserve && accepted {
+            self.world.select(before);
+        }
+        accepted
+    }
+    /// Replace the equipped variants without restarting a cast or its timers.
+    pub fn configure_variants(
+        &mut self,
+        bindings: impl IntoIterator<Item = (SkillKey, u32)>,
+    ) -> Result<(), SessionError> {
+        let mut choices = BTreeMap::new();
+        for (key, variant) in bindings {
+            if key.profession() != self.scene.key.profession()
+                || !self.world.actor().variants.contains_key(&key.id)
+                || self.request(key, variant).is_none()
+            {
+                return Err(SessionError::Option("variants"));
+            }
+            choices.insert(key.id, variant);
+        }
+        self.world.configure_variants(&choices);
+        Ok(())
     }
     pub fn configure_chain(&mut self, order: &[u32], delay: f64) -> Result<(), SessionError> {
         let p = self.scene.key.profession();
@@ -146,11 +193,42 @@ impl Session {
     /// resource checks as the free practice bar. An input cannot specify an
     /// arbitrary skill ID or make a prerequisite disappear.
     fn paired_input(&self, row: &Input) -> Option<Request> {
+        // Arc Discharge is demonstrated with three real bar presses.
+        if self.scene.key == SkillKey::new(2, 5, 400) {
+            let id = match row.key.as_str() {
+                "lead" => 374,
+                "host" => 367,
+                "follow" => 400,
+                _ => return None,
+            };
+            return self.request(self.scene.key.profession().skill(id), 0);
+        }
         if !matches!(row.key.as_str(), "lead" | "follow") {
             return None;
         }
         let key = self.scene.key;
         let variant = self.scene.variant();
+        // A released trial uses two actual shortcuts in one world. The
+        // first cast, costs, gauge and refusal rules run normally. The
+        // follower chooses its route only when its own button goes down.
+        if let (14, 5, 297 | 298 | 300..=305 | 307..=309 | 311..=313) =
+            (key.job, key.branch, key.id)
+        {
+            return if row.key == "lead" {
+                self.request(key.profession().skill(315), 0)
+            } else {
+                self.request(key, variant)
+            };
+        }
+        // Each command requires a live summon, not a particular preceding
+        // cast. The guided demonstrations perform the real summon first.
+        if let (3, 2, 312 | 314) = (key.job, key.branch, key.id) {
+            return if row.key == "lead" {
+                self.request(key.profession().skill(if key.id == 312 { 310 } else { 96 }), 0)
+            } else {
+                self.request(key, variant)
+            };
+        }
         let record = registered(key)?;
         let source = if record.kind == SkillKind::Passive {
             let primary = passive_pair_primary(record, variant)?;
@@ -279,6 +357,51 @@ fn dispatch(w: &mut World, row: &Input) {
     }
 }
 
+fn infighter_intensions(actor: &mut Actor, scene: &Scenario) -> Result<(), SessionError> {
+    let o = &scene.options;
+    let (one, slots) = (&o["intension"], &o["intensions"]);
+    if one.is_null() && slots.is_null() {
+        if o["prepared"] == false {
+            actor.intensions.clear();
+        }
+        return Ok(());
+    }
+
+    // Both forms replace the trial preset. The original single-skill
+    // option can still be set to zero for a fully unboosted control.
+    let invalid = if slots.is_null() {
+        "intension"
+    } else {
+        "intensions"
+    };
+    actor.intensions = if slots.is_null() {
+        let value = one
+            .as_u64()
+            .and_then(|n| u32::try_from(n).ok())
+            .ok_or(SessionError::Option(invalid))?;
+        if value == 0 {
+            BTreeMap::new()
+        } else {
+            [(scene.key.id, value)].into()
+        }
+    } else {
+        if !one.is_null() || !slots.as_object().is_some_and(|map| map.len() <= 3) {
+            return Err(SessionError::Option(invalid));
+        }
+        serde_json::from_value(slots.clone()).map_err(|_| SessionError::Option(invalid))?
+    };
+    for (&id, &column) in &actor.intensions {
+        let Some(owner) = registered(scene.key.profession().skill(id)) else {
+            return Err(SessionError::Option(invalid));
+        };
+        let count = owner.manifest["intensions"].as_array().map_or(0, Vec::len);
+        if column == 0 || column as usize > count {
+            return Err(SessionError::Option(invalid));
+        }
+    }
+    Ok(())
+}
+
 fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
     let k = scene.key;
     let s = registered(k).ok_or(ScenarioError::Unknown(k))?;
@@ -288,8 +411,14 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
     }
     let p = profile(k.profession()).ok_or(ScenarioError::Unknown(k))?;
     let o = &scene.options;
-    let level = o["level"].as_u64().unwrap_or(s.level as u64) as u32;
-    let selection = Request {
+    let level = match o.get("level") {
+        None | Some(Value::Null) => s.level,
+        Some(value) => value
+            .as_u64()
+            .and_then(|level| u32::try_from(level).ok())
+            .ok_or(SessionError::Option("level"))?,
+    };
+    let mut selection = Request {
         key: k,
         level,
         variant,
@@ -339,11 +468,43 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
         for (key, v) in map {
             actor.passives.insert(
                 key.parse().map_err(|_| SessionError::Option("passives"))?,
-                v.as_u64().ok_or(SessionError::Option("passives"))? as u32,
+                v.as_u64()
+                    .and_then(|level| u32::try_from(level).ok())
+                    .ok_or(SessionError::Option("passives"))?,
             );
         }
     }
+    // The 7142 client reports resident rank 56 while its skill window
+    // shows 57 (56 + 1) for Screw Straight. Apply the equipped rank once
+    // to both the selection and shortcuts. Explicit ranks are final.
+    if (k.job, k.branch) == (14, 5)
+        && o["prepared"] != false
+        && actor.weapon == p.weapon
+        && let Some(screw) = registered(k.profession().skill(290))
+    {
+        let rank = actor.passives.entry(290).or_insert(screw.level + 1);
+        if k.id == 290 && o["level"].is_null() {
+            selection.level = *rank;
+        }
+    }
     prepare_actor(&mut actor, selection);
+    if (k.job, k.branch) == (14, 5) && !o["variants"].is_null() {
+        let choices: BTreeMap<u32, u32> = serde_json::from_value(o["variants"].clone())
+            .map_err(|_| SessionError::Option("variants"))?;
+        for (id, choice) in choices {
+            let Some(equipped) = actor.variants.get_mut(&id) else {
+                return Err(SessionError::Option("variants"));
+            };
+            let owner =
+                registered(k.profession().skill(id)).ok_or(SessionError::Option("variants"))?;
+            if choice as usize >= owner.controls().tags.len() {
+                return Err(SessionError::Option("variants"));
+            }
+            if k.id != id {
+                *equipped = choice;
+            }
+        }
+    }
     let mut targets: Vec<Target> = Vec::new();
     let fallback = [Value::Null];
     for (i, t) in o["targets"]
@@ -379,7 +540,25 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
         if hp <= 0 || targets.iter().any(|t| t.id == id) {
             return Err(SessionError::Option("targets"));
         }
-        let mut target = Target::new(id, at, hp, t["mode"].as_str().unwrap_or("bag").into());
+        let skasa = t["body"] == "skasaTraining";
+        let goblin = t["body"] == "mechanicalGoblin";
+        let nugol = t["body"] == "kingNugol";
+        let balrog = t["body"] == "balrog";
+        let calibrated = match &t["calibration"] {
+            Value::Null => false,
+            Value::String(value)
+                if value == "cn7142"
+                    && skasa
+                    && !o["stats"].is_object()
+                    && t["defence"].is_null() =>
+            {
+                true
+            }
+            _ => return Err(SessionError::Option("calibration")),
+        };
+        let training = skasa || goblin || nugol || balrog;
+        let default_mode = if training { "lock" } else { "bag" };
+        let mut target = Target::new(id, at, hp, t["mode"].as_str().unwrap_or(default_mode).into());
         if let Some(d) = t["defence"].as_f64() {
             if !(0.0..=1.).contains(&d) {
                 return Err(SessionError::Option("defence"));
@@ -388,6 +567,26 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
         }
         target.evasion = t["evasion"].as_f64().unwrap_or(0.).clamp(0., 1.);
         target.control_immune = t["controlImmune"].as_bool().unwrap_or(false);
+        if training {
+            if (k.job, k.branch) != (14, 5) {
+                return Err(SessionError::Option("body"));
+            }
+            if skasa {
+                target.set_skasa_training(calibrated);
+            } else {
+                if t["dir"].is_null() {
+                    target.pose.dir = -pose.dir;
+                    target.previous.dir = -pose.dir;
+                }
+                if nugol {
+                    target.set_king_nugol();
+                } else if balrog {
+                    target.set_balrog();
+                } else {
+                    target.set_mechanical_goblin();
+                }
+            }
+        }
         if t["box"].is_array() {
             target.hull = serde_json::from_value(t["box"].clone())
                 .map_err(|_| SessionError::Option("box"))?;
@@ -443,7 +642,9 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
             initial.insert(k, 1.);
         }
     }
-    if let Some(n @ 0..=2) = o["intension"].as_u64() {
+    if (k.job, k.branch) == (14, 5) {
+        infighter_intensions(&mut actor, scene)?;
+    } else if let Some(n @ 0..=2) = o["intension"].as_u64() {
         initial.insert("intension", (n + 1) as f64);
     }
     if let Some(n) = o["brands"].as_f64() {
@@ -457,6 +658,9 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
             initial.insert(name, ms.max(0.) + 1.);
         }
     }
+    let critical_chance = o["criticalChance"]
+        .as_f64()
+        .unwrap_or_else(|| dnf_skills::profile::critical_chance(&actor, k));
     Ok(Settings {
         selection,
         actor,
@@ -464,7 +668,7 @@ fn settings(scene: &Scenario) -> Result<Settings, SessionError> {
         step_ms,
         update_steps,
         seed: o["seed"].as_u64().unwrap_or(20261220) as u32,
-        critical_chance: o["criticalChance"].as_f64().unwrap_or(0.),
+        critical_chance,
         initial,
     })
 }

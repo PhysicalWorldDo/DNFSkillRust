@@ -55,6 +55,46 @@ fn parses_the_project_motion_and_attack_scripts() {
 }
 
 #[test]
+fn palettes_are_optional_on_frames_and_avatar_layers() {
+    let source = r#"
+        motion "pose" schema 1 {
+            frame 0 {
+                time 10ms
+                image "prop.img" 0
+            }
+            frame 1 {
+                time 10ms
+                image "prop.img" 0
+                palette 8
+            }
+        }
+        character "avatar" schema 1 {
+            job 1
+            weapon "fixture"
+            body-pattern "body%04d.img"
+            layer "skin" {
+                image "body0000.img"
+                palette 11
+            }
+            layer "hat" {
+                order 1
+                image "hat.img"
+            }
+        }
+    "#;
+    let doc = parse_document(source).unwrap();
+    let motion = dnf_script::MotionScript::from_block(&doc.blocks[0]).unwrap();
+    let avatar = dnf_script::CharacterScript::from_block(&doc.blocks[1]).unwrap();
+    assert_eq!(motion.frames[0].palette, 0);
+    assert_eq!(motion.frames[1].palette, 8);
+    assert_eq!(avatar.layers[0].palette, 11);
+    assert_eq!(avatar.layers[1].palette, 0);
+    let bad = parse_document(&source.replace("palette ", "palette -")).unwrap();
+    assert!(dnf_script::MotionScript::from_block(&bad.blocks[0]).is_err());
+    assert!(dnf_script::CharacterScript::from_block(&bad.blocks[1]).is_err());
+}
+
+#[test]
 fn semantic_errors_name_the_unknown_field() {
     let doc = parse_document(
         "motion \"x\" schema 1 {\n frame 0 {\n  mystery 1\n  time 10ms\n  image \"a\" 0\n }\n}\n",

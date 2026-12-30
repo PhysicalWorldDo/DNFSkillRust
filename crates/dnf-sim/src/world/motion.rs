@@ -198,6 +198,11 @@ impl World {
                         self.draw_child(t.origin, t.pose, t.rate, effect, t.nesting + 1);
                     }
                 }
+                // A handed-off actor retains its own frame commands,
+                // including any pending marker-bound attack objects.
+                if t.detached_speed.is_some() {
+                    self.signal(t, Signal::Frame(t.frame));
+                }
                 continue;
             }
             let mut effects = self.library.draws(&t.motion.clock.path, t.frame);
@@ -225,11 +230,12 @@ impl World {
             return false;
         }
         t.previous = t.pose;
-        t.elapsed += delta;
+        t.elapsed += delta * t.detached_speed.unwrap_or(1.);
         if (t.elapsed - t.elapsed.round()).abs() < 1e-8 {
             t.elapsed = t.elapsed.round();
         }
         if t.origin.entity == 0 {
+            t.active_ms += self.dt;
             let u = t.fraction();
             let dx = match t.stage.travel {
                 Travel::Stay | Travel::Fall(_) => None,

@@ -42,9 +42,9 @@ pub(crate) fn frame(w: &World, t: &Track, f: i32, ops: &mut Vec<Command>) {
                 add(name, 1, 0., 149.);
             }
         }
-        // In 7142 both opening layers enter at the Weapon Master's body
+        // Both opening layers inherit the Weapon Master or Asura body
         // rate, although layer_insert still reports the initial 100%.
-        (8, 3, 0) if branch == 1 && t.index == 0 => {
+        (8, 3, 0) if matches!(branch, 1 | 4) && t.index == 0 => {
             ops.push(Effect::new("tripleslash/slash1").attach().depth(2).into());
             ops.push(Effect::new("tripleslash/move1").attach().into());
         }
@@ -54,40 +54,43 @@ pub(crate) fn frame(w: &World, t: &Track, f: i32, ops: &mut Vec<Command>) {
         }
         // In 7142 the sword arc inherits Wave.ani's speed after insertion.
         // The separate NormalWaveFire object still advances at 100%.
-        (20, 10, 1) if branch == 1 => {
+        (20, 10, 1) if matches!(branch, 1 | 5) => {
             ops.push(Effect::new("normalwaveslash").attach().into());
         }
-        (20, 10, 1) => add(
-            if branch == 4 && learned(w, 230) > 0 {
-                "light_normalwaveslash"
-            } else {
-                "normalwaveslash"
-            },
-            1,
-            0.,
-            0.,
-        ),
+        (20, 10, 1) if branch == 4 && learned(w, 230) > 0 => {
+            // 7142 inserts at 100%, then presents the arc at Wave's 142.2%.
+            ops.push(Effect::new("light_normalwaveslash").attach().into());
+        }
+        (20, 10, 1) => add("normalwaveslash", 1, 0., 0.),
         (23, 263, 0) => add("giveblood/givebloodstay", 1, 0., 0.),
         (23, 264, 0) => add("giveblood/givebloodshoot", 1, 0., 0.),
         (46, n, 3) if n != 17 => {
             if (branch == 1 && w.actor().weapon == "light")
                 || (branch == 2 && n == 432 && w.actor().weapon == "katana")
+                || branch == 4
+                || (branch == 5 && n == 254)
             {
                 // UpperSlash1 enters at the body rate after insertion.
-                // Its fourth cel stays visible until Attack3 or GhostStepUpper ends.
+                // Its fourth cel stays visible until the uppercut ends.
                 let mut arc = Effect::new("upperslash1").attach();
+                if branch == 4 {
+                    arc = arc.at(5., 0., 18.);
+                }
                 arc.hold_last = true;
                 ops.push(arc.into());
-            } else if branch == 4 {
-                add("upperslash1", 1, 5., 18.)
             } else {
                 add("upperslash1", 1, 0., 0.)
             }
         }
-        (47, 130, 0) => add("wavemark/cast", 1, 0., 0.),
-        (58, 15, 0) if branch == 1 && w.actor().weapon == "light" => {
-            // In 7142 both layers start at 100% on insertion, then run
-            // at VaneSlashTry's 105.5% on both contact and miss.
+        (47, 130, 0) => {
+            // 7142 presents all six 80 ms cels within Summon1, with
+            // transitions near 17/34/49/67/84 ms at 194.3% cast speed.
+            let mut cast = Effect::new("wavemark/cast").attach().rate(480. / t.limit);
+            cast.hold_last = true;
+            ops.push(cast.into());
+        }
+        (58, 15, 0) if matches!(branch, 4 | 5) || (branch == 1 && w.actor().weapon == "light") => {
+            // VaneSlashTry drives both layers on contact and miss.
             ops.push(Effect::new("vaneslash/upper").attach().into());
             ops.push(Effect::new("vaneslash/dust").attach().depth(2).into());
         }

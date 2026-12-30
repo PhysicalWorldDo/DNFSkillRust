@@ -27,14 +27,9 @@ pub(super) fn infuse(w: &World) -> InputAction {
     }) else {
         return InputAction::Refuse("field");
     };
-    let effect = Effect::new("firewaveexvpbottomloop_00")
-        .rate(1.)
-        .depth(-3)
-        .scale(field.track.scale)
-        .attach();
     let mut ops = vec![Command::Object(
         field.track.origin.entity,
-        vec![Command::Local("infusion", 1.), effect.into()],
+        vec![Command::Local("infusion", 1.)],
     )];
     if w.has("brand") {
         ops.push(brands(w, 1.));
@@ -47,24 +42,22 @@ pub(super) fn infuse(w: &World) -> InputAction {
 fn finish(w: &World, t: &Track, p: dnf_sim::Pose, out: &mut Vec<Command>) {
     let r = t.request();
     let infusion = t.value("infusion") > 0.;
-    let enhanced = infusion || t.variant() == 1;
-    let index = if enhanced {
+    let index = if infusion {
         2
     } else {
         (learned(w, 230) > 0) as usize
     };
     let (n, ms) = multi(w, r, "finish");
     let scale = if r.variant == 2 { 1.5 } else { 1. };
-    out.push(
-        Spawn::new(109073697, "finish")
-            .from(p)
-            .frame_boxes()
-            .scale(scale)
-            .motion(index)
-            .pulses(n, ms)
-            .into(),
-    );
-    if enhanced {
+    let mut burst = Spawn::new(109073697, "finish")
+        .from(p)
+        .frame_boxes()
+        .scale(scale)
+        .motion(index)
+        .pulses(n, ms);
+    burst.stage.substep_while_idle = true;
+    out.push(burst.into());
+    if infusion {
         out.push(
             Effect::new("firewaveexvpfinishbottom_00")
                 .depth(-3)
@@ -110,21 +103,39 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                 p.y += at[1];
                 p.z = at[2];
                 if r.variant == 1 {
+                    // Even instant detonation creates the rear crack. It
+                    // starts at the end motion and has no field attack.
+                    let mut back = Spawn::new(109073696, "")
+                        .from(p)
+                        .depth(-1)
+                        .motion(if thunder { 6 } else { 3 })
+                        .on(When::Enter, Command::Local("exploded", 1.));
+                    back.stage.substep_while_idle = true;
+                    out.push(back.into());
                     finish(w, t, p, out);
                 } else {
                     let index = if thunder { 4 } else { 0 };
                     let n = multi(w, r, "attack").0;
-                    out.push(
-                        Spawn::new(109073696, "attack")
-                            .from(p)
-                            .motion(index)
-                            .depth(-1)
-                            .scale(if r.variant == 2 { 1.5 } else { 1. })
-                            .frame_boxes()
-                            .pulses(n, (data(2) / (data(3) + 1.)).trunc())
-                            .scene_clock()
-                            .into(),
-                    );
+                    let mut crack = Spawn::new(109073696, "attack")
+                        .from(p)
+                        .motion(index)
+                        .depth(-1)
+                        .scale(if r.variant == 2 { 1.5 } else { 1. })
+                        .frame_boxes()
+                        .pulses(n, (data(2) / (data(3) + 1.)).trunc())
+                        .scene_clock();
+                    crack.stage.substep_while_idle = true;
+                    if r.variant == 2 {
+                        let mut floor = Effect::new("firewaveexvpbottomloop_00")
+                            .rate(1.)
+                            .depth(-3)
+                            .scale(1.5)
+                            .attach();
+                        floor.hold_last = true;
+                        floor.life = Some(data(2));
+                        crack = crack.on(When::Enter, floor);
+                    }
+                    out.push(crack.into());
                 }
             }
         }

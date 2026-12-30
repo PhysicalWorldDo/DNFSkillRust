@@ -28,6 +28,9 @@ pub use implementation::{
     BLOOD_SWORD_KEY, RuntimeAvailability, RuntimeStats, SkillImplementation, SkillRuntime,
     control_prototype_count, runtime_slice_count, skill_implementation,
 };
+pub use live::infighter::foundation::infighter_missing_target;
+pub use live::infighter::split::{InfighterFollowUp, infighter_follow_up};
+pub use live::mechanic::mechanic_body;
 pub use roster::{ProfessionRoster, SkillRosterEntry, six_profession_roster};
 
 pub const FIRST_SKILL_LABEL: &str = "0:103 Blood Sword";

@@ -72,16 +72,46 @@ fn verify_ring(label: &str, ring: &Value, report: &dnf_runtime::Report, before: 
         .map(|(_, id)| *id)
         .collect();
     placed.sort_unstable();
-    let expected = |events: &[(f64, u32)]| {
-        let mut seen = events.iter().filter(|(t, _)| *t < before);
-        seen.clone().count() == circles.len() && seen.all(|(_, id)| *id == 48024)
+    let landed = |unit: u32, at: f64| {
+        report
+            .summons
+            .iter()
+            .any(|&(born, id)| id == unit && born < at)
     };
+    let expected = |events: &[(f64, u32)], children: &[(f64, u32, u32)]| {
+        let mut seen = children.iter().filter(|(t, _, _)| *t < before);
+        let mut preparations = 0;
+        for &(at, object) in events.iter().filter(|(t, _)| *t < before) {
+            if object == 48024 {
+                preparations += 1;
+            } else if !seen
+                .next()
+                .is_some_and(|&(t, unit, child)| t == at && child == object && landed(unit, t))
+            {
+                return false;
+            }
+        }
+        preparations == circles.len() && seen.next().is_none()
+    };
+    // A preparation never strikes. Only a landed unit may account for a
+    // contact between the autonomous input and the next actor cast.
+    let mut attributed = report.summon_contacts.iter().filter(|e| e.0 < before);
+    let only_minions = report
+        .contacts
+        .iter()
+        .filter(|e| e.0 < before)
+        .all(|(at, target)| {
+            attributed.next().is_some_and(|(t, template, victim)| {
+                t == at && target == victim && landed(*template, *t)
+            })
+        })
+        && attributed.next().is_none();
     ensure!(
         circles.len() == 15
             && placed == units
-            && expected(&report.objects)
-            && expected(&report.removals)
-            && report.contacts.iter().all(|e| e.0 >= before)
+            && expected(&report.objects, &report.summon_objects)
+            && expected(&report.removals, &report.summon_removals)
+            && only_minions
             && report.hits.iter().all(|e| e.0 >= before),
         "{label} mismatched ring preparation, placement, retirement or contact"
     );
@@ -256,8 +286,154 @@ fn verify_live(
         || dragon.is_some();
     let completion = if autonomous { "autonomous" } else { "complete" };
     let paired = live.get("requires");
+    if report.key == "3:2:314" && live["key"] == report.key {
+        ensure!(
+            report.begin.iter().map(|o| o.1).eq([96, 314])
+                && report.end.iter().map(|o| (o.1, o.2.as_str())).eq([(96,"complete"),(314,"complete")])
+                && matches!(report.summons.as_slice(), [(t, 914)] if *t < report.begin[1].0)
+                && report.refused.is_empty(),
+            "{label} expected a command to the existing Lamos"
+        );
+        let at = report.begin[1].0;
+        let contacts = report.summon_contacts.iter()
+            .filter(|o| o.1 == 914 && (at..at + 5000.).contains(&o.0)).count();
+        ensure!(contacts == 14 && report.effects.iter().any(|o|o.1.ends_with("/mealcasteffect_08.ani")),
+            "{label} expected eclipse bites, pulses and landing");
+        return Ok(());
+    }
+    if report.key == "3:2:312" && live["key"] == report.key {
+        let ring = registered(SkillKey::new(3, 2, 310)).context("Missing ring lead")?;
+        let idle = report.variant == 2;
+        ensure!(
+            report.begin.iter().map(|o| o.1).eq([310, 312])
+                && report.end.iter().map(|o| (o.1, o.2.as_str())).eq([
+                    (310, "autonomous"),
+                    (312, if idle { "autonomous" } else { "complete" })
+                ])
+                && report.motions.len() == if idle { 0 } else { 2 }
+                && report.refused.is_empty(),
+            "{label} expected a Kuruta command after the ring"
+        );
+        let at = report.begin[1].0;
+        verify_ring(label, &ring.manifest["live"]["ring"], report, at)?;
+        let strikes = report.summon_contacts.iter()
+            .filter(|o| o.1 == 917 && (at..at + 2800.).contains(&o.0)).count();
+        ensure!(
+            strikes == if report.variant == 1 { 2 } else { 6 },
+            "{label} wrong number of Kuruta resolutions"
+        );
+        return Ok(());
+    }
+    if report.key == "2:5:400" && live["key"] == report.key {
+        ensure!(
+            report.begin.iter().map(|o| o.1).eq([374, 367, 400])
+                && report.end.iter().map(|o| (o.1, o.2.as_str())).eq([
+                    (374, "complete"),
+                    (400, "autonomous"),
+                    (367, "complete")
+                ])
+                && report.objects.iter().filter(|o| o.1 == 109064779).count() == 1
+                && report.contacts.len() == 15
+                && report.refused.is_empty(),
+            "{label} expected a single discharge during Triple Gunshot"
+        );
+        return Ok(());
+    }
+    if report.key == "2:5:379" && live["key"] == report.key {
+        let shots = report.objects.iter().filter(|o| o.1 == 490018450);
+        ensure!(
+            live["requires"]["lead"] == 378
+                && report.begin.iter().map(|o| o.1).eq([378, 379, 379])
+                && report.end.iter().all(|o| o.2 == "complete")
+                && report.end.len() == 3
+                && report.motions.len() == 3
+                && report.motions[0]
+                    .1
+                    .ends_with("/atsowalkerstartbody_body.ani")
+                && report.motions[1..]
+                    .iter()
+                    .all(|o| o.1.ends_with("/stay.ani"))
+                && shots.clone().filter(|o| o.0 < report.begin[1].0).count() == 3
+                && shots
+                    .clone()
+                    .all(|o| o.0 < report.begin[1].0 || o.0 >= report.begin[2].0)
+                && shots.count() == 10
+                && report.contacts.len() == 40
+                && report.refused.is_empty(),
+            "{label} expected three volleys, a pause, and seven more volleys"
+        );
+        return Ok(());
+    }
+    let reactive = report.key == "2:4:118" && live["key"] == report.key && report.variant == 0;
+    let maxwell = report.key == "2:4:403" && report.variant == 2 && live["key"] == report.key;
+    let ammunition = maxwell
+        || (matches!(report.key.as_str(), "2:4:1" | "2:4:2" | "2:4:52")
+            && live["key"] == report.key);
+    let air_walk = live["key"] == "1:1:17" && report.key == "1:1:17";
+    let tiger_chain = live["key"] == "1:1:84" && report.key == "1:1:84";
+    let breach = report.key == "2:5:369" && live["key"] == report.key && report.variant != 1;
     let mut ring_lead = false;
-    if let Some(lead) = paired {
+    if reactive {
+        let count = |id| report.objects.iter().filter(|o| o.1 == id).count();
+        ensure!(
+            report.begin.iter().map(|o| o.1).eq([118, 0, 0, 0, 0, 0, 0])
+                && report.end.len() == 7
+                && report.end.iter().all(|o| o.2 == completion)
+                && count(25701) == 1
+                && count(22007) == 12
+                && count(25702) == 6
+                && count(30582) == 6
+                && count(30576) == 6
+                && report.objects.len() == report.removals.len() + 1,
+            "{label} incomplete G-38 volley"
+        );
+    } else if ammunition {
+        ensure!(
+            matches!(report.begin.as_slice(), [(_, id), (b,0), (c,0)] if *id==primary && b<c)
+                && matches!(report.end.as_slice(), [(_,id,a), (_,0,b), (_,0,c)] if *id==primary && [a,b,c].iter().all(|s|s.as_str()==completion))
+                && report.objects.iter().filter(|o| o.1 == 22007).count() == 4
+                && report.objects.iter().filter(|o| o.1 == 30582).count()
+                    == if maxwell { 2 } else { 0 }
+                && (!maxwell || (report.objects.len() == 6 && report.contacts.len() == 8))
+                && report.objects.iter().filter(|o| o.1 == 109083396).count()
+                    == if primary == 1 { 12 } else { 0 }
+                && report.objects.len() == report.removals.len(),
+            "{label} expected reload followed by two musket volleys"
+        );
+    } else if breach {
+        ensure!(
+            matches!(report.begin.as_slice(),[(a,0),(b,369)] if a < b)
+                && matches!(report.end.as_slice(),[(t,0,reason),(_,369,last)] if *t==report.begin[1].0 && reason=="chain" && last==completion)
+                && report.contacts.len() == 4
+                && report
+                    .objects
+                    .iter()
+                    .map(|o| o.1)
+                    .eq([22004, 109080079, 109080072]),
+            "{label} expected pistol hits, Breaching Down impact and cannon"
+        );
+    } else if tiger_chain {
+        ensure!(
+            matches!(report.begin.as_slice(), [(a, 0), (b, 84)] if a < b)
+                && matches!(report.end.as_slice(), [(t, 0, reason), (_, 84, last)]
+                    if *t == report.begin[1].0 && reason == "chain" && last == completion)
+                && matches!(report.motions.first(), Some((_, path, rate))
+                    if path == "character/fighter/animation/nenmonsterwhitetigerattackdash_body.ani"
+                    && (*rate-2.144).abs()<1e-6),
+            "{label} expected a running Tiger attack into Tiger Chain Strike"
+        );
+    } else if air_walk {
+        ensure!(
+            matches!(report.begin.as_slice(), [(a, 0), (b, 17)] if a < b)
+                && matches!(report.end.as_slice(), [(t, 0, reason), (_, 17, last)]
+                    if *t == report.begin[1].0 && reason == "chain" && last == completion)
+                && matches!(report.motions.first(), Some((_, path, rate))
+                    if path == "character/fighter/animation/jump.ani" && *rate == 1.),
+            "{label} expected a jump into Air Walk, got {:?} / {:?}",
+            report.begin,
+            report.end
+        );
+    } else if let Some(lead) = paired {
         let id = lead["lead"].as_u64().context("Missing precursor")?;
         let key = report
             .key
@@ -312,15 +488,89 @@ fn verify_live(
         expected.sort_unstable();
         actual.sort_unstable();
         ensure!(
-            !expected.is_empty() && expected.len() == objects.len() && expected == actual,
+            !expected.is_empty() && expected.len() == objects.len(),
+            "{label} missing device identifier"
+        );
+        if live["key"] == "2:3:120" {
+            ensure!(
+                expected == [22214; 5]
+                    && objects.len() == 5
+                    && report.summons.iter().map(|o| o.1).eq(60117..=60121),
+                "{label} incomplete TX-45 deployment"
+            );
+            // VP1 retains H1 as a support unit. Its validated child template
+            // must exist, but only the other four members may explode.
+            if report.variant == 1 && !report.targets.is_empty() {
+                expected.pop();
+            }
+        }
+        ensure!(
+            expected == actual,
             "{label} expected device objects {expected:?}, got {actual:?}"
         );
     }
     let phases = live["stages"]
         .as_array()
         .with_context(|| format!("{label} no actor phases"))?;
+    let phases = match (report.key.as_str(), report.variant) {
+        ("14:5:288", 0) => {
+            // Weaving uses A as its template. A fresh stationary session
+            // always starts with B, then alternates on subsequent inputs.
+            ensure!(
+                live["key"] == report.key
+                    && primary == 288
+                    && !autonomous
+                    && phases.len() == 1
+                    && phases[0]["motion"] == "character/priest/atanimation/atweavinga_body.ani"
+                    && phases[0]["rate"] == 100
+                    && matches!(report.motions.as_slice(), [(_, path, rate)]
+                        if path == "character/priest/atanimation/atweavingb_body.ani"
+                            && (*rate - 1.).abs() < 1e-6)
+                    && report.contacts.is_empty()
+                    && report.refused.is_empty(),
+                "{label} expected the first stationary Weaving dodge"
+            );
+            return Ok(());
+        }
+        ("14:5:305", 0..=2) | ("14:5:312", 0..=1) => {
+            // The fixed bag takes the hit route. The last stage is the
+            // alternative miss recovery, never a fourth consecutive pose.
+            let cannon = report.key == "14:5:305";
+            let route = [None, (!cannon).then_some("hit"), Some("hit"), Some("miss")];
+            ensure!(
+                live["key"] == report.key
+                    && !report.targets.is_empty()
+                    && report.contacts.len() == if cannon { 2 } else { 3 }
+                    && phases.iter().map(|p| p["when"].as_str()).eq(route),
+                "{label} expected the fixed-target hit route"
+            );
+            &phases[..3]
+        }
+        _ => phases.as_slice(),
+    };
     let mut motions = report.motions.as_slice();
-    if paired.is_some() {
+    if ammunition || reactive {
+        let setup = if maxwell { 2 } else { 1 };
+        ensure!(
+            motions.len() == setup + (if reactive { 12 } else { 4 })
+                && motions[setup..]
+                    .chunks_exact(2)
+                    .all(|pair| pair[0].1 == "character/gunner/animation/attack1.ani"
+                        && pair[1].1 == "character/gunner/animation/attack1shootup.ani"),
+            "{label} incomplete musket pair"
+        );
+        motions = &motions[..setup];
+    } else if breach {
+        ensure!(
+            motions.len() >= 2
+                && motions[0].1.ends_with("/attack1.ani")
+                && motions[1].1.ends_with("/attack1shootup.ani"),
+            "{label} expected pistol lead"
+        );
+        motions = &motions[2..];
+    } else if air_walk || tiger_chain {
+        motions = &motions[1..];
+    } else if paired.is_some() {
         let at = report.begin[1].0;
         let split = motions.partition_point(|(t, _, _)| *t < at);
         if ring_lead {
@@ -336,6 +586,54 @@ fn verify_live(
             ensure!(split > 0, "{label} lead has no motion");
         }
         motions = &motions[split..];
+    }
+    if live["key"] == "3:2:30" {
+        // The older 569.6% preset ends the order roughly 60 ms too early.
+        ensure!(
+            primary == 30
+                && !autonomous
+                && phases.len() == 1
+                && phases[0]["motion"] == "character/mage/animation/buff.ani"
+                && matches!(motions, [(_, path, rate)]
+                    if path == "character/mage/animation/buff.ani" && (*rate - 4.582).abs() < 1e-6)
+                && (report.end.last().unwrap().0 - report.begin.last().unwrap().0 - 305.).abs()
+                    <= 19.5
+                && report.refused.is_empty(),
+            "{label} incorrect summoner follow motion or recovery"
+        );
+        return Ok(());
+    }
+    if live["key"] == "2:1:9" && report.key == "2:1:9" {
+        // Wild Shot continuously changes poses inside a single attack.
+        let fast = report.variant == 1;
+        let first = if fast { 6.39 } else { 1.789 };
+        let rest = if fast { 6.39 } else { 1.704 };
+        ensure!(
+            !autonomous
+                && phases.len() == 1
+                && phases[0]["motion"] == "character/gunner/animation/randomshoot_1.ani"
+                && phases[0]["rate"]
+                    .as_f64()
+                    .is_some_and(|r| (r / 100. - first).abs() < 1e-6)
+                && motions.len() >= 8
+                && motions
+                    .windows(2)
+                    .all(|w| w[0].0 < w[1].0 && w[0].1 != w[1].1)
+                && motions.iter().enumerate().all(|(i, (_, path, rate))| {
+                    matches!(
+                        path.as_str(),
+                        "character/gunner/animation/randomshoot_1.ani"
+                            | "character/gunner/animation/randomshoot_2.ani"
+                            | "character/gunner/animation/randomshoot_3.ani"
+                            | "character/gunner/animation/randomshoot_4.ani"
+                    ) && (*rate - if i == 0 { first } else { rest }).abs() < 1e-6
+                })
+                && report.contacts.len() == 30
+                && report.refused.is_empty(),
+            "{label} invalid Wild Shot poses or barrage: {motions:?} / {} contacts",
+            report.contacts.len()
+        );
+        return Ok(());
     }
     ensure!(
         phases.is_empty() == autonomous
@@ -365,10 +663,10 @@ fn check_migration_baseline(
     missing_voices: usize,
 ) -> Result<()> {
     for (metric, actual, expected) in [
-        ("skill keys", skill_keys, 2307),
+        ("skill keys", skill_keys, 2318 + 26),
         ("chain presets", presets, 6),
-        ("variants", variants, 2652),
-        ("empty-room checks", empty_rooms, 27),
+        ("variants", variants, 2828 + 42),
+        ("empty-room checks", empty_rooms, 29),
         ("missing voice events", missing_voices, 265),
     ] {
         ensure!(
@@ -394,6 +692,9 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
     let mut skills = BTreeSet::new();
     let mut seen = BTreeSet::new();
     let mut missing = 0;
+    let mut aukuso_deposit = 0;
+    let mut dark_moon_voices = 0;
+    let mut twinkle_voices = BTreeSet::new();
     let mut live_variants = 0;
     let mut empty_rooms = 0;
     for row in Scenario::all() {
@@ -408,6 +709,27 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
         let report = session.report();
         for (_, kind, name) in &report.missing {
             ensure!(kind == "voice", "{key}/{v} missing {kind} {name}");
+            if name == "R_POSTICUSLUNA_AUXO_DEPOSIT" {
+                ensure!(
+                    report
+                        .summon_objects
+                        .iter()
+                        .any(|&(_, unit, object)| unit == 109012315 && object == 109072410),
+                    "{key}/{v} unowned Aukuso sound"
+                );
+                aukuso_deposit += 1;
+            }
+            if key == SkillKey::new(3, 2, 85)
+                && matches!(name.as_str(), "R_WZ_BLACK_LUNATIC" | "BLACK_LUNATIC_START")
+            {
+                ensure!(v != 1, "meteor option emitted a Louise voice");
+                dark_moon_voices += 1;
+            }
+            if key == SkillKey::new(3, 3, 117)
+                && matches!(name.as_str(), "R_WZ_CIRCLED_01" | "R_WZ_CIRCLED_02")
+            {
+                ensure!(twinkle_voices.insert(v), "duplicate Twinkle Smash cue for {v}");
+            }
             missing += 1;
         }
         for (_, reason) in &report.refused {
@@ -430,7 +752,12 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
                 .with_context(|| format!("{key}/{v} no registered primary {primary}"))?;
             let live = &active.manifest["live"];
             let live = if live.is_array() {
-                live.get(v as usize).context("Missing live variant")?
+                let route = if key.id == primary {
+                    v
+                } else {
+                    skill.demonstration_variant(active)
+                };
+                live.get(route as usize).context("Missing live variant")?
             } else {
                 live
             };
@@ -439,7 +766,7 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
                 && let Some(empty) = live.get("empty")
             {
                 let data = &active.manifest["observation"]["empty"];
-                let options = &data["options"];
+                let options = live.get("empty_options").unwrap_or(&data["options"]);
                 ensure!(
                     options["targets"].as_array().is_some_and(Vec::is_empty)
                         && options["level"].as_u64() == Some(u64::from(active.level))
@@ -509,7 +836,26 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
         .filter(|&&key| crate::is_preset(registered(key).unwrap()))
         .count();
     let skill_keys = skills.len() - presets;
-    check_migration_baseline(skill_keys, presets, seen.len(), empty_rooms, missing)?;
+    ensure!(
+        twinkle_voices == BTreeSet::from([0, 1, 2]),
+        "Twinkle Smash voice variants changed: {twinkle_voices:?}"
+    );
+    ensure!(
+        dark_moon_voices == 4,
+        "Dark Moon cue count changed: {dark_moon_voices}"
+    );
+    ensure!(
+        aukuso_deposit == 25,
+        "Aukuso deposit cue count changed: {aukuso_deposit}"
+    );
+    check_migration_baseline(
+        skill_keys,
+        presets,
+        seen.len(),
+        empty_rooms,
+        // One Twinkle Smash cue is already in the imported single-preset baseline.
+        missing - aukuso_deposit - dark_moon_voices - (twinkle_voices.len() - 1),
+    )?;
     println!("Replayed {skill_keys} skill keys and {presets} chain presets");
     println!(
         "TRIALS OK / {} trial entries / {} variants ({live_variants} additional) / {empty_rooms} empty-room checks / {} catalog-only / {} missing voice events / legacy comparison {}",
@@ -523,8 +869,54 @@ pub fn verify(root: Option<&Path>, compare: bool) -> Result<()> {
 }
 
 #[test]
+fn infighter_trials_require_the_selected_motion_sequence() -> Result<()> {
+    let media = Arc::new(Media::embedded()?);
+    let mut failures = Vec::new();
+    let mut count = 0;
+    for scene in Scenario::all() {
+        let scene = scene?;
+        let key = scene.key;
+        if (key.job, key.branch) != (14, 5) {
+            continue;
+        }
+        let variant = scene.variant();
+        let label = format!("{key}/{variant}");
+        let live = &registered(key).unwrap().manifest["live"][variant as usize];
+        let mut session = Session::new(media.clone(), scene)?;
+        session.replay();
+        let mut report = session.report();
+        let check = |r: &dnf_runtime::Report| verify_live(&label, key.id, live, r);
+        if let Err(error) = check(&report) {
+            failures.push(format!("{error}"));
+            continue;
+        }
+        let last = report.motions.len() - 1;
+        let speed = report.motions[last].2;
+        report.motions[last].2 += 0.1;
+        assert!(check(&report).is_err(), "{label} accepted wrong speed");
+        report.motions[last].2 = speed;
+        if matches!((key.id, variant), (305, _) | (312, 0 | 1)) {
+            let contacts = std::mem::take(&mut report.contacts);
+            assert!(check(&report).is_err(), "{label} accepted a miss");
+            report.contacts = contacts;
+        }
+        report.motions[last].1 = match key.id {
+            288 => live["stages"][0]["motion"].as_str().unwrap().to_owned(),
+            _ => String::new(),
+        };
+        assert!(check(&report).is_err(), "{label} accepted wrong motion");
+        report.motions.pop();
+        assert!(check(&report).is_err(), "{label} accepted missing phase");
+        count += 1;
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+    assert_eq!(count, 42);
+    Ok(())
+}
+
+#[test]
 fn trial_baseline_rejects_drift_in_each_count() {
-    let baseline = [2307, 6, 2652, 27, 265];
+    let baseline = [2344, 6, 2870, 29, 265];
     let check = |[keys, presets, variants, rooms, voices]: [usize; 5]| {
         check_migration_baseline(keys, presets, variants, rooms, voices)
     };
@@ -537,11 +929,11 @@ fn trial_baseline_rejects_drift_in_each_count() {
         assert!(check(changed).is_err());
     }
     // The overall entry count would still pass if a preset became a skill.
-    assert!(check([2308, 5, 2652, 27, 265]).is_err());
+    assert!(check([2345, 5, 2870, 29, 265]).is_err());
 }
 
 #[test]
-fn ring_consecutive_trials_require_all_landings_and_the_last_cast() -> Result<()> {
+fn ring_consecutive_trials_require_all_landings_and_check_each_follow_up() -> Result<()> {
     let mut data = None;
     for id in [85, 393] {
         let key = SkillKey::new(3, 2, id);
@@ -581,6 +973,14 @@ fn ring_consecutive_trials_require_all_landings_and_the_last_cast() -> Result<()
             trial.replay();
             let mut report = trial.report();
             verify_live("ring pair", id, live, &report)?;
+            let mut unowned = report.clone();
+            unowned.contacts.insert(0, (10., "1".to_owned()));
+            assert!(verify_live("contact before summoning", id, live, &unowned).is_err());
+            let mut stray = report.clone();
+            stray.objects.insert(0, (10., 30582));
+            assert!(verify_live("stray object", id, live, &stray).is_err());
+            stray.summon_objects.insert(0, (10., 109012315, 30582));
+            assert!(verify_live("object before placement", id, live, &stray).is_err());
             let observed = live["requires"]["at"].as_f64().unwrap();
             let actual = report.begin[1].0 - report.begin[0].0;
             assert!((observed..=observed + trial.world().base_step()).contains(&actual));
@@ -604,9 +1004,10 @@ fn ring_consecutive_trials_require_all_landings_and_the_last_cast() -> Result<()
             trial.reset();
             trial.play_to(100.);
             trial.advance(tap + 100.);
-            assert!(!trial.press_skill(key, v));
-            assert_eq!(trial.report().refused.last().unwrap().1, "leadExpired");
-            let other = SkillKey::new(3, 2, 315);
+            assert!(trial.press_skill(key, v));
+            // The ring now starts the four elemental contract timers.
+            // Use a legal intervening command on the existing summons.
+            let other = SkillKey::new(3, 2, 30);
             if registered(other).is_some() {
                 trial.reset();
                 trial.play_to(1600.);
@@ -614,8 +1015,7 @@ fn ring_consecutive_trials_require_all_landings_and_the_last_cast() -> Result<()
                 trial.input("A", false);
                 trial.advance(1500.);
                 assert_eq!(trial.world().last_cast().unwrap().0.key, other);
-                assert!(!trial.press_skill(key, v));
-                assert_eq!(trial.report().refused.last().unwrap().1, "missingLead");
+                assert!(trial.press_skill(key, v));
             }
         }
     }

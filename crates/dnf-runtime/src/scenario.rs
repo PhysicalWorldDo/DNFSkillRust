@@ -116,10 +116,42 @@ impl Scenario {
             (json!({"seed":20261220,"targets":[target]}), rows, 14500.)
         };
         options["variant"] = variant.into();
+        // F3 pauses at the scenario boundary. The original 3.5 s ring
+        // preview ends before several members can attack. Keep the same
+        // input and use the full observed window for their demonstrations.
+        if key == SkillKey::new(3,2,310)
+            || (matches!((key.job, key.branch, key.id), (3, 2, 25 | 44..=47 | 76..=80))
+            && s.is_linked_active()
+            && s.controls().primary == Some(310))
+        {
+            until = until.max(5850.);
+        }
+        if key == SkillKey::new(3, 2, 96) {
+            // The original 2.35 s preview ends before Lamos is placed.
+            until = until.max(12500.);
+        }
+        if matches!((key.job, key.branch, key.id), (3, 2, 21..=24 | 315)) {
+            // The 2.35 s preview ended before the first autonomous hit.
+            until = until.max(7000.);
+        }
+        // Headshot is demonstrated by Western Fire, which turns before
+        // firing. Start both demos with the fixed bag behind the actor.
+        if matches!((key.job, key.branch, key.id), (2, 1, 5 | 20)) {
+            options["dir"] = (-1).into();
+        }
         let mut inputs = raw
             .as_array()
             .and_then(|rows| rows.iter().map(Input::read).collect::<Option<Vec<_>>>())
             .ok_or(ScenarioError::Input(key))?;
+        // Keep the original Punto Wave demonstration. A real Chaser
+        // shortcut fires on a recent hit and never starts a spear attack.
+        if key == SkillKey::new(3, 3, 320) {
+            for input in &mut inputs {
+                if input.key == "A" {
+                    input.key = "linked".into();
+                }
+            }
+        }
         if majin && variant == 0 {
             const LEAD_MS: f64 = 1000.;
             for input in &mut inputs {
@@ -135,6 +167,28 @@ impl Scenario {
             until += LEAD_MS;
         }
         // Use the free-practice buttons, allowing time for hit stop on the bag.
+        if key == SkillKey::new(1, 2, 17) {
+            inputs = vec![
+                Input::new(0., "jump", true),
+                Input::new(50., "jump", false),
+                Input::new(220., "A", true),
+                Input::new(280., "A", false),
+                Input::new(520., "A", true),
+                Input::new(575., "A", false),
+            ];
+        }
+        if key == SkillKey::new(1, 2, 84) {
+            inputs = vec![
+                Input::new(0., "right", true),
+                Input::new(45., "right", false),
+                Input::new(90., "right", true),
+                Input::new(205., "X", true),
+                Input::new(250., "X", false),
+                Input::new(460., "X", true),
+                Input::new(505., "X", false),
+                Input::new(590., "right", false),
+            ];
+        }
         if key.job == 0 && key.id == 17 && s.is_legacy() {
             inputs = vec![Input::new(0., "jump", true), Input::new(50., "jump", false)];
             for time in [155., 480., 805.] {

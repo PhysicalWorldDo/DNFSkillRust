@@ -2,12 +2,94 @@ use dnf_core::SkillKey;
 use dnf_script::{BlendMode, LoadError, MotionScript, ScriptSet, Value, model::EventScript};
 use dnf_sim::{
     Clip, ClipFrame,
-    media::{AttackTable, Cue, Library, Marker, Motion, Sound},
+    media::{AttackTable, Cue, HitEffect, Library, Marker, Motion, Sound, SoundSelection},
     rule::ObjectDrawRule,
 };
 use std::{collections::BTreeSet, path::Path, sync::Arc};
 
-fn flash_marker(frame: i32, event: &EventScript) -> Option<Marker> {
+fn hit_effect(key: SkillKey, fields: &[EventScript]) -> Option<HitEffect> {
+    if (key.job, key.branch) != (14, 5) {
+        return None;
+    }
+    let mut main = fields.iter().take_while(|field| field.tag != "pvp");
+    main.find(|field| field.tag == "hit info" && field.args.is_empty())?;
+    // These are the script's hit classes, not the current state of the
+    // gauge. A released Blow Shot still installs a WillOfFist attack.
+    let motion = match main.next()?.tag.as_str() {
+        "willoffist" => {
+            "character/priest/effect/animation/atwilloffist/atinfighterhiteffect_01.ani"
+        }
+        "tension" => {
+            "character/priest/effect/animation/atwilloffist/atinfightertensionhiteffect_00.ani"
+        }
+        _ => return None,
+    };
+    let mut visual = HitEffect {
+        motion,
+        scale: [1.; 2],
+        x: [0.; 2],
+        z: [0.; 2],
+    };
+    // Custom art settings follow the closed PVP block. A single argument
+    // fixes the value; two arguments bound the independent sample.
+    let custom = fields
+        .iter()
+        .skip_while(|f| f.tag != "custom script hit effect")
+        .skip(1);
+    for setting in custom.take_while(|f| f.tag != "/custom script hit effect") {
+        let range = match setting.tag.as_str() {
+            "scale" => &mut visual.scale,
+            "x pos" => &mut visual.x,
+            "z pos" => &mut visual.z,
+            _ => continue,
+        };
+        let a = setting.args.first()?.as_f64()?;
+        let b = setting.args.get(1).and_then(Value::as_f64).unwrap_or(a);
+        if !a.is_finite() || !b.is_finite() || b < a {
+            return None;
+        }
+        *range = [a, b];
+    }
+    (visual.scale[0] > 0.).then_some(visual)
+}
+
+fn flash_layer(fields: &[EventScript]) -> Option<f64> {
+    let mut fields = fields.iter();
+    let layer = fields.find(|f| f.tag == "layer")?;
+    // Some CN exports turn [LAYER] "[bottom]" into two adjacent
+    // valueless fields. Do not guess the layer from other sibling tags.
+    if layer.args.is_empty() {
+        let value = fields.next()?;
+        return (value.tag == "bottom" && value.args.is_empty()).then_some(0.);
+    }
+    match layer.args[0].as_str()? {
+        "[bottom]" => Some(0.),
+        "[top]" => Some(1.),
+        _ => None,
+    }
+}
+
+fn foreground_cover(fields: &[EventScript]) -> bool {
+    if fields
+        .iter()
+        .any(|f| matches!(f.tag.as_str(), "bottom" | "top"))
+    {
+        return false;
+    }
+    let mut fields = fields.iter();
+    let Some(layer) = fields.find(|f| f.tag == "layer") else {
+        return false;
+    };
+    match layer.args.as_slice() {
+        [arg] => arg.as_str() == Some("[cover]"),
+        [] => fields
+            .next()
+            .is_some_and(|f| f.tag == "cover" && f.args.is_empty()),
+        _ => false,
+    }
+}
+
+fn flash_marker(path: &str, frame: i32, event: &EventScript) -> Option<Marker> {
     let field = |name| {
         event
             .fields
@@ -38,12 +120,39 @@ fn flash_marker(frame: i32, event: &EventScript) -> Option<Marker> {
     let [r, g, b] = field("rgb")? else {
         return None;
     };
-    let top = match first("layer")?.as_str()? {
-        "[bottom]" => 0.,
-        "[top]" => 1.,
-        _ => return None,
+    // BAG219x04: the 02 flash lightens even the front of the totem
+    // (gain .875 and bias +31). The 04 charge darkens the already dim
+    // room (112 -> 59) and caps the cyan finish behind it at 135.
+    let implicit_cover = matches!(
+        (path, frame),
+        ("character/priest/atanimation/atimperiumrage02_body.ani", 5)
+            | ("character/priest/atanimation/atimperiumrage04_body.ani", 0)
+    ) && field("layer").is_none()
+        && field("effect").is_none();
+    // The native 305 recordings show the white cover above the actor
+    // and the room. Both CN encodings reach the authored alpha (90/150).
+    // Other skills retain their verified layer and blend requirements.
+    let top = flash_layer(&event.fields).or_else(|| {
+        (implicit_cover
+            || (matches!(
+                path,
+                "character/priest/atanimation/atgiganticcannonnewfinisha_body.ani"
+                    | "character/priest/atanimation/atgiganticcannonnewfinishaaggresive_body.ani"
+            ) && foreground_cover(&event.fields)))
+        .then_some(1.)
+    })?;
+    // Both bottom fades omit [effect]. Their background darkens while the
+    // cast or cut-in stays bright (305, and 316 with and without a target).
+    let dim_room = top == 0.
+        && matches!(
+            path,
+            "character/priest/atanimation/atgiganticcannonnewreadyaggresive_body.ani"
+                | "character/priest/atanimation/atpugnusvoluntatisstart_body.ani"
+        );
+    let blend = match field("effect") {
+        None if dim_room || implicit_cover => BlendMode::Normal,
+        _ => BlendMode::from_graphic_effect(first("effect")?.as_str()?)?,
     };
-    let blend = BlendMode::from_graphic_effect(first("effect")?.as_str()?)?;
     let owner_speed = first("apply master speed")
         .and_then(Value::as_i64)
         .unwrap_or(0)
@@ -265,6 +374,19 @@ impl Library for Media {
             })
             .unwrap_or_default()
     }
+    fn frame_damage_type(&self, path: &str, frame: i32) -> Option<&str> {
+        let f = self
+            .scripts
+            .motion(path)?
+            .frames
+            .get(usize::try_from(frame).ok()?)?;
+        f.events
+            .iter()
+            .find(|e| e.tag == "damage type")?
+            .args
+            .first()?
+            .as_str()
+    }
     fn motion(&self, key: SkillKey, name: &str, rate: f64) -> Option<Motion> {
         self.timed_motion(key, name, rate, None)
     }
@@ -290,7 +412,7 @@ impl Library for Media {
                     .filter(|e| !matches!(e.tag.as_str(), "play sound" | "play sound option"))
                     .filter_map(|e| {
                         if e.tag == "flash" {
-                            return flash_marker(f.index as i32, e);
+                            return flash_marker(&m.id, f.index as i32, e);
                         }
                         Some(Marker {
                             frame: f.index as i32,
@@ -434,6 +556,7 @@ impl Library for Media {
             .unwrap_or_default();
         Some(AttackTable {
             path: script.id.clone(),
+            hit_effect: hit_effect(key, &script.properties),
             sound: text("hit wav")
                 .or_else(|| text("hit info"))
                 .filter(|s| !s.is_empty() && !s.starts_with('['))
@@ -443,9 +566,19 @@ impl Library for Media {
             damage_bonus: num("damage bonus").unwrap_or(0.),
             launch: num("lift up").unwrap_or(0.),
             push: num("push aside").unwrap_or(0.),
+            inner_custom: num("inner custom"),
             physical: get("physic").is_some(),
             down: get("down").is_some(),
-            no_reaction: num("weapon damage apply") == Some(0.),
+            // The two targeted hits of Grab Blow deal damage while the
+            // victim follows the grip. A normal airborne reaction would
+            // start gravity and the down animation before the throw.
+            no_reaction: num("weapon damage apply") == Some(0.)
+                || (key == SkillKey::new(14, 5, 291)
+                    && script
+                        .properties
+                        .windows(2)
+                        .take_while(|p| p[0].tag != "pvp")
+                        .any(|p| p[0].tag == "damage reaction" && p[1].tag == "none")),
         })
     }
     fn object_motion(&self, id: u32, index: usize) -> Option<&str> {
@@ -483,9 +616,21 @@ impl Library for Media {
     }
     fn sound(&self, key: &str, roll: u32) -> Option<Sound<'_>> {
         let s = self.scripts.sounds.get(key)?;
-        let keys = if !s.choices.is_empty() {
+        let (selection, keys) = if let Some(reason) = s.unresolved.as_deref() {
+            (SoundSelection::Unresolved { reason }, Vec::new())
+        } else if s.sequential {
+            // A sequence advances by one XML item, including silent entries.
+            // Its stored PROB values are not cumulative roll boundaries.
+            let steps = u32::try_from(s.choices.len()).ok()?;
+            let index = roll.checked_rem(steps)? as usize;
+            (
+                SoundSelection::Sequential { steps },
+                s.choices[index].0.as_deref().into_iter().collect(),
+            )
+        } else if !s.choices.is_empty() {
             let mut sum = 0u64;
-            s.choices
+            let keys = s
+                .choices
                 .iter()
                 .find(|(_, w)| {
                     sum += u64::from(*w);
@@ -493,17 +638,28 @@ impl Library for Media {
                 })
                 .and_then(|(k, _)| k.as_deref())
                 .into_iter()
-                .collect()
+                .collect();
+            (
+                SoundSelection::Weighted {
+                    weight: s.total.unwrap_or(100),
+                    program: s.program.as_deref(),
+                },
+                keys,
+            )
         } else {
-            s.members.iter().map(String::as_str).collect()
+            (
+                SoundSelection::All,
+                s.members.iter().map(String::as_str).collect(),
+            )
         };
         Some(Sound {
             voice: s.voice,
+            mix_with_effects: s.mix_with_effects,
             keys,
             file: s.file.as_deref(),
-            weight: s.total.unwrap_or(100),
-            program: s.program.as_deref(),
-            random: !s.choices.is_empty(),
+            selection,
+            duplicate_limit: s.duplicate_limit,
+            ignore_3d: s.ignore_3d,
         })
     }
 }
@@ -513,6 +669,46 @@ mod tests {
     use super::*;
     use dnf_core::Box6;
     use dnf_script::model::{FrameImage, FrameScript, LayerScript};
+
+    #[test]
+    fn flash_layer_preserves_explicit_values_and_accepts_only_the_cn_bottom_pair() {
+        let field = |tag: &str, value: Option<&str>| EventScript {
+            tag: tag.into(),
+            args: value.into_iter().map(|s| Value::String(s.into())).collect(),
+            fields: vec![],
+        };
+        let layer = field("layer", None);
+        let bottom = field("bottom", None);
+        assert_eq!(flash_layer(&[field("layer", Some("[top]"))]), Some(1.));
+        assert_eq!(flash_layer(&[field("layer", Some("[bottom]"))]), Some(0.));
+        assert_eq!(flash_layer(&[layer.clone(), bottom.clone()]), Some(0.));
+        assert_eq!(flash_layer(&[layer.clone(), field("bottom", Some("x"))]), None);
+        assert_eq!(flash_layer(&[field("layer", Some("[cover]")), bottom.clone()]), None);
+        assert_eq!(flash_layer(&[layer, field("other", None), bottom]), None);
+    }
+
+    #[test]
+    fn cover_requires_an_explicit_value_or_an_adjacent_valueless_tag() {
+        let field = |tag: &str, value: Option<&str>| EventScript {
+            tag: tag.into(),
+            args: value.into_iter().map(|s| Value::String(s.into())).collect(),
+            fields: vec![],
+        };
+        let layer = field("layer", None);
+        let cover = field("cover", None);
+        assert!(foreground_cover(&[field("layer", Some("[cover]"))]));
+        assert!(foreground_cover(&[layer.clone(), cover.clone()]));
+        assert!(!foreground_cover(&[
+            layer.clone(),
+            field("cover", Some("x"))
+        ]));
+        assert!(!foreground_cover(&[
+            layer.clone(),
+            field("x", None),
+            cover.clone()
+        ]));
+        assert!(!foreground_cover(&[layer, cover, field("bottom", None)]));
+    }
 
     #[test]
     fn image_check_follows_only_reachable_nontransparent_layers() {

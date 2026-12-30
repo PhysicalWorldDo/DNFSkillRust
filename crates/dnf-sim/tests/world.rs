@@ -2,6 +2,9 @@ use dnf_core::SkillKey;
 use dnf_sim::{Clip, ClipFrame, Pose, media::*, rule::*, world::*};
 use std::sync::Arc;
 
+#[path = "world/hit_share.rs"]
+mod hit_share;
+
 struct TestRoom;
 impl Library for TestRoom {
     fn motion(&self, _: SkillKey, name: &str, _: f64) -> Option<Motion> {
@@ -32,8 +35,13 @@ impl Library for TestRoom {
             markers: vec![],
         })
     }
-    fn table(&self, _: SkillKey, _: &str) -> Option<AttackTable> {
-        None
+    fn table(&self, _: SkillKey, slot: &str) -> Option<AttackTable> {
+        (slot == "linked-test.atk").then(|| AttackTable {
+            path: slot.into(),
+            damage_bonus: 17.,
+            sound: Some("linked-impact".into()),
+            ..Default::default()
+        })
     }
     fn object_motion(&self, _: u32, _: usize) -> Option<&str> {
         Some("projectile")
@@ -47,8 +55,16 @@ impl Library for TestRoom {
     fn cue(&self, _: SkillKey, _: &str, _: usize) -> Option<&str> {
         None
     }
-    fn sound(&self, _: &str, _: u32) -> Option<Sound<'_>> {
-        None
+    fn sound(&self, key: &str, _: u32) -> Option<Sound<'_>> {
+        (key == "linked-impact").then_some(Sound {
+            keys: vec![],
+            file: Some("test.ogg"),
+            voice: false,
+            mix_with_effects: false,
+            selection: SoundSelection::All,
+            duplicate_limit: None,
+            ignore_3d: false,
+        })
     }
 }
 impl Rules for TestRoom {
@@ -74,6 +90,10 @@ fn room() -> World {
 }
 
 fn with_rules(rules: &'static dyn Rules) -> World {
+    World::new(Arc::new(TestRoom), rules, room_settings())
+}
+
+fn room_settings() -> Settings {
     let req = Request {
         key: SkillKey::new(9, 9, 1),
         variant: 0,
@@ -91,20 +111,131 @@ fn with_rules(rules: &'static dyn Rules) -> World {
         10,
         "bag".into(),
     );
-    World::new(
-        Arc::new(TestRoom),
-        rules,
-        Settings {
-            selection: req,
-            actor,
-            targets: vec![target],
-            step_ms: 19.5,
-            update_steps: vec![],
-            seed: 23,
-            critical_chance: 0.,
-            initial: Default::default(),
-        },
-    )
+    Settings {
+        selection: req,
+        actor,
+        targets: vec![target],
+        step_ms: 19.5,
+        update_steps: vec![],
+        seed: 23,
+        critical_chance: 0.,
+        initial: Default::default(),
+    }
+}
+
+#[test]
+fn damage_amount_survives_locked_hp_and_overkill_without_inventing_contact() {
+    use dnf_sim::damage::DamageInput;
+
+    struct Direct;
+    impl Rules for Direct {
+        fn prepare(&self, _: &World, r: Request) -> Result<Plan, &'static str> {
+            let mut plan = Plan::new(r, "direct", 1., vec![]);
+            plan.autonomous.push(Command::Direct(0, "test".into()));
+            Ok(plan)
+        }
+        fn damage_input(&self, _: &World, _: Request, _: &str, _: f64) -> Option<DamageInput> {
+            Some(DamageInput::default())
+        }
+    }
+    for (mode, net) in [("bag", 10), ("lock", 0), ("immune", 0)] {
+        let mut settings = room_settings();
+        settings.targets[0].mode = mode.into();
+        let stats = &mut settings.actor.stats;
+        stats.variation = 0.;
+        stats.target_factor = 1.;
+        stats.final_factor = 1.;
+        let expected = stats.resolve(DamageInput::default(), 0, false);
+        assert!(expected > 10);
+        let mut w = World::new(Arc::new(TestRoom), &Direct, settings);
+        assert!(w.input("A", true));
+        assert_eq!(w.targets()[0].hp, 10 - net);
+        let writes: Vec<_> = w
+            .events()
+            .iter()
+            .filter_map(|e| match e.kind {
+                EventKind::Write {
+                    amount,
+                    net,
+                    before,
+                    after,
+                    ..
+                } => Some((amount, net, before - after)),
+                EventKind::Accept { .. } => panic!("a direct write is not a contact"),
+                _ => None,
+            })
+            .collect();
+        if mode == "immune" {
+            assert!(writes.is_empty());
+        } else {
+            assert_eq!(writes, [(expected, net, net)]);
+        }
+    }
+}
+
+#[test]
+fn direct_attack_uses_its_tables_bonus_and_only_voices_a_settled_hit() {
+    use dnf_sim::damage::DamageInput;
+
+    struct Linked;
+    impl Rules for Linked {
+        fn training_defaults(&self, _: SkillKey) -> bool {
+            false
+        }
+        fn prepare(&self, _: &World, r: Request) -> Result<Plan, &'static str> {
+            let mut plan = Plan::new(r, "linked", 1., vec![]);
+            for (key, slot) in [
+                ("unknown", "linked-test.atk"),
+                ("extra", "missing.atk"),
+                ("extra", "linked-test.atk"),
+            ] {
+                plan.autonomous.push(Command::DirectAttack {
+                    target: 0,
+                    key: key.into(),
+                    slot: slot.into(),
+                });
+            }
+            Ok(plan)
+        }
+        fn damage_input(
+            &self,
+            _: &World,
+            _: Request,
+            key: &str,
+            bonus: f64,
+        ) -> Option<DamageInput> {
+            assert_eq!(bonus, 17.);
+            (key == "extra").then_some(DamageInput::default())
+        }
+    }
+    for mode in ["bag", "lock", "immune"] {
+        let mut settings = room_settings();
+        settings.targets[0].mode = mode.into();
+        settings.targets[0].pose.x = 985.;
+        let mut w = World::new(Arc::new(TestRoom), &Linked, settings);
+        assert!(w.input("A", true));
+        let mut sounds = Vec::new();
+        let mut settled = 0;
+        for event in w.events() {
+            match &event.kind {
+                EventKind::Voice { key, pan, gain, .. } => {
+                    assert_eq!(key, "linked-impact");
+                    sounds.push((*pan, *gain));
+                }
+                EventKind::Write { key, .. } => {
+                    assert_eq!(key, "extra");
+                    settled += 1;
+                }
+                EventKind::Accept { .. } => panic!("a direct hit created a new overlap"),
+                _ => {}
+            }
+        }
+        assert_eq!(settled, usize::from(mode != "immune"));
+        assert_eq!(sounds, vec![(0.2, 0.10); settled]);
+        assert!(w.events().iter().any(
+            |e| matches!(&e.kind,EventKind::Missing{kind_name:"attack",name} if name=="missing.atk")
+        ));
+    }
 }
 
 #[test]
@@ -181,9 +312,12 @@ fn successful_begin_survives_event_drains_but_not_a_new_session() {
     let mut w = room();
     w.advance(39.);
     assert_eq!(w.last_cast_start(1), None);
+    assert_eq!(w.last_cast_pose(1), None);
     assert!(w.last_cast().is_none());
+    let origin = w.actor().pose;
     assert!(w.input("A", true));
     assert_eq!(w.last_cast_start(1), Some(39.));
+    assert_eq!(w.last_cast_pose(1), Some(origin));
     let (req, start, outcome) = w.last_cast().unwrap();
     assert_eq!((req.key.id, start, outcome), (1, 39., None));
     w.take_events();
@@ -192,11 +326,18 @@ fn successful_begin_survives_event_drains_but_not_a_new_session() {
     assert!(!w.input("A", true));
     assert_eq!(w.last_cast_start(1), Some(39.));
     assert_eq!(w.last_cast_start(2), None);
+    assert_eq!(w.last_cast_pose(1), Some(origin));
+    assert_eq!(w.last_cast_pose(2), None);
     assert_eq!(w.last_cast().unwrap().2, Some("complete"));
     w.input("A", false);
     assert!(w.input("resetCD", true));
+    let turn = if origin.dir == 1 { "left" } else { "right" };
+    w.input(turn, true);
+    w.advance(39.);
+    assert_eq!(w.last_cast_pose(1), Some(origin));
     let next_start = w.now();
     assert!(w.input("A", true));
+    assert_eq!(w.last_cast_pose(1).unwrap().dir, -origin.dir);
     assert!(w.input("cancel", true));
     w.take_events();
     let (req, start, outcome) = w.last_cast().unwrap();
@@ -206,6 +347,7 @@ fn successful_begin_survives_event_drains_but_not_a_new_session() {
     );
     assert!(room().last_cast().is_none());
     assert_eq!(room().last_cast_start(1), None);
+    assert_eq!(room().last_cast_pose(1), None);
 }
 
 #[test]

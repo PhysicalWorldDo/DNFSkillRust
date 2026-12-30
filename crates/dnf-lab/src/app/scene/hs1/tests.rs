@@ -136,6 +136,32 @@ fn check(session: &Session, expected: Option<(usize, &str, u32, [f64; 3])>) {
 }
 
 #[test]
+fn high_assistant_matches_the_rx60_ground_position_in_both_directions() {
+    let media = Arc::new(Media::embedded().unwrap());
+    for (dir, seed, x) in [(-1, 20261220, 433.), (1, 20261221, 793.)] {
+        let mut scene = Scenario::new(KEY, 0).unwrap();
+        scene.options["dir"] = json!(dir);
+        scene.options["seed"] = json!(seed);
+        let mut s = Session::new(media.clone(), scene).unwrap();
+        s.play_to(215.);
+        let (slot, unit) = sample(s.world()).unwrap();
+        assert_eq!(slot, 0);
+        assert_eq!(unit.path, HAPPY);
+        assert_eq!(
+            unit.pose,
+            Pose {
+                x,
+                y: 265.,
+                z: 190.,
+                dir
+            }
+        );
+        s.play_to(1900.);
+        assert!(sample(s.world()).is_none());
+    }
+}
+
+#[test]
 fn real_input_replays_each_marker_then_restores_the_idle_pair() {
     let Some(skill) = six_profession_catalog().find(KEY) else {
         return;

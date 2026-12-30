@@ -31,11 +31,18 @@ pub struct ObjectScript {
 pub struct SoundScript {
     pub id: String,
     pub file: Option<String>,
+    /// A source animation requests a tag absent from the sound database.
+    pub unresolved: Option<String>,
     pub choices: Vec<(Option<String>, u32)>,
     pub voice: bool,
+    /// Preserve VOICE identity while sharing the character effects gain.
+    pub mix_with_effects: bool,
     pub program: Option<String>,
     pub total: Option<u32>,
     pub members: Vec<String>,
+    pub sequential: bool,
+    pub duplicate_limit: Option<u32>,
+    pub ignore_3d: bool,
 }
 
 fn identity(b: &Block, kind: &str) -> Result<String, ParseError> {
@@ -187,11 +194,24 @@ impl SoundScript {
         };
         for f in &b.fields {
             match f.key.as_str() {
+                "unresolved" if b.fields.len() == 1 => s.unresolved = Some(string(f)?),
                 "file" | "voice" if s.file.is_none() => {
                     s.voice = f.key == "voice";
                     s.file = Some(string(f)?);
                 }
                 "program" if s.program.is_none() => s.program = Some(string(f)?),
+                "sequential" if !s.sequential && f.values.is_empty() => s.sequential = true,
+                "ignore-3d" if !s.ignore_3d && f.values.is_empty() => s.ignore_3d = true,
+                "mix-with-effects" if !s.mix_with_effects && f.values.is_empty() => {
+                    s.mix_with_effects = true;
+                }
+                "duplicate-limit" if s.duplicate_limit.is_none() && f.values.len() == 1 => {
+                    s.duplicate_limit = Some(
+                        number(&f.values[0])
+                            .filter(|v| *v > 0)
+                            .ok_or_else(|| invalid(f))?,
+                    );
+                }
                 "total" if s.total.is_none() && f.values.len() == 1 => {
                     s.total = Some(
                         number(&f.values[0])
@@ -216,6 +236,7 @@ impl SoundScript {
         }
         if [
             s.file.is_some(),
+            s.unresolved.is_some(),
             !s.choices.is_empty(),
             !s.members.is_empty(),
         ]
@@ -225,6 +246,15 @@ impl SoundScript {
             != 1
         {
             return Err(ParseError::new(b.span, "音效需要且仅支持一种来源"));
+        }
+        if s.sequential && (s.choices.is_empty() || s.program.is_some()) {
+            return Err(ParseError::new(b.span, "顺序播放需要独立的候选组"));
+        }
+        if (s.ignore_3d || s.duplicate_limit.is_some()) && s.file.is_none() {
+            return Err(ParseError::new(b.span, "空间声和重叠限制只支持音频文件"));
+        }
+        if s.mix_with_effects && !s.voice {
+            return Err(ParseError::new(b.span, "混用音效增益只支持语音文件"));
         }
         Ok(s)
     }

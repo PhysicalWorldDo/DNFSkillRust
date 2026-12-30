@@ -1,0 +1,300 @@
+namespace extension
+
+motion "character/priest/atanimation/atduckingstep_body.ani" schema 1 {
+    source "character/priest/atanimation/atduckingstep_body.ani"
+    source-sha256 "78dab81ee78a9be2264dae91b6ee1e8cbe4bdbd978ab59d00d5987ab42746dca"
+    frame 0 {
+        time 20ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 216
+        offset -250px -290px
+        damagebox -23 -5 -4 37 10 90
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 226
+        offset -250px -290px
+        damagebox -1 -5 -4 42 10 97
+        hitbox -20 -25 30 150 50 95
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+        event "play sound" "R_INFIGHTER_F_PUNCH_01"
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 228
+        offset -250px -290px
+        damagebox -5 -5 -4 42 10 99
+        hitbox -20 -25 30 150 50 95
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow world
+        clip "character/priest/effect/animation/atduckingstep/atduckingstep_02.ani"
+        kind create-draw-only-object
+        args 0 1 0
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow world
+        clip "character/priest/effect/animation/atduckingstep/atduckingstep_03.ani"
+        kind create-draw-only-object
+        args 0 2 0
+    }
+}
+
+motion "character/priest/atanimation/atduckingstepdash_body.ani" schema 1 {
+    source "character/priest/atanimation/atduckingstepdash_body.ani"
+    source-sha256 "db5c0c01ee6503fc294c9ee90cd38b780913316e7ed9495df2a2f8d1e0b11f28"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 219
+        offset -250px -290px
+        event "spectrum" 1
+        event "spectrum term" 60
+        event "spectrum life time" 160
+        event "spectrum color" 255 255 255 127
+        event "spectrum effect" "NONE"
+        event "play sound" "R_INFIGHTER_F_DUCKING_STEP"
+    }
+}
+
+motion "character/priest/effect/animation/atduckingstep/atduckingstep_02.ani" schema 1 {
+    source "character/priest/effect/animation/atduckingstep/atduckingstep_02.ani"
+    source-sha256 "37184892e6321b590edb192281b832d9558df1fc7df2951cc2424ce51b6bdbff"
+    frame 0 {
+        time 20ms
+        offset 0px 0px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/BodyTrail01.img" 0
+        offset -60px -106px
+        scale -1 1
+        blend additive
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/BodyTrail01.img" 1
+        offset -60px -106px
+        scale -1 1
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atduckingstep/atduckingstep_03.ani" schema 1 {
+    source "character/priest/effect/animation/atduckingstep/atduckingstep_03.ani"
+    source-sha256 "6a66c46bf8d6c201057bfa5c9f69ebfce2948de07f8c8d9678046b8a6b941713"
+    frame 0 {
+        time 20ms
+        offset 28px -3px
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Trail01.img" 0
+        offset -139px -119px
+        scale -1 1
+        blend additive
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Trail01.img" 1
+        offset -139px -119px
+        scale -1 1
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Trail01.img" 2
+        offset -139px -119px
+        scale -1 1
+        blend additive
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Trail01.img" 3
+        offset -139px -119px
+        scale -1 1
+        blend additive
+    }
+    frame 5 {
+        time 80ms
+        offset 35px -4px
+    }
+}
+
+motion "character/priest/effect/animation/atduckingstep/atduckingstepdashspark_00.ani" schema 1 {
+    source "character/priest/effect/animation/atduckingstep/atduckingstepdashspark_00.ani"
+    source-sha256 "c786f0e642c83a06f68a0c937ad630382ed26bfe059fc249083c76df6b6d8a19"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 0
+        offset -133px -26px
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 1
+        offset -133px -26px
+        blend additive
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 2
+        offset -133px -26px
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 3
+        offset -133px -26px
+        blend additive
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 4
+        offset -133px -26px
+        blend additive
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/DashSpark01.img" 5
+        offset -133px -26px
+        blend additive
+    }
+    frame 6 {
+        time 80ms
+        offset 33px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atduckingstep/atduckingstepsmoke01_00.ani" schema 1 {
+    source "character/priest/effect/animation/atduckingstep/atduckingstepsmoke01_00.ani"
+    source-sha256 "650c4724cdb929d20628ae319bfce8204ea23fce3de7e1dc440dbd2d989ea1a8"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 0
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 1
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 2
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 3
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 4
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke2D/Smoke2D_013.img" 5
+        offset -81px -90px
+        scale -0.656 0.5904
+    }
+    frame 6 {
+        time 60ms
+        offset -93px -93px
+        scale -1 1
+    }
+}
+
+motion "character/priest/effect/animation/atduckingstep/atduckingstepsmoke02_00.ani" schema 1 {
+    source "character/priest/effect/animation/atduckingstep/atduckingstepsmoke02_00.ani"
+    source-sha256 "8a69b9a37a3c9d4907db695ab510815213c5cfd4aab08d6a1350469cb1db5eba"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 0
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 1
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 2
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 3
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 4
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 5 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 5
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 6 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 6
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 7 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 7
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 8 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 8
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 9 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 9
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 10 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 10
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 11 {
+        time 80ms
+        image "Character/Priest/Effect/ATDuckingStep/Smoke01.img" 11
+        offset -77px -68px
+        scale -1 1
+    }
+    frame 12 {
+        time 80ms
+        offset 0px 0px
+    }
+}

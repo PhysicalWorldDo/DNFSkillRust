@@ -9,6 +9,8 @@ fn main() -> Result<()> {
         return LabApp::capture(std::path::Path::new(&config));
     }
     let options = eframe::NativeOptions {
+        // Preserve raw Ctrl+X/C/V and Shift+Insert/Delete gameplay transitions.
+        clipboard_shortcuts: false,
         viewport: egui::ViewportBuilder::default()
             .with_title("DNFSkillRust · 技能试验场")
             .with_inner_size([1360.0, 764.8])

@@ -4,11 +4,11 @@ impl World {
         let id = plan.request.key.id;
         let cost = &plan.cost;
         let ready = self.cooldowns.entry(id).or_default();
-        ready.retain(|t| *t > self.now);
-        let at = ready.last().copied().unwrap_or(self.now) + cost.cooldown;
-        ready.push(at);
+        ready.retain(|r| r.end > self.now);
+        let start = ready.last().map_or(self.now, |r| r.end);
+        ready.push(start..start + cost.cooldown);
         if ready.len() < cost.charges {
-            ready.insert(0, 0.);
+            ready.insert(0, 0.0..0.0);
         }
     }
     pub(super) fn cast(&mut self, plan: Plan) -> bool {
@@ -37,6 +37,18 @@ impl World {
             return self.refuse("airborne");
         }
         if !plan.free && !r.finish && self.cooldown(r.key.id) > 0. {
+            if let Some(key) = plan.cooldown_voice {
+                // This is the requested shortcut, even if the selected
+                // demo or a still-running action belongs to another skill.
+                let origin = Origin {
+                    request: r,
+                    cast: 0,
+                    entity: 0,
+                };
+                self.emit(origin, EventKind::RejectCast { reason: "cooldown" });
+                self.cooldown_voice(origin, key);
+                return false;
+            }
             return self.refuse("cooldown");
         }
         if self.actor.mp < c.mp {
@@ -92,6 +104,7 @@ impl World {
         let leaving_idle =
             self.active.is_none() && self.actor.gait == Gait::Idle && self.actor.pose.z == 0.;
         if !plan.parallel {
+            self.basic_due = None;
             self.clear_taps();
             self.actor.gait = Gait::Idle;
             let z = self.actor.pose.z;
@@ -297,7 +310,11 @@ impl World {
                 rate,
                 next.duration,
             ) {
-                self.release_draws(t.origin);
+                if next.carry_layers {
+                    self.continue_draws(t.origin, rate);
+                } else {
+                    self.release_draws(t.origin);
+                }
                 c.track =
                     self.start_track(&c.plan, t.origin, i, motion, std::mem::take(&mut t.vars));
                 if retained {
@@ -319,6 +336,8 @@ impl World {
         }
         let follow_up = c.track.follow_up.take();
         let basic = c.plan.basic;
+        let queued = c.track.flags & track::CHAIN_BASIC != 0;
+        let repeat_ms = (c.plan.basic_repeat_ms - (self.now - c.track.start)).max(0.);
         let reason = if let Some(reason) = c.track.conclusion {
             reason
         } else if c.plan.reaction {
@@ -333,8 +352,10 @@ impl World {
         }
         if basic {
             self.last_basic = self.now;
-            if self.held("X") {
+            if queued || (self.held("X") && repeat_ms == 0.) {
                 self.basic();
+            } else if self.held("X") {
+                self.basic_due = Some(self.now + repeat_ms);
             }
         }
     }
@@ -356,5 +377,8 @@ impl World {
         self.actor.pose_since = self.now;
         self.release_draws(c.track.origin);
         self.emit(c.track.origin, EventKind::End { reason });
+        if c.track.detached_speed.is_some() {
+            self.detach_motion(c.track);
+        }
     }
 }

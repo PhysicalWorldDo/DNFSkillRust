@@ -172,6 +172,21 @@ impl Requires {
         };
         match self.method {
             Method::Follow => {
+                if matches!(
+                    (next.key.job, next.key.branch, next.key.id),
+                    (1, 4, 62 | 88)
+                ) && self.lead == 105
+                    && w.active().is_some_and(|t| {
+                        t.pose.z > 0.
+                            && (t.stage.name == "airWalkJump"
+                                || (t.request().key == next.key.profession().skill(89)
+                                    && t.stage
+                                        .motion
+                                        .ends_with("/suplexcyclonegrabcannonfinish_body.ani")))
+                    })
+                {
+                    return Ok(());
+                }
                 let t = w
                     .active()
                     .filter(|t| matches(t.request()))
@@ -181,36 +196,48 @@ impl Requires {
                 }
             }
             Method::Consecutive => {
+                if self.ring {
+                    let member = match next.key.id {
+                        85 => 46,
+                        393 => 47,
+                        _ => return Err("invalidPrerequisite"),
+                    };
+                    return super::ring::ready_member(w, member).map(|_| ());
+                }
+                if next.key == dnf_catalog::SkillKey::new(2, 5, 379) && self.lead == 378 {
+                    // Both stop and resume address the same live walker.
+                    // A different cast may have intervened since deployment.
+                    let ready = w.objects().iter().any(|o| {
+                        let t = &o.track;
+                        t.object == Some(490018020)
+                            && t.request().key == expected
+                            && t.active_ms >= 690.
+                            && (t.variant() == 1 || t.active_ms < 30000.)
+                    });
+                    return (ready && !w.has("walkerRide") && w.active().is_none())
+                        .then_some(())
+                        .ok_or("missingLead");
+                }
+                if next.key == dnf_catalog::SkillKey::new(1, 3, 114) && self.lead == 59 {
+                    // Snake Cave also follows a jump after the stance has
+                    // settled. Its example input time is not a deadline.
+                    let ready = w
+                        .buffs()
+                        .get("poisonSnake")
+                        .is_some_and(|b| matches(b.origin.request));
+                    let free = w
+                        .active()
+                        .is_none_or(|a| a.stage.name == "airWalkJump" && a.pose.z > 0.);
+                    return (ready && free).then_some(()).ok_or("missingLead");
+                }
                 let Some((prior, start, Some(end))) = w.last_cast() else {
                     return Err("missingLead");
                 };
-                let completion = if self.ring { "autonomous" } else { "complete" };
-                if end != completion || w.active().is_some() || !matches(prior) {
+                if end != "complete" || w.active().is_some() || !matches(prior) {
                     return Err("missingLead");
                 }
                 if w.time() - start > self.at + w.base_step() {
                     return Err("leadExpired");
-                }
-                if self.ring {
-                    // Autonomous End is immediate. All fifteen landing objects
-                    // must belong to one cast, even after the HUD drains events.
-                    let objects = w
-                        .objects()
-                        .iter()
-                        .map(|o| &o.track)
-                        .filter(|t| t.start >= start && matches(t.request()));
-                    // Include preparation objects when identifying the latest
-                    // cast, but never count one of them as a landing.
-                    let Some(cast) = objects.clone().map(|t| t.origin.cast).max() else {
-                        return Err("missingLead");
-                    };
-                    if objects
-                        .filter(|t| t.origin.cast == cast && t.stage.summon)
-                        .count()
-                        != 15
-                    {
-                        return Err("missingLead");
-                    }
                 }
             }
         }

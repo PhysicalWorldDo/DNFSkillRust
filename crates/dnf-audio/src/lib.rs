@@ -3,10 +3,15 @@
 //! The bytes are read from the copied original SoundPacks NPKs by
 //! `ResourceLibrary::find_audio`; this crate only handles OGG/Vorbis playback.
 
-use std::io::Cursor;
+use std::{io::Cursor, num::NonZeroU32};
 
-use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
+use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source, mixer::Mixer};
 use thiserror::Error;
+
+mod prepared;
+mod voices;
+pub use prepared::{CueSource, PreparedCue};
+pub use voices::{ActiveCues, Cue};
 
 #[derive(Debug, Error)]
 pub enum AudioError {
@@ -17,7 +22,11 @@ pub enum AudioError {
 }
 
 pub struct AudioEngine {
-    stream: MixerDeviceSink,
+    mixer: Mixer,
+    rate: NonZeroU32,
+    // Keep the device alive for normal playback. An offline run owns only
+    // the mixer and its sample clock, without opening any output device.
+    _stream: Option<MixerDeviceSink>,
 }
 
 /// Dropping the handle stops this loop without cutting off other players.
@@ -61,7 +70,28 @@ impl AudioEngine {
     pub fn open_default() -> Result<Self, AudioError> {
         let stream = DeviceSinkBuilder::open_default_sink()
             .map_err(|error| AudioError::Output(error.to_string()))?;
-        Ok(Self { stream })
+        Ok(Self {
+            mixer: stream.mixer().clone(),
+            rate: stream.config().sample_rate(),
+            _stream: Some(stream),
+        })
+    }
+
+    /// Tap the same stereo mixer that handles live cues, before any device
+    /// or OS gain. Each pull advances its clock exactly one stereo frame.
+    pub fn offline_stereo(rate: NonZeroU32) -> (Self, impl Iterator<Item = [f32; 2]>) {
+        let channels = 2.try_into().unwrap();
+        let (mixer, mut frames) = rodio::mixer::mixer(channels, rate);
+        // Keep the clock running across quiet intervals between cues.
+        mixer.add(rodio::source::Zero::new(channels, rate));
+        (
+            Self {
+                mixer,
+                rate,
+                _stream: None,
+            },
+            std::iter::from_fn(move || Some([frames.next()?, frames.next()?])),
+        )
     }
 
     /// Decode an original OGG/Vorbis sound-pack entry and start it on the
@@ -88,7 +118,7 @@ impl AudioEngine {
     ) -> Result<(Player, Decoder<Cursor<Vec<u8>>>), AudioError> {
         let decoder = Decoder::try_from(Cursor::new(bytes))
             .map_err(|error| AudioError::Decode(error.to_string()))?;
-        let player = Player::connect_new(self.stream.mixer());
+        let player = Player::connect_new(&self.mixer);
         player.set_volume(gain.clamp(0., 1.));
         Ok((player, decoder))
     }

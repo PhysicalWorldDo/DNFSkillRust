@@ -208,7 +208,8 @@ fn profiles_and_chain_do_not_cross_occupations() {
             }
         }
     }
-    assert_eq!(count, 68);
+    assert_eq!(count, 69);
+    assert_eq!(profile(ProfessionKey::new(14, 5)).unwrap().weapon, "job14.5");
     assert!(profile(ProfessionKey::new(10, 1)).is_none());
     assert_eq!(profile(ProfessionKey::new(9, 0)).unwrap().weapon, "job9.0");
     assert_eq!(profile(ProfessionKey::new(5, 5)).unwrap().weapon, "job5.5");
@@ -400,6 +401,78 @@ fn moving_projectile_requires_a_live_collision_and_keeps_its_own_clock() {
                 .any(|e| matches!(&e.kind,EventKind::FxCreate{path} if path=="burst"))
         );
     }
+}
+
+#[test]
+fn actor_markers_require_a_unique_reachable_frame_and_a_single_clock() {
+    let mut s = fixture(json!({"stages":[{
+        "motion":"cast","fx":[{"motion":"shot.ani","at_marker":"shoot"}],
+        "objects":[{"id":7,"motion":"flight","at_marker":"shoot"}]
+    }]}));
+    let cast = Cast::decode(&s, 0).unwrap();
+    let phase = &cast.stages[0];
+    let mut motion = Media.motion(s.key(), "cast", 1.).unwrap();
+    let mut stage = Stage::new("cast").ms(100.);
+    let layer = &phase.fx[0];
+    let bind =
+        |stage: &mut Stage, motion: &Motion| layer.actor_cue(stage, motion, 0., layer.draw(None));
+    assert_eq!(bind(&mut stage, &motion), Err("missingMarker"));
+    motion.markers.push(dnf_sim::media::Marker {
+        frame: 1,
+        tag: "shoot".into(),
+        values: vec![],
+    });
+    bind(&mut stage, &motion).unwrap();
+    assert_eq!(stage.cues[0].0, When::Frame(1));
+    motion.markers.push(motion.markers[0].clone());
+    assert_eq!(bind(&mut stage, &motion), Err("invalidMarker"));
+    motion.markers.pop();
+    stage.duration = Some(50.);
+    assert_eq!(bind(&mut stage, &motion), Err("invalidMarker"));
+    stage.duration = Some(100.);
+    stage.start_frame = 1;
+    for f in [-1, 0, 2] {
+        motion.markers[0].frame = f;
+        assert_eq!(bind(&mut stage, &motion), Err("invalidMarker"));
+    }
+    assert_eq!(stage.cues.len(), 1);
+    for invalid in [
+        json!({"at_marker":" "}),
+        json!({"at_marker":"shoot","at":30}),
+        json!({"at_marker":"shoot","on_hit":true}),
+    ] {
+        let mut row = s.clone();
+        row.manifest["live"]["stages"][0]["fx"][0] = invalid;
+        row.manifest["live"]["stages"][0]["fx"][0]["motion"] = json!("shot.ani");
+        assert_eq!(Cast::decode(&row, 0).err(), Some("invalidRule"));
+    }
+    s.manifest["live"]["stages"][0]["objects"][0]["fx"] =
+        json!([{"motion":"shot.ani","at_marker":"shoot"}]);
+    assert_eq!(Cast::decode(&s, 0).err(), Some("invalidRule"));
+}
+
+#[test]
+fn attacks_may_follow_actor_markers_but_cannot_mix_clocks_or_share_them_with_children() {
+    let mut s = fixture(json!({"stages":[{
+        "motion":"cast", "attacks":[{"slot":"punch.atk", "at_marker":"strike"}]}]}));
+    let cast = Cast::decode(&s, 0).unwrap();
+    let w = world(&REGISTRY, 1, &[]);
+    assert_eq!(cast.prepare(&w, w.selection(), &s).err(), Some("missingMarker"));
+    for invalid in [
+        json!({"at_marker":" "}),
+        json!({"at_marker":"strike", "at":1}),
+        json!({"at_marker":"strike", "end":90}),
+        json!({"at_marker":"strike", "box":[0,0,0,1,1,1]}),
+        json!({"at_marker":"strike", "pulses":2,"interval":25}),
+    ] {
+        let mut row = s.clone();
+        row.manifest["live"]["stages"][0]["attacks"][0] = invalid;
+        assert_eq!(Cast::decode(&row, 0).err(), Some("invalidRule"));
+    }
+    s.manifest["live"]["stages"][0]["objects"] = json!([
+        {"id":7,"motion":"flight","attacks":[{"slot":"wave.atk", "at_marker":"strike"}]}
+    ]);
+    assert_eq!(Cast::decode(&s, 0).err(), Some("invalidRule"));
 }
 
 #[test]
@@ -972,11 +1045,15 @@ fn catalog_exposes_only_supported_routes_and_preserves_the_legacy_import() {
         let k = s.key();
         if s.is_legacy() {
             assert!(registered(k).is_some(), "{k}");
-        } else if s.is_linked_active() {
+        } else if s.has_linked_observation() {
             let (active, variant, cast) = route(s, 0).unwrap_or_else(|why| panic!("{k}: {why}"));
             assert_eq!(s.controls().primary, Some(active.skill));
             assert!(std::ptr::eq(cast, rule(active, variant).unwrap()));
-            assert!(registered(k).is_some() && !available(k, 1));
+            assert!(registered(k).is_some());
+            for v in 0..s.scenario_count() as u32 {
+                assert!(available(k, v), "{k}/{v}");
+            }
+            assert!(!available(k, s.scenario_count() as u32));
             assert!(rule(s, 0).is_err());
         } else if s.manifest.get("live").is_some() || s.manifest.get("live_passive").is_some() {
             assert!(
@@ -988,4 +1065,55 @@ fn catalog_exposes_only_supported_routes_and_preserves_the_legacy_import() {
             assert!(registered(k).is_none(), "{k}");
         }
     }
+}
+
+#[test]
+fn aggressive_route_latches_the_same_skill_and_cost_at_cast_start() {
+    fn paired() -> SkillRecord {
+        let mut s = fixture(json!({
+            "key":"14:5:309","action":164,"level":2,"cubes":2,
+            "stages":[{"motion":"first"},{"motion":"second"}],
+            "aggressive":{
+                "key":"14:5:309","action":164,"level":2,
+                "stages":[{"motion":"slam"}]
+            }
+        }));
+        s.job = 14;
+        s.branch = 5;
+        s.skill = 309;
+        s.action = Some(164);
+        s
+    }
+    let s = paired();
+    let cast = Cast::decode(&s, 0).unwrap();
+    for (released, first, count) in [(false, "first", 2), (true, "slam", 1)] {
+        let mut config = settings(1, &[], None);
+        config.selection.key = s.key();
+        config.initial.insert("infighterAggressive", f64::from(released));
+        let w = World::new(Arc::new(Media), &REGISTRY, config);
+        let plan = cast.prepare(&w, w.selection(), &s).unwrap();
+        assert_eq!(plan.stages.len(), count);
+        assert_eq!(plan.stages[0].motion, first);
+        assert_eq!(plan.cost.cubes, 2);
+        let tagged = plan.stages[0].cues.iter().any(|(_, op)| {
+            matches!(op, Command::Local(AGGRESSIVE_ROUTE, 1.))
+        });
+        assert_eq!(tagged, released);
+    }
+    for (field, invalid) in [
+        ("key", json!("14:5:311")),
+        ("level", json!(3)),
+        ("action", json!(165)),
+        ("cubes", json!(0)),
+        ("stages", json!([])),
+        ("aggressive", json!({})),
+        ("empty", json!({})),
+    ] {
+        let mut s = paired();
+        s.manifest["live"]["aggressive"][field] = invalid;
+        assert!(Cast::decode(&s, 0).is_err(), "{field}");
+    }
+    let mut s = paired();
+    s.skill = 304;
+    assert!(Cast::decode(&s, 0).is_err());
 }

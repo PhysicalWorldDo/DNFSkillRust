@@ -155,11 +155,15 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
             let interval = field(m, 3);
             let n = multi(w, r, "attack").0;
             let mut timer = Stage::timer("stepSlash", interval * n as f64);
+            // The dash ends before any of its three one-shot hits land.
+            timer.substep_while_idle = true;
             for &i in &t.targets {
+                let mut hit = relay(i, r, "attack").life(1.);
+                hit.stage.substep_while_idle = true;
                 for k in 1..n {
-                    timer = timer.at(k as f64 * interval, relay(i, r, "attack"));
+                    timer = timer.at(k as f64 * interval, hit.clone());
                 }
-                timer = timer.exit(relay(i, r, "attack"));
+                timer = timer.exit(hit);
             }
             out.push(timer.timeline());
         }

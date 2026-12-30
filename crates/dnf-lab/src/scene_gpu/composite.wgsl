@@ -9,7 +9,7 @@ struct Params {
     transform: vec4f,
     color: vec4f,
     width: u32,
-    bottom: u32,
+    payload: u32,
     strength: f32,
     zero: u32,
     source_size: vec2u,
@@ -26,6 +26,9 @@ const DISTORT = 32u;
 const NORMAL = 0u;
 const ADD = 1u;
 const DODGE = 2u;
+const MONOCHROME = 5u;
+const OVERLAY = 6u;
+const HSL = 7u;
 
 // Buffer-to-texture rows are padded to 256 bytes. Displacement must
 // clamp at the visible width, never in the padding.
@@ -89,7 +92,19 @@ fn texel_at(pos: vec2u) -> vec4f {
     // there. Clamp bilinear coordinates at the original canvas boundary.
     let xy = pos - p.crop_origin;
     if any(xy >= textureDimensions(image, 0)) { return vec4f(0.); }
-    return vec4f(textureLoad(image, xy, 0));
+    let c = textureLoad(image, xy, 0);
+    // shade() in shader.rs only replaces covered RGB. Straight bilinear
+    // DODGE samples can still see the original RGB of transparent neighbors.
+    if c.a == 0u || p.kind < MONOCHROME { return vec4f(c); }
+    var rgb = unpack(p.payload).rgb;
+    if p.kind == OVERLAY {
+        let opacity = p.payload >> 24u;
+        rgb = (rgb * opacity + c.rgb * (255u - opacity) + 127u) / 255u;
+    } else if p.kind == HSL {
+        let key = max(max(c.r, c.g), c.b) + min(min(c.r, c.g), c.b);
+        rgb = unpack(data[p.payload + key]).rgb;
+    }
+    return vec4f(vec4u(rgb, c.a));
 }
 
 fn weighted(pos: vec2u, weight: f32, straight: bool) -> vec4f {
@@ -181,7 +196,7 @@ fn sprite(id: vec2u, coord: vec2u, index: u32) {
     if distort {
         let pad = i32(ceil(abs(p.strength)));
         let origin = vec2u(max(vec2i(0), vec2i(p.rect.xy) - pad));
-        let end = vec2u(min(p.width, p.rect.z + u32(pad)), p.bottom);
+        let end = vec2u(min(p.width, p.rect.z + u32(pad)), p.payload);
         let factor = divide(abs(p.strength) * sample.a, 255.) * sign(p.strength);
         let offset = separate(vec4f(sample.rg * (2. / 255.), 0., 0.)).xy - 1.;
         let point = vec2f(coord - origin) + 0.5 + separate(vec4f(offset * factor, 0., 0.)).xy;
@@ -200,7 +215,7 @@ fn composite(@builtin(global_invocation_id) id: vec3u) {
     if p.kind == 0u {
         var row = u32(max(0, i32(coord.y) + bitcast<i32>(p.columns)));
         if row >= p.rect.w {
-            row = p.rect.w - p.bottom + (row - p.rect.w) % p.bottom;
+            row = p.rect.w - p.payload + (row - p.rect.w) % p.payload;
         }
         canvas[index] = pack(textureLoad(image, vec2u(p.start + coord.x, row), 0));
     } else if p.kind == 1u {

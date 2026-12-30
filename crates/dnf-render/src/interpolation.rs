@@ -1,7 +1,7 @@
 //! Render-only sampling of ANI frames with an explicit interpolation flag.
 //! No attack boxes, events, texture indices or simulation clocks are changed.
 use crate::shader::Shader;
-use dnf_script::{FrameScript, MotionScript};
+use dnf_script::{BlendMode, FrameScript, MotionScript};
 
 /// Per-instance overrides live outside the ANI's own rotation and scale.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -10,7 +10,7 @@ pub struct DrawOptions {
     pub(crate) object_scale: f32,
     pub(crate) flip: [bool; 2],
     pub(crate) shader: Option<Shader>,
-    pub(crate) spectrum: bool,
+    pub(crate) spectrum: Option<BlendMode>,
 }
 
 impl Default for DrawOptions {
@@ -20,7 +20,7 @@ impl Default for DrawOptions {
             object_scale: 1.,
             flip: [false; 2],
             shader: None,
-            spectrum: false,
+            spectrum: None,
         }
     }
 }
@@ -84,9 +84,20 @@ impl FrameTransform {
         mono: bool,
         fade: f32,
     ) -> Option<Self> {
+        Self::with_spectrum_blend(frame, sampled, color, mono, fade, BlendMode::Normal)
+    }
+
+    pub fn with_spectrum_blend(
+        frame: &FrameScript,
+        sampled: Option<Self>,
+        color: [u8; 4],
+        mono: bool,
+        fade: f32,
+        blend: BlendMode,
+    ) -> Option<Self> {
         let mut pose = sampled.unwrap_or_else(|| Self::original(frame));
         let rgb = [color[0], color[1], color[2]];
-        pose.draw.spectrum = true;
+        pose.draw.spectrum = Some(blend);
         pose.draw.shader = mono.then_some(Shader::Monochrome(rgb));
         pose.tint = if mono {
             [1.; 3]
@@ -234,6 +245,24 @@ mod tests {
             frames: vec![start, end],
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn explicit_spectrum_blend_does_not_change_normal_trails_or_the_original() {
+        let m = motion();
+        let f = &m.frames[0];
+        let rgba = [20, 130, 240, 255];
+        let original = FrameTransform::original(f);
+        let plain = FrameTransform::with_spectrum(f, None, rgba, true, 0.5).unwrap();
+        let dodge =
+            FrameTransform::with_spectrum_blend(f, None, rgba, true, 0.5, BlendMode::Additive)
+                .unwrap();
+        assert_eq!(original.draw.spectrum, None);
+        assert_eq!(plain.draw.spectrum, Some(BlendMode::Normal));
+        assert_eq!(dodge.draw.spectrum, Some(BlendMode::Additive));
+        assert_eq!(plain.draw.shader, dodge.draw.shader);
+        assert_eq!(plain.alpha, original.alpha * 0.5);
+        assert_eq!(dodge.alpha, plain.alpha);
     }
 
     #[test]

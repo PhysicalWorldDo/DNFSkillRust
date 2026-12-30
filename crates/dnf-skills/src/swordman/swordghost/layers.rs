@@ -91,8 +91,15 @@ fn white(name: &str) -> Option<&'static str> {
 pub(super) fn frame(w: &World, t: &Track, f: i32, out: &mut Vec<Command>) {
     let Some(id) = t.object else {
         let n = t.stage.motion.parse::<u32>().unwrap_or(0);
-        if f == 0 && matches!(n, 209 | 208 | 235 | 246 | 255 | 251 | 252 | 248 | 283 | 300) {
-            out.push(draw("bladespiritauraend_00", -1, 0., -1.).rate(1.).into());
+        if f == 0
+            && matches!(
+                n,
+                209 | 208 | 235 | 238 | 246 | 255 | 251 | 252 | 248 | 283 | 300 | 400
+            )
+        {
+            let aura =
+                "character/swordman/effect/animation/bladespiritaura/bladespiritauraend_00.ani";
+            out.push(draw(aura, -1, 0., -1.).rate(1.).into());
         }
         if (n, f) == (209, 4) {
             out.extend([
@@ -141,9 +148,16 @@ pub(super) fn frame(w: &World, t: &Track, f: i32, out: &mut Vec<Command>) {
                 }
             }
         }
-        26808 if name == "moonspiritslashbbody_body" && f == 8 => {
-            out.push(draw("moonspiritslashbeffect01_01", 1, 0., 1.).into())
+        26808 if name == "moonspiritslashbbody_body" && f == 0 => {
+            for layer in ["moonspiritslashcspirit_00", "moonspiritslashcspirit_03"] {
+                out.push(Effect::new(layer).rate(1.1).into());
+            }
         }
+        26808 if name == "moonspiritslashbbody_body" && f == 8 => out.push(
+            draw("moonspiritslashbeffect01_01", 1, 0., 1.)
+                .scale(t.scale)
+                .into(),
+        ),
         _ => {}
     }
     if t.value("aura") == 0. {
@@ -173,7 +187,7 @@ pub(super) fn frame(w: &World, t: &Track, f: i32, out: &mut Vec<Command>) {
             layer.sync_frame = Some((f as usize, t.elapsed - t.frame_start(f as usize)));
             out.push(layer.into());
         }
-        if !matches!(id, 109037704 | 109037707) {
+        if id != 109037707 {
             out.push(Command::Recover(1.1));
         }
     }

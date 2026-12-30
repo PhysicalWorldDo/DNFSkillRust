@@ -29,6 +29,8 @@ pub(crate) struct Compositor {
     snapshot: wgpu::Buffer,
     params: wgpu::Buffer,
     extra: wgpu::Buffer,
+    frame_group: Option<wgpu::BindGroup>,
+    param_bytes: Vec<u8>,
     cache: HashMap<usize, CachedImage>,
     room: Option<(Weak<RgbaCanvas>, wgpu::BindGroup)>,
     generation: u64,
@@ -199,6 +201,8 @@ impl Compositor {
             ),
             cache: HashMap::new(),
             room: None,
+            frame_group: None,
+            param_bytes: Vec::new(),
         })
     }
 
@@ -268,12 +272,14 @@ impl Compositor {
         output: &wgpu::Texture,
     ) {
         self.textures(device, queue, scene);
-        let mut params = vec![0u8; self.alignment * scene.draws.len()];
+        let params = &mut self.param_bytes;
+        params.resize(self.alignment * scene.draws.len(), 0);
         for (chunk, draw) in params.chunks_exact_mut(self.alignment).zip(&scene.draws) {
             chunk[..PARAM_BYTES as usize].copy_from_slice(bytemuck::bytes_of(&draw.params));
         }
         let extra = bytemuck::cast_slice(&scene.data);
         if self.params.size() < params.len() as u64 {
+            self.frame_group = None;
             self.params = buffer(
                 device,
                 "layer parameters",
@@ -282,6 +288,7 @@ impl Compositor {
             );
         }
         if self.extra.size() < extra.len() as u64 {
+            self.frame_group = None;
             self.extra = buffer(
                 device,
                 "sampling coordinates",
@@ -292,6 +299,7 @@ impl Compositor {
         if self.snapshot.size() < self.canvas.size()
             && scene.draws.iter().any(|d| d.params.flags & DISTORT != 0)
         {
+            self.frame_group = None;
             self.snapshot = buffer(
                 device,
                 "displacement snapshot",
@@ -299,35 +307,38 @@ impl Compositor {
                 Usage::STORAGE | Usage::COPY_DST,
             );
         }
-        queue.write_buffer(&self.params, 0, &params);
+        queue.write_buffer(&self.params, 0, params);
         if !extra.is_empty() {
             queue.write_buffer(&self.extra, 0, extra);
         }
-        let group = device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some("frame constants and canvas"),
-            layout: &self.buffers,
-            entries: &[
-                wgpu::BindGroupEntry {
-                    binding: 0,
-                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
-                        buffer: &self.params,
-                        offset: 0,
-                        size: wgpu::BufferSize::new(PARAM_BYTES),
-                    }),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 1,
-                    resource: self.canvas.as_entire_binding(),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 2,
-                    resource: self.extra.as_entire_binding(),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 3,
-                    resource: self.snapshot.as_entire_binding(),
-                },
-            ],
+        // Contents change every frame, bindings only when a buffer grows.
+        let group = self.frame_group.get_or_insert_with(|| {
+            device.create_bind_group(&wgpu::BindGroupDescriptor {
+                label: Some("frame constants and canvas"),
+                layout: &self.buffers,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                            buffer: &self.params,
+                            offset: 0,
+                            size: wgpu::BufferSize::new(PARAM_BYTES),
+                        }),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: self.canvas.as_entire_binding(),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 2,
+                        resource: self.extra.as_entire_binding(),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 3,
+                        resource: self.snapshot.as_entire_binding(),
+                    },
+                ],
+            })
         });
         let mut first = 0;
         while first < scene.draws.len() {
@@ -345,14 +356,22 @@ impl Compositor {
                 ..Default::default()
             });
             pass.set_pipeline(&self.pipeline);
+            let mut last_image = None;
             loop {
                 let draw = &scene.draws[first];
-                let binding = match &draw.source {
-                    Some((image, _)) => &self.cache[&(Arc::as_ptr(image) as usize)].binding,
-                    None => &self.room.as_ref().unwrap().1,
-                };
-                pass.set_bind_group(0, &group, &[(first * self.alignment) as u32]);
-                pass.set_bind_group(1, binding, &[]);
+                pass.set_bind_group(0, &*group, &[(first * self.alignment) as u32]);
+                let key = draw
+                    .source
+                    .as_ref()
+                    .map(|(image, _)| Arc::as_ptr(image) as usize);
+                if last_image != Some(key) {
+                    let binding = match key {
+                        Some(id) => &self.cache[&id].binding,
+                        None => &self.room.as_ref().unwrap().1,
+                    };
+                    pass.set_bind_group(1, binding, &[]);
+                    last_image = Some(key);
+                }
                 let [left, top, right, bottom] = draw.params.rect;
                 pass.dispatch_workgroups((right - left).div_ceil(8), (bottom - top).div_ceil(8), 1);
                 first += 1;

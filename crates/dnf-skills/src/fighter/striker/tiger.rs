@@ -41,7 +41,6 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
         / 100.;
     let rate = ((base * 100.) as f32 * (field(record(r.key), 2) as f32 / 100.)) as f64 / 100.;
     let a = Stage::new(125)
-        .whole()
         .rate(base)
         .named("ready")
         .strike({
@@ -50,8 +49,7 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
             s
         })
         .enter(Command::Local("base", base));
-    let b = Stage::new(126)
-        .whole()
+    let mut b = Stage::new(126)
         .rate(rate)
         .named("punch")
         .hit([88, 143, 152][r.variant as usize], 1)
@@ -62,7 +60,10 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
         .enter(smoke("startsmoke", -1))
         .enter(smoke("loopsmokefront", 2))
         .enter(smoke("loopsmokeback", -3));
-    let c = Stage::new(127).whole().rate(base).named("kick").hit(89, 2);
+    // The loop's three hit stops are 6, 1 and 15 ms. A full world tick
+    // would round every one up to 19.5 ms and delay the finish.
+    b.contact_interval = 4.;
+    let c = Stage::new(127).rate(base).named("kick").hit(89, 2);
     vec![a, b, c]
 }
 fn loop_fx(t: &Track, out: &mut Vec<Command>) {
@@ -129,13 +130,13 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         } else {
             t.value("base")
         };
-        out.push(
-            Spawn::new(25643, 3)
-                .from(t.pose)
-                .at(0., 1., 0.)
-                .rate(base * 123.7 / 167.8)
-                .into(),
-        );
+        let mut blast = Spawn::new(25643, "")
+            .strike(Strike::new("", 3).pause(50.))
+            .from(t.pose)
+            .at(0., 1., 0.)
+            .rate(base * 123.7 / 167.8);
+        blast.stage.substep_while_idle = true;
+        out.push(blast.into());
         if t.variant() == 2 && t.value("landed") > 0. {
             out.extend([
                 Command::Buff("afterimage", v(39)),
@@ -153,6 +154,9 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
             Command::Local("travel", d - d.round()),
             Command::Position([t.from.x + t.pose.dir as f64 * d.round(), t.pose.y, 0.]),
         ]);
+    }
+    if t.stage.name == "kick" && s == Signal::Enter && t.value("accelerated") > 0. {
+        out.push(Command::Retime(0, t.value("accelerated")));
     }
     if t.stage.name != "punch" {
         return;
@@ -215,12 +219,16 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         Signal::Button("X" | "jump") if r.variant != 1 => out.push(Command::Refuse("variant")),
         Signal::Button("jump") => out.push(Command::Next),
         Signal::Button("X") => {
-            let bonus = (t.value("bonus") + field(m, 14)).min(v(2) - field(m, 2));
-            let rate = t.value("base") * (field(m, 2) + bonus) / 100.;
+            if t.value("accelerated") > 0. {
+                // Consume repeats at the cap without restarting the timer.
+                out.push(Command::Retime(0, t.value("accelerated")));
+                return;
+            }
+            let rate = t.value("base") * v(2) / 100.;
             if let Some(next) = w.library().motion(r.key, "126", rate) {
                 let scale = next.clock.duration_ms / t.limit;
                 out.extend([
-                    Command::Local("bonus", bonus),
+                    Command::Local("accelerated", rate),
                     Command::Local("deadline", (t.value("deadline") * scale).trunc()),
                     Command::Retime(0, rate),
                     Command::ClockAt((t.elapsed * scale).trunc()),

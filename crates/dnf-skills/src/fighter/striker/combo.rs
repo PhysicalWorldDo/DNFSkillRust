@@ -6,49 +6,45 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     if r.key.id == 103 {
         return Ok(elbow(r.variant));
     }
-    let (a, mut b) = if r.variant == 1 {
-        let p = w.actor().pose;
-        let dir = if w.x_axis() == 0 { p.dir } else { w.x_axis() };
-        let i = w
-            .targets()
-            .iter()
-            .enumerate()
-            .filter_map(|(i, t)| {
-                let dx = (t.pose.x - p.x) * dir as f64;
-                (t.hp > 0
-                    && t.mode != "immune"
-                    && dx > 0.
-                    && dx <= 600.
-                    && (t.pose.y - p.y).abs() <= 80.)
-                    .then_some((i, dx))
-            })
-            .min_by(|a, b| a.1.total_cmp(&b.1))
-            .ok_or("noTarget")?
-            .0;
-        (
-            Stage::new(267)
-                .named("track")
-                .whole()
-                .armor()
-                .enter(Command::Local("target", i as f64)),
-            Stage::new(268),
-        )
-    } else {
-        (
-            Stage::new(187)
-                .named("sweep")
-                .whole()
-                .armor()
-                .hit(103, 1)
-                .enter(Effect::new(format!("{SHADOW}chaindestruction01_ottom_01.ani")).behind()),
-            Stage::new(188)
-                .hit(104, 2)
-                .on(When::Marker("three"), Command::Install(Strike::new(105, 3))),
-        )
-    };
+    let (a, mut b) =
+        if r.variant == 1 {
+            let p = w.actor().pose;
+            let dir = if w.x_axis() == 0 { p.dir } else { w.x_axis() };
+            let i = w
+                .targets()
+                .iter()
+                .enumerate()
+                .filter_map(|(i, t)| {
+                    let dx = (t.pose.x - p.x) * dir as f64;
+                    (t.hp > 0
+                        && t.mode != "immune"
+                        && dx > 0.
+                        && dx <= 600.
+                        && (t.pose.y - p.y).abs() <= 80.)
+                        .then_some((i, dx))
+                })
+                .min_by(|a, b| a.1.total_cmp(&b.1))
+                .ok_or("noTarget")?
+                .0;
+            (
+                Stage::new(267)
+                    .named("track")
+                    .armor()
+                    .enter(Command::Local("target", i as f64)),
+                Stage::new(268),
+            )
+        } else {
+            (
+                Stage::new(187).named("sweep").armor().hit(103, 1).enter(
+                    Effect::new(format!("{SHADOW}chaindestruction01_ottom_01.ani")).behind(),
+                ),
+                Stage::new(188)
+                    .hit(104, 2)
+                    .on(When::Marker("three"), Command::Install(Strike::new(105, 3))),
+            )
+        };
     b = b
         .named("roundhouse")
-        .whole()
         .armor()
         .on(
             When::Marker("finish"),
@@ -64,14 +60,13 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
             Command::Local("cancelReady", 1.),
         );
     }
-    Ok(vec![a, b, Stage::new(189).whole().named("recover")])
+    Ok(vec![a, b, Stage::new(189).named("recover")])
 }
 fn layer(name: &str) -> Effect {
     Effect::new(format!("{ELBOW}{name}.ani"))
 }
 fn elbow(v: u32) -> Vec<Stage> {
     let mut a = Stage::new([177, 216, 352][v as usize])
-        .whole()
         .armor()
         .named("sweep")
         .on(When::Marker("two"), Command::Install(Strike::new(99, 2)))
@@ -80,7 +75,6 @@ fn elbow(v: u32) -> Vec<Stage> {
         a = a.hit(98, 1);
     }
     let mut fin = Stage::new([178, 217, 354][v as usize])
-        .whole()
         .armor()
         .named("whip")
         .hit(101, 4);
@@ -89,7 +83,6 @@ fn elbow(v: u32) -> Vec<Stage> {
     }
     a = a.enter(layer("start_04")).enter(layer("start_00").behind());
     let dash = Stage::new(353)
-        .whole()
         .armor()
         .named("dash")
         .enter(layer("backdasheffect_01"))
@@ -103,31 +96,33 @@ fn chain(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     let m = record(t.request().key);
     let v = t.variant();
     match s {
-        Signal::Enter if t.stage.name == "dash" && w.x_axis() == t.pose.dir => {
-            out.push(Command::Local("bypass", 1.))
+        // Only a forward input at the end of VP2's sweep requests state 4.
+        // The neutral path goes directly from the sweep to the finishing kick.
+        Signal::Update
+            if v == 2 && t.index == 0 && t.elapsed >= t.limit && w.x_axis() != t.pose.dir =>
+        {
+            out.push(Command::Goto(2));
         }
-        Signal::Update if t.stage.name == "dash" => {
-            let mut distance = field(m, 11);
-            if t.value("bypass") == 0. {
-                for target in w.targets() {
-                    let dx = (target.pose.x - t.from.x) * t.pose.dir as f64;
-                    if dx >= 0.
-                        && target.hp > 0
-                        && target.mode != "immune"
-                        && (target.pose.y - t.from.y).abs() <= 36.
-                    {
-                        distance = distance.min((dx - 40.).max(0.));
-                    }
-                }
-            }
+        Signal::Enter if t.stage.name == "dash" => {
+            out.extend([Command::Move([150., 0., 0.]), Command::Face(-t.pose.dir)]);
+        }
+        Signal::Enter if t.stage.name == "whip" && (v == 2 || w.x_axis() == t.pose.dir) => {
+            out.push(Command::Local("advance", 1.));
+        }
+        Signal::Update if t.stage.name == "whip" && t.value("advance") > 0. => {
+            let (vx, ax) = if v == 2 {
+                (1200., -7500.)
+            } else {
+                (field(m, 0), field(m, 1))
+            };
+            let sec = (t.elapsed / 1000.).min(-vx / ax);
+            let dx =
+                ((vx * t.rate).trunc() * sec + 0.5 * (ax * t.rate).trunc() * sec * sec).round();
             out.push(Command::Position([
-                t.from.x + t.pose.dir as f64 * distance * t.fraction(),
+                t.from.x + t.pose.dir as f64 * dx,
                 t.pose.y,
                 0.,
             ]));
-            if t.elapsed >= t.limit && t.value("bypass") > 0. {
-                out.push(Command::Face(-t.pose.dir));
-            }
         }
         Signal::Update => {
             if v == 1 && t.index == 0 && t.frame >= 1 && t.strike().is_none() {
@@ -148,9 +143,6 @@ fn chain(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                     }
                 }
             }
-            if v != 2 && w.x_axis() == t.pose.dir {
-                out.push(Command::Move([field(m, 0) * w.dt() / 1000., 0., 0.]));
-            }
         }
         Signal::Contact(i) => {
             let slot = t
@@ -166,6 +158,9 @@ fn chain(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             if v == 1 && slot < 101 && !w.targets()[i].fixed {
                 out.push(Command::Status(i, "stun", 400.));
             }
+            if v == 2 && slot == 101 {
+                out.push(Command::Local("advance", 0.));
+            }
             if t.value("sent") == slot as f64 {
                 return;
             }
@@ -173,6 +168,7 @@ fn chain(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             let mut wave = Spawn::new(26493 + slot - 99, format!("attack{}_sub", slot - 97))
                 .at(x, 0., z)
                 .delay(w.dt());
+            wave.stage.substep_while_idle = true;
             for &victim in &t.targets {
                 wave = wave.on(When::Frame(0), Command::Remember(victim));
             }
@@ -196,11 +192,16 @@ fn shadow(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 out.push(Command::Position([
                     target.pose.x - dir * 80.,
                     target.pose.y,
-                    0.,
+                    40.,
                 ]));
             }
         }
-        Signal::Enter if (t.index == 1 && vp != 1 || land) && w.x_axis() != -t.pose.dir => {
+        // The back input cancels the slide for both the kick and recovery,
+        // even if released during hit stop. Tracking VP has its own landing.
+        Signal::Enter if t.index == 1 && vp != 1 && w.x_axis() == -t.pose.dir => {
+            out.push(Command::Local("brake", 1.));
+        }
+        Signal::Enter if t.index == 1 && vp != 1 || land && t.value("brake") == 0. => {
             let col = if land {
                 6
             } else if w.x_axis() == t.pose.dir {
@@ -266,14 +267,12 @@ fn shadow(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                     .into(),
             ]);
             if slot == 106 {
-                out.extend([
-                    Command::Local("finish", 1.),
-                    Spawn::new(26572, 4)
-                        .at(x, -1., z)
-                        .scale(if vp == 2 { 1.4 } else { 1. })
-                        .delay(w.dt())
-                        .into(),
-                ]);
+                let mut wave = Spawn::new(26572, 4)
+                    .at(x, -1., z)
+                    .scale(if vp == 2 { 1.4 } else { 1. })
+                    .delay(w.dt());
+                wave.stage.substep_while_idle = true;
+                out.extend([Command::Local("finish", 1.), wave.into()]);
             }
         }
         _ => {}

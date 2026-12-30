@@ -1,0 +1,334 @@
+namespace extension
+
+motion "character/priest/atanimation/atscrewstraight_body.ani" schema 1 {
+    source "character/priest/atanimation/atscrewstraight_body.ani"
+    source-sha256 "ebb5943021c2ad18da331249c9996b34f133454b87c8a5f02e46f7e7d43c8d91"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 237
+        offset -250px -290px
+        damagebox -26 -5 -4 46 10 93
+    }
+    frame 1 {
+        time 150ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 261
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        hitbox 0 -35 0 160 70 160
+        event "shake" {
+            field "time" 8
+            field "power" 1
+            field "only me" 1
+        }
+        event "offset" "create attack effect" 60 0 80
+        event "offset" "start move" 0 0 0
+        event "offset" "play sound screw straight" 0 0 0
+        event "play sound" "R_INFIGHTER_F_SCREW_STRAIGHT"
+    }
+    frame 2 {
+        time 90ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 262
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        hitbox 0 -35 0 160 70 160
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 263
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        event "offset" "stop move" 0 0 0
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 263
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+    }
+    layer "layer0" {
+        order 0
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atscrewstraight/atscrewstraight_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atscrewstraight/atscrewstraight_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer2" {
+        order 2
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atscrewstraight/atscrewstraight_05.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer3" {
+        order 3
+        start-frame 1
+        follow actor
+        clip "character/priest/effect/animation/atscrewstraight/atscrewstraight_06.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraight_03.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraight_03.ani"
+    source-sha256 "73a7f488ba4c4c10dcb91c3743111a1bc84c5f94abf17969961284df911c0f5a"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/BodySpeedLine01.img" 0
+        offset -94px -91px
+        blend additive
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/BodySpeedLine01.img" 0
+        offset -94px -91px
+        alpha 0.38823529
+        event "interpolation" 1
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/BodySpeedLine01.img" 0
+        offset -94px -91px
+        scale 1 1.1
+        alpha 0
+        blend additive
+    }
+    frame 3 {
+        time 0ms
+        offset 4px 5px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraight_04.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraight_04.ani"
+    source-sha256 "d5f9f24e2bc6db25fc39cada009aa95df8c3ee4ee0a3472dca85f64ae0046dcf"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 0
+        offset -248px -92px
+        blend additive
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 1
+        offset -248px -92px
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        offset -21px -74px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraight_05.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraight_05.ani"
+    source-sha256 "a7d64d30cf94325f27e138fee701fde048e8020e0d439b8e917149812f2fa2ca"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail01.img" 0
+        offset -198px -122px
+        blend additive
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail01.img" 1
+        offset -192px -122px
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail01.img" 2
+        offset -192px -122px
+        blend additive
+    }
+    frame 3 {
+        time 0ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraight_06.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraight_06.ani"
+    source-sha256 "9622554c682c71af39844fbb4860e785315cb5419af76823ace0cd0444fe7abf"
+    frame 0 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail03.img" 0
+        offset -110px -93px
+        blend additive
+    }
+    frame 1 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail03.img" 1
+        offset -110px -93px
+        blend additive
+    }
+    frame 2 {
+        time 120ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail03.img" 2
+        offset -110px -93px
+        blend additive
+    }
+    frame 3 {
+        time 0ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraightback_00.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraightback_00.ani"
+    source-sha256 "36828607d8313f97f4b9f1110020ab95821f9abd96771c7090dd1b66a1cafa0a"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 5
+        offset -31px -79px
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 6
+        offset -31px -79px
+        blend additive
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 7
+        offset -31px -79px
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 8
+        offset -31px -79px
+        blend additive
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 9
+        offset -31px -79px
+        blend additive
+    }
+    frame 5 {
+        time 80ms
+        offset 18px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraightfront_00.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraightfront_00.ani"
+    source-sha256 "7bd79298aa571a5529b0c06df9518f6e90bed7b34c21f68a953b8449e4b9496d"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 0
+        offset -31px -79px
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 1
+        offset -31px -79px
+        blend additive
+    }
+    frame 2 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 2
+        offset -31px -79px
+        blend additive
+    }
+    frame 3 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 3
+        offset -31px -79px
+        blend additive
+    }
+    frame 4 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Wind01.img" 4
+        offset -31px -79px
+        blend additive
+    }
+    frame 5 {
+        time 80ms
+        offset 18px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atscrewstraight/atscrewstraightsmoke_00.ani" schema 1 {
+    source "character/priest/effect/animation/atscrewstraight/atscrewstraightsmoke_00.ani"
+    source-sha256 "92fb01af5ea0d4bff8b854cb6cc5f7d041e812bbb407212746265c5264b416ab"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 0
+        offset -62px -78px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 1
+        offset -62px -78px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 2
+        offset -62px -78px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 3
+        offset -62px -78px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 4
+        offset -62px -78px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 5
+        offset -62px -78px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 6
+        offset -62px -78px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 7
+        offset -62px -78px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 8
+        offset -62px -78px
+    }
+    frame 9 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 9
+        offset -62px -78px
+    }
+    frame 10 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 10
+        offset -62px -78px
+    }
+    frame 11 {
+        time 60ms
+        image "Character/Priest/Effect/ATScrewStraight/Smoke01.img" 11
+        offset -62px -78px
+    }
+    frame 12 {
+        time 80ms
+        offset 62px -23px
+    }
+}

@@ -109,8 +109,9 @@ impl World {
         track.object = Some(spec.id);
         track.draw_flip = spec.draw_flip;
         self.install(&mut track);
-        self.emit(
+        self.emit_from(
             origin,
+            source.entity,
             if track.stage.summon {
                 EventKind::Summon { template: spec.id }
             } else {
@@ -363,6 +364,9 @@ impl World {
                     .iter()
                     .find(|o| o.track.origin.entity == fx.owner.entity)
                     .map(|o| &o.track)
+                    // A moving timeline can own a layer too (the already
+                    // present Chaser has no new object registration).
+                    .or_else(|| self.timelines.iter().find(|t| t.origin.entity == fx.owner.entity))
             };
             if fx.follow {
                 let p = fx
@@ -420,7 +424,28 @@ impl World {
             self.emit(origin, EventKind::FxRelease { path });
         }
     }
+    pub(super) fn continue_draws(&mut self, origin: Origin, rate: f64) {
+        let key = self.media_key(origin.request.key);
+        for fx in &mut self.effects {
+            if !fx.bound || fx.owner.cast != origin.cast || fx.owner.entity != origin.entity {
+                continue;
+            }
+            let t = &mut fx.track;
+            if rate > 0. && t.rate != rate
+                && let Some(motion) = self.library.motion(key, &t.stage.motion, rate)
+            {
+                // Preserve progress in animation time, including the partial cel.
+                t.elapsed *= t.rate / rate;
+                if t.limit.is_finite() {
+                    t.limit = motion.clock.duration_ms;
+                }
+                t.rate = rate;
+                t.motion = motion;
+            }
+        }
+    }
     pub(super) fn release_draws(&mut self, origin: Origin) {
+        self.release_afterimages(origin);
         self.retain_draws(|e| {
             !e.bound || e.owner.cast != origin.cast || e.owner.entity != origin.entity
         });

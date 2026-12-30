@@ -3,7 +3,7 @@ use super::*;
 use dnf_core::ProfessionKey;
 use egui::Key;
 use serde::{Deserialize, Serialize};
-use std::{fs, io::Write, path::Path};
+use std::{fs, path::Path};
 
 pub(super) const KEYS: [Key; 14] = [
     Key::Q,
@@ -24,10 +24,21 @@ pub(super) const KEYS: [Key; 14] = [
 
 pub(super) const PRIMARY: usize = 7;
 
-// The catalog keeps a linked active in the active tab even though its
-// scenario can only demonstrate the effect through another skill.
+// Inputs served directly by the actor keep their active tree entry, but
+// have neither a shortcut variant nor a separate replay. A no-cast-route
+// alone says nothing about whether the input is implemented.
+pub(super) fn manual_command(skill: &SkillRecord) -> Option<(&'static str, &'static str)> {
+    match (skill.job, skill.branch, skill.skill) {
+        (14, 5, 169) => Some((
+            "按住 ↓ + C",
+            "向后小跳，消耗 1 MP。\n学习强化后跳后，施放技能、被击或倒地时可后跳并获得 0.8 秒无敌。\n中断技能后冷却 40 秒，被击或倒地时冷却 30 秒。",
+        )),
+        _ => None,
+    }
+}
+
 pub(super) fn standalone(skill: &SkillRecord) -> bool {
-    skill.kind == SkillKind::Active && !skill.is_linked_active()
+    skill.kind == SkillKind::Active && !skill.is_linked_active() && manual_command(skill).is_none()
 }
 
 pub(super) fn demo_source(skill: &SkillRecord, variant: u32) -> Option<&'static SkillRecord> {
@@ -283,29 +294,13 @@ impl Shortcuts {
         Ok(saved)
     }
     pub fn save(&self, path: &Path) -> Result<()> {
-        // Only replace the previous layout once a complete file is on disk.
-        let tmp = path.with_extension(format!("tmp-{}", std::process::id()));
-        let mut file = fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&tmp)?;
-        let result = (|| -> Result<()> {
-            // Do not freeze an empty, catalog-only bar into the user's file.
-            // A later batch can then supply its first real preset.
-            let mut saved = self.clone();
-            saved
-                .bars
-                .retain(|bar| bar.profession == self.last || bar.primary().is_some());
-            file.write_all(&serde_json::to_vec_pretty(&saved)?)?;
-            file.sync_all()?;
-            drop(file);
-            fs::rename(&tmp, path)?;
-            Ok(())
-        })();
-        if result.is_err() {
-            let _ = fs::remove_file(tmp);
-        }
-        result
+        // Do not freeze an empty, catalog-only bar into the user's file.
+        // A later batch can then supply its first real preset.
+        let mut saved = self.clone();
+        saved
+            .bars
+            .retain(|bar| bar.profession == self.last || bar.primary().is_some());
+        super::write_settings(path, &saved)
     }
 }
 
@@ -371,6 +366,19 @@ mod tests {
             }
         }
         assert_eq!(set.bar(RED).slots[7].unwrap().key.id, 103);
+    }
+
+    #[test]
+    fn chaser_can_be_bound_while_its_demo_still_uses_punto_wave() {
+        let chaser = six_profession_catalog()
+            .find(SkillKey::new(3, 3, 320))
+            .unwrap();
+        let b = Binding::default_for(chaser);
+        assert!(b.valid_for(b.key.profession()));
+        assert_eq!(
+            demo_source(chaser, 0).unwrap().key(),
+            SkillKey::new(3, 3, 66)
+        );
     }
 
     #[test]

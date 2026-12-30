@@ -127,6 +127,17 @@ fn shared_slash_keeps_other_professions_on_their_own_motions() {
             );
         }
         assert!(r.motions[0].1.ends_with(motion), "{key}");
+        if key == "0:4:5" {
+            let body = media.scripts.motion(&r.motions[0].1).unwrap();
+            assert_eq!(body.layers.iter().filter(|l| l.clip.ends_with(ARC)).count(), 1);
+            assert!(!r.effects.iter().any(|(_, path)| path.ends_with(ARC)));
+            assert!((r.end[0].0 - 758.).abs() < 19.5);
+        }
+        if key == "0:5:5" {
+            assert!((r.hits[0].0 - 190.).abs() < 19.5);
+            assert!((r.end[0].0 - 659.).abs() < 19.5);
+            assert!(r.effects.is_empty());
+        }
         assert_eq!(
             r.objects.iter().any(|&(_, id)| id == 109054641),
             key == "0:2:5",

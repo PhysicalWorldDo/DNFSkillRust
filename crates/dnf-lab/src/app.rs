@@ -3,6 +3,7 @@ mod capture;
 mod commands;
 mod footsteps;
 mod hud;
+mod keybind;
 mod menu;
 mod pack_settings;
 mod pack_ui;
@@ -28,6 +29,24 @@ use eframe::egui;
 pub use pack_ui::Desktop;
 
 use crate::scene_gpu::{PreviewCallback, PreviewGpu};
+
+/// Replace a single settings file only after its complete contents are durable.
+fn write_settings(path: &std::path::Path, value: &impl serde::Serialize) -> Result<()> {
+    use std::{fs, io::Write};
+    let data = serde_json::to_vec_pretty(value)?;
+    let tmp = path.with_extension(format!("tmp-{}", std::process::id()));
+    let mut file = fs::File::create_new(&tmp)?;
+    let result = (|| -> std::io::Result<()> {
+        file.write_all(&data)?;
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&tmp, path)
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(tmp);
+    }
+    result.map_err(Into::into)
+}
 
 const PREVIEW_WIDTH: u32 = 1700;
 const PREVIEW_HEIGHT: u32 = 956;
@@ -126,6 +145,8 @@ pub struct LabApp {
     trial_camera: camera::Interactive,
     icons: hud::Icons,
     shortcuts: shortcuts::Shortcuts,
+    key_path: PathBuf,
+    key_editor: Option<keybind::Editor>,
     layout_path: Option<PathBuf>,
     layout_warning: Option<String>,
     book: menu::Book,
@@ -137,7 +158,7 @@ pub struct LabApp {
     target: MotionScript,
     idle_motion: MotionScript,
     idle_clock: FrameClock,
-    room_npcs: Vec<RoomNpc>,
+    room_npcs: scene::dojo::Decorations,
     room_started: Instant,
     room_time_offset_ms: f64,
     freeze_room_clock: bool,
@@ -148,7 +169,6 @@ pub struct LabApp {
 
     selected_motion: String,
     frame_index: u32,
-    search: String,
     playing: bool,
     last_advance: Instant,
 
@@ -169,6 +189,7 @@ pub struct LabApp {
     preview_generation: u64,
     error: Option<String>,
     background: camera::Backdrop,
+    scene_cache: scene::SceneCache,
     show_debug: bool,
     show_catalog: bool,
     screenshot_path: Option<PathBuf>,
@@ -187,6 +208,10 @@ impl LabApp {
         render_state.renderer.write().callback_resources.insert(gpu);
         cc.egui_ctx.set_theme(egui::Theme::Dark);
         cc.egui_ctx.set_visuals(egui::Visuals::dark());
+        cc.egui_ctx.options_mut(|o| {
+            o.quit_shortcuts.clear();
+            o.zoom_with_keyboard = false;
+        });
         install_cjk_font(&cc.egui_ctx);
         if std::env::var_os("DNF_LAB_SCREENSHOT").is_some() {
             cc.egui_ctx.global_style_mut(|s| s.animation_time = 0.);
@@ -200,6 +225,15 @@ impl LabApp {
     }
 
     fn load_with_dirs(headless: bool, gpu_enabled: bool, dirs: &PackDirs) -> Result<Self> {
+        Self::load_canvas(headless, gpu_enabled, dirs, [PREVIEW_WIDTH, PREVIEW_HEIGHT])
+    }
+
+    fn load_canvas(
+        headless: bool,
+        gpu_enabled: bool,
+        dirs: &PackDirs,
+        canvas: [u32; 2],
+    ) -> Result<Self> {
         let resources = Arc::new(ResourceLibrary::open_embedded(dirs)?);
         let scripts = ScriptSet::embedded_scene().context("读取内嵌场景脚本")?;
         anyhow::ensure!(!scripts.motions.is_empty(), "没有可显示的动作脚本");
@@ -209,7 +243,7 @@ impl LabApp {
             .character(&character_id)
             .cloned()
             .with_context(|| format!("找不到角色脚本 {character_id}"))?;
-        let room = scripts
+        let mut room = scripts
             .room(DEFAULT_ROOM)
             .cloned()
             .with_context(|| format!("找不到房间脚本 {DEFAULT_ROOM}"))?;
@@ -220,6 +254,12 @@ impl LabApp {
             PREVIEW_WIDTH,
             PREVIEW_HEIGHT
         );
+        // Project the source map, NPC placements and all sprite layers onto
+        // the chosen canvas. No resizing of already composed screenshots.
+        let ratio = canvas[0] as f32 / room.canvas[0] as f32;
+        room.canvas = canvas;
+        room.view_scale *= ratio;
+        room.crop = room.crop.map(|v| v * ratio);
         let target = scripts
             .motion(SANDBAG_STAY)
             .cloned()
@@ -231,20 +271,7 @@ impl LabApp {
         let idle_clock = FrameClock::new(&idle_motion, &[]);
         let background =
             camera::Backdrop::new(&resources, &room).context("合成风拳流训练房背景")?;
-        let mut room_npcs = Vec::with_capacity(room.animations.len());
-        for animation in &room.animations {
-            let motion = scripts
-                .motion(&animation.motion)
-                .cloned()
-                .with_context(|| format!("找不到房间动画 {}", animation.motion))?;
-            let [world_x, world_y, z] = animation.position;
-            room_npcs.push(RoomNpc {
-                clock: FrameClock::new(&motion, &[]),
-                motion,
-                anchor: entity_anchor(&room, world_x, world_y, z),
-            });
-        }
-        let room_npc_count = room_npcs.len();
+        let room_npc_count = room.animations.len();
         let motions: Vec<String> = scripts.motions.keys().cloned().collect();
         let mut selected_motion =
             std::env::var("DNF_LAB_MOTION").unwrap_or_else(|_| DEFAULT_BROWSER_MOTION.to_string());
@@ -294,7 +321,8 @@ impl LabApp {
             .ok()
             .is_some_and(|value| value != "0");
         let catalog = six_profession_catalog();
-        let layout_path = std::env::current_exe()?.with_file_name("DNFSkillRust.skills.json");
+        let exe = std::env::current_exe()?;
+        let layout_path = exe.with_file_name("DNFSkillRust.skills.json");
         let (shortcuts, layout_path, layout_warning) =
             match shortcuts::Shortcuts::load(&layout_path) {
                 Ok(saved) => (saved, Some(layout_path), None),
@@ -334,7 +362,7 @@ impl LabApp {
             browse_only || std::env::var("DNF_LAB_CATALOG").is_ok_and(|value| value == "1");
         let load_game =
             |key, variant| practice::Practice::load_with_library(key, variant, resources.clone());
-        let practice = match load_game(initial.key, initial.variant) {
+        let mut practice = match load_game(initial.key, initial.variant) {
             Ok(game) => game,
             // A saved selection may belong to an earlier version.
             // Keep its book open and its layout intact. Explicit runs must
@@ -345,6 +373,11 @@ impl LabApp {
             }
             Err(e) => return Err(e),
         };
+        let key_path = exe.with_file_name("DNFSkillRust.keys.json");
+        match keybind::Keymap::load(&key_path) {
+            Ok(keys) => practice.keys = keys,
+            Err(_) => practice.notify("键位读取失败，已使用默认键位。按 F2 重新设置"),
+        }
         let mut trial = BloodSwordTrial::from_scripts_with_variant_hp(
             &scripts, target_x, 1, variant, initial_hp,
         )
@@ -372,11 +405,15 @@ impl LabApp {
             }
         };
 
+        let room_npcs =
+            scene::dojo::Decorations::load(&room, &scripts, &practice.session.media().scripts)?;
         let mut app = Self {
             practice,
             trial_camera: camera::Interactive::default(),
             icons: hud::Icons::default(),
             shortcuts,
+            key_path,
+            key_editor: None,
             layout_path,
             layout_warning,
             book: menu::Book::new(selected),
@@ -401,7 +438,6 @@ impl LabApp {
             view_mode,
             selected_motion,
             frame_index,
-            search: String::new(),
             playing: false,
             last_advance: Instant::now(),
             trial,
@@ -414,12 +450,13 @@ impl LabApp {
             trial_playing: false,
             trial_last_wall: Instant::now(),
             trial_accumulator: Duration::ZERO,
-            preview: Arc::new(RgbaCanvas::new(PREVIEW_WIDTH, PREVIEW_HEIGHT, BACKGROUND)),
+            preview: Arc::new(RgbaCanvas::new(canvas[0], canvas[1], BACKGROUND)),
             gpu_enabled,
             gpu_scene: None,
             preview_generation: 1,
             error: None,
             background,
+            scene_cache: Default::default(),
             show_debug: std::env::var("DNF_LAB_DEBUG").is_ok_and(|value| value == "1"),
             show_catalog,
             screenshot_path,
@@ -431,6 +468,12 @@ impl LabApp {
             app.trial_last_wall = Instant::now();
         }
         if !headless {
+            if view_mode == ViewMode::Practice
+                && app.screenshot_path.is_none()
+                && std::env::var_os("DNF_LAB_NO_PREWARM").is_none()
+            {
+                app.practice.enable_prewarm(app.audio.is_some());
+            }
             app.prewarm_trial_caches();
             app.refresh_preview();
         }
@@ -481,8 +524,13 @@ impl LabApp {
         }
     }
 
-    fn push_room_npcs<'a>(&'a self, sprites: &mut Vec<SceneSprite<'a>>, now_ms: f64) {
-        for npc in &self.room_npcs {
+    fn push_room_npcs<'a>(
+        &self,
+        npcs: &'a [RoomNpc],
+        sprites: &mut Vec<SceneSprite<'a>>,
+        now_ms: f64,
+    ) {
+        for npc in npcs {
             sprites.push(SceneSprite {
                 transform: None,
                 motion: &npc.motion,
@@ -499,6 +547,7 @@ impl LabApp {
         let now_ms = self.room_time_ms();
         let frames: Vec<u32> = self
             .room_npcs
+            .default
             .iter()
             .map(|npc| room_npc_frame(npc, now_ms))
             .collect();
@@ -534,7 +583,7 @@ impl LabApp {
         };
         let mut canvas = self.background.frame(camera::Pan::default());
         let mut sprites = Vec::new();
-        self.push_room_npcs(&mut sprites, self.room_time_ms());
+        self.push_room_npcs(&self.room_npcs.default, &mut sprites, self.room_time_ms());
         sprites.push(SceneSprite {
             transform: None,
             motion: &motion,
@@ -619,7 +668,7 @@ impl LabApp {
             .and_then(|(id, _)| self.scripts.motion(id))
             .cloned();
         let mut sprites = Vec::new();
-        self.push_room_npcs(&mut sprites, now_ms);
+        self.push_room_npcs(&self.room_npcs.default, &mut sprites, now_ms);
         if let (Some(motion), Some((_, frame_index))) = (&dust_motion, &dust) {
             sprites.push(SceneSprite {
                 transform: None,
@@ -1012,6 +1061,9 @@ impl LabApp {
                     if ui.button("技能页  K").clicked() {
                         self.open_book();
                     }
+                    if self.view_mode == ViewMode::Practice && ui.button("键位  F2").clicked() {
+                        self.open_keys(ui.ctx());
+                    }
                     if ui.button("资源目录…").clicked() {
                         self.edit_packs = true;
                     }
@@ -1066,7 +1118,8 @@ impl LabApp {
             .add(
                 egui::Slider::new(&mut initial_hp, 0.0..=10_000.0)
                     .integer()
-                    .text("初始 HP"),
+                    .show_value(false)
+                    .text(format!("初始 HP  {:.0}", self.initial_hp)),
             )
             .changed()
         {
@@ -1119,6 +1172,7 @@ impl LabApp {
             .add(
                 egui::Slider::new(&mut ms, 0.0..=TRIAL_END_MS)
                     .step_by(0.5)
+                    .show_value(false)
                     .text("模拟时间 ms"),
             )
             .changed()
@@ -1180,18 +1234,13 @@ impl LabApp {
             self.character.layers.len()
         ));
         ui.label("动作脚本");
-        ui.add(egui::TextEdit::singleline(&mut self.search).hint_text("搜索 ANI 路径 / 文件名"));
         ui.add_space(4.0);
         egui::ScrollArea::vertical()
             .id_salt("motion-list")
             .max_height(310.0)
             .auto_shrink([false, false])
             .show(ui, |ui| {
-                let needle = self.search.trim().to_ascii_lowercase();
                 for id in &all_motions {
-                    if !needle.is_empty() && !id.contains(&needle) {
-                        continue;
-                    }
                     let selected = *id == self.selected_motion;
                     if ui.selectable_label(selected, id).clicked() {
                         self.selected_motion = id.clone();
@@ -1239,6 +1288,7 @@ impl LabApp {
             if ui
                 .add(
                     egui::Slider::new(&mut self.frame_index, 0..=max)
+                        .show_value(false)
                         .text("帧号")
                         .integer(),
                 )
@@ -1420,17 +1470,26 @@ fn trial_status(app: &LabApp) -> String {
     )
 }
 
-impl eframe::App for LabApp {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+impl LabApp {
+    fn update_controls(&mut self, ui: &mut egui::Ui) {
         let shortcut = |want| {
-            ui.input(|i| i.events.iter().any(|e|matches!(e,egui::Event::Key {key,pressed:true,repeat:false,modifiers,..} if *key==want && !modifiers.command && !modifiers.alt && !modifiers.ctrl)))
+            ui.input(|i| {
+                i.events.iter().any(|e| matches!(e,
+                    egui::Event::Key { key, pressed: true, repeat: false, modifiers, .. }
+                        if *key == want && !modifiers.command && !modifiers.alt && !modifiers.ctrl
+                ))
+            })
         };
+        if (self.view_mode == ViewMode::Practice || self.show_catalog) && shortcut(egui::Key::F2) {
+            self.open_keys(ui.ctx());
+            return;
+        }
         let was_open = self.show_catalog;
         let toggle = !ui.ctx().egui_wants_keyboard_input() && shortcut(egui::Key::K);
         if !was_open && shortcut(egui::Key::F1) {
             self.show_debug = !self.show_debug;
         }
-        let close = was_open && shortcut(egui::Key::Escape) && !self.book.dismiss_picker(ui.ctx());
+        let close = was_open && shortcut(egui::Key::Escape) && !self.book.dismiss_picker();
         if was_open && (toggle || close) {
             self.close_book(ui.ctx());
         } else if toggle {
@@ -1512,8 +1571,10 @@ impl eframe::App for LabApp {
                 }
             });
         }
+    }
 
-        let central = if self.show_debug && !self.show_catalog {
+    fn show_canvas(&mut self, ui: &mut egui::Ui) {
+        let central = if self.show_debug && !self.show_catalog && self.key_editor.is_none() {
             egui::Frame::default()
         } else {
             egui::Frame::NONE
@@ -1538,7 +1599,9 @@ impl eframe::App for LabApp {
                             generation: self.preview_generation,
                         },
                     ));
-                if self.show_catalog {
+                if self.key_editor.is_some() {
+                    self.edit_keys(ui, rect);
+                } else if self.show_catalog {
                     self.skill_page(ui, rect);
                 } else if self.view_mode == ViewMode::Practice {
                     let bar = self
@@ -1554,6 +1617,7 @@ impl eframe::App for LabApp {
                         ui.ctx().request_repaint();
                         match action {
                             Action::Book => self.open_book(),
+                            Action::Keys => self.open_keys(ui.ctx()),
                             Action::Settings => self.show_debug = !self.show_debug,
                             Action::Replay => {
                                 let _ = self.practice.restart(true);
@@ -1587,6 +1651,16 @@ impl eframe::App for LabApp {
                 }
             });
         });
+    }
+}
+
+impl eframe::App for LabApp {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        // The editor owns the entire frame, including the event that closes it.
+        if self.key_editor.is_none() {
+            self.update_controls(ui);
+        }
+        self.show_canvas(ui);
         if let Some(path) = self.screenshot_path.clone()
             && ui.ctx().cumulative_frame_nr() >= 2
             && !self.screenshot_requested

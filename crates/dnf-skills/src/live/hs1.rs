@@ -17,6 +17,13 @@ const HOLOGRAM: &str =
 const TIMER: &str = "passiveobject/common/animation/fireexplosion.ani";
 const ATTACK: &str = "passiveobject/character/gunner/attackinfo/rx78explosion.atk";
 
+/// Both assistants can be selected with the same input duration. Keep
+/// the observed default and empty-room routes reproducible. The only
+/// rear-facing placement used the high assistant at local (180, 10).
+pub(super) fn alternate(w: &World, empty: bool) -> bool {
+    !empty && (w.actor().pose.dir < 0 || w.seed() % 2 == 1)
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Hs1 {
@@ -219,7 +226,7 @@ impl Hs1 {
             || r.finish
             || actor.passives.get(&KEY.id) != Some(&43)
             || actor.passives.get(&OWNER.id) != Some(&14)
-            || p.dir != self.direction
+            || !(p.dir == self.direction || p.dir == -1 && !empty)
             || p.z != 0.
             || actor.gait.moving()
             || w.active().is_some()

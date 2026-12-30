@@ -1,0 +1,816 @@
+namespace extension
+
+motion "character/priest/atanimation/atsideknuckle01_body.ani" schema 1 {
+    source "character/priest/atanimation/atsideknuckle01_body.ani"
+    source-sha256 "3964948cac502ac6b742833cbf4192fe90fa9ab4b3266e303683e002c65124be"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 274
+        offset -250px -290px
+        damagebox -20 -5 -4 40 10 101
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 273
+        offset -250px -290px
+        damagebox -18 -5 -4 40 10 102
+    }
+    frame 2 {
+        time 100ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 294
+        offset -250px -290px
+        damagebox -17 -5 -4 46 10 97
+        hitbox -40 -25 30 322 50 79
+        event "play sound" "INFIGHTER_F_VO_SIDE_KNUCKLE_01"
+        event "play sound" "R_INFIGHTER_F_PUNCH_02"
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknuckle01_02.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+}
+
+motion "character/priest/atanimation/atsideknuckle02_body.ani" schema 1 {
+    source "character/priest/atanimation/atsideknuckle02_body.ani"
+    source-sha256 "59ec59053d5fd88e0a91abf25b91d5169f72d94daad61c53f8b6cf0147aaf8ce"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 265
+        offset -250px -290px
+        damagebox -8 -5 -4 51 10 80
+        hitbox -40 -25 0 322 50 130
+        event "play sound" "R_INFIGHTER_F_PUNCH_02"
+    }
+    frame 1 {
+        time 160ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 266
+        offset -250px -290px
+        damagebox -10 -5 -4 42 10 81
+        hitbox -40 -25 0 322 50 130
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknuckle02_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknuckle02_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/atanimation/atsideknuckle03_body.ani" schema 1 {
+    source "character/priest/atanimation/atsideknuckle03_body.ani"
+    source-sha256 "dec4dd2ace510f0b41b328f27ddb41ca40d51911b07505a2b62ead0b9b9ed0c2"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 275
+        offset -250px -290px
+        damagebox -16 -5 -4 40 10 92
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 276
+        offset -250px -290px
+        damagebox -7 -5 -4 46 10 92
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 277
+        offset -250px -290px
+        damagebox -7 -5 -4 46 10 92
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 278
+        offset -250px -290px
+        damagebox -2 -5 -4 35 10 99
+        hitbox -29 -25 0 169 50 170
+        event "play sound" "INFIGHTER_F_VO_SIDE_KNUCKLE_02"
+        event "play sound" "R_INFIGHTER_F_PUNCH_02"
+    }
+    frame 4 {
+        time 120ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 279
+        offset -250px -290px
+        damagebox -2 -5 -4 35 10 99
+        hitbox -29 -25 0 169 50 170
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+    }
+    layer "layer0" {
+        order 0
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknuckle03_01.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknuckle03_02.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknuckle01_02.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknuckle01_02.ani"
+    source-sha256 "86efbba00939415f72861f32ee3ec6571690dbdb1523cb4a0f5e3bf69f00ad38"
+    frame 0 {
+        time 50ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 0
+        offset -31px -137px
+        blend additive
+    }
+    frame 1 {
+        time 50ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 1
+        offset -31px -137px
+        blend additive
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknuckle02_01.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknuckle02_01.ani"
+    source-sha256 "7fd71572c8a5080c4adedd7040fe38ade8a0d0cd6c1c71f41ecbf0c66b09752a"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 2
+        offset -31px -137px
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 3
+        offset -31px -137px
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 4
+        offset -31px -137px
+        blend additive
+    }
+    frame 3 {
+        time 40ms
+        offset 28px -33px
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknuckle02_02.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknuckle02_02.ani"
+    source-sha256 "6ca4e2fb239484bbfc7726abc26438e09a14c4b23cb9540c46575fc919a1c31f"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail03.img" 0
+        offset -274px 1px
+        scale -1 1
+        rotation 0.4886921rad
+        blend additive
+    }
+    frame 1 {
+        time 40ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail03.img" 1
+        offset -274px 1px
+        scale -1 1
+        rotation 0.4886921rad
+        blend additive
+    }
+    frame 2 {
+        time 40ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail03.img" 2
+        offset -274px 1px
+        scale -1 1
+        rotation 0.4886921rad
+        blend additive
+    }
+    frame 3 {
+        time 40ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail03.img" 3
+        offset -274px 1px
+        scale -1 1
+        rotation 0.4886921rad
+        blend additive
+    }
+    frame 4 {
+        time 40ms
+        offset 85px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknuckle03_01.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknuckle03_01.ani"
+    source-sha256 "4315071e6378a90d7f946aaadab697d2f0f6d6556e4e17cbf61cf99d038fe306"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 5
+        offset -29px -123px
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 6
+        offset -30px -114px
+        scale 1.21 1.21
+        rotation 0.08726644rad
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail01.img" 7
+        offset -30px -114px
+        scale 1.21 1.21
+        rotation 0.08726644rad
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknuckle03_02.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknuckle03_02.ani"
+    source-sha256 "e8b65c8e80b8d9b7b3f95a0fcf7c209915d3628c7ea2bba9c3636941f5aa1d90"
+    frame 0 {
+        time 40ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail04.img" 0
+        offset -21px 27px
+        rotation 1.22173rad
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail04.img" 1
+        offset -33px 24px
+        rotation 1.22173rad
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail04.img" 2
+        offset -33px 24px
+        rotation 1.22173rad
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Trail04.img" 3
+        offset -33px 24px
+        rotation 1.22173rad
+        blend additive
+    }
+    frame 4 {
+        time 0ms
+        offset 21px 4px
+        rotation 0.06981316rad
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke01_00.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke01_00.ani"
+    source-sha256 "932ee899260764784b58767c838ec7d97debea6627fc022d642a54c6de74f502"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 0
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 1
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 2
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 3
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 4
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 5
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATBodyBlow/Smoke01.img" 6
+        offset -29px -68px
+        scale -1.1221 0.891
+    }
+    frame 7 {
+        time 80ms
+        offset 45px 46px
+        scale -1.1221 0.891
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke01_01.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke01_01.ani"
+    source-sha256 "2beb43babed4aecd2f3d72616222cdfe935e67db671eec19ead134cce4155213"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 1
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 2
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 3
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 4
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 5
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 6
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 7
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 8
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+    }
+    frame 8 {
+        time 200ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 9
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 1
+        event "rgba" 197 177 161 255
+        event "interpolation" 1
+    }
+    frame 9 {
+        time 80ms
+        image "Common/CommonEffect2/Smoke/Smoke065.img" 9
+        offset -372px -272px
+        scale 0.4525 0.4073
+        alpha 0
+        event "rgba" 197 177 161 0
+    }
+    frame 10 {
+        time 80ms
+        offset -300px -300px
+        scale 1.8 1.8
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke01_00.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_00.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_00.ani"
+    source-sha256 "994a29b77f878008d97dad3b5a196a9d770c8019b14e5c1f59fa8f36db7029cf"
+    frame 0 {
+        time 60ms
+        offset -191px -268px
+        rotation -0.01745329rad
+    }
+    frame 1 {
+        time 40ms
+        offset -191px -268px
+        rotation -0.01745329rad
+    }
+    frame 2 {
+        time 40ms
+        offset -191px -268px
+        rotation -0.01745329rad
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke02.img" 0
+        offset -6px -192px
+        rotation -0.01745329rad
+        alpha 1
+        event "rgba" 213 212 211 255
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke02.img" 1
+        offset -6px -192px
+        rotation -0.01745329rad
+        alpha 1
+        event "rgba" 213 212 211 255
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke02.img" 2
+        offset -6px -192px
+        rotation -0.01745329rad
+        alpha 1
+        event "rgba" 213 212 211 255
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke02.img" 3
+        offset -6px -192px
+        rotation -0.01745329rad
+        alpha 1
+        event "rgba" 213 212 211 255
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke02.img" 4
+        offset -6px -192px
+        rotation -0.01745329rad
+        alpha 1
+        event "rgba" 213 212 211 255
+    }
+    frame 8 {
+        time 60ms
+        offset 59px 22px
+        rotation -0.01745329rad
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_01.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_01.ani"
+    source-sha256 "21be616876d21d669f8fb2e4ed14ba773fc600eaedd9ee05da07fd8cd0688955"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 0
+        offset -57px -76px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 1
+        offset -57px -76px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 2
+        offset -57px -76px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 3
+        offset -57px -76px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 4
+        offset -57px -76px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 5
+        offset -57px -76px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 6
+        offset -57px -76px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATSideKnuckle/Smoke01.img" 7
+        offset -57px -76px
+    }
+    frame 8 {
+        time 60ms
+        offset 38px 30px
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_02.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_02.ani"
+    source-sha256 "8272f44ee0c3f4d9d6f070867bf2a6caf7f3c29114f2b3f62df5853f6eb88aa7"
+    frame 0 {
+        time 60ms
+        offset -191px -268px
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 0
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 1
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 2
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 3
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 4
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 5
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Stone/Stone022.img" 6
+        offset 9px -198px
+        scale 0.4405 0.3456
+        rotation -0.03490658rad
+        alpha 1
+        event "rgba" 0 0 0 255
+    }
+    frame 8 {
+        time 60ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_03.ani" schema 1 {
+    source "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_03.ani"
+    source-sha256 "9cecb5fb25c5f65f79422bb1f4d00017647edf4fc27dcfc12aa19327e29524ed"
+    frame 0 {
+        time 60ms
+        offset 124px -12px
+        scale 0.5205 0.5784
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 1 {
+        time 40ms
+        offset -173px -283px
+        scale 1.089 1.21
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 2 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 2
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 3 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 3
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 4 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 4
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 5 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 5
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 6 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 6
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 7 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 7
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 8 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 8
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 9 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 9
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 10 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 10
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 11 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -179px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 1
+        event "rgba" 88 67 57 255
+    }
+    frame 12 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -159px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.84313725
+        event "rgba" 88 67 57 215
+    }
+    frame 13 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -144px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.69803922
+        event "rgba" 88 67 57 178
+    }
+    frame 14 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -130px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.54901961
+        event "rgba" 88 67 57 140
+    }
+    frame 15 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -115px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.39215686
+        event "rgba" 88 67 57 100
+    }
+    frame 16 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -101px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.24705882
+        event "rgba" 88 67 57 63
+    }
+    frame 17 {
+        time 50ms
+        image "Common/CommonEffect2/Stone/Stone002.img" 11
+        offset -26px -85px
+        scale 0.7286 0.8096
+        rotation -0.1396263rad
+        alpha 0.09803922
+        event "rgba" 88 67 57 25
+    }
+    frame 18 {
+        time 60ms
+        offset 0px 0px
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_00.ani"
+        kind none-effect-add
+        layer-id -3
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_01.ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atsideknuckle/atsideknucklesmoke02_02.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}

@@ -184,12 +184,18 @@ impl SkillRecord {
         self.registration.is_none()
     }
 
-    /// A learned active observed through another skill, never a standalone
-    /// shortcut. Even malformed markers block binding until validation rejects them.
-    pub fn is_linked_active(&self) -> bool {
+    /// The original demonstration is owned by another skill.
+    pub fn has_linked_observation(&self) -> bool {
         !self.is_legacy()
             && self.kind == SkillKind::Active
             && self.manifest.get("live_linked").is_some()
+    }
+
+    /// Most linked observations have no independent input. Chaser also
+    /// has a paid, actionless launch confirmed after a weapon hit.
+    pub fn is_linked_active(&self) -> bool {
+        self.has_linked_observation()
+            && !(self.key() == SkillKey::new(3, 3, 320) && self.manifest["chaser_launcher"] == true)
     }
 
     /// The preset's observed level. Missing presets do not imply unlearned skills.

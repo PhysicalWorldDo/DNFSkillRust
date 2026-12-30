@@ -16,6 +16,7 @@ mod tests;
 const ROOT: &str = "character/mage/effect/animation/ringofdomination/start/rodstarta_p";
 const CIRCLE: &str = "common/commoneffect/animation/summoncircle";
 const PREPARATION: u32 = 48024;
+pub(super) const MEMBER: &str = "ringSummon";
 
 pub(super) fn needs_update(t: &Track) -> bool {
     t.object == Some(PREPARATION) && t.value("ringStart") > 0.
@@ -86,7 +87,7 @@ struct Receipt {
 
 // Internal skill, MOB, preparation animation family, initial height.
 // Notification order is distinct from the order of the landings.
-const SOURCES: [(u32, u32, &str, f64); 15] = [
+pub(super) const SOURCES: [(u32, u32, &str, f64); 15] = [
     (311, 917, "", 0.),
     (47, 904, "", 0.),
     (46, 902, "", 0.),
@@ -103,6 +104,30 @@ const SOURCES: [(u32, u32, &str, f64); 15] = [
     (22, 60006, "water", 40.),
     (25, 900, "", 0.),
 ];
+
+// Ring follow-ups address a live member of a fully placed group. Its
+// source and template must agree even after another command intervenes.
+pub(super) fn ready_member(w: &World, skill: u32) -> Result<&Track, &'static str> {
+    let (_, template, ..) = SOURCES
+        .iter()
+        .find(|entry| entry.0 == skill)
+        .ok_or("missingLead")?;
+    let units = w
+        .objects()
+        .iter()
+        .map(|o| &o.track)
+        .filter(|t| t.stage.summon && t.stage.name == MEMBER && t.value("dismissAt") == 0.);
+    let unit = units
+        .clone()
+        .rfind(|t| t.object == Some(*template) && t.request().key == SkillKey::new(3, 2, skill))
+        .ok_or("missingLead")?;
+    if w.active().is_some()
+        || units.filter(|t| t.origin.cast == unit.origin.cast).count() != SOURCES.len()
+    {
+        return Err("missingLead");
+    }
+    Ok(unit)
+}
 
 impl Ring {
     pub(super) fn includes(&self, linked: &SkillRecord) -> bool {
@@ -189,9 +214,6 @@ impl Ring {
     }
 
     pub(super) fn commands(&self, w: &World, r: Request) -> Result<Vec<Command>, &'static str> {
-        if w.targets().is_empty() {
-            return Err("missingTarget");
-        }
         if w.actor().passives.get(&310) != Some(&r.level)
             || self
                 .circles
@@ -201,7 +223,16 @@ impl Ring {
             return Err("preset");
         }
         let pose = w.actor().pose;
-        let center = offset(pose, self.pos, self.reverse);
+        // Facing affects the sprites. The targeted practice casts place
+        // the circle toward the bag even when the caster faces away.
+        let mut anchor = pose;
+        if let Some(target) = w.targets().iter().find(|t| t.hp > 0) {
+            anchor.dir = if target.pose.x < pose.x { -1 } else { 1 };
+        }
+        let center = Pose {
+            dir: pose.dir,
+            ..offset(anchor, self.pos, self.reverse)
+        };
         let mut actions = Vec::new();
         for i in 2..=4 {
             preflight(w, r.key, &format!("{ROOT}0{i}.ani"), 0)?;
@@ -227,14 +258,21 @@ impl Ring {
                 layer.schedule(w, r.key, center, &mut actions)?;
             }
             // Registration precedes the first usable position. Never draw
-            // a placeholder MOB at an uninitialized coordinate. No death
-            // or attack was proved for these units in the observed window.
+            // a placeholder MOB at an uninitialized coordinate.
             let m = &c.summon;
             let mut unit = Spawn::new(m.template, "")
-                .from(offset(pose, m.pos, m.reverse))
+                .from(Pose {
+                    z: pose.z + m.pos[2],
+                    ..center
+                })
                 .hide()
                 .life(f64::INFINITY);
+            let mut owner = r;
+            owner.key.id = c.source;
+            owner.level = c.level;
+            unit = unit.source(owner);
             unit.stage.summon = true;
+            unit.stage.name = MEMBER.into();
             actions.push((m.placed_at, Command::from(unit)));
         }
         actions.sort_by(|a, b| a.0.total_cmp(&b.0));

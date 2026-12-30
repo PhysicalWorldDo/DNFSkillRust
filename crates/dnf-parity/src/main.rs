@@ -1132,6 +1132,13 @@ mod tests {
     fn preset_compatibility_records_are_not_extra_skill_keys() {
         let catalog = six_profession_catalog();
         assert_eq!(catalog.skills().filter(|s| is_preset(s)).count(), 67);
-        assert_eq!(catalog.skills().filter(|s| !is_preset(s)).count(), 3468);
+        // 26 job actives, Backstep, seven job passives and two shared passives.
+        let infighter = catalog.profession(14, 5).unwrap();
+        assert_eq!(infighter.skills.len(), 26 + 1 + 7 + 2);
+        assert!(infighter.skills.iter().all(|s| !is_preset(s)));
+        assert_eq!(
+            catalog.skills().filter(|s| !is_preset(s)).count(),
+            3468 + infighter.skills.len()
+        );
     }
 }

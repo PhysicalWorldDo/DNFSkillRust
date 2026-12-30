@@ -49,7 +49,10 @@ pub fn available(key: SkillKey, variant: u32) -> bool {
 pub fn supports_air(key: SkillKey) -> bool {
     matches!(
         (key.job, key.branch, key.id),
-        (0, _, 16 | 17 | 49 | 107 | 108 | 258) | (0, 2, 60 | 264) | (1, 2, 17 | 58)
+        (0, _, 16 | 17 | 49 | 107 | 108 | 258)
+            | (0, 2, 60 | 264)
+            | (1, 1 | 2, 17 | 58)
+            | (1, 1, 110)
     )
 }
 
@@ -105,14 +108,68 @@ impl Rules for Registry {
             .map_or(0., |s| s.controls().speed)
     }
     fn walk_speed(&self, w: &World) -> f64 {
+        let key = w.selection().key;
+        if (key.job, key.branch) == (3, 3) && (key.id == 416 || w.has("practicalShift")) {
+            return 143. * if w.has("practicalShift") { 1.719 } else { 1.639 };
+        }
+        if (key.job, key.branch) == (2, 5) {
+            if w.has("walkerRide") {
+                return 143. * (1.934 + 0.2 * w.var("walkerVP"));
+            }
+            if w.has("walkerDetonation") {
+                return 143. * 1.684;
+            }
+        }
+        if (key.job, key.branch) == (2, 2) {
+            // The Launcher walks at 127.7% and runs at twice that speed.
+            let walk = 143. * 1.277;
+            return if w.actor().gait == dnf_sim::world::Gait::Run {
+                walk * 2. / 1.6
+            } else {
+                walk
+            };
+        }
+        if w.selection().key == SkillKey::new(1, 2, 84) {
+            return if w.actor().gait == dnf_sim::world::Gait::Run {
+                286. * 1.699 / 1.6
+            } else {
+                143. * 1.699
+            };
+        }
+        if w.has("whiteTiger") || w.selection().key == SkillKey::new(1, 1, 84) {
+            // World applies the generic run multiplier after this callback.
+            return if w.actor().gait == dnf_sim::world::Gait::Run {
+                286. * 1.668 / 1.6
+            } else {
+                143. * 1.668
+            };
+        }
         let bonus = w.buffs().get("hellbenter").map_or(0., |b| {
             let r = b.origin.request;
             row(record(r.key), r.level, 9) / 1000.
         });
-        225. * (1. + bonus)
+        let swift_flame = if w.has("fireSpeed") {
+            w.var("fireTravel")
+        } else {
+            0.
+        };
+        if (key.job, key.branch) == (14, 5) {
+            let walk = live::infighter::passive::walk_speed(w);
+            return if w.actor().gait == dnf_sim::world::Gait::Run {
+                walk * 2. / 1.6
+            } else {
+                walk
+            };
+        }
+        225. * (1. + bonus + swift_flame)
     }
     fn damage_stats(&self, w: &World, r: Request) -> dnf_sim::damage::TrialStats {
         let mut stats = w.actor().stats;
+        if (r.key.job, r.key.branch) == (14, 5) {
+            let factor = live::infighter::passive::modifiers(w).physical_factor as f32;
+            stats.base *= factor;
+            stats.physical *= factor;
+        }
         if (r.key.job, r.key.branch) == (0, 1)
             && let Some(buff) = w.buffs().get("khazan")
             && buff.origin.request.key == SkillKey::new(0, 1, 25)
@@ -120,6 +177,18 @@ impl Rules for Registry {
             stats.strength += weaponmaster::s025_khazan::strength(w, buff.origin);
         }
         stats
+    }
+    fn accuracy_bonus(&self, w: &World, r: Request) -> f64 {
+        if (r.key.job, r.key.branch) == (14, 5) {
+            live::infighter::passive::accuracy(w)
+        } else {
+            0.
+        }
+    }
+    fn after_damage(&self, w: &World, r: Request, out: &mut Vec<Command>) {
+        if (r.key.job, r.key.branch) == (14, 5) {
+            live::infighter::tension::hit(w, r, out);
+        }
     }
     fn status_before_damage(&self, w: &World, t: &Track, i: usize) -> Option<(&'static str, f64)> {
         if t.request().key != SkillKey::new(0, 2, 5) {
@@ -220,6 +289,14 @@ impl Rules for Registry {
         plan.air = supports_air(r.key);
         plan.keep_facing = r.key.job == 0 && matches!(r.key.id, 81 | 103);
         plan.interrupt |= w.active().is_some_and(|t| {
+            // 7142 accepts Ground Wave during Asura's first normal swing
+            // (action 8), even though the skill lists only stand and dash.
+            if (r.key.job, r.key.branch, r.key.id) == (0, 4, 20)
+                && t.stage.name == "basic"
+                && t.stage.motion == "attack1"
+            {
+                return true;
+            }
             if (r.key.job, r.key.branch) == (0, 1)
                 && (weaponmaster::cancel(t, r.key.id)
                     || t.skill() == 258
@@ -280,7 +357,78 @@ impl Rules for Registry {
     }
     fn input(&self, w: &World, key: &str) -> Option<InputAction> {
         let r = w.selection();
+        if (r.key.job, r.key.branch) == (2, 5) && w.has("walkerRide") && matches!(key, "X" | "jump") {
+            return live::assault::walker::input(w, key);
+        }
         if !legacy(r.key.profession()) {
+            if (r.key.job, r.key.branch) == (14, 5)
+                && let Some(action) = live::infighter::basic::input(w, key)
+            {
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch, key) == (14, 5, "A")
+                && let Some(action) = live::infighter::input(w)
+            {
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch, r.key.id, key) == (3, 3, 320, "linked") {
+                let (primary, variant, _) = live::route(registered(r.key)?, r.variant).ok()?;
+                return Some(InputAction::Cast(Request {
+                    key: primary.key(), level: primary.level, variant, ..r
+                }));
+            }
+            if matches!((r.key.job, r.key.branch, r.key.id, key), (3, 3, 66 | 68 | 112 | 117 | 127 | 304 | 320 | 321 | 396..=398 | 416, "X"))
+                && let Some(action) = live::battlemage::attack(w)
+            {
+                return Some(action);
+            }
+            if (r.key.job,r.key.branch,key)==(2,5,"X")
+                && let Some(action)=live::assault::pistol(w){
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch, key) == (2, 4, "X")
+                && let Some(action) = live::spitfire::musket(w)
+            {
+                return Some(action);
+            }
+            if matches!((r.key.job,r.key.branch,r.key.id,key),(3,1|2|4|5,15,"jump") | (3,3,416,"jump") | (3,4,87,"jump"))
+                && w.active().is_none() && w.actor().pose.z==0. {
+                return Some(live::elementalist::lantern::jump(r));
+            }
+            if matches!((r.key.job, r.key.branch, r.key.id, key), (2, 3, 120, "jump") | (2, 5, 371, "jump"))
+                && w.active().is_none()
+                && w.actor().pose.z == 0.
+            {
+                return Some(live::mechanic::special_force::jump(r));
+            }
+            if (r.key.job, r.key.branch, key) == (2, 3, "X")
+                && let Some(action) = live::mechanic::pistol(w)
+            {
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch) == (2, 2)
+                && let Some(action) = live::launcher::input(w, key)
+            {
+                return Some(action);
+            }
+            if matches!((r.key.job, r.key.branch, r.key.id), (2, 1, _) | (2, 2, 3))
+                && let Some(action) = live::ranger::input(w, key)
+            {
+                return Some(action);
+            }
+            if let Some(action) = live::nenmaster::input(w, key) {
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch, key) == (1, 3, "X")
+                && let Some(action) = live::brawler::attack(w)
+            {
+                return Some(action);
+            }
+            if (r.key.job, r.key.branch, key) == (1, 4, "X")
+                && let Some(action) = live::grappler::attack(w)
+            {
+                return Some(action);
+            }
             return match key {
                 "X" | "jump" | "linked" => Some(InputAction::Refuse("unverifiedInput")),
                 _ => None,
@@ -370,6 +518,9 @@ impl Rules for Registry {
     }
     fn init(&self, w: &World) -> Vec<Command> {
         let k = w.selection().key;
+        if (k.job, k.branch) == (14, 5) {
+            return live::infighter::init(w);
+        }
         if (k.job, k.branch) == (1, 2) {
             return striker::init(w);
         }
@@ -399,6 +550,14 @@ impl Rules for Registry {
     }
     fn tick(&self, w: &World, _dt: f64, out: &mut Vec<Command>) {
         let k = w.selection().key;
+        if (k.job, k.branch) == (14, 5) {
+            live::infighter::tension::tick(w, out);
+            return;
+        }
+        if (k.job, k.branch) == (3, 3) {
+            live::battlemage::tick(w,out);
+            return;
+        }
         if !legacy(k.profession()) {
             return;
         }
@@ -416,6 +575,18 @@ impl Rules for Registry {
         if (k.job, k.branch) == (0, 3) {
             crate::swordman::berserker::buffs::tick(w, out);
         }
+    }
+    fn buff_on_contact(
+        &self,
+        w: &World,
+        t: &Track,
+        i: usize,
+    ) -> Option<(&'static str, Vec<Command>)> {
+        let key = t.request().key;
+        if (key.job, key.branch) == (3, 2) {
+            return live::summoner::moonshade::infection(w, t, i);
+        }
+        None
     }
     fn event(&self, w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         let k = t.request().key;
@@ -455,6 +626,12 @@ impl Rules for Registry {
             }
         }
     }
+    fn after_hurt(&self, w: &World, out: &mut Vec<Command>) {
+        let key = w.selection().key;
+        if (key.job, key.branch) == (14, 5) {
+            live::infighter::basic::escape::after_hurt(w, out);
+        }
+    }
     fn incoming(
         &self,
         w: &World,
@@ -464,6 +641,18 @@ impl Rules for Registry {
         out: &mut Vec<Command>,
     ) -> i64 {
         let k = w.selection().key;
+        if (k.job, k.branch) == (14, 5) && draw < live::infighter::passive::evasion(w) {
+            return 0;
+        }
+        if (k.job, k.branch) == (2, 5) {
+            return live::assault::fortress_guard(w, amount, out);
+        }
+        if (k.job, k.branch) == (3, 1) {
+            return live::elementalist::curtain_guard(w, amount, out);
+        }
+        if (k.job, k.branch) == (3, 2) && w.has("moonshadeGuard") {
+            return (amount as f64 * 0.85).round() as i64;
+        }
         if !legacy(k.profession()) {
             return amount;
         }

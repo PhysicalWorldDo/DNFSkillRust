@@ -34,14 +34,30 @@ fn slide(w: &World, col: usize) -> Travel {
     }
 }
 fn dash(w: &World, queue: bool) -> Plan {
+    let running = w.selection().key.id == 84 && w.actor().gait == dnf_sim::world::Gait::Run;
+    // The running shoulder uses the movement channel, before the skill's
+    // first 1200-unit slide. The dash can cross the stationary bag.
+    let travel = if running {
+        Travel::Slide {
+            speed: 485. * 1.699 / speed(w, 0.).max(0.01),
+            duration: 485000. / 2724.,
+        }
+    } else {
+        slide(w, 4)
+    };
     let dash = Stage::new("dashAttack")
-        .whole()
         .follow_shortcut(84)
         .hit("dashInfo", "attack")
-        .travel(slide(w, 4))
+        .travel(travel)
+        .enter(Command::Local("running", if running { 1. } else { 0. }))
         .enter(voice("R_FT_PAM_BREAST"))
         .enter(Command::Local("queue", if queue { 1. } else { 0. }));
-    free(w, 174, "dashAttack", vec![dash])
+    free(
+        w,
+        174,
+        "dashAttack",
+        vec![if running { dash } else { dash.whole() }],
+    )
 }
 
 pub(super) fn jump(w: &World, demo: bool) -> Plan {
@@ -108,7 +124,10 @@ fn pursuit(w: &World) -> Plan {
     let count = if learned(w, 85) > 0 { 4 } else { 2 };
     let stages = (0..count)
         .map(|i| {
-            let mut a = Stage::new(68 + i).whole().hit(30 + i, i + 1);
+            let mut a = Stage::new(68 + i).hit(30 + i, i + 1);
+            if w.selection().key.id != 84 {
+                a = a.whole();
+            }
             if i < 3 {
                 a = a.travel(slide(w, i * 2));
             }
@@ -128,8 +147,8 @@ fn follow(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         Signal::Enter if !first => {
             out.extend([Command::Local("queue", 0.), Command::Local("chain", 0.)])
         }
-        Signal::Button("A" | "X") => out.push(if can_extend {
-            Command::Local("queue", 1.)
+        Signal::Button(key @ ("A" | "X")) => out.push(if can_extend {
+            Command::Local("queue", if key == "A" { 2. } else { 1. })
         } else {
             Command::Refuse("window")
         }),
@@ -141,7 +160,7 @@ fn follow(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         {
             out.push(Command::Local("chain", 1.))
         }
-        Signal::Travel => {
+        Signal::Travel if t.value("running") == 0. => {
             let p = t.previous;
             let dir = p.dir as f64;
             let distance = w
@@ -166,6 +185,15 @@ fn follow(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 && t.elapsed < t.limit
                 && (t.value("queue") > 0. || w.held("A") || w.held("X")) =>
         {
+            // Holding X through a missed pursuit does not start a second swing.
+            if !first
+                && w.selection().key.id == 84
+                && t.count == 0
+                && !w.held("A")
+                && t.value("queue") != 2.
+            {
+                return;
+            }
             let plan = pursuit(w);
             if !w.has_mp(plan.cost.mp) {
                 out.extend([Command::Refuse("mp"), Command::Local("failed", 1.)]);
@@ -218,18 +246,22 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         "touchdown" if s == Signal::Update && t.frame < 13 => out.push(Command::Seek(13)),
         "jump" | "airBasic" if s == Signal::Update => {
             let jump = t.skill() == 0;
+            use crate::fighter::jump::{GRAVITY, LIFT, height};
             let ms = if jump {
                 w.now() - t.start
             } else {
                 t.elapsed + t.value("launch")
             };
-            let sec = ms / 1000.;
-            let velocity = if w.has("leap") {
-                710. * w.var("leapHeight").sqrt()
+            // Free practice allows choosing an air shortcut after takeoff.
+            // Its height cannot depend on which entry was selected on the ground.
+            let (sec, velocity, gravity, z) = if w.has("leap") {
+                let sec = ms / 1000.;
+                let v = 710. * w.var("leapHeight").sqrt();
+                (sec, v, 1700., ((v - 850. * sec) * sec).round().max(0.))
             } else {
-                710.
+                let sec = (ms - 100.).max(0.) / 1000.;
+                (sec, LIFT, GRAVITY, height(0., LIFT, sec))
             };
-            let z = ((velocity - 850. * sec) * sec).round().max(0.);
             out.push(Command::Position([t.pose.x, t.pose.y, z]));
             if !jump {
                 if z == 0. {
@@ -237,7 +269,7 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                 }
                 return;
             }
-            if t.frame < 7 && sec * 1700. >= velocity {
+            if t.frame < 7 && sec * gravity >= velocity {
                 if t.value("demo") > 0. {
                     out.extend([
                         Command::FollowUp(Box::new(air_attack(w, ms))),
@@ -248,7 +280,7 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                     out.push(Command::Seek(7));
                 }
             }
-            if z == 0. && sec * 1700. >= velocity && t.frame < 13 {
+            if z == 0. && sec * gravity >= velocity && t.frame < 13 {
                 out.push(Command::Seek(13));
             }
         }

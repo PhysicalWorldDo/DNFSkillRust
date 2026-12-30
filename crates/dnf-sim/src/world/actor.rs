@@ -29,6 +29,11 @@ pub struct Actor {
     pub speed: f64,
     pub weapon: String,
     pub passives: BTreeMap<u32, u32>,
+    /// Equipped variants that also affect skills other than their owner.
+    pub variants: BTreeMap<u32, u32>,
+    /// Up to three equipped skill breakthroughs, keyed by skill ID. Values
+    /// are one-based columns of each skill's own intensions table.
+    pub intensions: BTreeMap<u32, u32>,
     /// World time at which the current ground animation started.
     pub pose_since: f64,
 }
@@ -54,6 +59,8 @@ impl Default for Actor {
             speed: 100.,
             weapon: String::new(),
             passives: BTreeMap::new(),
+            variants: BTreeMap::new(),
+            intensions: BTreeMap::new(),
             pose_since: 0.,
         }
     }

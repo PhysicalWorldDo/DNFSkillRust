@@ -1,0 +1,919 @@
+namespace extension
+
+motion "character/priest/atanimation/atfaketwist_body.ani" schema 1 {
+    source "character/priest/atanimation/atfaketwist_body.ani"
+    source-sha256 "65cceb8032b4332b0f82078eb6b30e01112acd1ad07494dc1e4e6ddc561245ae"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 223
+        offset -250px -290px
+        damagebox -13 -5 -4 34 10 105
+        hitbox -5 -45 10 100 90 100
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 225
+        offset -250px -290px
+        damagebox -13 -5 -4 34 10 105
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 261
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        hitbox -5 -50 -33 330 100 264
+        event "shake" {
+            field "time" 200
+            field "power" 5
+            field "only me" 0
+        }
+        event "offset" "create twist effect" 60 0 80
+        event "offset" "attackbox pivot" 60 0 80
+        event "offset" "play sound fake twist" 0 0 0
+        event "play sound" "R_INFIGHTER_F_FAKE_TWIST"
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 262
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        hitbox -5 -50 -33 330 100 264
+        event "offset" "WillOfFistCancelTiming" 0 0 0
+    }
+    frame 4 {
+        time 200ms
+        image "Character/Priest/ATEquipment/Avatar/skin/pg_body%04d.img" 263
+        offset -250px -290px
+        damagebox 0 -5 -4 33 10 92
+        hitbox -5 -50 -33 330 100 264
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwist_01.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer1" {
+        order 1
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwist_03.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 2
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwist_04.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwist_06.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwist_07.ani"
+        kind none-effect-add
+        layer-id 10004
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwist_01.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwist_01.ani"
+    source-sha256 "6a12ad7e61994b9ef5e407b4463be33f5e33ffe7b57b03d1e5cd455d068256c5"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco01.img" 0
+        offset -240px -290px
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco01.img" 1
+        offset -242px -290px
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        offset 6px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwist_03.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwist_03.ani"
+    source-sha256 "4b41425dfac673ece5451bc956431b9d348fbee036e71142d0256327858f9454"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 1
+        offset -104px -151px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 1
+        offset -104px -151px
+        alpha 0.38039216
+        event "interpolation" 1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 1
+        offset -104px -151px
+        alpha 0
+    }
+    frame 3 {
+        time 140ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwist_04.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwist_04.ani"
+    source-sha256 "8003eea4ea1f348b56de11af04b90fe2a977da59deaf8be76693b2620d4748c9"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 0
+        offset -104px -151px
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 0
+        offset -104px -151px
+        alpha 0.38039216
+        event "interpolation" 1
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/BodyDeco02.img" 0
+        offset -104px -151px
+        alpha 0
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        offset 0px 0px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwist_06.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwist_06.ani"
+    source-sha256 "ba1730329681646eb4fbe7b8acc5626466e0041124796c52e6a72d0de74c02a7"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 0
+        offset -168px -272px
+        scale 0.6926 0.3134
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 1
+        offset -209px -161px
+        scale 0.2979 0.5549
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        offset -8px -44px
+        scale 1.0563 0.656
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwist_07.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwist_07.ani"
+    source-sha256 "f710a96e9b25997a53a1f7da94f9160b3222ec4e5582883cbc074d38337ab8a7"
+    frame 0 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 0
+        offset -168px -272px
+        scale 0.6926 0.3134
+        blend additive
+    }
+    frame 1 {
+        time 80ms
+        image "Character/Priest/Effect/ATScrewStraight/Trail02.img" 1
+        offset -208px -160px
+        scale 0.2979 0.5549
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        offset -8px -44px
+        scale 1.0563 0.656
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistback_00.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistback_00.ani"
+    source-sha256 "bb48b5f9c2b9c016318544ecae89393b2fb4b5911058712af6048c07173f2fd0"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust03.img" 0
+        offset -209px -9px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust03.img" 1
+        offset -209px -9px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust03.img" 2
+        offset -209px -9px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust03.img" 3
+        offset -209px -9px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust03.img" 4
+        offset -209px -9px
+    }
+    frame 5 {
+        time 60ms
+        offset -117px 101px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistback_01.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistback_01.ani"
+    source-sha256 "4d5988eb79bbea23baa93fb0023ba5d30defff8c6c786a6fb1d8f27416369ead"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 0
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 1
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 2
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 3
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 4
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 5
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 6
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindBack.img" 7
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 8 {
+        time 60ms
+        offset 96px 154px
+        scale 1.1 1.1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistback_00.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_02.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_02.ani"
+    source-sha256 "24938377ebb5cbb604a4441896e73f826d295f8cb67e10accd9901d6d3676f59"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 0
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 1
+        event "rgba" 0 109 255 255
+        blend additive
+    }
+    frame 1 {
+        time 50ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 1
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 1
+        event "rgba" 0 109 255 255
+        blend additive
+    }
+    frame 2 {
+        time 50ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 2
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 1
+        event "rgba" 0 109 255 255
+        blend additive
+    }
+    frame 3 {
+        time 50ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 3
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 1
+        event "rgba" 0 109 255 255
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 4
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 1
+        event "rgba" 0 109 255 255
+        event "interpolation" 1
+        blend additive
+    }
+    frame 5 {
+        time 50ms
+        image "Common/CommonEffect2/Wave/Wave006.img" 4
+        offset -70px -100px
+        scale 0.66 -0.517
+        rotation -2.932153rad
+        alpha 0
+        event "rgba" 0 109 255 0
+        blend additive
+    }
+    frame 6 {
+        time 80ms
+        offset -88px -43px
+        scale 1.1 1.1
+        blend additive
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_03.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_03.ani"
+    source-sha256 "eba4bb6cb8b45d4dd26f3fb3d7e93c456faead64d978545849c39c6f7ea8c491"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 0
+        offset -28px -87px
+        scale 1.1 1.1
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 1
+        offset -28px -87px
+        scale 1.1 1.1
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 2
+        offset -28px -87px
+        scale 1.1 1.1
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 3
+        offset -28px -87px
+        scale 1.1 1.1
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 4
+        offset -28px -87px
+        scale 1.1 1.1
+        event "interpolation" 1
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01N.img" 4
+        offset -28px -87px
+        scale 1.1 1.1
+        alpha 0
+    }
+    frame 6 {
+        time 60ms
+        offset 161px 91px
+        scale 1.1 1.1
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_04.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_04.ani"
+    source-sha256 "3217a4165909af4a185bc1ea55795998b1b20c6d845358eaf2493890c67f1704"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 0
+        offset -28px -87px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 1
+        offset -28px -87px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 2
+        offset -28px -87px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 3
+        offset -28px -87px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 4
+        offset -28px -87px
+        scale 1.1 1.1
+        event "interpolation" 1
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Hit01D.img" 4
+        offset -28px -87px
+        scale 1.1 1.1
+        alpha 0
+        blend additive
+    }
+    frame 6 {
+        time 400ms
+        offset 161px 91px
+        scale 1.1 1.1
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_02.ani"
+        kind none-effect-add
+        layer-id -10002
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_03.ani"
+        kind none-effect-add
+        layer-id -10001
+    }
+    layer "layer2" {
+        order 2
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_05.ani"
+        kind none-effect-add
+        layer-id 10001
+    }
+    layer "layer3" {
+        order 3
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_06.ani"
+        kind none-effect-add
+        layer-id 10002
+    }
+    layer "layer4" {
+        order 4
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_07.ani"
+        kind none-effect-add
+        layer-id 10003
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_05.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_05.ani"
+    source-sha256 "a56bfc6ce8201b4b9ff7f64fb9f253694e9215fd69bc0f1f6ea27bc8a2356965"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Trail01.img" 0
+        offset -205px -32px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Trail01.img" 1
+        offset -205px -32px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Trail01.img" 2
+        offset -205px -32px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        offset -7px 42px
+        scale 1.1 1.1
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_06.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_06.ani"
+    source-sha256 "09d03e78343870bb858f5d4961026596a07dc755c0311abf97c928011cb30758"
+    frame 0 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave069.img" 0
+        offset -355px -403px
+        scale -0.71566 0.26532
+        rotation 0.2967059rad
+        alpha 1
+        event "rgba" 0 54 255 255
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave069.img" 1
+        offset -355px -403px
+        scale -0.71566 0.26532
+        rotation 0.2967059rad
+        alpha 1
+        event "rgba" 0 54 255 255
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave069.img" 2
+        offset -355px -403px
+        scale -0.71566 0.26532
+        rotation 0.2967059rad
+        alpha 1
+        event "rgba" 0 54 255 255
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Wave/Wave069.img" 3
+        offset -355px -403px
+        scale -0.71566 0.26532
+        rotation 0.2967059rad
+        alpha 1
+        event "rgba" 0 54 255 255
+        blend additive
+    }
+    frame 4 {
+        time 100ms
+        offset -43px 250px
+        scale -0.99 0.38313
+        rotation 0.5235987rad
+        blend additive
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_07.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_07.ani"
+    source-sha256 "f42986c7a7287008bdee9e610432d2923ef6914b7df8f489e64aebca78168081"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 0
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 1
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 2
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 3
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 4
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 5
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 6
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/WindFront.img" 7
+        offset -50px -153px
+        scale 1.1 1.1
+        blend additive
+    }
+    frame 8 {
+        time 60ms
+        offset 96px 154px
+        scale 1.1 1.1
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_08.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_08.ani"
+    source-sha256 "9a553181f5a2abc899bbf67f7a6d66ce2817801123ad195e0347ad2e00ad47a8"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 0
+        offset -154px -74px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 1
+        offset -154px -74px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 2
+        offset -154px -74px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 3
+        offset -154px -74px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 4
+        offset -154px -74px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 5
+        offset -154px -74px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 6
+        offset -154px -74px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 7
+        offset -154px -74px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust01.img" 8
+        offset -154px -74px
+    }
+    frame 9 {
+        time 60ms
+        offset -91px 53px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_09.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_09.ani"
+    source-sha256 "acb672671d92667dfb5a0a1bde29feb07c728dc42893f9a59a7892a110209adc"
+    frame 0 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 0
+        offset -13px -133px
+    }
+    frame 1 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 1
+        offset -13px -133px
+    }
+    frame 2 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 2
+        offset -13px -133px
+    }
+    frame 3 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 3
+        offset -13px -133px
+    }
+    frame 4 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 4
+        offset -13px -133px
+    }
+    frame 5 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 5
+        offset -13px -133px
+    }
+    frame 6 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 6
+        offset -13px -133px
+    }
+    frame 7 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 7
+        offset -13px -133px
+    }
+    frame 8 {
+        time 60ms
+        image "Character/Priest/Effect/ATFakeTwist/Dust02.img" 8
+        offset -13px -133px
+    }
+    frame 9 {
+        time 60ms
+        offset 233px 47px
+    }
+}
+
+motion "character/priest/effect/animation/atfaketwist/atfaketwistfront_10.ani" schema 1 {
+    source "character/priest/effect/animation/atfaketwist/atfaketwistfront_10.ani"
+    source-sha256 "61d8d479b689d5f785b91659b36bf9dfaedf52202ef3023729958b7d2499778d"
+    frame 0 {
+        time 50ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 2
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 1 {
+        time 50ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 3
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 2 {
+        time 50ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 4
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 3 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 5
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 4 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 6
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 5 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 7
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 6 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 8
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 7 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 9
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 8 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 10
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 9 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 11
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 10 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 12
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 11 {
+        time 60ms
+        image "Common/CommonEffect2/Smoke/Base_Dust02.img" 13
+        offset -88px -162px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    frame 12 {
+        time 70ms
+        offset 132px 14px
+        scale 0.8415 0.7138
+        alpha 0.89019608
+        event "rgba" 123 109 99 227
+    }
+    layer "layer0" {
+        order 0
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_08.ani"
+        kind none-effect-add
+        layer-id -2
+    }
+    layer "layer1" {
+        order 1
+        start-frame 0
+        follow actor
+        clip "character/priest/effect/animation/atfaketwist/atfaketwistfront_09.ani"
+        kind none-effect-add
+        layer-id -1
+    }
+}

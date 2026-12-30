@@ -46,6 +46,15 @@ fn create(w: &World, t: &Track, at: &[f64], out: &mut Vec<Command>) {
     }
     let scale = data(0) / 100. * if v == 1 { 1.2 } else { 1. };
     let (x, y, z) = (at[0], at[1], at[2]);
+    // VP1's independent countdown starts when the rift appears. The other
+    // forms only start counting once the actor enters the channel.
+    let duration = if v == 1 {
+        data(7)
+    } else {
+        t.limit - t.elapsed + data(4)
+    };
+    let mut rift = Spawn::new(RIFT, "").at(x, y, z).scale(scale);
+    rift.stage.substep_while_idle = v == 1;
     out.extend([
         Effect::new("standalonewavenewfrontstart_00")
             .at(x, y + 1., z)
@@ -58,12 +67,8 @@ fn create(w: &World, t: &Track, at: &[f64], out: &mut Vec<Command>) {
             .scale(scale)
             .rate(1.)
             .into(),
-        Spawn::new(RIFT, "").at(x, y, z).scale(scale).into(),
-        Stage::timer(
-            "rift",
-            t.limit - t.elapsed + data(if v == 1 { 7 } else { 4 }),
-        )
-        .timeline(),
+        rift.into(),
+        Stage::timer("rift", duration).timeline(),
     ]);
 }
 fn timer(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
@@ -115,6 +120,13 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
                 if t.value("queued") > 0. {
                     out.push(Command::EndTimer("rift"));
                 }
+            }
+        }
+        (None, 0 | 1, Signal::Button("X")) if t.variant() != 1 => {
+            if t.index == 0 && t.value("armed") == 0. {
+                out.push(Command::Local("queued", 1.));
+            } else {
+                out.push(Command::EndTimer("rift"));
             }
         }
         (None, 0, Signal::Button("A")) if t.value("armed") == 0. => {

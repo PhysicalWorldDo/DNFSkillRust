@@ -6,10 +6,52 @@ use dnf_sim::world::EventKind;
 use egui::Key;
 use std::{cell::OnceCell, collections::BTreeSet};
 #[cfg(test)]
+mod infighter_variants;
+mod prewarm;
+#[cfg(test)]
 mod tests;
 
+// Display only the last completed ground step. Input, collisions, and the
+// beginning of a cast always see the authoritative pose. tick_origin spans
+// the whole update even when contact checks subdivide it.
+pub(super) fn movement_pose(w: &dnf_sim::world::World) -> Option<dnf_sim::Pose> {
+    let actor = w.actor();
+    let start = w.tick_origin();
+    let end = actor.pose;
+    if !actor.gait.moving()
+        || actor.hp <= 0
+        || w.active().is_some()
+        || w.custom_steps()
+        || w.now() <= actor.pose_since
+        || w.base_step() <= 0.
+        || start.z != 0.
+        || end.z != 0.
+        || start.dir != end.dir
+        || start == end
+    {
+        return None;
+    }
+    let dx = end.x - start.x;
+    let dy = end.y - start.y;
+    // Releasing just one diagonal key must not snap both axes to the end
+    // of the step and then back if it is pressed again before the next tick.
+    // A full stop already left the moving gait, and reversal cuts immediately.
+    if dx * f64::from(w.x_axis()) < 0. || dy * f64::from(w.y_axis()) < 0. {
+        return None;
+    }
+    let fraction = ((w.time() - w.now()) / w.base_step()).clamp(0., 1.);
+    Some(dnf_sim::Pose {
+        x: start.x + dx * fraction,
+        y: start.y + dy * fraction,
+        ..end
+    })
+}
+
 pub(super) struct Practice {
+    pub(super) keys: keybind::Keymap,
+    modifiers: keybind::HeldModifiers,
     pub session: Session,
+    pub damage: hud::infighter_damage::DamageHud,
     pub footsteps: footsteps::Footsteps,
     pub guided: bool,
     pub paused: bool,
@@ -25,12 +67,14 @@ pub(super) struct Practice {
     prepared: bool,
     pub muted: bool,
     charge_loop: Option<(u64, dnf_audio::LoopingCue)>,
+    cues: dnf_audio::ActiveCues,
     pub dirty: bool,
     ground_snapshot: bool,
     primary: Option<Trigger>,
     directions: commands::Buffer,
     until: f64,
     resources: Arc<ResourceLibrary>,
+    prewarm: Option<prewarm::Worker>,
     drawable_statuses: OnceCell<BTreeSet<SkillKey>>,
     drawable_roar: OnceCell<bool>,
     drawable_dragon: OnceCell<bool>,
@@ -41,7 +85,7 @@ pub(super) enum Trigger {
     Key(Key),
     Mouse,
 }
-const COMMANDS: [(Key, &str); 7] = [
+const COMMANDS: [(Key, &str); 8] = [
     (Key::ArrowLeft, "left"),
     (Key::ArrowRight, "right"),
     (Key::ArrowUp, "up"),
@@ -49,6 +93,7 @@ const COMMANDS: [(Key, &str); 7] = [
     (Key::C, "jump"),
     (Key::Z, "linked"),
     (Key::X, "X"),
+    (Key::ShiftLeft, "shift"),
 ];
 const MODES: [&str; 5] = ["默认沙袋", "活动靶", "锁血靶", "双靶", "空场"];
 
@@ -289,11 +334,18 @@ impl Practice {
     }
 
     pub fn set_resources(&mut self, resources: Arc<ResourceLibrary>) {
+        if let Some(worker) = &mut self.prewarm {
+            worker.reset();
+        }
         self.resources = resources;
         self.drawable_roar.take();
         self.drawable_dragon.take();
         self.drawable_statuses.take();
         self.dirty = true;
+    }
+
+    pub(super) fn enable_prewarm(&mut self, audio: bool) {
+        self.prewarm = prewarm::Worker::start(audio);
     }
 
     pub fn load_with_library(
@@ -306,7 +358,10 @@ impl Practice {
         let scenario = Scenario::new(key, variant)?;
         let session = Session::new(media, scenario)?;
         let mut p = Self {
+            keys: Default::default(),
+            modifiers: Default::default(),
             session,
+            damage: Default::default(),
             footsteps: Default::default(),
             guided: false,
             paused: false,
@@ -323,11 +378,13 @@ impl Practice {
             prepared: true,
             muted: false,
             charge_loop: None,
+            cues: dnf_audio::ActiveCues::default(),
             dirty: true,
             ground_snapshot: false,
             primary: None,
             directions: Default::default(),
             resources,
+            prewarm: None,
             drawable_statuses: OnceCell::new(),
             drawable_roar: OnceCell::new(),
             drawable_dragon: OnceCell::new(),
@@ -412,6 +469,19 @@ impl Practice {
         if s.is_legacy() {
             return true;
         }
+        if binding.key == SkillKey::new(3, 3, 320) {
+            // The launch has no actor motion. Check its own layers and
+            // the separately demonstrated Punto Wave before offering it.
+            use dnf_sim::media::Library;
+            return shortcuts::demo_source(s, 0)
+                .is_some_and(|owner| self.supports(Binding {key:owner.key(), variant:s.demonstration_variant(owner)}))
+                && [
+                    "character/mage/effect/animation/chaser/chasertargetstart_00.ani",
+                    "passiveobject/character/mage/animation/evolutionchaser/evolutionchaserattack_02.ani",
+                    "passiveobject/character/mage/animation/evolutionchaser/evolutionchaserexplosion_00.ani",
+                    "passiveobject/character/mage/animation/evolutionchaser/evolutionchaserspinsawstart_03.ani",
+                ].into_iter().all(|name| media.has_image(binding.key, name));
+        }
         if !shortcuts::standalone(s) {
             return shortcuts::demo_source(s, binding.variant)
                 .is_some_and(|active| self.supports(Binding::default_for(active)));
@@ -483,6 +553,12 @@ impl Practice {
             if !loaded {
                 return false;
             }
+            if let Some(body) = dnf_skills::mechanic_body(binding.key, binding.variant) {
+                return media.has_image(binding.key, body)
+                    && media
+                        .resolve(binding.key, body)
+                        .is_some_and(|m| !m.frames.is_empty());
+            }
             // Binding::playable has already verified the team and the links
             // to its children. These bodies draw separately from the collision
             // objects. A partial local installation must have every body.
@@ -533,8 +609,16 @@ impl Practice {
                 selected
             };
             let mut scene = Scenario::new(base.key, base.variant)?;
-            scene.options = serde_json::json!({"variant":base.variant,"hp":self.start_hp});
-            if key.job == 0 && key.branch >= 2 {
+            let mut options = serde_json::json!({"variant":base.variant,"hp":self.start_hp});
+            // CN Infighter's clock belongs to both modes. Dropping it here
+            // moved manual inputs and audio onto the default 19.5 ms grid.
+            if (key.job, key.branch) == (14, 5)
+                && let Some(step) = scene.options.get("stepMs")
+            {
+                options["stepMs"] = step.clone();
+            }
+            scene.options = options;
+            if (key.job == 0 && key.branch >= 2) || (key.job, key.branch) == (14, 5) {
                 scene.options["prepared"] = self.prepared.into();
                 if key.branch == 4 {
                     scene.options["brands"] = self.start_brands.into();
@@ -568,7 +652,9 @@ impl Practice {
             );
         }
         self.release();
+        self.cues.clear();
         self.session = session;
+        self.damage = Default::default();
         self.footsteps = Default::default();
         self.hits = 0;
         self.net = 0;
@@ -587,6 +673,7 @@ impl Practice {
         self.enter(self.selected().key(), self.variant(), guided)
     }
     pub fn release(&mut self) {
+        self.modifiers = Default::default();
         self.charge_loop = None;
         self.primary = None;
         self.directions = Default::default();
@@ -594,7 +681,7 @@ impl Practice {
             return;
         }
         self.session.clear_taps();
-        for key in COMMANDS.iter().map(|(_, name)| *name).chain(["shift", "A"]) {
+        for key in COMMANDS.iter().map(|(_, name)| *name).chain(["A"]) {
             if self.session.world().held(key) {
                 self.session.input(key, false);
                 self.dirty = true;
@@ -606,7 +693,14 @@ impl Practice {
         self.until = self.session.world().time() + 1500.;
     }
     pub fn contact_summary(&self) -> Option<String> {
-        (!self.selected().is_legacy()).then(|| format!("{} 次接触     伤害待核", self.hits))
+        let s = self.selected();
+        if (s.job, s.branch) == (14, 5) {
+            return Some(format!(
+                "接触 {}    命中 {}    扣血 {}",
+                self.damage.contacts, self.hits, self.net
+            ));
+        }
+        (!s.is_legacy()).then(|| format!("{} 次接触     伤害待核", self.hits))
     }
     fn charging_cast(&self) -> Option<u64> {
         let w = self.session.world();
@@ -622,6 +716,11 @@ impl Practice {
         .then_some(track.origin.cast)
     }
     fn consume(&mut self, resources: Option<&ResourceLibrary>, audio: Option<&AudioEngine>) {
+        if self.muted || audio.is_none() {
+            self.cues.clear();
+        } else {
+            self.cues.prune();
+        }
         // One redraw may drain both the start of a loop and its interruption.
         let charging = self.charging_cast();
         if self
@@ -634,9 +733,13 @@ impl Practice {
             }
             self.charge_loop = None;
         }
-        // Observed trials record geometry independently of damage settlement.
-        // The original trials count writes, including periodic damage.
-        let contacts_only = !self.selected().is_legacy();
+        // A single contact may start a whole sequence of damage writes.
+        let s = self.selected();
+        let infighter = (s.job, s.branch) == (14, 5);
+        if infighter {
+            self.damage.consume(&self.session);
+        }
+        let contacts_only = !s.is_legacy() && !infighter;
         for e in self.session.drain_events() {
             match e.kind {
                 EventKind::Accept { .. } if contacts_only => {
@@ -648,46 +751,56 @@ impl Practice {
                     self.net += net;
                     self.last_hit = Some(e.time);
                 }
-                EventKind::RejectCast { reason } => self.notify(match reason {
-                    "noTarget" | "target" => "范围内没有目标",
-                    "missingTarget" => "此演练需要目标，按 F1 选择沙袋",
-                    "roarPreset" => "请朝右站定，等疯熊回到待机状态",
-                    "dragonPreset" => "请朝右站定，等阿斯特拉飞回原位",
-                    "roarTarget" | "dragonTarget" => "按 F1 选择空场，或将默认沙袋距离设为 100",
-                    "busy" => "当前动作尚未结束",
-                    "cooldown" => "冷却中",
-                    "mp" => "MP 不足",
-                    "hp" => "HP 不足",
-                    "cubes" => "无色小晶块不足",
-                    "midairOnly" => "需要先按 C 跳起",
-                    "airborne" | "groundOnly" => "请落地后施放",
-                    "level" => "未学习此技能",
-                    "dashOnly" => "先按 Z 或在奔跑时按 X 发动冲刺攻击",
-                    "dead" => "角色已倒下，按 F5 重置",
-                    "muscleShift" => "柔化次数不足",
-                    "weapon" => "当前武器不满足要求",
-                    "先按 Q 模拟倒地" => "先按 Z 模拟倒地",
-                    "先按 Q 后跳" => "先按 Z 后跳",
-                    "先按 Q 进入流心" => "先按 Z 进入流心",
-                    "需要血之狂暴，开启角色设置中的前置状态" => {
-                        "请先施放血之狂暴"
-                    }
-                    "spirit" => "需要幻鬼在场",
-                    "trigger" => "此形态由剑术命中触发，按 Z 使出鬼连牙",
-                    "brands" => "波动刻印不足",
-                    "wave" => "请先开启杀意波动",
-                    "rift" => "请在裂隙形成后追加关联技",
-                    "field" => "需要尚未引爆的火焰裂缝",
-                    "pvp" => "当前决斗场状态下无法使用",
-                    "variant" => "此形态无法使用该关联技",
-                    "chain" => "未配置可用的连招",
-                    "unverifiedInput" => "此职业暂未开放该操作，按 K 查看可试炼的技能",
-                    "missingMotion" | "missingTable" => "缺少此招式所需的本地动作或攻击数据",
-                    "state" | "window" | "stance" => "当前状态无法施放，按 K 查看技能条件",
-                    _ => reason,
-                }),
+                EventKind::RejectCast { reason } => self.notify(&hud::input_text(
+                    match reason {
+                        "busy" | "unverifiedInput" => continue,
+                        "noTarget" | "target" => "范围内没有目标",
+                        "missingTarget" => "此演练需要目标，按 F1 选择沙袋",
+                        "roarPreset" => "请朝右站定，等疯熊回到待机状态",
+                        "dragonPreset" => "请朝右站定，等阿斯特拉飞回原位",
+                        "roarTarget" | "dragonTarget" => "按 F1 选择空场，或将默认沙袋距离设为 100",
+                        "cooldown" => "冷却中",
+                        "mp" => "MP 不足",
+                        "hp" => "HP 不足",
+                        "cubes" => "无色小晶块不足",
+                        "midairOnly" => "需要先按 C 跳起",
+                        "airborne" | "groundOnly" => "请落地后施放",
+                        "level" => "未学习此技能",
+                        "dashOnly" => "先按 Z 或在奔跑时按 X 发动冲刺攻击",
+                        "dead" => "角色已倒下，按 F5 重置",
+                        "muscleShift" => "柔化次数不足",
+                        "weapon" => "当前武器不满足要求",
+                        "先按 Q 模拟倒地" => "先按 Z 模拟倒地",
+                        "先按 Q 后跳" => "先按 Z 后跳",
+                        "先按 Q 进入流心" => "先按 Z 进入流心",
+                        "需要血之狂暴，开启角色设置中的前置状态" => {
+                            "请先施放血之狂暴"
+                        }
+                        "spirit" => "需要幻鬼在场",
+                        "trigger" => "此形态由剑术命中触发，按 Z 使出鬼连牙",
+                        "brands" => "波动刻印不足",
+                        "wave" => "请先开启杀意波动",
+                        "rift" => "请在裂隙形成后追加关联技",
+                        "field" => "需要尚未引爆的火焰裂缝",
+                        "pvp" => "当前决斗场状态下无法使用",
+                        "variant" => "此形态无法使用该关联技",
+                        "chain" => "未配置可用的连招",
+                        "missingMotion" | "missingTable" => "缺少此招式所需的本地动作或攻击数据",
+                        "state" | "window" | "stance" => "当前状态无法施放，按 K 查看技能条件",
+                        _ => reason,
+                    },
+                    &self.keys,
+                )),
+                EventKind::VoiceStop { actual } => {
+                    self.cues.stop(e.cast, actual);
+                }
                 EventKind::Voice {
-                    actual, file, gain, ..
+                    actual,
+                    file,
+                    gain,
+                    pan,
+                    duplicate_limit,
+                    ..
                 } if !self.muted => {
                     if std::env::var_os("DNF_LAB_TRACE").is_some() {
                         eprintln!(
@@ -695,19 +808,42 @@ impl Practice {
                             e.skill, e.cast, e.time
                         );
                     }
-                    if let (Some(lib), Some(audio)) = (resources, audio)
-                        && let Some((data, _)) = lib.find_audio(&file)
-                    {
+                    if let (Some(lib), Some(audio)) = (resources, audio) {
+                        let prepared = self
+                            .prewarm
+                            .as_ref()
+                            .and_then(|worker| worker.cue(&file, &self.resources));
+                        let source = if let Some(pcm) = prepared {
+                            dnf_audio::CueSource::Prepared(pcm)
+                        } else if let Some((data, _)) = lib.find_audio(&file) {
+                            dnf_audio::CueSource::Encoded(data)
+                        } else {
+                            continue;
+                        };
                         if actual == "SACRI_LOOP" && e.skill == SkillKey::new(0, 3, 23) {
                             if charging == Some(e.cast) {
-                                self.charge_loop = audio
-                                    .play_loop(data.to_vec(), gain)
+                                self.charge_loop = source
+                                    .play_loop(audio, gain)
                                     .inspect_err(|err| eprintln!("Cannot play {file}: {err}"))
                                     .ok()
                                     .map(|cue| (e.cast, cue));
                             }
+                        } else if (e.skill.job, e.skill.branch) == (14, 5) {
+                            let cue = dnf_audio::Cue {
+                                key: &actual,
+                                gain,
+                                pan,
+                                duplicate_limit,
+                            };
+                            match source.play_for_cast(audio, &mut self.cues, e.cast, cue) {
+                                Err(err) => eprintln!("Cannot play {file}: {err}"),
+                                Ok(false) if std::env::var_os("DNF_LAB_TRACE").is_some() => {
+                                    eprintln!("duplicate limit for {actual} at {} ms", e.time);
+                                }
+                                _ => {}
+                            }
                         } else {
-                            let _ = audio.play_cue(data.to_vec(), gain);
+                            let _ = source.play(audio, gain);
                         }
                     }
                 }
@@ -733,6 +869,23 @@ impl Practice {
     fn input_paused(&self) -> bool {
         self.paused && (!self.guided || self.session.world().time() < self.session.scene().until)
     }
+    fn sync_variants(&mut self, bar: &Bar) -> Result<()> {
+        let actor = self.session.world().actor();
+        if actor.variants.is_empty() {
+            return Ok(());
+        }
+        let selected = self.session.world().selection();
+        let demo = (self.guided && actor.variants.contains_key(&selected.key.id))
+            .then_some((selected.key, selected.variant));
+        let bindings = bar
+            .slots
+            .iter()
+            .flatten()
+            .filter(|b| b.variant != 0)
+            .map(|b| (b.key, b.variant));
+        self.session.configure_variants(bindings.chain(demo))?;
+        Ok(())
+    }
     fn cast(&mut self, bar: &Bar, b: Binding, trigger: Trigger) -> Result<()> {
         anyhow::ensure!(
             bar.profession == self.selected().key().profession()
@@ -747,6 +900,7 @@ impl Practice {
         if self.guided {
             self.enter(b.key, b.variant, false)?;
         }
+        self.sync_variants(bar)?;
         if b.key.id == 452
             && b.skill().is_legacy()
             && !bar.chain.is_empty()
@@ -777,15 +931,12 @@ impl Practice {
         if !i.pointer.primary_down() {
             self.lift(Trigger::Mouse);
         }
-        if !self.guided && !self.paused && self.session.world().held("shift") != i.modifiers.shift {
-            self.session.input("shift", i.modifiers.shift);
-            self.dirty = true;
-        }
         // Process transitions in order. A tap or even a double tap can fit
         // between redraws while textures for a new skill are loading.
         for event in &i.events {
             let egui::Event::Key {
                 key,
+                physical_key,
                 pressed,
                 repeat: false,
                 modifiers,
@@ -794,7 +945,8 @@ impl Practice {
             else {
                 continue;
             };
-            if pressed && (modifiers.alt || modifiers.command || modifiers.ctrl) {
+            let key = keybind::event_key(key, physical_key);
+            if pressed && !self.modifiers.accepts(key, modifiers) {
                 self.directions = Default::default();
                 continue;
             }
@@ -820,6 +972,16 @@ impl Practice {
                     continue;
                 }
                 (_, true) if self.input_paused() => continue,
+                _ => {}
+            }
+            let Some(key) = self.modifiers.route(&self.keys, key, pressed) else {
+                if pressed {
+                    self.directions = Default::default();
+                }
+                continue;
+            };
+            match (key, pressed) {
+                (Key::ShiftLeft, _) if self.guided => continue,
                 (Key::V, true) if !shortcuts::standalone(self.selected()) => {
                     self.directions = Default::default();
                     if self.guided {
@@ -879,6 +1041,13 @@ impl Practice {
         }
         Ok(())
     }
+    pub(super) fn display_pose(&self) -> Option<dnf_sim::Pose> {
+        if self.paused || self.guided || self.ground_snapshot {
+            return None;
+        }
+        movement_pose(self.session.world())
+    }
+
     pub fn tick(
         &mut self,
         ui: &egui::Ui,
@@ -891,12 +1060,18 @@ impl Practice {
         if self.ground_snapshot {
             return Ok(false);
         }
+        if let Some(worker) = &mut self.prewarm {
+            worker.update(&self.session, &self.resources, bar);
+        }
         let now = Instant::now();
         let dt = (now - self.last_wall).as_secs_f64().min(0.20) * 1000.;
         self.last_wall = now;
         if !enabled {
             self.release();
             return Ok(false);
+        }
+        if self.guided && self.session.world().now() == 0. {
+            self.sync_variants(bar)?;
         }
         let keyboard = ui.input(|i| i.focused) && !ui.ctx().egui_wants_keyboard_input();
         if keyboard {
@@ -911,6 +1086,7 @@ impl Practice {
                 || !w.effects().is_empty()
                 || !w.objects().is_empty()
                 || w.actor().gait.moving()
+                || self.damage.active(w.now())
                 || self.last_hit.is_some_and(|t| w.now() - t < 180.);
             let before = w.now();
             if self.guided {
@@ -941,9 +1117,8 @@ impl Practice {
             if self.until < w.time() {
                 self.message.clear();
             }
-            // Keep polling input at the display cadence during motion, even
-            // on refreshes between two simulation steps. Only dirty steps
-            // rebuild the scene. Retain the timer in the background and at rest.
+            // Refresh between steps only when the ground pose can change.
+            dirty |= gpu_playback && w.now() == before && self.display_pose().is_some();
             if gpu_playback && (active || dirty) && (self.guided || ui.input(|i| i.focused)) {
                 ui.ctx().request_repaint();
             } else {
@@ -956,13 +1131,13 @@ impl Practice {
     pub fn controls(&mut self, ui: &mut egui::Ui, bar: &Bar) {
         let s = self.selected();
         ui.heading(&s.name);
-        if let Some(command) = hud::command(s) {
+        if let Some(command) = hud::command(s, &self.keys) {
             ui.label(command);
         }
         let v = self.variant() as usize;
         let guide = s.controls();
         ui.label(&guide.tags[v]);
-        ui.label(hud::note(s, v as u32, bar));
+        ui.label(hud::note(s, v as u32, bar, &self.keys));
         ui.horizontal_wrapped(|ui| {
             if ui.button("演示  F3").clicked() {
                 let _ = self.restart(true);
@@ -1000,14 +1175,26 @@ impl Practice {
                     ui.selectable_value(&mut self.target_type, i, *title);
                 }
             });
-        ui.add(egui::Slider::new(&mut self.spacing, -400..=600).text("目标距离"));
+        ui.add(
+            egui::Slider::new(&mut self.spacing, -400..=600)
+                .show_value(false)
+                .text(format!("目标距离  {}", before.1)),
+        );
         if shortcuts::standalone(s) {
             ui.label("自由试炼开场");
-            ui.add(egui::Slider::new(&mut self.start_hp, 1..=10000).text("初始 HP"));
-            if s.job == 0 && s.branch >= 2 {
+            ui.add(
+                egui::Slider::new(&mut self.start_hp, 1..=10000)
+                    .show_value(false)
+                    .text(format!("初始 HP  {}", before.2)),
+            );
+            if (s.job == 0 && s.branch >= 2) || (s.job, s.branch) == (14, 5) {
                 ui.checkbox(&mut self.prepared, "预先开启职业增益");
                 if s.branch == 4 && self.prepared {
-                    ui.add(egui::Slider::new(&mut self.start_brands, 0..=5).text("初始刻印"));
+                    ui.add(
+                        egui::Slider::new(&mut self.start_brands, 0..=5)
+                            .show_value(false)
+                            .text(format!("初始刻印  {}", before.3)),
+                    );
                 }
             }
         }
@@ -1016,6 +1203,7 @@ impl Practice {
         }
         if ui.checkbox(&mut self.muted, "静音").changed() && self.muted {
             self.charge_loop = None;
+            self.cues.clear();
         }
         ui.separator();
         let w = self.session.world();
@@ -1050,10 +1238,16 @@ impl Practice {
         if self.guided {
             let mut ms = w.time();
             if ui
-                .add(egui::Slider::new(&mut ms, 0.0..=self.session.scene().until).text("毫秒"))
+                .add(
+                    egui::Slider::new(&mut ms, 0.0..=self.session.scene().until)
+                        .show_value(false)
+                        .text(format!("{:.1} 毫秒", w.time())),
+                )
                 .changed()
             {
                 self.session.reset();
+                self.damage = Default::default();
+                self.cues.clear();
                 self.hits = 0;
                 self.net = 0;
                 self.last_hit = None;

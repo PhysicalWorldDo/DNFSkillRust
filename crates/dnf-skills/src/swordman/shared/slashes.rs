@@ -35,9 +35,9 @@ pub(super) fn slashes(w: &World, r: Request) -> Result<Vec<Stage>, &'static str>
                 stages.push(Stage::new(18).hold(0.55, 550.));
             }
             let mut slash = Stage::new(1).hit(0, "attack");
-            // Weapon Master's rear arc is already layer -10003 of motion 1.
+            // Weapon Master and Asura share rear arc -10003 on motion 1.
             // Restarting it on its first visible frame draws a second arc.
-            if !wm {
+            if !matches!(k.branch, 1 | 4) {
                 slash = slash.frame(3, Effect::new("hardattacksoulbringer_00"));
             }
             stages.push(slash);

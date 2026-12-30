@@ -151,10 +151,22 @@ impl World {
                     }
                 }
             }
-            Spawn(s) => self.spawn(o, *s),
+            Spawn(mut s) => {
+                if track.as_ref().is_some_and(|t| t.detached_speed.is_some()) {
+                    s.origin.get_or_insert(pose);
+                }
+                self.spawn(o, *s);
+            }
             Voice(cue) => self.voice(o, &cue, pose, false, 0),
+            StopVoice(actual) => self.emit(o, EventKind::VoiceStop { actual }),
             Effect(e) => self.draw(o, pose, track.as_ref().map_or(1., |t| t.rate), e),
             EffectAt(at, e) => self.draw(o, at, 1., e),
+            DimRoom {
+                alpha,
+                fade_in,
+                hold,
+                fade_out,
+            } => self.dim_room(alpha, fade_in, hold, fade_out),
             Shake { duration, power } => {
                 self.add_shake(duration, power);
                 self.emit(o, EventKind::Shake { duration, power });
@@ -205,10 +217,18 @@ impl World {
             }
             Cooldown(id, ms) => {
                 if o.cast == 0 || o.cast > self.refreshed_through {
-                    self.cooldowns.insert(id, vec![self.now + ms]);
+                    self.cooldowns
+                        .insert(id, Vec::from([self.now..self.now + ms]));
                 }
             }
             Direct(i, key) => self.write(o, i, &key, false),
+            RepeatImpact {
+                target,
+                key,
+                offset,
+                effect,
+            } => self.repeat_impact(o, target, &key, offset, effect),
+            DirectAttack { target, key, slot } => self.direct_attack(o, target, &key, &slot),
             EndTimer(name) => {
                 if let Some(i) = self.timelines.iter().position(|t| t.stage.name == name) {
                     let mut t = self.timelines.remove(i);
@@ -227,6 +247,13 @@ impl World {
                 if let Some(t) = self.targets.get_mut(i) {
                     t.statuses.remove(name);
                     t.marks.remove(name);
+                }
+            }
+            PauseLayers(ms) => {
+                for fx in &mut self.effects {
+                    if fx.bound && fx.owner.cast == o.cast && fx.owner.entity == o.entity {
+                        fx.track.freeze = ms;
+                    }
                 }
             }
             ClearLayers(group) => {
@@ -295,7 +322,7 @@ impl World {
                 if let Some(t) = self.targets.get_mut(i)
                     && t.grabbable()
                 {
-                    t.velocity = velocity;
+                    t.velocity = t.launch_velocity(velocity);
                     t.state = "air";
                     t.since = self.now;
                 }
@@ -361,6 +388,12 @@ impl World {
                     }
                     Conclude(reason) => t.conclusion = Some(reason),
                     FollowUp(next) => t.follow_up = Some(next),
+                    ChainBasic => t.flags |= track::CHAIN_BASIC | STOP | NEXT,
+                    DetachMotion { speed } => {
+                        if speed.is_finite() && speed > 0. && t.conclusion.is_some() {
+                            t.detached_speed = Some(speed);
+                        }
+                    }
                     Owner(request) => t.origin.request = request,
                     Rebase => t.from = t.pose,
                     Recover(rate) => self.retime(t, t.frame.max(0) as usize, rate, true),

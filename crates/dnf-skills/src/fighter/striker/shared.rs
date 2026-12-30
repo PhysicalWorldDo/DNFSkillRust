@@ -11,19 +11,17 @@ const VANISH: &str = "character/fighter/animation/kensinbodyend_body.ani";
 
 pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     let d = |i| field(record(r.key), i);
-    let mut cast = w.var("castSpeed") / 100.;
-    if cast <= 0. {
-        cast = if r.key.id == 8 {
-            w.actor().speed / 100.
-        } else {
-            1.508
-        };
-    }
+    // Selecting a spell from the bar preserves the actor's physical speed.
+    // Both spells use the profession's casting speed independently of it.
+    let cast = if w.var("castSpeed") > 0. {
+        w.var("castSpeed") / 100.
+    } else {
+        1.508
+    };
     match r.key.id {
         8 => vec![
-            Stage::new(303).whole().rate(cast).ms(200. / cast),
+            Stage::new(303).rate(cast).ms(200. / cast),
             Stage::new(304)
-                .whole()
                 .rate(cast)
                 .ms(d(0) / cast)
                 .enter(voice("FT_KENSIN")),
@@ -33,7 +31,6 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
             grab.sound = Some(String::new());
             vec![
                 Stage::new(4)
-                    .whole()
                     .armor()
                     .invincible()
                     .strike(grab)
@@ -45,8 +42,8 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
             ]
         }
         12 => vec![
-            Stage::new(280).whole().rate(cast).ms(250. / cast),
-            Stage::new(281).whole().rate(1.).ms(d(0)),
+            Stage::new(280).rate(cast).ms(250. / cast),
+            Stage::new(281).rate(1.).ms(d(0)),
         ],
         _ => unreachable!(),
     }
@@ -214,23 +211,21 @@ fn nen(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     match (t.object, s) {
         (None, Signal::Frame(f)) if t.index == 1 && t.marker(f, "shoot").is_some() => {
             let slot = w.library().object_attack(21002, 1).unwrap_or("");
-            let orb = Spawn::new(21002, "")
+            let mut orb = Spawn::new(21002, "")
                 .strike(Strike::new(slot, 1))
                 .at(93., 0., 63.)
                 .scale(v(4) / 100.)
+                // The final 200 ms still show a moving orb in an empty room.
                 .life(v(0) + 200.)
                 .on(
                     When::Enter,
                     Command::Local("x", t.pose.x + 93. * t.pose.dir as f64),
                 )
                 .on(When::Enter, Command::Local("y", t.pose.y));
+            orb.stage.substep_while_idle = true;
             out.extend([voice("FT_NENTAN"), orb.into(), voice("R_NEN_TAN_S")]);
         }
         (Some(21002), Signal::Update) if t.value("burst") == 0. => {
-            if t.elapsed >= v(0) {
-                out.extend([Command::Hide, Command::Defer]);
-                return;
-            }
             if t.elapsed <= 0. {
                 return;
             }
@@ -252,6 +247,10 @@ fn nen(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 });
             let dist = d(1) * w.dt() / 1000.;
             let (x, y) = (x + dir * dist, y + dy * dist);
+            if dir < 0. && x <= 176. {
+                out.push(Command::Finish);
+                return;
+            }
             out.extend([
                 Command::Position([x, y, t.pose.z]),
                 Command::Local("x", x),

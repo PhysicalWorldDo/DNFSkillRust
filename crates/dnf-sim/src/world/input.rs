@@ -82,6 +82,9 @@ impl World {
             return true;
         }
         if !down {
+            if key == "X" {
+                self.basic_due = None;
+            }
             return true;
         }
         match key {
@@ -229,6 +232,9 @@ impl World {
             self.interrupt("dead");
         } else if net > 0 && interrupt && !armor {
             self.interrupt("interrupted");
+            let mut reaction = vec![];
+            self.rules.after_hurt(self, &mut reaction);
+            self.apply_global(reaction);
         }
         true
     }

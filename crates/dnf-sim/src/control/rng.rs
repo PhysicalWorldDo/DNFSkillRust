@@ -35,6 +35,8 @@ impl SimRng {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RandomDomains {
     pub sound: SimRng,
+    /// A denied input must not reroll the next successful attack.
+    pub cooldown_voice: SimRng,
     pub effect: SimRng,
     pub hit: SimRng,
     pub periodic: SimRng,
@@ -46,6 +48,7 @@ impl RandomDomains {
     pub const fn new(seed: u32) -> Self {
         Self {
             sound: SimRng::new(seed),
+            cooldown_voice: SimRng::new(seed ^ u32::from_le_bytes(*b"cool")),
             effect: SimRng::new(seed ^ 0x48b1),
             hit: SimRng::new(seed ^ 0x16bc2a),
             periodic: SimRng::new(seed ^ 0x4f23c),
@@ -90,6 +93,10 @@ mod tests {
     fn domains_are_independently_seeded_and_do_not_advance_together() {
         let mut domains = RandomDomains::new(DEFAULT_SEED);
         assert_eq!(domains.sound.state(), DEFAULT_SEED);
+        assert_eq!(
+            domains.cooldown_voice.state(),
+            DEFAULT_SEED ^ u32::from_le_bytes(*b"cool")
+        );
         assert_eq!(domains.effect.state(), DEFAULT_SEED ^ 0x48b1);
         assert_eq!(domains.hit.state(), DEFAULT_SEED ^ 0x16bc2a);
         assert_eq!(domains.periodic.state(), DEFAULT_SEED ^ 0x4f23c);
@@ -97,6 +104,8 @@ mod tests {
         assert_eq!(domains.accuracy.state(), DEFAULT_SEED ^ 0x954fe);
         let sound_before = domains.sound.state();
         let hit_before = domains.hit.state();
+        domains.cooldown_voice.next_u32();
+        assert_eq!(domains.sound.state(), sound_before);
         domains.sound.next_u32();
         assert_ne!(domains.sound.state(), sound_before);
         assert_eq!(domains.hit.state(), hit_before);

@@ -6,6 +6,7 @@ mod abyss;
 #[cfg(test)]
 mod abyss_tests;
 mod tempest;
+mod vehemens;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct Pan {
@@ -44,7 +45,9 @@ impl Pan {
         let dx = (x - x.clamp(-0.49 * half, 0.49 * half)).round() as i32;
         // Reserve the two skill rows and the downward reach of the sword.
         // Follow the ground, never the height of a jump or airborne cast.
-        let dy = (ground[1] - (room.canvas[1] as f32 - 186.)).round() as i32;
+        let dy = (ground[1]
+            - (room.canvas[1] as f32 - 186. * room.canvas[0] as f32 / PREVIEW_WIDTH as f32))
+            .round() as i32;
         Self {
             dx: dx.clamp(-left, right),
             dy: dy.max(0),
@@ -63,6 +66,10 @@ fn margins(room: &RoomScript) -> [i32; 2] {
 // in world coordinates until projecting the complete room.
 const TRIAL_HOME: f64 = 613.;
 const TRIAL_PAN: i32 = -238;
+
+fn trial_origin(room: &RoomScript) -> i32 {
+    (TRIAL_PAN as f32 * room.canvas[0] as f32 / PREVIEW_WIDTH as f32).round() as i32
+}
 const HALF_BAND: f64 = 50.;
 
 #[derive(Clone, Copy)]
@@ -96,6 +103,12 @@ impl Trial {
         true
     }
 
+    // A recording may start after the player has already moved. Only seed
+    // the center. Normal tracking, room bounds and skill cameras still run.
+    pub(super) fn start_at(&mut self, center: f64) {
+        self.center = center;
+    }
+
     fn observe(&mut self, x: f64) {
         self.center = self.center.clamp(x - HALF_BAND, x + HALF_BAND);
     }
@@ -106,16 +119,22 @@ impl Trial {
         let mut pan = Pan::follow(room, ground);
         let [left, right] = margins(room);
         let shift = ((self.center - TRIAL_HOME) * f64::from(room.view_scale)).round() as i32;
-        pan.dx = (TRIAL_PAN + shift).clamp(-left, right);
+        pan.dx = (trial_origin(room) + shift).clamp(-left, right);
         pan
     }
 
     pub fn session_pan(&mut self, room: &RoomScript, session: &Session) -> Pan {
+        self.session_pan_at(room, session, session.world().actor().pose)
+    }
+
+    fn session_pan_at(&mut self, room: &RoomScript, session: &Session, pose: dnf_sim::Pose) -> Pan {
         let w = session.world();
-        let pose = w.actor().pose;
         // Keep observing the ordinary dead band even during a cutscene.
         // Returning to idle must restore its center, not the cutscene focus.
         let mut pan = self.pan(room, pose);
+        if let Some(focus) = vehemens::pan(self, room, w, pan) {
+            return focus;
+        }
         if let Some(focus) = tempest::pan(self, room, w, pan) {
             return focus;
         }
@@ -149,7 +168,8 @@ impl Trial {
         let center = pose.x + f64::from(pose.dir) * ahead;
         let [left, right] = margins(room);
         let scale = f64::from(room.view_scale);
-        pan.dx = (TRIAL_PAN + ((center - TRIAL_HOME) * scale).round() as i32).clamp(-left, right);
+        pan.dx = (trial_origin(room) + ((center - TRIAL_HOME) * scale).round() as i32)
+            .clamp(-left, right);
         pan.dy += (height * scale).round() as i32;
         pan
     }
@@ -172,9 +192,11 @@ impl Trial {
             }
             session.play_to(next);
             self.observe(session.world().actor().pose.x);
+            vehemens::observe(self, session.world());
         }
         session.play_to(until);
         self.observe(session.world().actor().pose.x);
+        vehemens::observe(self, session.world());
     }
 }
 
@@ -189,7 +211,13 @@ pub(super) struct Interactive {
 }
 
 impl Interactive {
-    pub fn pan(&mut self, room: &RoomScript, session: &Session, guided: bool) -> Option<Pan> {
+    pub fn pan(
+        &mut self,
+        room: &RoomScript,
+        session: &Session,
+        guided: bool,
+        movement: Option<dnf_sim::Pose>,
+    ) -> Option<Pan> {
         let w = session.world();
         let scene = session.scene();
         let changed = self.guide.as_ref().is_some_and(|g| {
@@ -220,6 +248,11 @@ impl Interactive {
             self.guide = None;
             if w.now() > 0. {
                 self.trial.observe(w.tick_origin().x);
+                // A collision substep's previous pose can be ahead of the
+                // on-screen actor. Follow the same sample as the costume.
+                if let Some(pose) = movement {
+                    return Some(self.trial.session_pan_at(room, session, pose));
+                }
                 self.trial.observe(w.actor().previous.x);
             }
         }
@@ -337,6 +370,22 @@ mod tests {
             assert!(trial.begin(key, true, false));
             assert_eq!(project(&mut trial, 613.), TRIAL_PAN);
         }
+    }
+
+    #[test]
+    fn recorded_initial_center_preserves_the_trial_band_and_resets_on_new_captures() {
+        let key = SkillKey::new(14, 5, 312);
+        let mut trial = Trial::default();
+        assert!(trial.begin(key, true, false));
+        // C25 initial pose x=653 with the camera left by 10 world units.
+        trial.start_at(603.);
+        assert_eq!(project(&mut trial, 653.), TRIAL_PAN - 16);
+        assert_eq!(project(&mut trial, 623.), TRIAL_PAN - 16);
+        assert_eq!(project(&mut trial, 693.), TRIAL_PAN + 48);
+        assert!(trial.begin(key, true, true));
+        assert_eq!(project(&mut trial, 613.), TRIAL_PAN + 48);
+        assert!(trial.begin(key, true, false));
+        assert_eq!(project(&mut trial, 613.), TRIAL_PAN);
     }
 
     #[test]
@@ -479,18 +528,18 @@ mod tests {
             assert_eq!(trial.pan(&room(), sparse.world().actor().pose).dx, expected);
             let mut guided = round_trip(right);
             guided.play_to(1600.);
-            assert_eq!(ui.pan(&room(), &guided, true).unwrap().dx, expected);
+            assert_eq!(ui.pan(&room(), &guided, true, None).unwrap().dx, expected);
             assert_eq!(
                 serde_json::to_value(sparse.report()).unwrap(),
                 serde_json::to_value(guided.report()).unwrap()
             );
             guided.reset();
             guided.play_to(20.);
-            assert_eq!(ui.pan(&room(), &guided, true).unwrap().dx, -238);
+            assert_eq!(ui.pan(&room(), &guided, true, None).unwrap().dx, -238);
             guided.play_to(800.);
-            ui.pan(&room(), &guided, true);
+            ui.pan(&room(), &guided, true, None);
             guided.play_to(1600.);
-            assert_eq!(ui.pan(&room(), &guided, true).unwrap().dx, expected);
+            assert_eq!(ui.pan(&room(), &guided, true, None).unwrap().dx, expected);
         }
     }
 
@@ -502,10 +551,10 @@ mod tests {
             session.input(key, true);
             session.advance(800.);
             session.input(key, false);
-            assert_eq!(ui.pan(&room(), &session, false).unwrap().dx, expected);
+            assert_eq!(ui.pan(&room(), &session, false, None).unwrap().dx, expected);
         }
         session.reset();
-        assert_eq!(ui.pan(&room(), &session, false).unwrap().dx, -238);
+        assert_eq!(ui.pan(&room(), &session, false, None).unwrap().dx, -238);
     }
     #[test]
     fn all_four_corners_keep_the_actor_on_screen_above_the_skill_bar() {

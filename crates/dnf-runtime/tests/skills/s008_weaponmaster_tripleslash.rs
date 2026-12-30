@@ -199,9 +199,63 @@ fn the_layers_use_the_current_speed_and_leave_on_enhanced_backstep() {
 }
 
 #[test]
+fn asura_opening_layers_inherit_the_body_rate_while_swordghost_uses_ready_a() {
+    for branch in [4, 5] {
+        for (dir, bag) in [(1, true), (-1, true), (1, false)] {
+            let mut scene = Scenario::new(SkillKey::new(0, branch, 8), 0).unwrap();
+            scene.options["dir"] = dir.into();
+            scene.options["targets"] = if bag {
+                json!([{"x":713,"y":255,"mode":"lock"}])
+            } else {
+                json!([])
+            };
+            let mut s = Session::new(crate::media(), scene).unwrap();
+            s.play_to(39.);
+            let body = s.world().active().unwrap();
+            if branch == 4 {
+                assert_eq!(body.rate, 1.422);
+                let layers = s.world().effects();
+                assert_eq!(layers.len(), 2);
+                assert!(layers.iter().all(|e| e.track.rate == body.rate));
+            } else {
+                assert_eq!(body.stage.motion, "239");
+                assert_eq!(body.rate, 1.605);
+            }
+            s.play_to(650.);
+            let r = s.report();
+            assert_eq!(
+                r.hits.len(),
+                usize::from(bag),
+                "{branch}/{dir}: {:?} {:?}",
+                r.end,
+                r.releases
+            );
+            if branch == 4 {
+                for (at, _) in r.releases {
+                    assert!((at - if bag { 342. } else { 251. }).abs() < 19.5);
+                }
+            } else {
+                assert_eq!(r.actor[0], 613. + f64::from(dir) * 200.);
+                assert!((r.end[0].0 - if bag { 411. } else { 398. }).abs() < 19.5);
+            }
+        }
+    }
+}
+
+#[test]
+fn asura_opening_cut_does_not_extend_the_rear_box() {
+    let mut scene = Scenario::new(SkillKey::new(0, 4, 8), 0).unwrap();
+    scene.options["dir"] = (-1).into();
+    scene.options["targets"] = json!([{"x":720,"y":255,"mode":"lock"}]);
+    let mut s = Session::new(crate::media(), scene).unwrap();
+    s.play_to(600.);
+    assert!(s.report().hits.is_empty());
+}
+
+#[test]
 fn other_swordmen_keep_the_existing_layer_clock() {
     let media = crate::media();
-    for branch in [2, 3, 4] {
+    for branch in [2, 3] {
         let scene = Scenario::new(SkillKey::new(0, branch, 8), 0).unwrap();
         let mut s = Session::new(media.clone(), scene).unwrap();
         s.play_to(39.);

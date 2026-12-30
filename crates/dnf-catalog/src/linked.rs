@@ -104,7 +104,7 @@ impl SkillRecord {
         let m = &self.manifest;
         let proof =
             Linked::deserialize(&m["live_linked"]).map_err(|_| "invalid live_linked fields")?;
-        if !self.is_linked_active()
+        if !self.has_linked_observation()
             || !controller::route_matches(self, &proof)
             || m["preset"] != "learned"
             || proof.skill != self.skill
@@ -119,17 +119,28 @@ impl SkillRecord {
         }
         let id = proof.primary;
         let c = self.controls();
+        // A ring option changes only the selected member. Every local
+        // variant must replay the same primary, with no second input.
+        let ring_options = primary.key() == RING
+            && matches!((self.key().job, self.key().branch, self.skill), (3, 2, 46 | 47 | 311))
+            && proof.kind == "summon"
+            && c.tags == ["普通", "VP1", "VP2"];
+        let count = if ring_options { 3 } else { 1 };
         if id == self.skill
             || c.primary != Some(id)
-            || c.demo.as_deref() != Some(&[id])
+            || !c
+                .demo
+                .as_ref()
+                .is_some_and(|ids| ids.len() == count && ids.iter().all(|&i| i == id))
             || c.selected != 0
-            || c.tags.len() != 1
+            || c.tags.len() != count
             || c.related.is_some()
-            || self.scenario_count() != 1
+            || self.scenario_count() != count
         {
-            return Err("live_linked requires one demonstration through its primary");
+            return Err("live_linked requires one demonstration per option through its primary");
         }
-        let live = independent(primary)
+        let variant = self.demonstration_variant(primary);
+        let live = independent_at(primary, variant)
             .ok_or("live_linked primary must be an independent observed active")?;
         if primary.key() != self.key().profession().skill(id)
             || !proof.matches_cast(self, primary, live)
@@ -140,21 +151,33 @@ impl SkillRecord {
             return Err("live_linked does not identify the primary observation");
         }
         let actual = &self.cases["scenarios"][0];
-        let mut expected = primary.cases["scenarios"][0].clone();
+        let mut expected = primary.cases["scenarios"][variant as usize].clone();
         if expected["options"]["level"] != primary.level {
             return Err("missing or mismatched primary scenario level");
         }
+        // Local variants are independent of the primary's selected variant.
+        if variant != 0 {
+            expected["options"]["variant"] = 0.into();
+        }
         expected["options"]["level"] = self.level.into();
         expected["type"] = actual["type"].clone();
-        // The linked copy predates installation of combat variants. Preserve
-        // the standing window even when the primary now has a longer one.
-        let same_window = if primary.manifest["live"].is_array() {
+        // Mirage's linked copy predates its longer combat variants.
+        let same_window = if ring_options {
+            expected["until"] = 5850.into();
+            self.window_ms == Some(5850)
+        } else if primary.key() == MIRAGE && primary.manifest["live"].is_array() {
             self.window_ms.is_some_and(|ms| actual["until"] == ms)
         } else {
             self.window_ms == primary.window_ms
         };
         if actual != &expected || c.speed != primary.controls().speed || !same_window {
-            return Err("live_linked must replay the primary's first scenario unchanged");
+            return Err("live_linked must replay the observed primary scenario unchanged");
+        }
+        for v in 1..count {
+            expected["options"]["variant"] = v.into();
+            if self.cases["scenarios"][v] != expected {
+                return Err("linked VP changes primary replay inputs");
+            }
         }
         Ok(())
     }
@@ -272,18 +295,25 @@ fn digest(text: &str) -> bool {
 }
 
 fn independent(s: &SkillRecord) -> Option<&Value> {
+    independent_at(s, 0)
+}
+
+fn independent_at(s: &SkillRecord, variant: u32) -> Option<&Value> {
     let m = &s.manifest;
     if s.is_legacy() {
         return None;
     }
-    let live = match m["live"].as_array() {
-        Some(rules) => mirage_standing(s, rules)?,
-        None if m.get("followups").is_none()
+    let live = match (variant, m["live"].as_array()) {
+        (2, Some(rules)) => controller::radar_vp2(s, rules)?,
+        (0, Some(rules)) => {
+            controller::pierce_normal(s, rules).or_else(|| mirage_standing(s, rules))?
+        }
+        (0, None) if m.get("followups").is_none()
             && (s.key() != MIRAGE || (s.scenario_count() == 1 && s.controls().tags.len() == 1)) =>
         {
             &m["live"]
         }
-        None => return None,
+        _ => return None,
     };
     let obs = &m["observation"];
     (s.kind == SkillKind::Active

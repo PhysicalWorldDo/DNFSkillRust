@@ -1,10 +1,15 @@
 //! Vajra's normal cloud and the continuous crimson volley.
 use super::*;
-use crate::common::{area::strongest, group::multi};
+use crate::common::{
+    area::{strongest, strongest_in_reach},
+    group::multi,
+};
 const RED: u32 = 109126668;
 pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
     let m = record(r.key);
-    let a = Stage::new(148).frame(0, Effect::new("vajra_start_eff_a").rate(1.));
+    let a = Stage::new(148)
+        .rate((rate(w, r.key) * 1200.).trunc() / 1000.)
+        .frame(0, Effect::new("vajra_start_eff_a").rate(1.));
     let stage = if r.variant == 2 {
         let delay = w
             .library()
@@ -12,37 +17,29 @@ pub(super) fn plan(w: &World, r: Request) -> Vec<Stage> {
             .and_then(|path| w.library().motion(r.key, path, 1.))
             .map_or(0., |m| m.clock.duration_ms)
             + field(m, 11);
-        a.rate((rate(w, r.key) * 1200.).trunc() / 1000.)
-            .enter(
-                Spawn::new(RED, "")
-                    .follow()
-                    .at(0., 0., 350.)
-                    .on(When::Enter, Command::Local("crimson", 1.)),
-            )
-            .enter(
-                Stage::timer("redCloud", f64::INFINITY)
-                    .enter(Command::Local("round", delay))
-                    .enter(Command::Local("due", delay))
-                    .timeline(),
-            )
+        a.enter(
+            Spawn::new(RED, "")
+                .follow()
+                .at(0., 0., 350.)
+                .on(When::Enter, Command::Local("crimson", 1.)),
+        )
+        .enter(
+            Stage::timer("redCloud", f64::INFINITY)
+                .enter(Command::Local("round", delay))
+                .enter(Command::Local("due", delay))
+                .timeline(),
+        )
     } else {
         let life = if r.variant == 1 {
             f64::INFINITY
         } else {
             field(m, 0)
         };
-        a.exit(
-            Spawn::new(38003, "")
-                .motion(1)
-                .follow()
-                .at(0., 0., 180.)
-                .life(life),
-        )
-        .exit(
-            Stage::timer("vajra", life)
-                .enter(Command::Local("due", field(m, 9)))
-                .timeline(),
-        )
+        let mut timer = Stage::timer("vajra", life)
+            .enter(Command::Local("round", w.var("nextWave") + field(m, 9)));
+        timer.substep_while_idle = true;
+        a.enter(Spawn::new(38003, "").follow().at(0., 0., 350.))
+            .enter(timer.timeline())
     };
     vec![stage]
 }
@@ -55,21 +52,44 @@ fn normal(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
     at.dir = p.dir;
     match s {
         Signal::Update if t.elapsed >= t.value("due") && w.flag("waveAttack") => {
-            out.push(Command::Local("due", t.elapsed + 1500.));
-            if target.is_some() && (at.x - p.x).abs() < 700. {
-                let n = |k| multi(w, r, k).0;
+            let m = record(r.key);
+            if !w.objects().iter().any(|o| {
+                o.track.origin.cast == t.origin.cast
+                    && o.track.object == Some(38003)
+                    && o.track.value("tail") > 0.
+            }) {
+                return;
+            }
+            let Some(i) = strongest_in_reach(w, field(m, 32), field(m, 32)) else {
+                out.push(Command::Local("due", t.elapsed + field(m, 8)));
+                return;
+            };
+            let [skin, x, z] = w.effect_samples::<3>();
+            let mut start = p;
+            start.x += (x * 100.).floor() - 50.;
+            start.y -= 1.;
+            start.z = 350. + (z * 10.).floor();
+            let end = w.targets()[i].pose;
+            let bolt = Spawn::new(38004, 1)
+                .from(start)
+                .motion(1 + (skin * 3.) as usize)
+                .map_hit(|h| h.pause(0.))
+                .on(When::Enter, Command::Local("bolt", 1.))
+                .on(When::Enter, Command::Local("dropX", end.x))
+                .on(When::Enter, Command::Local("dropY", end.y));
+            out.extend([Command::ConsumeSamples(3), bolt.into()]);
+            let index = t.value("index") as u32 + 1;
+            if index < multi(w, r, "attack1").0 {
                 out.extend([
-                    Spawn::new(38004, 1)
-                        .from(at)
-                        .radius(65.)
-                        .pulses(n("attack1"), field(record(r.key), 8))
-                        .into(),
-                    Spawn::new(109049084, 2)
-                        .from(at)
-                        .radius(75.)
-                        .delay(150.)
-                        .pulses(n("attack2"), 100.)
-                        .into(),
+                    Command::Local("index", index as f64),
+                    Command::Local("due", t.elapsed + field(m, 8)),
+                ]);
+            } else {
+                let due = t.value("round").max(t.elapsed + field(m, 8));
+                out.extend([
+                    Command::Local("index", 0.),
+                    Command::Local("due", due),
+                    Command::Local("round", due + field(m, 9)),
                 ]);
             }
         }
@@ -221,14 +241,39 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         _ => {}
     }
     match (t.object, s) {
-        (Some(38003), Signal::Enter) => out.extend([
-            Effect::new("vajra_maincloud_eff_a").attach().into(),
-            Effect::new("vajra_maincloud_eff_b")
-                .behind()
-                .attach()
-                .into(),
-        ]),
-        (Some(RED), Signal::Update) if t.value("tail") == 0. && t.elapsed >= t.limit => {
+        (Some(38004), Signal::Update) if t.value("bolt") != 0. => {
+            let age = w.now() - t.start;
+            let m = record(t.request().key);
+            let u = (t.elapsed / field(m, 11)).min(1.);
+            let origin = t.from;
+            let lerp = |a: f64, b: f64| {
+                if t.value("tail") != 0. {
+                    b
+                } else {
+                    a + (b - a) * u
+                }
+            };
+            out.push(Command::Position([
+                lerp(origin.x, t.value("dropX")),
+                lerp(origin.y, t.value("dropY")),
+                lerp(origin.z, 0.),
+            ]));
+            if t.value("tail") == 0. && age >= field(m, 2) {
+                tail(w, t, 5, out);
+                let slot = w.library().object_attack(38004, 1).unwrap_or_default();
+                out.push(Command::Install(Strike::new(slot, 2).pause(0.)));
+            }
+        }
+        (Some(38003), Signal::Update) if t.value("lit") == 0. && t.elapsed >= 290. => {
+            out.push(Command::Local("lit", 1.));
+            out.push(
+                Effect::new("vajra_maincloud_eff_b")
+                    .behind()
+                    .attach()
+                    .into(),
+            );
+        }
+        (Some(RED | 38003), Signal::Update) if t.value("tail") == 0. && t.elapsed >= t.limit => {
             tail(w, t, 1, out);
             out.extend([
                 Command::ClockAt(t.elapsed - t.limit),

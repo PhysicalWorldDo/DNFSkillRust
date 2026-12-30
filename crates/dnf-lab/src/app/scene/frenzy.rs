@@ -32,7 +32,7 @@ impl<'a> StageView<'a> {
         }
         if let Some(ms) = elapsed {
             self.resident_layer(Resident {
-                pose: w.actor().pose,
+                pose: self.movement.unwrap_or(w.actor().pose),
                 path: AURA,
                 frame: None,
                 elapsed: ms,

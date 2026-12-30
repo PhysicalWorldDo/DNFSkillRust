@@ -1,5 +1,6 @@
 use std::borrow::Cow;
 use std::io::Read;
+use std::sync::Arc;
 
 use flate2::read::ZlibDecoder;
 use thiserror::Error;
@@ -212,6 +213,18 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
     where
         D: Default + From<&'a [u8]>,
     {
+        Self::parse_index(data, |range| data[range].into())
+    }
+
+    /// Retain checked payload ranges in a read-only mapping, or materialize
+    /// borrowed/owned payloads for stand-alone readers through the same parser.
+    pub(crate) fn parse_index(
+        data: &[u8],
+        payload: impl Fn(std::ops::Range<usize>) -> D,
+    ) -> Result<Self, ImgError>
+    where
+        D: Default,
+    {
         let mut c = Cursor::new(data);
         let mut images_size = 0;
         if data.starts_with(IMG_MAGIC_NEW) {
@@ -242,7 +255,7 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
         };
 
         if version == 1 {
-            return parse_v1(c, img, count);
+            return parse_v1(c, img, count, payload);
         }
 
         match version {
@@ -359,10 +372,9 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
             let end = pos
                 .checked_add(sprite.data_size as usize)
                 .ok_or_else(|| ImgError::new("sprite 数据范围溢出"))?;
-            sprite.data = data
-                .get(pos..end)
-                .ok_or_else(|| ImgError::new("Ver5 sprite 数据截断"))?
-                .into();
+            data.get(pos..end)
+                .ok_or_else(|| ImgError::new("Ver5 sprite 数据截断"))?;
+            sprite.data = payload(pos..end);
             pos = end;
         }
         for frame in &mut img.frames {
@@ -377,12 +389,10 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
             let end = pos
                 .checked_add(size)
                 .ok_or_else(|| ImgError::new("IMG 帧数据范围溢出"))?;
-            frame.data = data
-                .get(pos..end)
-                .ok_or_else(|| {
-                    ImgError::new(format!("IMG 帧数据截断，偏移 {pos} 需要 {size} 字节"))
-                })?
-                .into();
+            data.get(pos..end).ok_or_else(|| {
+                ImgError::new(format!("IMG 帧数据截断，偏移 {pos} 需要 {size} 字节"))
+            })?;
+            frame.data = payload(pos..end);
             pos = end;
         }
         img.resolve_link_metadata();
@@ -468,24 +478,57 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
         index: usize,
         palette_index: usize,
     ) -> Result<DecodedPixels, ImgError> {
+        self.decode_with(index, palette_index, |_, sprite| {
+            Self::decode_atlas(sprite).map(Arc::new)
+        })
+    }
+
+    fn decode_with(
+        &self,
+        index: usize,
+        palette_index: usize,
+        atlas: impl FnOnce(usize, &ImgSprite<D>) -> Result<Arc<DecodedPixels>, ImgError>,
+    ) -> Result<DecodedPixels, ImgError> {
         let (resolved, f) = self.resolve(index)?;
         checked_pixels(f.width, f.height)?;
         let payload = f.data.as_ref();
         if payload.is_empty() {
             if f.compress == COMPRESS_DDS_ZLIB {
                 if let Some(ext) = &f.sprite_ext {
-                    return self.decode_sprite_frame(resolved, f, ext);
+                    let id = ext.sprite_index as usize;
+                    let sprite = self.sprites.get(id).ok_or_else(|| {
+                        ImgError::new(format!(
+                            "IMG 帧 {resolved} 的 sprite 索引越界：{}",
+                            ext.sprite_index
+                        ))
+                    })?;
+                    let pixels = atlas(id, sprite)?;
+                    return Self::crop_atlas(resolved, f, ext, &pixels);
                 }
             }
             return Err(ImgError::new(format!("IMG 帧 {resolved} 没有像素数据")));
         }
+        let indexed = f.format == FMT_ARGB1555
+            && f.compress == COMPRESS_ZLIB
+            && !self.palettes.is_empty()
+            && (self.version != 5 || !self.palettes[0].is_empty());
         let raw = if f.compress == COMPRESS_ZLIB || f.compress == COMPRESS_DDS_ZLIB {
-            if payload.len() >= 2 && matches!(payload[0], 0x8c | 0xcc) {
-                return Err(ImgError::new(format!(
-                    "IMG 帧 {resolved} 使用 Oodle 压缩，此解码路径尚未实现"
-                )));
+            if is_oodle(payload) {
+                // Newer clients keep the legacy compression flag. Indexed
+                // frames store a single palette index per pixel.
+                let size = if indexed {
+                    checked_pixels(f.width, f.height)?
+                } else if pixel_size(f.format) != 0 {
+                    real_size(f.format, f.width, f.height)?
+                } else {
+                    return Err(ImgError::new(format!(
+                        "IMG 帧 {resolved} 缺少 Oodle 解压后的 DDS 大小"
+                    )));
+                };
+                Cow::Owned(decompress_oodle(payload, size)?)
+            } else {
+                Cow::Owned(decompress_zlib(payload)?)
             }
-            Cow::Owned(decompress_zlib(payload)?)
         } else {
             Cow::Borrowed(payload)
         };
@@ -497,11 +540,7 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
                 )));
             }
             decode_dds(&raw)?
-        } else if f.format == FMT_ARGB1555
-            && f.compress == COMPRESS_ZLIB
-            && !self.palettes.is_empty()
-            && (self.version != 5 || !self.palettes[0].is_empty())
-        {
+        } else if indexed {
             let palette = self
                 .palettes
                 .get(palette_index)
@@ -520,26 +559,12 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
         })
     }
 
-    fn decode_sprite_frame(
-        &self,
-        resolved: usize,
-        frame: &ImgFrame<D>,
-        ext: &SpriteFrameExt,
-    ) -> Result<DecodedPixels, ImgError> {
-        let sprite = self.sprites.get(ext.sprite_index as usize).ok_or_else(|| {
-            ImgError::new(format!(
-                "IMG 帧 {resolved} 的 sprite 索引越界：{}",
-                ext.sprite_index
-            ))
-        })?;
+    pub(crate) fn decode_atlas(sprite: &ImgSprite<D>) -> Result<DecodedPixels, ImgError> {
         let payload = sprite.data.as_ref();
-        if payload.len() >= 2 && matches!(payload[0], 0x8c | 0xcc) {
-            return Err(ImgError::new(format!(
-                "IMG 帧 {resolved} 的 atlas 使用 Oodle 压缩，此解码路径尚未实现"
-            )));
-        }
         let raw = if payload.starts_with(b"DDS ") {
             Cow::Borrowed(payload)
+        } else if is_oodle(payload) {
+            Cow::Owned(decompress_oodle(payload, sprite.raw_size as usize)?)
         } else {
             Cow::Owned(decompress_zlib(payload)?)
         };
@@ -558,7 +583,8 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
             ),
             FMT_BC7 => {
                 return Err(ImgError::new(format!(
-                    "IMG 帧 {resolved} 的 atlas 使用 BC7，此解码路径尚未实现"
+                    "IMG 图集 {} 使用 BC7，此解码路径尚未实现",
+                    sprite.index
                 )));
             }
             _ => {
@@ -566,6 +592,20 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
                 (rgba, w as usize, h as usize)
             }
         };
+        Ok(DecodedPixels {
+            width: sw as u32,
+            height: sh as u32,
+            rgba: full,
+        })
+    }
+
+    fn crop_atlas(
+        resolved: usize,
+        frame: &ImgFrame<D>,
+        ext: &SpriteFrameExt,
+        atlas: &DecodedPixels,
+    ) -> Result<DecodedPixels, ImgError> {
+        let (sw, sh, full) = (atlas.width as usize, atlas.height as usize, &atlas.rgba);
         let clamp = |value: i32, high: i32| value.clamp(0, high) as usize;
         let l = clamp(ext.left, sw as i32);
         let t = clamp(ext.top, sh as i32);
@@ -611,6 +651,17 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
         index: usize,
         palette_index: usize,
     ) -> Result<CanvasImage, ImgError> {
+        self.render_with(index, palette_index, |_, sprite| {
+            Self::decode_atlas(sprite).map(Arc::new)
+        })
+    }
+
+    pub(crate) fn render_with(
+        &self,
+        index: usize,
+        palette_index: usize,
+        atlas: impl FnOnce(usize, &ImgSprite<D>) -> Result<Arc<DecodedPixels>, ImgError>,
+    ) -> Result<CanvasImage, ImgError> {
         let (_, f) = self.resolve(index)?;
         // V4 avatar sheets can mark a hidden layer with a 1x1 crop whose
         // left edge equals the canvas width. The four placeholder bytes
@@ -631,7 +682,7 @@ impl<D: AsRef<[u8]>> ImgFile<D> {
                 frame: self.frame_meta(index, palette_index)?,
             });
         }
-        let decoded = self.decode_frame(index, palette_index)?;
+        let decoded = self.decode_with(index, palette_index, atlas)?;
         let canvas_width = if f.canvas_width > 0 {
             f.canvas_width as u32
         } else {
@@ -709,9 +760,10 @@ fn parse_v1<'a, D>(
     mut c: Cursor<'a>,
     mut img: ImgFile<D>,
     count: i32,
+    payload: impl Fn(std::ops::Range<usize>) -> D,
 ) -> Result<ImgFile<D>, ImgError>
 where
-    D: Default + From<&'a [u8]> + AsRef<[u8]>,
+    D: Default + AsRef<[u8]>,
 {
     for _ in 0..count {
         let format = c.i32()?;
@@ -738,11 +790,35 @@ where
         } else {
             frame.declared_size as usize
         };
-        frame.data = c.read(size)?.into();
+        let start = c.tell();
+        c.read(size)?;
+        frame.data = payload(start..c.tell());
         img.frames.push(frame);
     }
     img.resolve_link_metadata();
     Ok(img)
+}
+
+fn is_oodle(data: &[u8]) -> bool {
+    matches!(data, [0x8c | 0xcc, _, ..])
+}
+
+fn decompress_oodle(data: &[u8], size: usize) -> Result<Vec<u8>, ImgError> {
+    // The decoder needs a fixed output buffer. Bound allocations from
+    // untrusted frame dimensions or an atlas's declared size.
+    if !(1..=256 * 1024 * 1024).contains(&size) {
+        return Err(ImgError::new(format!("无效的 IMG Oodle 解压大小 {size}")));
+    }
+    let mut out = vec![0; size];
+    let written = oozextract::Extractor::new()
+        .read_from_slice(data, &mut out)
+        .map_err(|e| ImgError::new(format!("IMG Oodle 解压失败：{e}")))?;
+    if written != size {
+        return Err(ImgError::new(format!(
+            "IMG Oodle 解压长度 {written} 与预期 {size} 不符"
+        )));
+    }
+    Ok(out)
 }
 
 fn decompress_zlib(data: &[u8]) -> Result<Vec<u8>, ImgError> {
@@ -1077,6 +1153,23 @@ mod tests {
             .read_to_end(&mut bytes)
             .unwrap();
         bytes
+    }
+
+    #[test]
+    fn oodle_stored_frame_keeps_pixel_layout_and_rejects_truncation() {
+        // A stored Kraken block carrying two synthetic ARGB1555 pixels.
+        let data = [0xcc, 0x0c, 0x00, 0xfc, 0x1f, 0x80];
+        let mut img = IMG_MAGIC_NEW.to_vec();
+        fields(&mut img, &[36, 0, 2, 1]);
+        fields(
+            &mut img,
+            &[FMT_ARGB1555, COMPRESS_ZLIB, 2, 1, 6, 0, 0, 2, 1],
+        );
+        img.extend(data);
+        let frame = ImgFile::parse(&img).unwrap().decode_frame(0, 0).unwrap();
+        assert_eq!(frame.rgba, [255, 0, 0, 255, 0, 0, 255, 255]);
+        assert!(decompress_oodle(&data[..4], 4).is_err());
+        assert!(decompress_oodle(&data, usize::MAX).is_err());
     }
 
     #[test]

@@ -3,11 +3,7 @@ use anyhow::{Context, Result};
 use dnf_assets::library::PackDirs;
 use dnf_assets::pack_settings::Settings;
 pub(super) use dnf_assets::pack_settings::{config_path, load, resolve};
-use std::{
-    fs,
-    io::Write,
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
 // The common prefix includes the volume or UNC share. A different volume
 // cannot be represented by a relative path.
@@ -45,28 +41,14 @@ pub(super) fn save(file: &Path, root: &Path, dirs: &PackDirs) -> Result<()> {
         images: portable(base, &dirs.images, &defaults.images)?,
         sounds: portable(base, &dirs.sounds, &defaults.sounds)?,
     };
-    let data = serde_json::to_vec_pretty(&settings)?;
-    let tmp = file.with_extension(format!("tmp-{}", std::process::id()));
-    let mut output = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&tmp)
-        .with_context(|| format!("无法创建临时资源设置 {}", tmp.display()))?;
-    let result = (|| {
-        output.write_all(&data)?;
-        output.sync_all()?;
-        drop(output);
-        fs::rename(&tmp, file)
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&tmp);
-    }
-    result.with_context(|| format!("无法保存资源设置 {}", file.display()))
+    super::write_settings(file, &settings)
+        .with_context(|| format!("无法保存资源设置 {}", file.display()))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
 
     #[test]
     fn settings_follow_the_program_and_defaults_follow_the_resource_root() -> Result<()> {

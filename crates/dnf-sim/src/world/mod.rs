@@ -53,6 +53,14 @@ pub struct Buff {
     pub start: f64,
     pub until: f64,
 }
+/// Next paid cooldown and the number of outstanding uses, including
+/// later charges waiting for this one. A usable shortcut may be recharging.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Recharge {
+    pub pending: usize,
+    pub remaining_ms: f64,
+    pub period_ms: f64,
+}
 struct ShockStack {
     at: f64,
     until: f64,
@@ -90,11 +98,12 @@ pub struct World {
     critical_chance: f64,
     actor: Actor,
     targets: Vec<Target>,
+    shared_hits: BTreeMap<u64, BTreeSet<(u32, usize)>>,
     keys: BTreeSet<String>,
     last_tap: Option<(i32, f64)>,
-    cooldowns: BTreeMap<u32, Vec<f64>>,
+    cooldowns: BTreeMap<u32, Vec<std::ops::Range<f64>>>,
     refreshed_through: u64,
-    last_cast_starts: BTreeMap<u32, f64>,
+    last_cast_starts: BTreeMap<u32, (f64, Pose)>,
     last_cast: Option<(Origin, f64, Option<&'static str>)>,
     buffs: BTreeMap<&'static str, Buff>,
     vars: BTreeMap<&'static str, f64>,
@@ -107,10 +116,12 @@ pub struct World {
     timelines: Vec<Track>,
     periodic: Vec<Periodic>,
     programs: BTreeMap<(u64, String), u32>,
+    sound_sequences: BTreeMap<String, u32>,
     events: Vec<Event>,
     chain: Option<(Vec<u32>, f64)>,
     combo: usize,
     last_basic: f64,
+    basic_due: Option<f64>,
 }
 
 impl World {
@@ -137,6 +148,7 @@ impl World {
             critical_chance: settings.critical_chance,
             actor: settings.actor,
             targets: settings.targets,
+            shared_hits: BTreeMap::new(),
             keys: BTreeSet::new(),
             last_tap: None,
             cooldowns: BTreeMap::new(),
@@ -154,10 +166,12 @@ impl World {
             timelines: vec![],
             periodic: Vec::new(),
             programs: BTreeMap::new(),
+            sound_sequences: BTreeMap::new(),
             events: Vec::new(),
             chain: None,
             combo: 0,
             last_basic: f64::NEG_INFINITY,
+            basic_due: None,
         };
         let commands = rules.init(&world);
         world.apply_global(commands);
@@ -175,8 +189,16 @@ impl World {
         }
         // Keep temporary speed bonuses when the selected skill changes.
         self.actor.speed += self.rules.base_speed(r) - self.rules.base_speed(self.selection);
+        if let Some(equipped) = self.actor.variants.get_mut(&r.key.id) {
+            *equipped = r.variant;
+        }
         self.selection = r;
         true
+    }
+    pub fn configure_variants(&mut self, choices: &BTreeMap<u32, u32>) {
+        for (id, equipped) in &mut self.actor.variants {
+            *equipped = choices.get(id).copied().unwrap_or_default();
+        }
     }
     pub fn actor(&self) -> &Actor {
         &self.actor
@@ -292,12 +314,28 @@ impl World {
         self.vars.remove("shiftDue");
     }
     pub fn ready_at(&self, id: u32) -> Option<f64> {
-        self.cooldowns.get(&id)?.first().copied()
+        Some(self.cooldowns.get(&id)?.first()?.end)
+    }
+    /// Read the same schedule used for admission, after all modifiers. Do
+    /// not advance it or estimate the duration from a later skill selection.
+    pub fn recharge(&self, id: u32) -> Option<Recharge> {
+        let mut unpaid = self.cooldowns.get(&id)?.iter().filter(|r| r.end > self.now);
+        let next = unpaid.next()?;
+        Some(Recharge {
+            pending: 1 + unpaid.count(),
+            remaining_ms: next.end - self.now,
+            period_ms: next.end - next.start,
+        })
     }
     /// Last successful Begin in this trial, independent of HUD event drains
     /// and cooldown resets. A new session starts with no cast history.
     pub fn last_cast_start(&self, id: u32) -> Option<f64> {
-        self.last_cast_starts.get(&id).copied()
+        self.last_cast_starts.get(&id).map(|&(time, _)| time)
+    }
+    /// Position and facing at the same Begin, before the first stage
+    /// can dash or turn. Screen effects may outlive that stage or cast.
+    pub fn last_cast_pose(&self, id: u32) -> Option<Pose> {
+        self.last_cast_starts.get(&id).map(|&(_, pose)| pose)
     }
     /// Most recent paid cast and its termination, even after the HUD has
     /// drained the event queue. A late End from another cast cannot close it.
@@ -306,10 +344,7 @@ impl World {
             .map(|(origin, start, end)| (origin.request, start, end))
     }
     pub fn cooldown(&self, id: u32) -> f64 {
-        self.cooldowns
-            .get(&id)
-            .and_then(|a| a.first())
-            .map_or(0., |t| (t - self.now).max(0.))
+        self.ready_at(id).map_or(0., |t| (t - self.now).max(0.))
     }
     fn selected_origin(&self) -> Origin {
         Origin {
@@ -327,9 +362,12 @@ impl World {
         self.serial
     }
     fn emit(&mut self, origin: Origin, kind: EventKind) {
+        self.emit_from(origin, 0, kind);
+    }
+    fn emit_from(&mut self, origin: Origin, parent: u64, kind: EventKind) {
         if matches!(kind, EventKind::Begin { .. }) {
             self.last_cast_starts
-                .insert(origin.request.key.id, self.now);
+                .insert(origin.request.key.id, (self.now, self.actor.pose));
             self.last_cast = Some((origin, self.now, None));
         } else if let EventKind::End { reason } = &kind
             && let Some((previous, _, outcome)) = self.last_cast.as_mut()
@@ -342,6 +380,7 @@ impl World {
             time: self.now,
             cast: origin.cast,
             entity: origin.entity,
+            parent,
             skill: origin.request.key,
             kind,
         });
@@ -378,6 +417,7 @@ impl World {
                 self.objects
                     .iter()
                     .map(|o| &o.track.stage)
+                    .chain(self.timelines.iter().map(|t| &t.stage))
                     .filter(|stage| stage.substep_while_idle && stage.contact_interval > 0.)
                     .map(|stage| stage.contact_interval)
                     .min_by(f64::total_cmp)
@@ -431,6 +471,12 @@ impl World {
                 p.y = lane(p.y + y as f64 * 0.65 * dist);
             }
         }
+        if self.basic_due.is_some_and(|at| self.now >= at) {
+            self.basic_due = None;
+            if self.actor.hp > 0 && self.active.is_none() && self.held("X") {
+                self.basic();
+            }
+        }
         if !self.scheduled.is_empty() {
             for (when, origin, ops) in std::mem::take(&mut self.scheduled) {
                 if self.now >= when {
@@ -449,5 +495,16 @@ impl World {
         self.rules.tick(self, self.dt, &mut commands);
         self.apply_global(commands);
         self.update_timers();
+        // A delayed wave can outlive the actor and overlap another cast.
+        if !self.shared_hits.is_empty() {
+            self.shared_hits.retain(|&cast, _| {
+                self.active
+                    .as_ref()
+                    .is_some_and(|c| c.track.origin.cast == cast)
+                    || self.objects.iter().any(|o| o.track.origin.cast == cast)
+                    || self.timelines.iter().any(|t| t.origin.cast == cast)
+                    || self.scheduled.iter().any(|(_, o, _)| o.cast == cast)
+            });
+        }
     }
 }

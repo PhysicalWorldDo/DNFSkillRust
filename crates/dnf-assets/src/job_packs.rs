@@ -58,6 +58,16 @@ pub(crate) struct JobPacks {
     routes: HashMap<String, (usize, usize, usize)>,
 }
 
+// The CN and US packs can contain different frames under the same name.
+// Keep both routes distinct until the indexed archive has been selected.
+fn archive_entry_name(key: &str) -> &str {
+    if key.ends_with(".img") {
+        key.strip_prefix("cn/").unwrap_or(key)
+    } else {
+        key
+    }
+}
+
 impl JobPacks {
     pub fn open(
         source: Mappings<'_>,
@@ -128,7 +138,7 @@ impl JobPacks {
             .get_or_init(|| NpkArchive::open(&pack.path).map_err(|e| e.to_string()))
             .as_ref()
             .map_err(Clone::clone)?;
-        let Some(entry) = archive.find(key) else {
+        let Some(entry) = archive.find(archive_entry_name(key)) else {
             return Ok(None);
         };
         if (entry.offset, entry.size) != (offset, size) {
@@ -140,7 +150,17 @@ impl JobPacks {
         Ok(Some((id, archive, entry)))
     }
 
+    #[cfg(test)]
     pub fn image(&self, key: &str, base: usize) -> Result<(ArchiveLocation, &[u8]), LibraryError> {
+        let (location, archive, entry) = self.image_source(key, base)?;
+        Ok((location, archive.read_entry(entry)))
+    }
+
+    pub fn image_source(
+        &self,
+        key: &str,
+        base: usize,
+    ) -> Result<(ArchiveLocation, &NpkArchive, &NpkEntry), LibraryError> {
         let (id, archive, entry) = self
             .lookup(key)
             .map_err(|message| LibraryError::Image {
@@ -153,7 +173,8 @@ impl JobPacks {
                 archive: base + id,
                 entry: entry.index,
             },
-            archive.read_entry(entry),
+            archive,
+            entry,
         ))
     }
 
@@ -270,6 +291,35 @@ mod tests {
             index.route_count(),
             index.pack_count()
         );
+    }
+
+    #[test]
+    fn cn_image_alias_does_not_replace_the_local_route_or_alias_sounds() {
+        let local_key = "character/priest/test.img";
+        let cn_key = "cn/character/priest/test.img";
+        let sound = "cn/sounds/char/test.ogg";
+        assert_eq!(archive_entry_name(cn_key), local_key);
+        assert_eq!(archive_entry_name(local_key), local_key);
+        assert_eq!(archive_entry_name(sound), sound);
+
+        let pack = "sprite_cn_priest.NPK";
+        let routes = Routes(BTreeMap::from([
+            (local_key.into(), ("sprite_priest.NPK".into(), 42, 12)),
+            (cn_key.into(), (pack.into(), 83, 25)),
+        ]));
+        let local = HashMap::from([(
+            local_key.to_owned(),
+            ArchiveLocation {
+                archive: 0,
+                entry: 0,
+            },
+        )]);
+        let index =
+            JobPacks::index(PackKind::Images, routes, &PackFiles::fixture(pack), &local).unwrap();
+        assert_eq!(index.route_count(), 1);
+        assert_eq!(index.routes[cn_key], (0, 83, 25));
+        assert!(index.image(local_key, 0).is_err());
+        assert!(index.packs[0].opened.get().is_none());
     }
 
     #[test]

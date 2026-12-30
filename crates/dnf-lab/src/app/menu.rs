@@ -2,7 +2,7 @@
 use super::{
     hud::{self, BRASS, Board, Drag, Edit, GOLD, INK, MUTED, PAPER, SKY},
     practice::Practice,
-    shortcuts::{Bar, Binding, KEYS, Shortcuts},
+    shortcuts::{Bar, Binding, Shortcuts},
     *,
 };
 use dnf_core::ProfessionKey;
@@ -35,9 +35,14 @@ fn trial_reason(manifest: &serde_json::Value) -> Option<&'static str> {
 
 fn observation_labels(
     observation: &serde_json::Value,
+    variant: u32,
 ) -> (Option<&'static str>, Vec<&'static str>) {
+    let empty = &observation["empty"];
     let scope = match (
-        observation["empty"].is_object(),
+        empty.is_object()
+            && empty["options"]["variant"]
+                .as_u64()
+                .is_none_or(|v| v == u64::from(variant)),
         observation["device"].is_object(),
     ) {
         (true, true) => Some("本体待机，物件施放  ·  另有独立空场实测"),
@@ -66,10 +71,11 @@ fn operation_notes(
     b: &Board<'_>,
     note: String,
     variants: usize,
-    link: Option<&str>,
+    link: Option<String>,
     observation: &serde_json::Value,
+    variant: u32,
 ) {
-    let (scope, pending) = observation_labels(observation);
+    let (scope, pending) = observation_labels(observation, variant);
     let heading = if variants <= 2 && (scope.is_some() || !pending.is_empty()) {
         385.
     } else {
@@ -80,7 +86,7 @@ fn operation_notes(
         b.paint.text(
             b.at(1548., heading),
             Align2::RIGHT_CENTER,
-            format!("Z  {link}"),
+            link,
             b.font(18.),
             PAPER,
         );
@@ -128,7 +134,6 @@ fn skill_title(
 pub(super) struct Book {
     selected: Binding,
     kind: CatalogKindFilter,
-    search: String,
     picker: Option<professions::Picker>,
     playable_only: bool,
     message: String,
@@ -143,9 +148,14 @@ pub(super) struct Change {
     save: bool,
     close: bool,
     enter: bool,
+    edit_keys: bool,
 }
 
 impl Book {
+    pub(super) fn notify_keys_saved(&mut self) {
+        self.message = "键位已保存".into();
+    }
+
     pub fn new(selected: Binding) -> Self {
         Self {
             selected,
@@ -154,7 +164,6 @@ impl Book {
             } else {
                 CatalogKindFilter::Passive
             },
-            search: String::new(),
             picker: None,
             playable_only: false,
             message: String::new(),
@@ -186,8 +195,8 @@ impl Book {
         let p = catalog.profession(job.job, job.branch).unwrap();
         if board.button(
             "choose-job",
-            board.area(282., 53., 245., 50.),
-            "切换职业   /   搜索",
+            board.area(282., 53., 196., 50.),
+            "切换职业",
             false,
         ) {
             self.picker = Some(professions::Picker::new(game));
@@ -197,7 +206,7 @@ impl Book {
             return change;
         }
         board.text(
-            556.,
+            507.,
             78.,
             23.,
             GOLD,
@@ -213,6 +222,14 @@ impl Book {
         let browsing = current != job;
         if browsing {
             board.text(1080., 78., 19., MUTED, "仅浏览   ·   试炼职业未切换");
+        } else if board.button(
+            "edit-keys",
+            board.area(1258., 53., 147., 50.),
+            "F2  键位",
+            false,
+        ) {
+            change.edit_keys = true;
+            return change;
         }
         change.close = board.button(
             "close-book",
@@ -222,27 +239,25 @@ impl Book {
         );
         let bar = sets.bar_mut(job);
         self.filters(board, p);
-        let term = self.search.trim().replace('：', ":").to_lowercase();
-        let exact = term.parse::<SkillKey>().ok();
         let mut skills: Vec<_> = p
             .skills
             .iter()
             .filter(|s| {
                 self.kind.accepts(s.kind)
-                    && (!self.playable_only || game.supports(Binding::default_for(s)))
+                    && (!self.playable_only
+                        || game.supports(Binding::default_for(s))
+                        || !browsing && shortcuts::manual_command(s).is_some())
                     && (!self.arranging || dnf_skills::chain::allowed(job, s.skill))
-                    && (term.is_empty()
-                        || exact.map_or_else(
-                            || {
-                                format!("{} {} {} {}", s.name, s.original, s.key(), s.path)
-                                    .to_lowercase()
-                                    .contains(&term)
-                            },
-                            |key| key == s.key(),
-                        ))
             })
             .collect();
         skills.sort_by_key(|s| (s.required, s.skill));
+        board.paint.text(
+            board.at(1112., 149.),
+            Align2::RIGHT_CENTER,
+            format!("共 {} 项    ·    按需求等级排列", skills.len()),
+            board.font(19.),
+            MUTED,
+        );
         if !self.arranging
             && !skills.iter().any(|s| s.key() == self.selected.key)
             && let Some(s) = skills.first()
@@ -255,7 +270,7 @@ impl Book {
                 board.area(1135., 182., 428., 520.),
                 21.,
                 MUTED,
-                "换个关键词试试",
+                "可切换分类或关闭「仅可试炼」",
             );
         } else {
             self.details(board, bar, game, &mut change);
@@ -304,13 +319,13 @@ impl Book {
                         bar.bind(to, drag.binding)
                     };
                     if changed {
-                        self.equipped(bar, to);
+                        self.equipped(bar, to, &game.keys);
                         change.save = true;
                     }
                 }
                 Edit::Clear(i) => {
                     if bar.clear(i) {
-                        self.message = format!("已清空  {}", KEYS[i].name());
+                        self.message = format!("已清空  {}", game.keys.slot_label(i));
                         change.save = true;
                     }
                 }
@@ -324,7 +339,7 @@ impl Book {
                         && game.supports(self.selected)
                     {
                         change.save |= bar.bind(i, self.selected);
-                        self.equipped(bar, i);
+                        self.equipped(bar, i, &game.keys);
                     }
                 }
             }
@@ -335,18 +350,20 @@ impl Book {
             && !board.ui.ctx().egui_wants_keyboard_input()
             && let Some(index) = board.ui.input(|i| {
                 i.events.iter().find_map(|e| {
-                    if let egui::Event::Key {
+                    let egui::Event::Key {
                         key,
+                        physical_key,
                         pressed: true,
                         repeat: false,
                         modifiers,
                         ..
-                    } = e
-                        && !modifiers.alt
-                        && !modifiers.ctrl
-                        && !modifiers.command
-                    {
-                        KEYS.iter().position(|k| k == key)
+                    } = *e
+                    else {
+                        return None;
+                    };
+                    let key = keybind::event_key(key, physical_key);
+                    if keybind::allows_press(key, modifiers) {
+                        game.keys.slot_for(key)
                     } else {
                         None
                     }
@@ -355,21 +372,29 @@ impl Book {
             && game.supports(self.selected)
             && bar.bind(index, self.selected)
         {
-            self.equipped(bar, index);
+            self.equipped(bar, index, &game.keys);
             change.save = true;
         }
+        let linked = self.selected.skill().is_linked_active().then(|| {
+            format!(
+                "此技能不能单独施放或配栏。进入手动演练后按 {}，按 F3 重播演示。",
+                game.keys.label(egui::Key::V)
+            )
+        });
         let msg = warning.unwrap_or_else(|| {
             if self.placing {
                 "请点击下方任意技能格，替换其中的技能。已有的技能会交换位置。"
             } else if !self.message.is_empty() {
                 &self.message
             } else if self.arranging {
-                "将左侧技能拖到右侧编号格。选择键位即可把整套连招装入技能栏。"
+                "将左侧技能拖到右侧编号格。选择技能格即可把整套连招装入技能栏。"
+            } else if shortcuts::manual_command(self.selected.skill()).is_some() {
+                "返回试炼后可直接输入指令，无需配栏。"
             } else if !game.supports(self.selected) {
                 "此技能仅供查阅，暂不支持试炼和配栏。"
-            } else if self.selected.skill().is_linked_active() {
-                "此技能不能单独施放或配栏。进入手动演练后按 V，按 F3 重播演示。"
-            } else if hud::command(self.selected.skill()).is_some() {
+            } else if let Some(linked) = linked.as_deref() {
+                linked
+            } else if hud::command(self.selected.skill(), &game.keys).is_some() {
                 "返回试炼后可直接输入指令，无需配栏。也可拖到技能栏或按快捷键装入。"
             } else {
                 "拖动主动技能到下方技能栏，或选中技能后按对应快捷键。"
@@ -400,7 +425,7 @@ impl Book {
         let reset = if self.confirming_reset {
             "确认重置本职业"
         } else {
-            "恢复默认"
+            "恢复默认配栏"
         };
         if board.button(
             "reset-bar",
@@ -444,18 +469,21 @@ impl Book {
         self.candidate = None;
         self.selected = binding;
         self.kind = CatalogKindFilter::Active;
-        self.search.clear();
         self.message.clear();
         self.confirming_reset = false;
         self.placing = false;
     }
 
-    fn equipped(&mut self, bar: &Bar, index: usize) {
+    fn equipped(&mut self, bar: &Bar, index: usize, keys: &keybind::Keymap) {
         let binding = bar.slots[index].expect("just bound");
         if binding != self.selected {
             self.focus(binding);
         }
-        self.message = format!("已装入  {}    {}", KEYS[index].name(), binding.skill().name);
+        self.message = format!(
+            "已装入  {}    {}",
+            keys.slot_label(index),
+            binding.skill().name
+        );
         self.confirming_reset = false;
         self.placing = false;
     }
@@ -503,14 +531,24 @@ impl Book {
         });
         let playable =
             game.supports(self.selected) && bar.profession == game.selected().key().profession();
-        if let Some(command) = hud::command(s) {
+        if let Some(command) = hud::command(s, &game.keys) {
+            let font = b.font(hud::fit_size(&command, 20., 251.));
             b.paint.text(
                 b.at(1548., 259.),
                 Align2::RIGHT_CENTER,
                 command,
-                b.font(20.),
+                font,
                 if playable { SKY } else { MUTED },
             );
+        }
+        if let Some((command, note)) = shortcuts::manual_command(s) {
+            let command = hud::input_text(command, &game.keys);
+            b.text(1159., 259., 20., SKY, format!("试炼指令   {command}"));
+            let text = b
+                .paint
+                .layout(note.into(), b.font(19.), PAPER, 389. * b.scale);
+            b.paint.galley(b.at(1159., 298.), text, PAPER);
+            return;
         }
         if !playable {
             b.text(1159., 259., 20., GOLD, "仅供查阅");
@@ -553,16 +591,23 @@ impl Book {
             );
             return;
         }
+        let demo = game.keys.label(egui::Key::V);
         let label = match index {
-            Some(i) => format!("已装入  {}", KEYS[i].name()),
+            Some(i) => format!("已装入  {}", game.keys.slot_label(i)),
             None if active => "未装入".into(),
-            None if s.is_linked_active() => "联动演练  V".into(),
-            None if !s.is_legacy() => "关联演练  V".into(),
-            _ => "被动对照  V".into(),
+            None if s.is_linked_active() => format!("联动演练  {demo}"),
+            None if !s.is_legacy() => format!("关联演练  {demo}"),
+            _ => format!("被动对照  {demo}"),
         };
-        b.text(1159., 259., 19., if active { SKY } else { MUTED }, label);
+        b.text(
+            1159.,
+            259.,
+            hud::fit_size(&label, 19., 130.),
+            if active { SKY } else { MUTED },
+            label,
+        );
         if s.skill == 452 && s.is_legacy() {
-            self.chain_controls(b, bar, change);
+            self.chain_controls(b, bar, change, &game.keys);
         } else {
             for (i, name) in controls.tags.iter().enumerate() {
                 let width = if controls.tags.len() == 1 { 389. } else { 190. };
@@ -591,24 +636,29 @@ impl Book {
                         && bar.bind(index, self.selected)
                     {
                         change.save = true;
-                        self.message =
-                            format!("已更新  {}    {}    {}", KEYS[index].name(), s.name, name);
+                        self.message = format!(
+                            "已更新  {}    {}    {}",
+                            game.keys.slot_label(index),
+                            s.name,
+                            name
+                        );
                     }
                 }
             }
             operation_notes(
                 b,
-                hud::note(s, self.selected.variant, bar),
+                hud::note(s, self.selected.variant, bar, &game.keys),
                 controls.tags.len(),
-                controls.link.as_deref(),
+                hud::link(s, &game.keys),
                 &s.manifest["observation"],
+                self.selected.variant,
             );
         }
         let area = b.area(1159., 630., 190., 51.);
         let manual = if self.placing {
             "取消装入"
         } else if active {
-            "选择键位"
+            "选择技能格"
         } else {
             "手动演练"
         };
@@ -660,13 +710,7 @@ impl Book {
 
     fn filters(&mut self, b: &mut Board<'_>, p: &dnf_skills::ProfessionCatalog) {
         if self.arranging {
-            let key = self.selected.key.profession();
-            let n = p
-                .skills
-                .iter()
-                .filter(|s| dnf_skills::chain::allowed(key, s.skill))
-                .count();
-            b.text(130., 149., 22., GOLD, format!("可加入连招的技能   {n}"));
+            b.text(130., 149., 22., GOLD, "可加入连招的技能");
         } else {
             for (i, kind) in [
                 CatalogKindFilter::Active,
@@ -680,7 +724,7 @@ impl Book {
                 let title = format!("{}  {count}", kind.label());
                 if b.button(
                     ("kind", i),
-                    b.area(128. + 132. * i as f32, 127., 123., 43.),
+                    b.area(128. + 161. * i as f32, 127., 151., 43.),
                     &title,
                     self.kind == kind,
                 ) {
@@ -691,7 +735,7 @@ impl Book {
             }
             if b.button(
                 "playable-only",
-                b.area(524., 127., 133., 43.),
+                b.area(611., 127., 151., 43.),
                 "仅可试炼",
                 self.playable_only,
             ) {
@@ -699,40 +743,6 @@ impl Book {
                 self.placing = false;
                 self.message.clear();
             }
-        }
-        let field = b.area(668., 126., 399., 45.);
-        b.panel(
-            field,
-            Color::from_rgb(12, 16, 23),
-            Color::from_rgb(65, 68, 79),
-        );
-        let text = b.font(20.);
-        let rect = field.shrink2(vec2(11., 6.) * b.scale);
-        let mut search = b.ui.new_child(
-            egui::UiBuilder::new()
-                .id_salt("book-search")
-                .max_rect(rect)
-                .layout(egui::Layout::left_to_right(egui::Align::Center)),
-        );
-        search.set_clip_rect(rect);
-        if search
-            .add(
-                egui::TextEdit::singleline(&mut self.search)
-                    .font(text)
-                    .hint_text("搜索技能名、原名或编号")
-                    .desired_width(rect.width())
-                    .frame(egui::Frame::NONE),
-            )
-            .changed()
-        {
-            self.placing = false;
-            self.confirming_reset = false;
-            self.message.clear();
-        }
-        if !self.search.is_empty()
-            && b.button("clear-search", b.area(1074., 126., 45., 45.), "×", false)
-        {
-            self.search.clear();
         }
     }
 
@@ -766,7 +776,6 @@ impl Book {
                 self.kind.label(),
                 self.arranging,
                 self.playable_only,
-                &self.search,
             ))
             .auto_shrink([false, false])
             .max_height(rect.height())
@@ -852,7 +861,9 @@ impl Book {
                             "{}  {}{}",
                             s.kind.label_zh(),
                             requirement(s),
-                            if !playable {
+                            if shortcuts::manual_command(s).is_some() {
+                                "  指令"
+                            } else if !playable {
                                 "  查阅"
                             } else if s.is_linked_active() {
                                 "  联动"
@@ -864,14 +875,26 @@ impl Book {
                         if playable && !active { SKY } else { MUTED },
                     );
                     if let Some(index) = index {
-                        let cap = Rect::from_min_size(origin(194., 34.), vec2(29., 24.) * scale);
+                        let label = hud::key_cap(game.keys.slot_label(index));
+                        let wide = label.chars().count() > 1;
+                        let width = if wide { 45. } else { 29. };
+                        let cap = Rect::from_min_size(
+                            origin(223. - width, 34.),
+                            vec2(width, 24.) * scale,
+                        );
                         b.panel(cap, Color::from_rgb(26, 24, 22), BRASS);
-                        b.center(cap, 17., GOLD, KEYS[index].name());
+                        b.center(cap, if wide { 15. } else { 17. }, GOLD, label);
                     }
                     if hover {
                         response.on_hover_ui(|ui| {
                             ui.label(format!("{}   {}", s.key(), s.name));
-                            if let Some(command) = hud::command(s) {
+                            if let Some(index) = index {
+                                ui.colored_label(
+                                    GOLD,
+                                    format!("已装入  {}", game.keys.slot_label(index)),
+                                );
+                            }
+                            if let Some(command) = hud::command(s, &game.keys) {
                                 ui.colored_label(if playable { SKY } else { MUTED }, command);
                             }
                         });
@@ -912,7 +935,7 @@ impl LabApp {
             && self.practice.supports(picked)
             && self.practice.session.world().active().is_none()
             && shortcuts::standalone(self.practice.selected())
-            && (bar.index(picked.key).is_some() || super::commands::label(picked.key).is_some())
+            && (bar.index(picked.key).is_some() || picked.skill().command().is_some())
         {
             self.practice.session.select(picked.key, picked.variant);
             self.practice.dirty = true;
@@ -933,6 +956,10 @@ impl LabApp {
             &mut self.shortcuts,
             self.layout_warning.as_deref(),
         );
+        if change.edit_keys {
+            self.open_keys(ui.ctx());
+            return;
+        }
         if change.save
             && let Some(path) = &self.layout_path
         {

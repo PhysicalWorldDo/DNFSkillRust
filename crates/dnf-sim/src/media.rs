@@ -47,27 +47,55 @@ impl Motion {
     }
 }
 
+/// Draw-only feedback from an installed ATK. Its root and ALS children share
+/// the same world position and sampled transform, independent of hit stop.
+#[derive(Debug, Clone, Copy)]
+pub struct HitEffect {
+    pub motion: &'static str,
+    pub scale: [f64; 2],
+    pub x: [f64; 2],
+    pub z: [f64; 2],
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct AttackTable {
     pub path: String,
+    pub hit_effect: Option<HitEffect>,
     pub pause: Option<f64>,
     pub stagger: Option<f64>,
     pub damage_bonus: f64,
     pub sound: Option<String>,
     pub launch: f64,
     pub push: f64,
+    /// ATK [hit direction] [inner custom] in facing-relative units.
+    pub inner_custom: Option<f64>,
     pub down: bool,
     pub no_reaction: bool,
     pub physical: bool,
+}
+
+pub enum SoundSelection<'a> {
+    All,
+    Unresolved {
+        reason: &'a str,
+    },
+    Weighted {
+        weight: u32,
+        program: Option<&'a str>,
+    },
+    Sequential {
+        steps: u32,
+    },
 }
 
 pub struct Sound<'a> {
     pub keys: Vec<&'a str>,
     pub file: Option<&'a str>,
     pub voice: bool,
-    pub program: Option<&'a str>,
-    pub weight: u32,
-    pub random: bool,
+    pub mix_with_effects: bool,
+    pub selection: SoundSelection<'a>,
+    pub duplicate_limit: Option<u32>,
+    pub ignore_3d: bool,
 }
 
 pub trait Library: Send + Sync {
@@ -90,6 +118,11 @@ pub trait Library: Send + Sync {
     }
     fn damage_boxes(&self, _path: &str, _frame: i32) -> Vec<[f64; 6]> {
         vec![]
+    }
+    /// The actor's ANI damage type is independent of the outgoing ATK
+    /// table. Missing metadata makes no change to a skill's hit rules.
+    fn frame_damage_type(&self, _path: &str, _frame: i32) -> Option<&str> {
+        None
     }
     fn draws(&self, _path: &str, _frame: i32) -> Vec<crate::rule::Effect> {
         Vec::new()

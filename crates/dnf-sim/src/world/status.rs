@@ -42,9 +42,8 @@ impl World {
             return;
         }
         let prior = t.statuses.insert(name, self.now + duration).is_some();
-        if matches!(name, "grab" | "overpower") && t.grabbable() {
-            t.state = "held";
-            t.velocity = [0.; 3];
+        if matches!(name, "grab" | "overpower") && (t.grabbable() || t.can_hold_in_place()) {
+            t.begin_hold();
         }
         if prior {
             return;

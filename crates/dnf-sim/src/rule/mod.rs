@@ -57,6 +57,16 @@ pub trait Rules: Send + Sync {
         vec![]
     }
     fn tick(&self, _world: &World, _delta: f64, _commands: &mut Vec<Command>) {}
+    /// Proc owned by an earlier buff cast, including when the triggering
+    /// unit reports a contact without a player damage table.
+    fn buff_on_contact(
+        &self,
+        _world: &World,
+        _source: &Track,
+        _target: usize,
+    ) -> Option<(&'static str, Vec<Command>)> {
+        None
+    }
     fn event(
         &self,
         _world: &World,
@@ -75,10 +85,21 @@ pub trait Rules: Send + Sync {
     ) -> i64 {
         amount
     }
+    /// A surviving actor took damage that permits a hit reaction. Misses,
+    /// invincibility, super armor and non-interrupting hits do not open it.
+    fn after_hurt(&self, _world: &World, _out: &mut Vec<Command>) {}
+    /// An additive chance to hit an otherwise evading target. Uses the same
+    /// accuracy roll as the target's evasion and never bypasses immunity.
+    fn accuracy_bonus(&self, _world: &World, _request: Request) -> f64 {
+        0.
+    }
     /// Per-hit attributes. Temporary bonuses must leave the actor's panel intact.
     fn damage_stats(&self, world: &World, _request: Request) -> crate::damage::TrialStats {
         world.actor().stats
     }
+    /// Once per non-periodic settlement, including direct writes and delayed
+    /// object hits. Contact-only reports and rejected attacks never reach it.
+    fn after_damage(&self, _world: &World, _request: Request, _out: &mut Vec<Command>) {}
     /// A status for the surviving target of this contact, just before its HP write.
     fn status_before_damage(
         &self,

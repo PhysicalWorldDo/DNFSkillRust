@@ -8,7 +8,7 @@ pub(super) fn plan(w: &World, r: Request) -> Result<Vec<Stage>, &'static str> {
     if w.var("brands") <= 0. {
         return Err("brands");
     }
-    let mut p = vec![Stage::new(321).whole()];
+    let mut p = vec![Stage::new(321)];
     if r.variant != 2 {
         p.extend([Stage::new(322).ms(f64::INFINITY), Stage::new(323)]);
     }
@@ -25,16 +25,23 @@ fn start(w: &World, t: &Track, out: &mut Vec<Command>) {
     };
     let v = t.variant();
     let data = |i| field(record(t.request().key), i);
-    let interval = data(2) * if v == 2 { data(15) / 100. } else { 1. };
+    // VP2 scales the entire rotation, leaving the final half-interval
+    // intact. The damage object's individual pulses use whole milliseconds.
+    let speed = if v == 2 { data(15) / 100. } else { 1. };
+    let tail = data(2) / 2.;
+    let rotation = (data(2) * data(3) + tail) * speed;
+    let interval = ((rotation - tail) / data(3)).floor();
     let span = interval * data(3);
-    let wind = span + data(2) / 2. - 250.;
-    let fall = if v == 2 { 239. } else { 250. };
+    let fall = 300. * speed;
+    let wind = rotation - fall;
     let power = 1. + data(3 + w.var("brands") as usize) / 100.;
     let mut p = t.pose;
     p.x += p.dir as f64 * at[0];
     p.z = data(1);
     p.dir = 1;
     consume(w, out);
+    let mut orbit = Stage::timer("orbit", f64::INFINITY);
+    orbit.substep_while_idle = v == 2;
     out.extend([
         Command::Local("sent", 1.),
         Spawn::new(SPHERE, "")
@@ -42,14 +49,14 @@ fn start(w: &World, t: &Track, out: &mut Vec<Command>) {
             .motion((learned(w, 230) > 0) as usize)
             .life(300. + wind + fall + 400.)
             .scale(0.001)
-            .next_update()
             .on(When::Enter, Command::Local("fall", fall))
             .into(),
-        Stage::timer("orbit", f64::INFINITY)
+        orbit
             .enter(Command::Position([p.x, p.y, p.z]))
             .enter(Command::Face(1))
             .enter(Command::Local("fall", fall))
             .enter(Command::Local("wind", wind))
+            .enter(Command::Local("tranceAt", 700. * speed))
             .enter(Command::Local("power", power))
             .enter(Command::Local("span", span))
             .enter(Command::Local("interval", interval))
@@ -136,7 +143,6 @@ fn timeline(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                     Spawn::new(DAMAGE, "attack")
                         .from(t.pose)
                         .frame_boxes()
-                        .next_update()
                         .scale(factor)
                         .life(t.value("span"))
                         .pulses(multi(w, t.request(), "attack").0, t.value("interval"))
@@ -146,13 +152,16 @@ fn timeline(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
                 return;
             }
             let dt = age - t.value("attack");
-            if dt >= t.value("wind") - 700. && t.value("trance") == 0. {
+            let early = w.active().is_some_and(|actor| {
+                actor.origin.cast == t.origin.cast && actor.value("detonate") != 0.
+            });
+            if !early && dt >= t.value("tranceAt") && t.value("trance") == 0. {
                 out.extend([
                     Command::Local("trance", 1.),
                     fx(w, t, "tranceeffect", -1).into(),
                 ]);
             }
-            if dt >= t.value("wind") && t.value("shrink") == 0. {
+            if (early || dt >= t.value("wind")) && t.value("shrink") == 0. {
                 out.extend([
                     Command::Local("shrink", age),
                     fx(w, t, "endeffect", 1).into(),
@@ -170,7 +179,11 @@ fn timeline(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
         }
         Signal::Exit => {
             if let Some(o) = get(DAMAGE) {
-                out.push(Command::RemoveEntity(o.origin.entity));
+                // End on the next object update, retaining the removal event.
+                out.push(Command::Object(
+                    o.origin.entity,
+                    vec![Command::Limit(o.elapsed)],
+                ));
             }
             if let Some(o) = get(SPHERE) {
                 if t.value("shrink") == 0. || w.actor().hp == 0 {
@@ -188,15 +201,14 @@ fn timeline(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>) {
             if t.value("shrink") == 0. {
                 out.push(fx(w, t, "endeffect", 1).into());
             }
-            out.push(
-                Spawn::new(109073693, "finish")
-                    .motion(if learned(w, 230) > 0 { 2 } else { 0 })
-                    .from(t.pose)
-                    .at(0., 3., 0.)
-                    .scale(factor)
-                    .on(When::Enter, Command::Local("power", t.value("power")))
-                    .into(),
-            );
+            let mut burst = Spawn::new(109073693, "finish")
+                .motion(if learned(w, 230) > 0 { 2 } else { 0 })
+                .from(t.pose)
+                .at(0., 3., 0.)
+                .scale(factor)
+                .on(When::Enter, Command::Local("power", t.value("power")));
+            burst.stage.substep_while_idle = true;
+            out.push(burst.into());
             let (sin, cos) = (w.effect_samples::<1>()[0] * std::f64::consts::TAU).sin_cos();
             out.push(Command::ConsumeSamples(1));
             for (x, y, z) in [
@@ -220,6 +232,11 @@ pub(super) fn event(w: &World, t: &Track, s: Signal<'_>, out: &mut Vec<Command>)
         return timeline(w, t, s, out);
     }
     match (t.object, t.index, s) {
+        (None, 0 | 1, Signal::Button("jump")) if t.variant() != 2 => {
+            // The sphere continues to hit while shrinking. VP2 has already
+            // released the caster, so the same input performs a normal jump.
+            out.push(Command::Local("detonate", 1.));
+        }
         (None, 0, Signal::Update) if t.value("sent") == 0. => start(w, t, out),
         (None, 0 | 1, Signal::Update) if w.timer("orbit").is_none() && t.variant() != 2 => {
             out.extend([Command::Goto(2), Command::Next])

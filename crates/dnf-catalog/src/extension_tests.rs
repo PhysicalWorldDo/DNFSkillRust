@@ -119,6 +119,18 @@ fn separate_batches_resolve_controls_only_in_their_own_profession() {
 }
 
 #[test]
+fn female_priest_has_a_fifth_advancement() {
+    let c = load(&batch(14, 5, skill(5))).unwrap();
+    assert!(c.profession(14, 5).is_some());
+    for (job, branch) in [(14, 0), (14, 6), (12, 5), (13, 5), (15, 5)] {
+        assert!(matches!(
+            load(&batch(job, branch, skill(5))),
+            Err(CatalogError::Registration(_))
+        ));
+    }
+}
+
+#[test]
 fn rejects_unsupported_professions_conflicts_and_legacy_counterfeits() {
     for (job, branch) in [(10, 0), (10, 1), (9, 1), (2, 0), (1, 5), (17, 1)] {
         assert!(matches!(

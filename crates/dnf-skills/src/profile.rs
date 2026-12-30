@@ -6,6 +6,8 @@ use dnf_sim::{
 };
 use std::{collections::BTreeMap, sync::LazyLock};
 
+pub use crate::live::infighter::damage::panel_attack as infighter_panel_attack;
+
 pub(crate) const fn legacy(p: ProfessionKey) -> bool {
     matches!((p.job, p.branch), (0, 1..=5) | (1, 2))
 }
@@ -19,7 +21,7 @@ fn training_weapon(p: ProfessionKey) -> Option<&'static str> {
             let branches = match job {
                 9 => 0..=0,
                 10 => continue,
-                2 | 3 | 5 | 8 | 11 | 16 => 1..=5,
+                2 | 3 | 5 | 8 | 11 | 14 | 16 => 1..=5,
                 _ => 1..=4,
             };
             for branch in branches {
@@ -65,17 +67,43 @@ pub fn profile(p: ProfessionKey) -> Option<Profile> {
     })
 }
 
+/// A scenario may supply the final critical chance explicitly to make a
+/// damage comparison deterministic. Otherwise apply the profession's passive.
+pub fn critical_chance(actor: &Actor, key: SkillKey) -> f64 {
+    match (key.job, key.branch) {
+        (14, 5) => crate::live::infighter::passive::critical(actor),
+        _ => 0.,
+    }
+}
+
 pub fn prepare_actor(a: &mut Actor, r: Request) {
     let c = six_profession_catalog();
     let k = r.key;
     let id = k.id;
     let b = k.branch;
     let v = r.variant;
+    // Keep the configured rank when the player switches away and back.
+    // The other learned levels, including explicit zeroes, stay independent.
+    if (k.job, b) == (14, 5) {
+        if c.find(k).is_some_and(|s| s.kind == SkillKind::Active) {
+            a.passives.insert(id, r.level);
+        }
+        // CN 56.8.12.0 room 7142, menu int107/int108. Skill icons 35,
+        // 51 and 52 all occupy the left column. Each skill owns its rate.
+        a.intensions = [(300, 1), (311, 1), (312, 1)].into();
+    }
     for entry in c
         .skills()
         .filter(|s| s.key().profession() == k.profession())
     {
         a.passives.entry(entry.skill).or_insert(entry.level);
+        if (k.job, b) == (14, 5)
+            && entry.kind == SkillKind::Active
+            && entry.controls().tags.len() > 1
+        {
+            a.variants
+                .insert(entry.skill, if entry.skill == id { v } else { 0 });
+        }
     }
     if !legacy(k.profession()) {
         return;
@@ -325,5 +353,20 @@ pub(crate) fn reinforcement(w: &World, id: u32) -> u32 {
         240 | 263 | 264 | 237 | 318 | 100 | 234 | 241 | 292 | 295 => 1,
         279 | 302 => 2,
         _ => 0,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fifth_female_priest_uses_its_own_training_weapon() {
+        assert_eq!(
+            profile(ProfessionKey::new(14, 5)).unwrap().weapon,
+            "job14.5"
+        );
+        assert!(profile(ProfessionKey::new(14, 6)).is_none());
+        assert!(profile(ProfessionKey::new(15, 5)).is_none());
     }
 }

@@ -6,6 +6,9 @@ pub struct Event {
     pub time: f64,
     pub cast: u64,
     pub entity: u64,
+    /// Entity that requested a registration. Zero is the caster.
+    #[serde(skip)]
+    pub parent: u64,
     pub skill: SkillKey,
     #[serde(flatten)]
     pub kind: EventKind,
@@ -65,12 +68,24 @@ pub enum EventKind {
     FxRelease {
         path: String,
     },
+    /// The animation requested this cue, but its source binding is unknown.
+    UnresolvedVoice {
+        key: String,
+        tag: String,
+        reason: String,
+    },
     Voice {
+        /// Requested cue before resolving a sequence, group or random choice.
         key: String,
         actual: String,
         file: String,
         pan: f32,
         gain: f32,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        duplicate_limit: Option<u32>,
+    },
+    VoiceStop {
+        actual: &'static str,
     },
     Buff {
         key: &'static str,
@@ -96,9 +111,16 @@ pub enum EventKind {
     },
     Write {
         target: String,
+        /// Capture before subsequent hit reactions move the target. Sparse
+        /// playback drains multiple writes after their victims have moved.
+        #[serde(skip)]
+        target_pose: crate::Pose,
         key: String,
         before: i64,
         after: i64,
+        /// Resolved damage before capping it at the target's HP or locking HP.
+        /// Display this on impact. Use `net` to account for actual HP loss.
+        amount: i64,
         net: i64,
         critical: bool,
         damage_input: Option<crate::damage::DamageInput>,

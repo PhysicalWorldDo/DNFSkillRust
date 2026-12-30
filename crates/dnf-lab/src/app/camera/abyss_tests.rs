@@ -150,10 +150,10 @@ fn sparse_seek_guided_rewind_and_dense_playback_agree_without_changing_combat() 
                 serde_json::to_value(direct.report()).unwrap()
             );
             direct.drain_events();
-            assert_eq!(ui.pan(&room(), &direct, true), Some(expected));
+            assert_eq!(ui.pan(&room(), &direct, true, None), Some(expected));
             direct.reset();
             direct.play_to(20.);
-            assert_eq!(ui.pan(&room(), &direct, true), Some(horizontal(-238)));
+            assert_eq!(ui.pan(&room(), &direct, true, None), Some(horizontal(-238)));
         }
     }
 }

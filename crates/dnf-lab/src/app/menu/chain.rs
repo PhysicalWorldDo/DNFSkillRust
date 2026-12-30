@@ -4,7 +4,13 @@ use super::*;
 use dnf_skills::chain::{allowed, default_chain};
 
 impl Book {
-    pub(super) fn chain_controls(&mut self, b: &mut Board<'_>, bar: &mut Bar, change: &mut Change) {
+    pub(super) fn chain_controls(
+        &mut self,
+        b: &mut Board<'_>,
+        bar: &mut Bar,
+        change: &mut Change,
+        keys: &keybind::Keymap,
+    ) {
         let job = bar.profession;
         let title = if self.arranging {
             "完成编排"
@@ -19,7 +25,6 @@ impl Book {
         ) {
             self.arranging = !self.arranging;
             self.candidate = None;
-            self.search.clear();
             self.kind = CatalogKindFilter::Active;
             self.message.clear();
             self.placing = false;
@@ -104,7 +109,7 @@ impl Book {
             }
         }
         b.text(1159., 477., 18., GOLD, "拖入替换     拖动换位     右键移除");
-        let note = hud::note(self.selected.skill(), self.selected.variant, bar);
+        let note = hud::note(self.selected.skill(), self.selected.variant, bar, keys);
         let text = b.paint.layout(note, b.font(18.), PAPER, 389. * b.scale);
         b.paint.galley(b.at(1159., 505.), text, PAPER);
     }

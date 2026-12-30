@@ -150,20 +150,42 @@ impl World {
             let sweep = t.last_check > 0
                 && t.last_check + 1 == self.slice
                 && (t.last_frame == t.frame || s.box6.is_some());
-            let found = boxes
-                .iter()
-                .find(|&&v| overlaps(v, hurt) || (sweep && swept_hit(v, hurt, rel)));
+            let intersect = |b| {
+                boxes
+                    .iter()
+                    .find(|&&v| overlaps(v, b) || (sweep && swept_hit(v, b, rel)))
+                    .map(|hit| (*hit, b))
+            };
+            let found = if let Some((name, frame)) = target.training_motion() {
+                self.library
+                    .damage_boxes(name, frame)
+                    .into_iter()
+                    .find_map(|local| intersect(bounds(local, volume(target.pose))))
+            } else {
+                intersect(hurt)
+            };
             if direct.is_none() && found.is_none() {
                 continue;
             }
-            let hit = found.unwrap_or(&hurt);
+            // The first overlap owns the accuracy roll, including a miss.
+            if let Some(group) = s.shared_hit_group
+                && !self
+                    .shared_hits
+                    .entry(t.origin.cast)
+                    .or_default()
+                    .insert((group, i))
+            {
+                continue;
+            }
+            let (hit, hurt) = found.unwrap_or((hurt, hurt));
             let impact =
                 std::array::from_fn(|j| (hurt[j].max(hit[j]) + hurt[j + 3].min(hit[j + 3])) / 2.);
             if !contact_only
                 && target.evasion > 0.
                 && (!s.key.is_empty() || !self.rules.training_defaults(t.request().key))
                 && direct.is_none()
-                && self.rng.accuracy.next_unit() >= 1. - target.evasion
+                && self.rng.accuracy.next_unit()
+                    >= 1. - target.evasion + self.rules.accuracy_bonus(self, t.request())
             {
                 t.targets.insert(i);
                 continue;
@@ -181,6 +203,14 @@ impl World {
             *t.contacts.entry(i).or_default() += 1;
             t.last_target = Some(i);
             self.emit(t.origin, EventKind::Accept { target: target_id });
+            if !self.buffs.is_empty()
+                && let Some((buff, ops)) = self.rules.buff_on_contact(self, t, i)
+                && let Some(origin) = self.buffs.get(buff).map(|b| b.origin)
+            {
+                for op in ops {
+                    self.apply_as(origin, None, op);
+                }
+            }
             if contact_only {
                 continue;
             }
@@ -234,6 +264,42 @@ impl World {
     pub(super) fn write(&mut self, o: Origin, i: usize, key: &str, periodic: bool) {
         self.settle(o, i, key, periodic, 0., None);
     }
+
+    pub(super) fn repeat_impact(
+        &mut self,
+        o: Origin,
+        target: usize,
+        key: &str,
+        mut offset: Pose,
+        effect: crate::media::HitEffect,
+    ) {
+        if self.settle(o, target, key, false, 0., None) {
+            let at = self.targets[target].pose;
+            offset.x += at.x;
+            offset.y += at.y;
+            offset.z += at.z;
+            self.impact_effect(o, offset, effect);
+        }
+    }
+
+    pub(super) fn direct_attack(&mut self, o: Origin, target: usize, key: &str, slot: &str) {
+        let Some(table) = self.library.table(self.media_key(o.request.key), slot) else {
+            self.emit(
+                o,
+                EventKind::Missing {
+                    kind_name: "attack",
+                    name: slot.to_owned(),
+                },
+            );
+            return;
+        };
+        if self.settle(o, target, key, false, table.damage_bonus, None)
+            && let Some(sound) = table.sound.filter(|s| !s.is_empty())
+        {
+            self.voice(o, &sound, self.targets[target].pose, true, 0);
+        }
+    }
+
     fn settle(
         &mut self,
         o: Origin,
@@ -242,19 +308,22 @@ impl World {
         periodic: bool,
         bonus: f64,
         contact: Option<&Track>,
-    ) {
-        let Some(t) = self.targets.get(i) else { return };
+    ) -> bool {
+        let Some(t) = self.targets.get(i) else {
+            return false;
+        };
         if t.hp <= 0 || t.mode == "immune" {
-            return;
+            return false;
         }
         let object = contact.and_then(|track| track.object);
         let damage_input = self
             .rules
             .damage_input_from(self, o.request, key, bonus, object);
         if damage_input.is_none() && !self.rules.training_defaults(o.request.key) {
-            return;
+            return false;
         }
         let mut stats = self.rules.damage_stats(self, o.request);
+        t.calibrate_damage(&mut stats);
         if let Some(d) = t.defence {
             stats.reduction = d;
         }
@@ -296,18 +365,51 @@ impl World {
         }
         let entry = EventKind::Write {
             target: t.id.clone(),
+            target_pose: t.pose,
             key: key.into(),
             before,
             after: t.hp,
+            amount,
             net,
             critical: crit,
             damage_input,
         };
         self.emit(o, entry);
+        if !periodic && damage_input.is_some() {
+            let mut commands = Vec::new();
+            self.rules.after_damage(self, o.request, &mut commands);
+            for op in commands {
+                self.apply_as(o, None, op);
+            }
+        }
+        true
     }
+    fn impact_effect(&mut self, origin: Origin, mut at: Pose, effect: crate::media::HitEffect) {
+        let mut sample = |[low, high]: [f64; 2]| {
+            if low == high {
+                low
+            } else {
+                low + (high - low) * self.rng.effect.next_unit()
+            }
+        };
+        let scale = sample(effect.scale);
+        at.x += f64::from(at.dir) * sample(effect.x);
+        at.z += sample(effect.z);
+        // BAG191 and FAR196 show distinct rotations of the same burst.
+        // Sampling the visual stream must not advance damage or sound RNG.
+        let mut draw = Effect::new(effect.motion).scale(scale);
+        draw.angle_rad = self.rng.effect.next_unit() * std::f64::consts::TAU;
+        self.draw(origin, at, 1., draw);
+    }
+
     pub(super) fn react(&mut self, i: usize, source: &Track, table: &AttackTable) {
-        let t = &mut self.targets[i];
         let dir = source.pose.dir;
+        if let Some(effect) = table.hit_effect {
+            let [x, y, z] = source.impact;
+            self.impact_effect(source.origin, Pose { x, y, z, dir }, effect);
+        }
+        let t = &mut self.targets[i];
+        t.has_hit_effect = table.hit_effect.is_some();
         t.last_contact = Some((self.now, source.request()));
         if t.hp == 0 || t.mode == "armor" || t.control_immune || table.no_reaction {
             return;
@@ -317,6 +419,8 @@ impl World {
         t.stun = self.dt.max((100. * table.stagger.unwrap_or(1.)).round());
         if t.fixed {
             t.state = "impact";
+        } else if t.doll_react(source.pose, table) {
+            return;
         } else if table.down || table.launch != 0. {
             t.state = "air";
             t.velocity = [dir as f64 * table.push, 0., table.launch];

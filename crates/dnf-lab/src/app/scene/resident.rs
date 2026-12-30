@@ -37,7 +37,7 @@ impl<'a> StageView<'a> {
             self.ground_layer(motion, layer.pose, layer.elapsed, 1.);
             return;
         };
-        let Some(clock) = convert_clip(motion, 1.) else {
+        let Some(clock) = self.animations.clock(motion, 1.) else {
             self.warning
                 .get_or_insert_with(|| format!("{} 无有效帧时长", motion.id));
             return;

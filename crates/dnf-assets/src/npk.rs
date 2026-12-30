@@ -40,6 +40,22 @@ pub struct NpkArchive {
     header_hash_verified: bool,
 }
 
+/// A checked window into an immutable archive. Empty and linked frames
+/// need no reference to the mapping.
+#[derive(Default)]
+pub(crate) struct Payload {
+    data: Option<Arc<Mmap>>,
+    range: std::ops::Range<usize>,
+}
+
+impl AsRef<[u8]> for Payload {
+    fn as_ref(&self) -> &[u8] {
+        self.data
+            .as_ref()
+            .map_or(&[], |data| &data[self.range.clone()])
+    }
+}
+
 impl fmt::Debug for NpkArchive {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("NpkArchive")
@@ -222,6 +238,14 @@ impl NpkArchive {
 
     pub fn read_entry(&self, entry: &NpkEntry) -> &[u8] {
         &self.data[entry.offset..entry.offset + entry.size]
+    }
+
+    pub(crate) fn payload(&self, entry: &NpkEntry, range: std::ops::Range<usize>) -> Payload {
+        debug_assert!(range.start <= range.end && range.end <= entry.size);
+        Payload {
+            data: Some(self.data.clone()),
+            range: entry.offset + range.start..entry.offset + range.end,
+        }
     }
 
     pub fn read_named(&self, name: &str) -> Option<&[u8]> {

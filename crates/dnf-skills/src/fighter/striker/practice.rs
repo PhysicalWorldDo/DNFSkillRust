@@ -22,5 +22,5 @@ pub(crate) fn plan(w: &World, r: Request) -> Option<Vec<Stage>> {
             .frame(0, Command::Voice("FT_HAMMER_KICK".into())),
         _ => return None,
     };
-    Some(vec![stage.whole()])
+    Some(vec![stage])
 }
